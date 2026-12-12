@@ -7,36 +7,36 @@
     <language>ko</language>
     <atom:link href="https://notes.restatolabs.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>기능 하나씩: 한 프로바이더가 죽어도 앱은 안 죽게 — LiteLLM 폴백과 쿨다운</title>
+      <title>한 프로바이더가 죽어도 앱은 안 죽게: LiteLLM 폴백과 쿨다운</title>
       <link>https://notes.restatolabs.com/feature-2026-12-12.html</link>
       <guid isPermaLink="true">https://notes.restatolabs.com/feature-2026-12-12.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
       <category>기능 하나씩</category>
-      <description>LiteLLM의 폴백(fallback)과 쿨다운(cooldown) 기능을 풀어서 설명합니다. 한 모델 프로바이더가 장애를 일으켜도 앱이 멈추지 않게 만드는 방법과 설정 예시를 다룹니다.</description>
+      <description>LiteLLM의 재시도, 폴백, 쿨다운은 서로 다른 층에서 동작합니다. 세 가지를 구분해서 설정하는 법과 비용·지연 함정을 정리했어요.</description>
     </item>
     <item>
-      <title>스택 노트 · 2026년 12월 12일: 업그레이드 전에 확인할 것 세 가지</title>
+      <title>스택 노트: 업그레이드 전에 확인할 것 세 가지</title>
       <link>https://notes.restatolabs.com/stack-news-2026-12-12.html</link>
       <guid isPermaLink="true">https://notes.restatolabs.com/stack-news-2026-12-12.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
       <category>스택 노트</category>
-      <description>LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code의 이번 주 변경 중 실제로 챙길 것만 골라, 왜 바뀌었고 무엇을 조심해야 하는지 정리했습니다.</description>
+      <description>LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code의 이번 주 변경 중 실제로 챙길 것만 골라, 무슨 의미인지까지 정리했습니다.</description>
     </item>
     <item>
-      <title>모델 뉴스 · 2026년 12월 12일: Qwen4가 허브를 점령했다</title>
+      <title>Qwen4가 허브를 점령했다, 그리고 조용히 올라온 모델들</title>
       <link>https://notes.restatolabs.com/model-news-2026-12-12.html</link>
       <guid isPermaLink="true">https://notes.restatolabs.com/model-news-2026-12-12.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
       <category>모델 뉴스</category>
-      <description>허깅페이스 트렌딩 모델 정리 첫 호. Qwen4-35B-A3B를 헤드라인으로 Cohere 음성 인식 모델, Nanbeige 3B, LTX-2.5 영상 모델까지, 파생 모델을 걷어내고 원본 위주로 골랐습니다.</description>
+      <description>허깅페이스에 올라온 주목할 모델들을 매일 정리하는 모델 뉴스, 첫 번째 호입니다.</description>
     </item>
     <item>
-      <title>블로그를 시작합니다</title>
+      <title>노트를 시작합니다</title>
       <link>https://notes.restatolabs.com/hello.html</link>
       <guid isPermaLink="true">https://notes.restatolabs.com/hello.html</guid>
       <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
       <category>소개</category>
-      <description>노트 블로그 소개 글입니다. 어떤 글을 어떤 주기로 올리는지 안내합니다.</description>
+      <description>LLM 모델과 도구 소식을 매일·매주 정리하는 블로그, 노트 소개입니다. 모델 뉴스, 스택 노트, 기능 하나씩 세 가지 시리즈가 올라옵니다.</description>
     </item>
   </channel>
 </rss>
