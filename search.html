@@ -29,6 +29,8 @@
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-default.png">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
 </head>
 <body>
   <header class="site-header">
@@ -36,6 +38,7 @@
     <nav>
       <a href="./#series">시리즈</a>
       <a href="./#recent">최근 글</a>
+      <a href="tools.html">도구</a>
       <a href="search.html">검색</a>
       <a href="feed.xml">RSS</a>
       <a href="https://github.com/restato">GitHub</a>
@@ -47,8 +50,8 @@
       <h1>글 찾기</h1>
       <p class="lead">제목, 태그, 본문에서 찾습니다. 도구 이름이나 궁금한 단어를 넣어 보세요.</p>
     </section>
-    <input class="search-box" id="q" type="search" placeholder="예: LiteLLM 폴백" autocomplete="off" autofocus>
-    <p class="search-status" id="status">불러오는 중…</p>
+    <input class="search-box" id="q" type="search" placeholder="예: LiteLLM 폴백" autocomplete="off" aria-label="글 검색">
+    <p class="search-status" id="status" aria-live="polite">불러오는 중…</p>
     <section class="search-results" id="results"></section>
   </main>
   <footer>
