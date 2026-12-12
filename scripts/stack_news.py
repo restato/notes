@@ -62,6 +62,24 @@ def clean_notes(body, max_items=6):
     return f"      <ul>\n{lis}\n      </ul>\n"
 
 
+def hf_section():
+    """이번 주 허깅페이스 트렌딩 모델 섹션 (model_news.py의 선별 로직 재사용)."""
+    try:
+        import model_news
+
+        models = model_news.pick(model_news.fetch_models(), count=5)
+    except Exception as e:
+        print(f"huggingface fetch failed: {e}", file=sys.stderr)
+        return [], None
+    if not models:
+        return [], None
+    lines = ["      <h2>이번 주 허깅페이스 모델</h2>",
+             '      <p class="news-meta">트렌딩 상위, 파생·양자화 모델 제외</p>']
+    for m in models:
+        lines.append(model_news.model_section(m).rstrip("\n"))
+    return lines, models[0]["id"]
+
+
 def main():
     today = datetime.now(KST)
     date_str = today.strftime("%Y-%m-%d")
@@ -114,6 +132,12 @@ def main():
             if notes:
                 sections.append(notes.rstrip("\n"))
 
+    hf_lines, hf_top = hf_section()
+    if hf_lines:
+        sections.extend(hf_lines)
+        if hf_top:
+            headlines.append(f"HF 1위 {hf_top.split('/')[-1]}")
+
     if not sections:
         print("no fresh releases this week, skipping post")
         return 0
@@ -139,7 +163,7 @@ def main():
       <p class="eyebrow">스택 노트 · LLM 도구 릴리스</p>
       <time datetime="{date_str}">{date_ko} {weekday}요일</time>
       <h1>스택 노트: {html.escape(headline)}</h1>
-      <p class="lead">쓰고 있는 LLM 도구들의 새 릴리스를 모았어요. 최근 7일 안에 나온 것만, 핵심 변경 위주로 정리했습니다.</p>
+      <p class="lead">쓰고 있는 LLM 도구들의 새 릴리스를 모았어요. 최근 7일 안에 나온 릴리스와 이번 주 허깅페이스 트렌딩 모델을 함께 정리했습니다.</p>
 {body}
       <p class="news-source">각 릴리스의 전체 변경 사항은 링크된 GitHub 릴리스 페이지에서 확인하세요. 업그레이드 전에는 마이그레이션 노트와 깨지는 변경이 없는지 먼저 보는 걸 추천합니다.</p>
     </article>
