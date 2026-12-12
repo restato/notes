@@ -6,7 +6,7 @@
   --surface-muted: #f3f1ec;
   --text: #1c1f23;
   --muted: #646b73;
-  --faint: #8a9199;
+  --faint: #6b727a;
   --accent: #0e6e63;
   --accent-soft: #e3f0ed;
   --accent-strong: #0a554c;
@@ -25,7 +25,7 @@
     --surface-muted: #22262a;
     --text: #eceae5;
     --muted: #a7adb5;
-    --faint: #7d848d;
+    --faint: #868e98;
     --accent: #4cc2b2;
     --accent-soft: #17322e;
     --accent-strong: #7fd8ca;
@@ -236,3 +236,8 @@ article.post > img { border-radius: var(--radius); border: 1px solid var(--borde
   html { scroll-behavior: auto; }
   .post-card { transition: none; }
 }
+
+article.post h2, article.post h3 { scroll-margin-top: 84px; }
+article.post p a { text-decoration: underline; text-underline-offset: 3px; }
+.site-header nav a, footer a { padding: 10px 2px; }
+.comments { min-height: 200px; }
