@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>스택 노트 · 2026년 12월 12일 · Junsu의 블로그</title>
-  <meta name="description" content="쓰고 있는 LLM 도구들의 새 릴리스와 알아둘 점을 정리하는 스택 노트, 2026년 12월 12일 호입니다.">
+  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code의 이번 주 변경 중 실제로 챙길 것만 골라, 무슨 의미인지까지 정리했습니다.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,190 +14,44 @@
   </header>
   <main>
     <article class="post">
-      <p class="eyebrow">스택 노트 · LLM 도구 릴리스</p>
+      <p class="eyebrow">스택 노트 · LLM 도구</p>
       <time datetime="2026-12-12">2026년 12월 12일 토요일</time>
-      <h1>스택 노트: LiteLLM v1.113.3 · Langfuse v4.98.0 · vLLM v0.35.0 · Hermes Agent canary.20261212T065149Z-v1.0.2 · LangGraph 1.3.3 · Claude Code v2.1.346 · HF 1위 Qwen4-35B-A3B</h1>
-      <p class="lead">쓰고 있는 LLM 도구들의 새 릴리스를 모았어요. 최근 7일 안에 나온 릴리스와 이번 주 허깅페이스 트렌딩 모델을 함께 정리했습니다.</p>
-      <h2>LiteLLM</h2>
-      <p class="news-meta">여러 LLM API를 하나의 인터페이스로 묶어주는 게이트웨이/프록시 · 최근 7일 릴리스 15개</p>
-      <h3><a href="https://github.com/BerriAI/litellm/releases/tag/v1.113.3">LiteLLM v1.113.3</a></h3>
-      <p class="news-meta">2026-12-12 공개</p>
+      <h1>스택 노트: 업그레이드 전에 확인할 것 세 가지</h1>
+      <p class="lead">릴리스 노트를 그대로 옮기는 건 의미가 없죠. 이번 주 변경 중 실제로 손이 갈 만한 것만 골라, 뭐가 바뀌었고 그래서 뭘 해야 하는지까지 정리했습니다.</p>
+
+      <h2>이번 주 결론</h2>
       <ul>
-        <li>Deployment: Upgrade pip installs with pip install &#x27;litellm[proxy]==1.113.3&#x27; so meteorjson installs, or the proxy fails to start (57958)</li>
-        <li>AWS Bedrock: Grant the IAM role bedrock-websearch:InvokeSearch, or clients that send websearch by default, such as Codex, get a 403 from Bedrock (58019)</li>
-        <li>Cost tracking and pricing: With usespendlogsledger: false, spend already queued in the ledger is no longer applied to totals until you turn it back on (58203) &lt;sup&gt;Also in 1.112.5&lt;/sup&gt;</li>
-        <li>AWS Bedrock: Fixed the Bedrock Runtime Responses API dropping the websearch tool for OpenAI GPT models (58019)</li>
-        <li>Messages API: Fixed /v1/messages streams billing only output tokens when the final usage sends input and cache counts as null or 0, broken since v1.113.0 (57279)</li>
-        <li>MCP: Improved tools/list speed, which added up to about a second per listing with many servers and tools (56880) &lt;sup&gt;Also in 1.112.4&lt;/sup&gt;</li>
+        <li><strong>LiteLLM</strong>은 업그레이드 방식이 바뀌었습니다. pip으로 프록시를 설치해 쓴다면 설치 명령부터 확인하세요. 안 그러면 프록시가 안 뜹니다.</li>
+        <li><strong>LangGraph</strong>는 v3 이벤트 스트리밍을 deprecated로 표시했습니다. 지금 당장 깨지진 않지만, 스트리밍 코드를 새로 짤 계획이면 방향을 바꿔야 합니다.</li>
+        <li><strong>vLLM</strong> 도커 이미지의 기본값이 Python 3.14 / CUDA 13.2로 올라갔습니다. 이미지 태그를 고정하지 않고 latest를 끌어다 쓴다면 어느 날 갑자기 환경이 바뀝니다.</li>
       </ul>
-      <h3><a href="https://github.com/BerriAI/litellm/releases/tag/v1.112.5">LiteLLM v1.112.5</a></h3>
-      <p class="news-meta">2026-12-12 공개</p>
-      <ul>
-        <li>Deployment: Upgrade pip installs with pip install &#x27;litellm[proxy]==1.112.5&#x27; so meteorjson installs, or the proxy fails to start (57973)</li>
-        <li>Cost tracking and pricing: With usespendlogsledger: false, spend already queued in the ledger is no longer applied to totals until you turn it back on (58203) &lt;sup&gt;Also in 1.113.3&lt;/sup&gt;</li>
-        <li>Cost tracking and pricing: Fixed key, team and user spend falling behind when a large backlog of spend deliveries waits on retry, broken since v1.111.0 (53925, 54530, 55601, 56057, 56232) &lt;sup&gt;Also in 1.113.3&lt;/sup&gt;</li>
-        <li>Cost tracking and pricing: Changed usespendlogsledger: false to also stop the delivery drain, retry scan and cleanup (58203) &lt;sup&gt;Also in 1.113.3&lt;/sup&gt;</li>
-        <li>Deployment: Changed the proxy extra to install meteorjson in place of orjson (57973)</li>
-      </ul>
-      <h3><a href="https://github.com/BerriAI/litellm/releases/tag/v1.114.0-rc.3">LiteLLM v1.114.0-rc.3</a> (프리릴리스)</h3>
-      <p class="news-meta">2026-12-12 공개</p>
-      <ul>
-        <li>Deployment: Upgrade pip installs with pip install &#x27;litellm[proxy]==1.114.0rc3&#x27; so meteorjson installs, or the proxy fails to start (57948)</li>
-        <li>Messages API: Fixed /v1/messages streams billing only output tokens when the final usage sends input and cache counts as null or 0, broken since v1.113.0-rc.1 (57279)</li>
-        <li>MCP: Improved tools/list speed, which added up to about a second per listing with many servers and tools (56880) &lt;sup&gt;Also in 1.112.4&lt;/sup&gt;</li>
-        <li>Deployment: Changed the proxy extra to install meteorjson in place of orjson (57948)</li>
-      </ul>
-      <h2>Langfuse</h2>
-      <p class="news-meta">LLM 앱 트레이싱·평가·프롬프트 관리 플랫폼 · 최근 7일 릴리스 4개</p>
-      <h3><a href="https://github.com/langfuse/langfuse/releases/tag/v4.98.0">Langfuse v4.98.0</a></h3>
-      <p class="news-meta">2026-12-12 공개</p>
-      <ul>
-        <li>feat(plan-locks): name the plan that lifts a limit, with one way forward</li>
-        <li>feat(web): offer one next step after the first trace</li>
-        <li>feat(web): make Traces the only tracing setup</li>
-        <li>chore: require maintainer review for database migrations</li>
-        <li>feat(web): say what is missing on empty Sessions and Users pages</li>
-        <li>fix(transcript): preserve thread continuity when distinct historical media is replaced</li>
-      </ul>
-      <h3><a href="https://github.com/langfuse/langfuse/releases/tag/v4.97.0">Langfuse v4.97.0</a></h3>
-      <p class="news-meta">2026-12-11 공개</p>
-      <ul>
-        <li>feat(billing): tell users redeemed credits are not shown in billing settings</li>
-        <li>feat(worker): raise topics max input chars to 800k and track context-window overflows</li>
-        <li>feat(mcp-bench): MCP benchmark run with Harbor</li>
-        <li>feat(web): add project sort to organization overview</li>
-        <li>feat(web): rebuild the first tracing setup on Traces, Observations and Events</li>
-        <li>feat(ai-gateway): drop beta badges and labels</li>
-      </ul>
-      <h3><a href="https://github.com/langfuse/langfuse/releases/tag/v4.96.0">Langfuse v4.96.0</a></h3>
-      <p class="news-meta">2026-12-10 공개</p>
-      <ul>
-        <li>feat(events-dispatch): make trace transcript max characters configurable</li>
-        <li>fix(topics): raise cluster naming output token limit to 4096</li>
-        <li>perf(topics): build the neighbour graph from an f32 cosine kNN</li>
-        <li>fix(topics): name topics in parallel and keep one failed name from failing the refit</li>
-        <li>fix(widgets): handle over-limit pivot tables without Sentry noise</li>
-        <li>fix(topics): state an unanswered final tool call as a plain tool call in the Topics text</li>
-      </ul>
-      <h2>vLLM</h2>
-      <p class="news-meta">고처리량 LLM 추론 엔진 · 최근 7일 릴리스 1개</p>
-      <h3><a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0">vLLM v0.35.0</a></h3>
-      <p class="news-meta">2026-12-08 공개</p>
-      <ul>
-        <li>New models: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (66037, 66532, 65685, 66027, 68701); Tencent HY4 and HY4 Flas</li>
-        <li>Python 3.14, CUDA 13.2, and ROCm 10.1: all release Docker images (CUDA, ROCm, XPU, CPU) move from Python 3.12 to Python 3.14 by default (68457); the default CUDA build moves from CUDA 13.0 to CUDA 13.2.1 with FlashInfer </li>
-        <li>Major NVIDIA decode and prefill speedups: GLM-5.3-Flash enables latencyspecialized by default on GB300 (+27.0% E2E throughput, 63102, 67099), skips unused MTP post-attention rows (+4.2% E2E throughput, 67104), and enable</li>
-        <li>AMD ROCm: ROCm 10.1 + AITER v0.1.30.post2 + MORI v1.2.4 (62536, 69442); DeepSeek-V4.1-Flash TP8 --monokernel on gfx942 (2.16x faster decode step at c=1, 1.71x at c=4 on 8x MI300X, 67540), fused K2+K1 TP8 launches on MI35</li>
-        <li>Engine core and large-scale serving: DSpine speculative decoding (67094), anchor-first DFlash/DFlash2 (68827), and prefillcontextkvonly for P/D prefillers (65217); configurable --async-scheduling-depth (64145); dual-batc</li>
-        <li>Rust frontend and API: incremental streaming tool-call arguments for DeepSeek DSML, Kimi K3, MiniMax M3, and Muse (66529, 66530, 66531, 68766, 67021); /v1/decisions, /v1/systemone, /generativescoring, /healthgenerate, sc</li>
-      </ul>
-      <h2>Hermes Agent</h2>
-      <p class="news-meta">Nous Research의 자기개선형 오픈소스 에이전트 · 최근 7일 릴리스 8개</p>
-      <h3><a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261212T065149Z-v1.0.2">Hermes Agent canary.20261212T065149Z-v1.0.2</a> (프리릴리스)</h3>
-      <p class="news-meta">2026-12-12 공개</p>
-      <ul>
-        <li>Declarative account-usage policy for provider profiles (750514ba) — @unsupportedpastels</li>
-        <li>Plugin-catalog): add 1lev1 (30732b32) — @Avi-ADAM</li>
-        <li>Gateway): refuse the automatic Windows move on a Store install (f437dd13) — @unsupportedpastels</li>
-        <li>Plugin-catalog: add qiksy-bridge (dccd42d3) — @lesnyak-cyber</li>
-        <li>Plugin-catalog): update DSers to v0.1.5 (0a6ed98e) — @lofder</li>
-        <li>Plugin-catalog: add hail-hermes (f8b703c4) — @KeyArgo</li>
-      </ul>
-      <h3><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2">Hermes Agent v1.0.2</a></h3>
-      <p class="news-meta">2026-12-11 공개</p>
-      <ul>
-        <li>Desktop builds for every platform. The macOS, Windows standalone and Linux desktop apps now ship at the same version as the CLI, Store and Docker. Desktop apps installed from the .dmg or .exe update themselves to v1.0.2.</li>
-        <li>Desktop: switching chats no longer flickers, unmounts the composer or jumps the scroll (166336); live dictation shows its transcript above the waveform (166355); the Portal Simple controls are reachable again (165125); a</li>
-        <li>Backup and import: hermes import restores files a memory provider keeps outside the profile only under the paths that provider declares, says when and why an import must run twice, and keeps an exact undo point for every</li>
-        <li>Nix: the NixOS module routes the home through a root-owned copy of the container-mode file, so a launch&#x27;s HERMESHOME is judged as launched (167480).</li>
-        <li>Desktop app (.dmg / .exe / AppImage): updates itself, or download it from the table above.</li>
-        <li>Microsoft Store app: updates through the Store.</li>
-      </ul>
-      <h3><a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261211T065518Z-v1.0.1">Hermes Agent canary.20261211T065518Z-v1.0.1</a> (프리릴리스)</h3>
-      <p class="news-meta">2026-12-11 공개</p>
-      <ul>
-        <li>Gateway): add --listen / HERMESGATEWAYLISTEN override and loopback session-token parity (b8ac4207) — @unsupportedpastels</li>
-        <li>Desktop): dynamic truthful wait status UI replacing legacy square pulse (HADESK-654) (167513) (167513) — @ghgoodreau</li>
-        <li>Desktop): the mismatch notice resolves an unscoped agent itself (c89d9bf6)</li>
-        <li>Gateway): drop HERMESGATEWAYLISTEN env var in favor of --listen and config.yaml (f2e5018d) — @unsupportedpastels</li>
-        <li>Backup): judge an external/ proxy token on the destination the plan already resolved (c8b8e34c) — @c2h5oh</li>
-        <li>Tui): a reused pid frees an abandoned journal lock on macOS and Windows (7e0c21cc) — @kshitijk4poor</li>
-      </ul>
-      <h2>LangGraph</h2>
-      <p class="news-meta">상태 기반 에이전트 워크플로 프레임워크 · 최근 7일 릴리스 11개</p>
-      <h3><a href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.3">LangGraph 1.3.3</a></h3>
-      <p class="news-meta">2026-12-12 공개</p>
-      <ul>
-        <li>release(langgraph): 1.3.3 (10141)</li>
-        <li>feat(langgraph): deprecate v3 event streaming (10137)</li>
-        <li>fix(langgraph): let two runs on one TranscriptChannel thread both finish (10109)</li>
-        <li>fix(langgraph): stop an async run once one of its saves has failed (10139)</li>
-        <li>test(langgraph): cover going back in time on a TranscriptChannel thread (10115)</li>
-        <li>fix(cli): require langgraph-api 0.20.1 or newer in the inmem extra (10113)</li>
-      </ul>
-      <h3><a href="https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.17">LangGraph sdk==0.4.17</a></h3>
-      <p class="news-meta">2026-12-12 공개</p>
-      <ul>
-        <li>release(langgraph): 1.3.3 (10141)</li>
-        <li>release(sdk-py): 0.4.17 (10140)</li>
-        <li>feat(sdk-py): deprecate client.threads.stream() (10138)</li>
-        <li>chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks (10116)</li>
-      </ul>
-      <h3><a href="https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.1">LangGraph cli==0.5.1</a></h3>
-      <p class="news-meta">2026-12-11 공개</p>
-      <ul>
-        <li>release(cli): 0.5.1 (10114)</li>
-        <li>fix(cli): require langgraph-api 0.20.1 or newer in the inmem extra (10113)</li>
-        <li>fix(cli): honor --agent-server-type for --image-uri and --push-to on data planes (9944)</li>
-        <li>chore(deps): bump the minor-and-patch group in /libs/cli/js-monorepo-example with 3 updates (10055)</li>
-        <li>chore(deps): bump the minor-and-patch group in /libs/cli/js-examples with 3 updates (10059)</li>
-        <li>chore(deps): bump langgraph-api from 0.19.1 to 0.19.3 in /libs/cli in the minor-and-patch group (10060)</li>
-      </ul>
-      <h2>Claude Code</h2>
-      <p class="news-meta">Anthropic의 터미널 코딩 에이전트 · 최근 7일 릴리스 5개</p>
-      <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">Claude Code v2.1.346</a></h3>
-      <p class="news-meta">2026-12-12 공개</p>
-      <ul>
-        <li>Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project</li>
-        <li>Added a warning to claude plugin uninstall and /plugin when a plugin&#x27;s saved options or secrets may not have been deleted, with what to do next</li>
-        <li>Added OTELLOGSYSTEMPROMPTS, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default</li>
-        <li>Added error.type, request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it</li>
-        <li>Added ccentrypoint, the name of the Claude Code app in use, to metadata.userid in requests through an LLM gateway; CLAUDECODEATTRIBUTIONHEADER=0 leaves it out</li>
-        <li>Fixed Claude often ignoring your next message after you press Esc on /compact or a ! command, or /rewind to a command</li>
-      </ul>
-      <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">Claude Code v2.1.345</a></h3>
-      <p class="news-meta">2026-12-11 공개</p>
-      <ul>
-        <li>Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don&#x27;t run again</li>
-        <li>Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code</li>
-        <li>Added a notice for subscribers that fast mode draws from usage credits: at startup when it&#x27;s on, and in /fast</li>
-        <li>Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5</li>
-        <li>Added Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in to /login, for organizations managed in Anthropic&#x27;s Enterprise Admin Console; it replaces gcloud or az</li>
-        <li>Added permissions.webFetchAllowRulesSkipAsk to managed settings: Claude then fetches the sites that you allow without asking, even if a rule makes it ask about all others</li>
-      </ul>
-      <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341">Claude Code v2.1.341</a></h3>
-      <p class="news-meta">2026-12-10 공개</p>
-      <ul>
-        <li>Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token</li>
-        <li>Fixed sessions starting in auto mode when &quot;defaultMode&quot;: &quot;default&quot; is at the top level of your managed or user settings; they now start in manual mode</li>
-        <li>Fixed plugins and skills from your claude.ai account not syncing when DISABLETELEMETRY or DONOTTRACK is set, or when your editor&#x27;s telemetry is off in VS Code</li>
-        <li>Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server&#x27;s question sometimes being lost</li>
-        <li>Fixed images sometimes being dropped from the conversation</li>
-        <li>Fixed compaction failing in conversations with many large images, and some turns that read many large files ending with &quot;Autocompact is thrashing&quot;</li>
-      </ul>
+
+      <h2>도구별로 보기</h2>
+
+      <h3>LiteLLM v1.113.3 — 조용한데 중요한 변경</h3>
+      <p>프록시의 JSON 라이브러리가 orjson에서 meteorjson으로 교체됐습니다. 문제는 설치 경로예요. <code>pip install 'litellm[proxy]==1.113.3'</code>처럼 proxy extra를 포함해 설치해야 새 라이브러리가 들어오고, 그렇지 않으면 프록시 시작 자체가 실패합니다. 도커로 쓰면 이미지 안에 다 들어 있으니 해당 없지만, pip 설치파라면 업그레이드 전에 설치 명령을 점검하세요.</p>
+      <p>또 하나, 비용 추적 쪽 동작이 바뀌었습니다. spend ledger를 끄면(<code>use_spend_logs_ledger: false</code>) 큐에 쌓여 있던 지출이 합계에 반영되지 않게 됐어요. "비용 숫자가 왜 안 맞지?" 싶었던 사람에게는 반가운 수정이지만, 반대로 ledger를 끈 상태로 숫자를 맞춰오던 워크플로가 있다면 숫자가 달라 보일 수 있습니다.</p>
+      <p>Bedrock을 경유한다면 IAM 역할에 <code>bedrock-websearch:InvokeSearch</code> 권한이 필요한 경우가 생겼습니다. 웹검색 도구를 기본으로 보내는 클라이언트(Codex 등)가 403을 받는 문제의 수정이에요. Bedrock + 에이전트 조합이면 권한부터 확인하세요.</p>
+
+      <h3>LangGraph 1.3.3 — deprecation 신호를 읽는 법</h3>
+      <p>v3 이벤트 스트리밍과 <code>client.threads.stream()</code>이 deprecated로 표시됐습니다. deprecated는 "지금 깨진다"가 아니라 "다음 메이저에서 사라질 수 있으니 새 코드는 다른 길로 가라"는 신호예요. 기존 코드는 당장 손댈 필요 없지만, 스트리밍 관련 기능을 새로 만들 계획이면 대체 API를 먼저 확인하는 게 좋습니다. 이런 신호를 릴리스 노트에서 미리 잡아두는 게 나중에 마이그레이션 비용을 줄이는 방법입니다.</p>
+
+      <h3>vLLM v0.35.0 — 기본값 변경이 제일 무섭다</h3>
+      <p>새 모델 지원(Kimi K3.1 Pro 등)과 디코딩 속도 개선도 있지만, 실무에서 제일 중요한 건 도커 이미지 기본값 변경입니다. Python 3.12 → 3.14, CUDA 13.0 → 13.2. 커스텀 레이어를 얹어 쓰는 경우 패키지 호환성이 깨질 수 있어요. 교훈은 단순합니다. <strong>프로덕션 이미지는 태그를 고정하고, 업그레이드는 의도적으로 하세요.</strong> latest를 끌어다 쓰는 건 남의 릴리스 일정에 내 배포를 맡기는 것과 같습니다.</p>
+
+      <h3>Claude Code v2.1.346 — 관측성 쪽 변화</h3>
+      <p>OpenTelemetry 스팬에 <code>error.type</code>과 도구 이름이 들어가고, 실패한 턴의 상태가 error로 표시되기 시작했습니다. 대시보드나 알림이 스팬 상태를 세고 있다면 숫자가 갑자기 달라 보일 수 있어요. 코드가 아니라 관측 파이프라인이 영향을 받는 변경이라 놓치기 쉽습니다. 그 외에 macOS 샌드박스에서 저장소 클론을 허용하는 <code>sandbox.allowNewRepositories</code> 옵션이 생겼고, 실패한 워크플로를 <code>/workflows</code>에서 p 키로 이어서 실행할 수 있게 됐습니다. 이미 끝난 에이전트는 다시 돌지 않아요.</p>
+
+      <h3>Langfuse v4.98.0 / Hermes Agent v1.0.2</h3>
+      <p>Langfuse는 트레이싱 설정을 Traces 중심으로 단순화하는 흐름이 이어지고 있습니다. 셀프호스팅이라면 데이터베이스 마이그레이션에 메인테이너 리뷰를 요구하게 된 점 정도만 알아두면 돼요. Hermes Agent는 데스크톱 앱(macOS·Windows·Linux)이 CLI와 같은 버전으로 통일됐고 자동 업데이트가 붙었습니다. 백업/가져오기(<code>hermes import</code>)의 복원 범위도 다듬어졌어요. 에이전트 상태를 다른 머신으로 옮길 일이 있다면 볼 만합니다.</p>
+
       <h2>이번 주 허깅페이스 모델</h2>
-      <p class="news-meta">트렌딩 상위, 파생·양자화 모델 제외</p>
-      <h3><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></h3>
-      <p class="news-meta">멀티모달 (이미지+텍스트) · apache-2.0 · 좋아요 8.7k · 다운로드 244.6k · 2026-12-03 공개</p>
-      <h3><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">CohereLabs/cohere-transcribe-2.0</a></h3>
-      <p class="news-meta">음성 인식 · apache-2.0 · 좋아요 890 · 다운로드 18.6k · 2026-12-04 공개</p>
-      <h3><a href="https://huggingface.co/baidu/Unlimited-SVG">baidu/Unlimited-SVG</a></h3>
-      <p class="news-meta">멀티모달 (이미지+텍스트) · mit · 좋아요 3.2k · 다운로드 36.8k · 2026-11-25 공개</p>
-      <h3><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">Nanbeige/Nanbeige4.3-3B</a></h3>
-      <p class="news-meta">텍스트 생성 · apache-2.0 · 좋아요 1.2k · 다운로드 6.0k · 2026-12-08 공개</p>
-      <h3><a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon-FMR/Ergo</a></h3>
-      <p class="news-meta">텍스트 생성 · other · 좋아요 3.1k · 다운로드 43.1k · 2026-11-23 공개</p>
-      <p class="news-source">각 릴리스의 전체 변경 사항은 링크된 GitHub 릴리스 페이지에서 확인하세요. 업그레이드 전에는 마이그레이션 노트와 깨지는 변경이 없는지 먼저 보는 걸 추천합니다.</p>
+      <p><strong>Qwen/Qwen4-35B-A3B</strong>가 여전히 트렌딩 1위입니다. 35B 중 3B만 활성화되는 MoE 멀티모달 모델로, 파생 양자화 버전이 쏟아지는 중이라 로컬 실행은 커뮤니티 GGUF부터 보는 게 현실적이에요. 음성 쪽에서는 <strong>CohereLabs/cohere-transcribe-2.0</strong>(단어 단위 타임스탬프, Apache-2.0)이 Whisper 대안으로 계속 주목받고 있고, <strong>Nanbeige4.3-3B</strong>는 작은 모델의 에이전트 성능 실험으로 볼 만합니다.</p>
+
+      <h2>지식 한 스푼: 왜 "기본값 변경"을 경계해야 하나</h2>
+      <p>이번 주 변경들의 공통점은 기능 추가보다 기본값과 동작 방식의 변경이 많았다는 겁니다. 이런 변경은 에러를 내지 않고 조용히 숫자나 동작을 바꿔서, 문제를 알아차리는 데 오래 걸립니다. 그래서 업그레이드할 때는 새 기능 목록보다 "changed / deprecated / default" 같은 단어를 먼저 찾는 습관이 도움이 돼요. 릴리스 노트를 읽는 순서만 바꿔도 사고를 꽤 줄일 수 있습니다.</p>
+
+      <p class="news-source">각 프로젝트의 GitHub 릴리스 노트를 바탕으로 2026년 12월 12일 기준으로 정리했습니다. 버전별 전체 변경 사항은 각 릴리스 페이지에서 확인하세요.</p>
     </article>
   </main>
   <footer>© 2026 Junsu · Built with Muse</footer>
