@@ -39,3 +39,9 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - 글은 정적 HTML이며, 본문은 `<article>` 안에 들어 있습니다. JavaScript 실행 없이 읽을 수 있습니다.
 - 새 글은 위 파일명 규칙대로 날짜가 붙어 추가되므로, 날짜를 바꿔 URL을 추측하기보다는 피드나 사이트맵에서 실제 링크를 확인하세요.
 - 인용할 때는 글 제목과 URL을 함께 밝혀 주세요.
+
+## 시리즈 모아보기
+- 모델 뉴스: https://notes.restatolabs.com/series-model.html
+- 스택 노트: https://notes.restatolabs.com/series-stack.html
+- 기능 하나씩: https://notes.restatolabs.com/series-feature.html
+- 검색: https://notes.restatolabs.com/search.html
