@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiteLLM 폴백·쿨다운 · 기능 하나씩 · Junsu의 블로그</title>
+  <meta name="description" content="LiteLLM의 재시도, 폴백, 쿨다운은 서로 다른 층에서 동작합니다. 세 가지를 구분해서 설정하는 법과 비용·지연 함정을 정리했어요.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">Junsu의 블로그</a>
+    <nav><a href="https://github.com/restato">GitHub</a></nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">기능 하나씩 · LiteLLM</p>
+      <time datetime="2026-12-12">2026년 12월 12일 토요일</time>
+      <h1>한 프로바이더가 죽어도 앱은 안 죽게: LiteLLM 폴백과 쿨다운</h1>
+      <p class="lead">LiteLLM을 게이트웨이로 쓰는 가장 큰 이유 중 하나는 장애를 앱 코드 밖으로 밀어내는 것입니다. 그런데 재시도(retry), 폴백(fallback), 쿨다운(cooldown)을 한 덩어리로 뭉뚱그려 설정하면, 장애 때 응답은 살지만 지연과 비용이 조용히 불어납니다. 세 가지는 동작하는 층이 다릅니다.</p>
+
+      <h2>무엇인지: 세 가지 실패 대응, 세 가지 범위</h2>
+      <p>먼저 용어부터. LiteLLM에서 앱이 부르는 이름(<code>model_name</code>)은 모델 그룹이고, 그 그룹 안에 실제 프로바이더 연결 하나하나가 디플로이먼트(deployment)입니다. 같은 <code>model_name</code>으로 여러 디플로이먼트를 등록하면 그 사이에서 로드밸런싱이 일어납니다.</p>
+      <ul>
+        <li><strong>재시도</strong> — 같은 모델 그룹 안에서 다시 시도합니다. 다음 시도는 다른 디플로이먼트로 갈 수 있어요. 일시적인 429나 500을 흡수하는 층입니다.</li>
+        <li><strong>폴백</strong> — 재시도를 다 써도 실패하면 다른 모델 그룹으로 넘어갑니다. 프로바이더 자체가 죽었을 때 백업 모델로 갈아타는 층이에요. 목록에 적은 순서대로 시도합니다.</li>
+        <li><strong>쿨다운</strong> — 실패를 반복하는 디플로이먼트 하나를 일정 시간 후보에서 빼둡니다. 죽은 엔드포인트가 모든 요청의 첫 시도를 계속 잡아먹는 걸 막는 층입니다.</li>
+      </ul>
+      <p>즉 재시도는 "같은 그룹에서 한 번 더", 폴백은 "다른 그룹으로", 쿨다운은 "이 디플로이먼트는 잠시 제외"입니다. 이 구분이 서면 설정값이 왜 그렇게 생겼는지도 읽히기 시작해요.</p>
+
+      <h2>왜 유용한지</h2>
+      <p>프로바이더 장애와 레이트리밋은 예외가 아니라 일상입니다. 앱마다 try/except와 백업 모델 분기를 심는 대신 게이트웨이 한곳에서 처리하면, 앱은 <code>smart</code> 같은 별칭 하나만 부르고 장애 대응 정책은 설정 파일에서 바꿀 수 있습니다. 특히 쿨다운이 있으면 장애 중인 디플로이먼트를 매 요청마다 다시 찔러보며 타임아웃을 기다리는 낭비가 사라져요. 반대로 말하면, 이 세 층을 이해하지 못한 채 숫자만 키우는 게 가장 흔한 사고입니다. 재시도 3회 × 폴백 2단계는 최악의 경우 시도 횟수와 대기 시간을 곱셈으로 늘리거든요.</p>
+
+      <h2>어떻게 쓰는지</h2>
+      <p>프록시 <code>config.yaml</code> 기준 최소 구성입니다. 주력 그룹 <code>smart</code>가 실패하면 <code>smart-backup</code>으로 넘어가고, 반복 실패하는 디플로이먼트는 30초간 빠집니다.</p>
+      <pre><code>model_list:
+  - model_name: smart
+    litellm_params:
+      model: anthropic/claude-sonnet-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: smart-backup
+    litellm_params:
+      model: openai/gpt-6-luna
+      api_key: os.environ/OPENAI_API_KEY
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2        # 같은 그룹 안에서 재시도 (기본값도 2)
+  allowed_fails: 3      # 이만큼 넘게 실패하면
+  cooldown_time: 30     # 30초간 해당 디플로이먼트 제외 (기본값 5초)
+  fallbacks:
+    - smart: [smart-backup]</code></pre>
+      <p>읽는 법은 이렇습니다. <code>smart</code> 호출이 실패하면 같은 그룹에서 최대 2회 재시도하고, 그래도 안 되면 <code>smart-backup</code> 그룹으로 폴백합니다. 그 와중에 특정 디플로이먼트가 쿨다운 윈도우 안에서 <code>allowed_fails</code>를 넘겨 실패하면, 그 디플로이먼트는 <code>cooldown_time</code> 동안 선택지에서 빠졌다가 자동으로 복귀해요.</p>
+      <p>폴백에는 종류가 세 가지라는 점도 알아둘 만합니다. 일반 <code>fallbacks</code> 외에, 컨텍스트 윈도우 초과 전용인 <code>context_window_fallbacks</code>(작은 모델 → 큰 모델로 보내는 용도)와 콘텐츠 정책 위반 전용인 <code>content_policy_fallbacks</code>가 따로 있어요. "긴 입력만 큰 모델로" 같은 정책을 일반 폴백에 섞지 않고 분리할 수 있는 구조입니다. 폴백이 연쇄로 이어지는 깊이는 <code>max_fallbacks</code>가 막고, 기본값은 5입니다.</p>
+
+      <h2>주의할 점</h2>
+      <ul>
+        <li><strong>타임아웃은 시도 단위입니다.</strong> <code>request_timeout</code>이나 디플로이먼트별 <code>timeout</code>은 전체 요청의 마감이 아니라 한 번의 시도에 대한 제한이에요. 재시도와 폴백이 쌓이면 총 지연은 그 배수가 됩니다. 앱 쪽 마감 시간 안에 "시도 횟수 × 타임아웃 + 백오프"가 들어가는지 먼저 계산하세요. 클라이언트 타임아웃이 먼저 터지면 폴백은 아무 소용이 없습니다.</li>
+        <li><strong>폴백 대상은 비용과 정책이 다릅니다.</strong> 백업이 더 비싼 모델이면 장애 시간만큼 비용이 뛰고, 데이터 정책이 다른 프로바이더로 넘어갈 수도 있어요. 폴백을 켜는 건 "이 그룹으로 넘어가도 좋다"는 선언이니, 대상 그룹의 가격·정책을 주력과 같은 기준으로 검토하세요.</li>
+        <li><strong>설정 위치가 예제마다 다릅니다.</strong> 공식 문서의 오래된 예제는 <code>fallbacks</code>를 <code>litellm_settings</code> 아래에, 라우터 설정 페이지는 <code>router_settings</code> 아래에 둡니다. 둘 다 보인다고 양쪽에 중복해서 적지 말고, 한곳에 두고 실제로 동작하는지 테스트로 확인하세요.</li>
+        <li><strong>프록시에서는 목(mock) 테스트 플래그가 막혀 있습니다.</strong> LiteLLM Proxy v1.85.0부터 <code>mock_testing_fallbacks</code> 같은 플래그는 프록시 요청에서 제거되어 효과가 없습니다. SDK의 <code>Router</code> 직접 호출 테스트에서만 쓸 수 있으니, 프록시 폴백 검증은 실제 실패 상황(잘못된 키의 테스트 그룹 등)을 만들어 확인하는 편이 확실합니다.</li>
+        <li><strong>인스턴스가 여러 개면 쿨다운 상태도 공유해야 합니다.</strong> 쿨다운과 사용량 추적은 기본적으로 프로세스 안에 있어서, 프록시를 여러 대 띄우면 각자 따로 학습합니다. 스케일아웃할 때는 Redis를 붙여 상태를 공유하는 게 공식 문서의 권장 구성이에요.</li>
+        <li><strong>스트리밍 중간 실패는 별개 문제입니다.</strong> 이미 클라이언트가 부분 출력을 받은 뒤 끊긴 스트림은 폴백으로 투명하게 이어붙이기 어렵습니다. 스트리밍 워크로드라면 폴백이 실제로 어느 지점까지 복구하는지 따로 검증하세요.</li>
+      </ul>
+
+      <h2>한줄 정리</h2>
+      <p>재시도는 같은 그룹, 폴백은 다른 그룹, 쿨다운은 디플로이먼트 제외 — 이 세 층을 구분해서 숫자를 정하면, 프로바이더 장애를 앱이 아니라 설정 파일에서 흡수할 수 있습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 12일 확인한 LiteLLM 공식 문서 — <a href="https://docs.litellm.ai/docs/proxy/reliability">Fallbacks (Provider Failover)</a>, <a href="https://docs.litellm.ai/docs/router/api_reference/configuration">Router configuration and defaults</a>. 기본값(<code>num_retries</code> 2, <code>cooldown_time</code> 5초, <code>allowed_fails</code> 3, <code>max_fallbacks</code> 5)은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  </main>
+  <footer>© 2026 Junsu · Built with Muse</footer>
+</body>
+</html>
