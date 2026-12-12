@@ -1,4 +1,4 @@
-// 노트 블로그 공용 스크립트: 목차, 읽는 시간, 관련 글
+// 노트 블로그 공용 스크립트: 목차, 읽는 시간, 공유, 관련 글
 // 글 페이지에 <script src="blog.js" defer></script> 한 줄만 넣으면 동작합니다.
 (function () {
   "use strict";
@@ -19,7 +19,15 @@
     ".related-posts li{margin:.5rem 0}",
     ".related-posts a{color:var(--text);text-decoration:none;font-weight:600}",
     ".related-posts a:hover{color:var(--accent-strong);text-decoration:underline}",
-    ".related-posts .related-meta{color:var(--faint);font-size:.85rem;margin-left:.5rem;font-weight:400}"
+    ".related-posts .related-meta{color:var(--faint);font-size:.85rem;margin-left:.5rem;font-weight:400}",
+    ".share-box{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border)}",
+    ".share-box .share-label{font-weight:700;font-size:.9rem;color:var(--muted);margin-right:.25rem}",
+    ".share-btn{appearance:none;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}",
+    ".share-btn:hover{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}",
+    ".share-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}",
+    ".share-btn.copied{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}",
+    ".share-feedback{color:var(--accent-strong);font-size:.9rem;font-weight:600;opacity:0;transition:opacity .2s}",
+    ".share-feedback.show{opacity:1}"
   ].join("\n");
   document.head.appendChild(style);
 
@@ -59,6 +67,90 @@
     });
     box.appendChild(ol);
     headings[0].insertAdjacentElement("beforebegin", box);
+  }
+
+  // 공유: 글 하단에 링크 복사 / (모바일) 공유하기 버튼
+  // 관련 글은 비동기로 뒤에 붙으므로, 공유 박스가 관련 글 위에 옵니다.
+  if (article.classList.contains("post")) {
+    var shareBox = document.createElement("section");
+    shareBox.className = "share-box";
+    shareBox.setAttribute("aria-label", "이 글 공유하기");
+
+    var shareLabel = document.createElement("span");
+    shareLabel.className = "share-label";
+    shareLabel.textContent = "이 글 공유하기";
+    shareBox.appendChild(shareLabel);
+
+    var feedback = document.createElement("span");
+    feedback.className = "share-feedback";
+    feedback.setAttribute("role", "status");
+    feedback.setAttribute("aria-live", "polite");
+
+    var feedbackTimer = null;
+    function showFeedback(message) {
+      feedback.textContent = message;
+      feedback.classList.add("show");
+      if (feedbackTimer) clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(function () {
+        feedback.classList.remove("show");
+      }, 2000);
+    }
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "share-btn";
+    copyBtn.textContent = "링크 복사";
+    copyBtn.addEventListener("click", function () {
+      var url = location.href;
+      function done() {
+        copyBtn.textContent = "복사됐어요";
+        copyBtn.classList.add("copied");
+        showFeedback("링크가 복사됐어요");
+        setTimeout(function () {
+          copyBtn.textContent = "링크 복사";
+          copyBtn.classList.remove("copied");
+        }, 2000);
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (document.execCommand("copy")) done();
+          else showFeedback("복사에 실패했어요");
+        } catch (e) {
+          showFeedback("복사에 실패했어요");
+        }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+    shareBox.appendChild(copyBtn);
+
+    if (navigator.share) {
+      var shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "share-btn";
+      shareBtn.textContent = "공유하기";
+      shareBtn.addEventListener("click", function () {
+        var data = { title: document.title, url: location.href };
+        var desc = document.querySelector('meta[name="description"]');
+        if (desc && desc.content) data.text = desc.content;
+        navigator.share(data).catch(function () { /* 사용자가 취소하면 조용히 종료 */ });
+      });
+      shareBox.appendChild(shareBtn);
+    }
+
+    shareBox.appendChild(feedback);
+    article.appendChild(shareBox);
   }
 
   // 관련 글: 같은 시리즈 또는 태그가 겹치는 다른 글
