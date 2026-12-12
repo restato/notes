@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>검색 · 노트</title>
+  <meta name="description" content="노트 블로그의 글을 제목, 태그, 본문으로 검색합니다.">
+  <link rel="canonical" href="https://notes.restatolabs.com/search.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="노트">
+  <meta property="og:title" content="검색 · 노트">
+  <meta property="og:description" content="노트 블로그의 글을 제목, 태그, 본문으로 검색합니다.">
+  <meta property="og:url" content="https://notes.restatolabs.com/search.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .search-box { width: 100%; box-sizing: border-box; padding: 14px 16px; font-size: 1.05rem;
+      color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius, 12px); outline: none; }
+    .search-box:focus { border-color: var(--accent); }
+    .search-status { color: var(--faint); font-size: .92rem; margin: 14px 0 0; }
+    .search-results { margin-top: 24px; display: grid; gap: 14px; }
+    .search-results mark { background: var(--accent-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
+  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-default.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="./#series">시리즈</a>
+      <a href="./#recent">최근 글</a>
+      <a href="search.html">검색</a>
+      <a href="feed.xml">RSS</a>
+      <a href="https://github.com/restato">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">검색</p>
+      <h1>글 찾기</h1>
+      <p class="lead">제목, 태그, 본문에서 찾습니다. 도구 이름이나 궁금한 단어를 넣어 보세요.</p>
+    </section>
+    <input class="search-box" id="q" type="search" placeholder="예: LiteLLM 폴백" autocomplete="off" autofocus>
+    <p class="search-status" id="status">불러오는 중…</p>
+    <section class="search-results" id="results"></section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script>
+    (function () {
+      var input = document.getElementById("q");
+      var status = document.getElementById("status");
+      var results = document.getElementById("results");
+      var posts = [];
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function highlight(text, terms) {
+        var out = esc(text);
+        terms.forEach(function (t) {
+          if (!t) return;
+          var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+          out = out.replace(re, "<mark>$1</mark>");
+        });
+        return out;
+      }
+      function snippet(post, terms) {
+        var text = post.text || post.summary || "";
+        var lower = text.toLowerCase();
+        var idx = -1;
+        terms.forEach(function (t) {
+          var i = lower.indexOf(t.toLowerCase());
+          if (i !== -1 && (idx === -1 || i < idx)) idx = i;
+        });
+        if (idx === -1) return post.summary || "";
+        var start = Math.max(0, idx - 60);
+        return (start > 0 ? "…" : "") + text.slice(start, idx + 140) + "…";
+      }
+      function render() {
+        var q = input.value.trim();
+        var terms = q.split(/\s+/).filter(Boolean);
+        if (!terms.length) {
+          status.textContent = "글 " + posts.length + "개가 있습니다. 검색어를 입력하세요.";
+          results.innerHTML = "";
+          return;
+        }
+        var hits = posts.map(function (p) {
+          var hay = (p.title + " " + p.series + " " + (p.tags || []).join(" ") + " " +
+                     (p.summary || "") + " " + (p.text || "")).toLowerCase();
+          var score = 0;
+          terms.forEach(function (t) {
+            var tl = t.toLowerCase();
+            if (hay.indexOf(tl) === -1) score = -1;
+            else if (score >= 0) {
+              if (p.title.toLowerCase().indexOf(tl) !== -1) score += 3;
+              if ((p.tags || []).join(" ").toLowerCase().indexOf(tl) !== -1) score += 2;
+              score += 1;
+            }
+          });
+          return { post: p, score: score };
+        }).filter(function (x) { return x.score >= 0; })
+          .sort(function (a, b) { return b.score - a.score; });
+
+        status.textContent = hits.length ? hits.length + "개를 찾았습니다." : "찾는 글이 없습니다.";
+        results.innerHTML = hits.map(function (x) {
+          var p = x.post;
+          return '<article class="post-card">' +
+            '<p class="post-meta"><span class="tag">' + esc(p.series) + '</span> ' +
+            '<time datetime="' + esc(p.date) + '">' + esc(p.date) + "</time></p>" +
+            '<h3><a href="' + esc(p.url) + '">' + highlight(p.title, terms) + "</a></h3>" +
+            "<p>" + highlight(snippet(p, terms), terms) + "</p></article>";
+        }).join("");
+      }
+
+      fetch("search-index.json")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          posts = data;
+          var params = new URLSearchParams(location.search);
+          if (params.get("q")) input.value = params.get("q");
+          render();
+        })
+        .catch(function () { status.textContent = "검색 인덱스를 불러오지 못했습니다." });
+
+      input.addEventListener("input", render);
+    })();
+  </script>
+</body>
+</html>
