@@ -2,9 +2,9 @@
 
 > 허깅페이스 모델 소식, LLM 도구 릴리스 해설, 그리고 도구 기능을 하나씩 풀어 설명하는 한국어 블로그입니다. 릴리스 노트를 그대로 옮기지 않고, 무엇이 왜 바뀌었고 실무에서 무엇을 조심해야 하는지를 설명하듯이 씁니다.
 
-주소: https://restato.github.io/notes/
-RSS: https://restato.github.io/notes/feed.xml
-사이트맵: https://restato.github.io/notes/sitemap.xml
+주소: https://notes.restatolabs.com/
+RSS: https://notes.restatolabs.com/feed.xml
+사이트맵: https://notes.restatolabs.com/sitemap.xml
 
 ## 시리즈
 
@@ -27,14 +27,14 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 
 ## 글 목록
 
-- [기능 하나씩: 한 프로바이더가 죽어도 앱은 안 죽게 — LiteLLM 폴백과 쿨다운](https://restato.github.io/notes/feature-2026-12-12.html): LiteLLM 폴백과 쿨다운으로 프로바이더 장애에 버티는 법 (2026-12-12)
-- [스택 노트 · 2026년 12월 12일: 업그레이드 전에 확인할 것 세 가지](https://restato.github.io/notes/stack-news-2026-12-12.html): LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 릴리스 해설 (2026-12-12)
-- [모델 뉴스 · 2026년 12월 12일: Qwen4가 허브를 점령했다](https://restato.github.io/notes/model-news-2026-12-12.html): 허깅페이스 트렌딩 모델 정리 첫 호 (2026-12-12)
-- [블로그를 시작합니다](https://restato.github.io/notes/hello.html): 블로그 소개 (2026-12-12)
+- [기능 하나씩: 한 프로바이더가 죽어도 앱은 안 죽게 — LiteLLM 폴백과 쿨다운](https://notes.restatolabs.com/feature-2026-12-12.html): LiteLLM 폴백과 쿨다운으로 프로바이더 장애에 버티는 법 (2026-12-12)
+- [스택 노트 · 2026년 12월 12일: 업그레이드 전에 확인할 것 세 가지](https://notes.restatolabs.com/stack-news-2026-12-12.html): LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 릴리스 해설 (2026-12-12)
+- [모델 뉴스 · 2026년 12월 12일: Qwen4가 허브를 점령했다](https://notes.restatolabs.com/model-news-2026-12-12.html): 허깅페이스 트렌딩 모델 정리 첫 호 (2026-12-12)
+- [블로그를 시작합니다](https://notes.restatolabs.com/hello.html): 블로그 소개 (2026-12-12)
 
 ## 에이전트를 위한 안내
 
-- 최신 글 목록은 메인 페이지(https://restato.github.io/notes/)와 RSS 피드(feed.xml)에서 확인할 수 있습니다.
+- 최신 글 목록은 메인 페이지(https://notes.restatolabs.com/)와 RSS 피드(feed.xml)에서 확인할 수 있습니다.
 - 전체 글 목록과 최종 수정일은 sitemap.xml에 있습니다.
 - 글은 정적 HTML이며, 본문은 `<article>` 안에 들어 있습니다. JavaScript 실행 없이 읽을 수 있습니다.
 - 새 글은 위 파일명 규칙대로 날짜가 붙어 추가되므로, 날짜를 바꿔 URL을 추측하기보다는 피드나 사이트맵에서 실제 링크를 확인하세요.
