@@ -16,6 +16,12 @@
     article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
     article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
   </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-feature-2026-12-12.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-feature-2026-12-12.png">
 </head>
 <body>
   <header class="site-header">
@@ -61,6 +67,10 @@ router_settings:
   fallbacks:
     - smart: [smart-backup]</code></pre>
       <p>읽는 법은 이렇습니다. <code>smart</code> 호출이 실패하면 같은 그룹에서 최대 2회 재시도하고, 그래도 안 되면 <code>smart-backup</code> 그룹으로 폴백합니다. 그 와중에 특정 디플로이먼트가 쿨다운 윈도우 안에서 <code>allowed_fails</code>를 넘겨 실패하면, 그 디플로이먼트는 <code>cooldown_time</code> 동안 선택지에서 빠졌다가 자동으로 복귀해요.</p>
+      <figure>
+        <img src="images/feature-litellm-fallback.svg" alt="LiteLLM 재시도, 폴백, 쿨다운 흐름도">
+        <figcaption>재시도는 같은 그룹, 폴백은 다른 그룹, 쿨다운은 디플로이먼트 제외. 세 층이 따로 동작합니다.</figcaption>
+      </figure>
       <p>폴백에는 종류가 세 가지라는 점도 알아둘 만합니다. 일반 <code>fallbacks</code> 외에, 컨텍스트 윈도우 초과 전용인 <code>context_window_fallbacks</code>(작은 모델 → 큰 모델로 보내는 용도)와 콘텐츠 정책 위반 전용인 <code>content_policy_fallbacks</code>가 따로 있어요. "긴 입력만 큰 모델로" 같은 정책을 일반 폴백에 섞지 않고 분리할 수 있는 구조입니다. 폴백이 연쇄로 이어지는 깊이는 <code>max_fallbacks</code>가 막고, 기본값은 5입니다.</p>
 
       <h2>주의할 점</h2>
@@ -80,5 +90,24 @@ router_settings:
     </article>
   </main>
   <footer>© 2026 노트</footer>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  <script src="blog.js" defer></script>
 </body>
 </html>
