@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모델 뉴스 · 2026년 12월 12일 · Junsu의 블로그</title>
+  <meta name="description" content="허깅페이스에 올라온 주목할 모델들을 매일 정리하는 모델 뉴스, 첫 번째 호입니다.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">Junsu의 블로그</a>
+    <nav><a href="https://github.com/restato">GitHub</a></nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">모델 뉴스 · Hugging Face</p>
+      <time datetime="2026-12-12">2026년 12월 12일 토요일</time>
+      <h1>Qwen4가 허브를 점령했다, 그리고 조용히 올라온 모델들</h1>
+      <p class="lead">허깅페이스 트렌딩 상단은 이번 주도 Qwen4 생태계가 차지했습니다. 양자화·파인튜닝 파생 모델을 걷어내고, 원본 모델 중심으로 오늘 볼 만한 것들을 정리했어요.</p>
+
+      <h2>오늘의 헤드라인</h2>
+      <h3><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></h3>
+      <p class="news-meta">멀티모달 MoE · Apache-2.0 · 좋아요 약 8.7천 · 다운로드 약 24만</p>
+      <p>알리바바 Qwen의 새 오픈웨이트 플래그십입니다. 전체 35B 중 토큰마다 3B만 활성화되는 MoE 구조에, 텍스트·이미지·영상을 함께 읽고 1M 컨텍스트를 지원해요. 트렌딩 1위인 본체보다 더 눈여겨볼 건 속도입니다. 공개 며칠 만에 GGUF, FP8, 언센서드 변형이 줄줄이 올라오며 허브 전체가 이 모델을 중심으로 돌아가고 있어요. 로컬에서 돌려볼 생각이라면 본체보다 커뮤니티 양자화 버전부터 보는 게 현실적입니다.</p>
+
+      <h2>주목할 새 모델</h2>
+      <h3><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">CohereLabs/cohere-transcribe-2.0</a></h3>
+      <p class="news-meta">음성 인식 · 2B (Nano 450M 병행) · Apache-2.0</p>
+      <p>Cohere의 음성-텍스트 변환 모델 2세대입니다. 14개 언어를 지원하고, 단어 단위 타임스탬프가 새로 들어갔어요. 회의록·자막 파이프라인에 바로 끼워 넣기 좋은 형태라, Whisper 대안을 찾는 사람이라면 한 번 비교해 볼 만합니다. 가벼운 Nano 버전도 함께 공개됐습니다.</p>
+
+      <h3><a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">Nanbeige/Nanbeige4.3-3B</a></h3>
+      <p class="news-meta">텍스트 생성 · 3B · Apache-2.0 · 12월 8일 공개</p>
+      <p>작은 모델이 에이전트 작업에서 어디까지 갈 수 있는지 보여주는 사례입니다. 루프드 트랜스포머 구조로, 공개 측 자체 측정에서는 터미널 작업 벤치마크에서 훨씬 큰 모델을 앞섰다고 해요. 자체 측정 수치는 걸러 들어야 하지만, 3B급에서 이 방향의 실험이 계속 나오는 건 분명한 흐름입니다.</p>
+
+      <h3><a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a></h3>
+      <p class="news-meta">이미지→영상 · 다운로드 약 310만 · 좋아요 약 1.5만</p>
+      <p>영상 생성 쪽의 강자입니다. 공개된 지는 좀 됐지만 다운로드와 좋아요 모두 압도적이라 트렌딩 상단에 계속 머물러 있어요. 이미지-투-비디오, 텍스트-투-비디오를 모두 지원합니다. 오픈 영상 모델을 한 번 써보고 싶다면 출발점으로 무난한 선택이에요.</p>
+
+      <h2>짧게 보는 소식</h2>
+      <ul>
+        <li><strong>google/medgemma-2-26B-A4B-it</strong> — 의료 멀티모달 모델. 26B 중 4B만 활성화되는 MoE라 의료 문서·영상 이해를 가볍게 돌리는 용도가 기대됩니다.</li>
+        <li><strong>google/magenta-realtime-3</strong> — 구글 딥마인드의 실시간 음악 생성 모델 후속작이 올라왔습니다.</li>
+        <li><strong>ideogram-ai/Ideogram-4.6-dev</strong> — 이미지 편집 계열. 공개 직후 좋아요가 빠르게 붙는 중입니다.</li>
+        <li><strong>Cloudflare/clef-2</strong> — 어제 공개된, Qwen4 기반의 초저지연 멀티모달 판단 모델. 생성하지 않고 분류·라우팅만 하는 특이한 포지션입니다.</li>
+        <li><strong>thinkingmachines/Inkling-2-Mini-Base</strong> — Thinking Machines Lab이 베이스 체크포인트를 Apache-2.0으로 열었습니다. 연구·파인튜닝 출발점용이에요.</li>
+      </ul>
+
+      <h2>오늘의 한줄평</h2>
+      <p>허브의 무게중심은 여전히 "큰 모델 하나 + 파생 생태계"에 있지만, 정작 실무에 바로 쓸 만한 건 음성 인식이나 판단 모델처럼 좁고 빠른 쪽에서 나오고 있습니다. 내일도 같은 시간에 정리해 올릴게요.</p>
+
+      <p class="news-source">수치는 2026년 12월 12일 오전 허깅페이스 트렌딩 기준 스냅샷입니다. 모델별 상세 스펙과 라이선스는 각 모델 페이지에서 확인하세요.</p>
+    </article>
+  </main>
+  <footer>© 2026 Junsu · Built with Muse</footer>
+</body>
+</html>
