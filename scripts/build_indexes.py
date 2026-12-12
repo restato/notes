@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""블로그 인덱스 파일 자동 생성 스크립트.
+
+글 HTML(model-news-*.html, stack-news-*.html, feature-*.html, hello.html)에서
+제목·설명·날짜·시리즈를 추출해 아래 파일들을 재생성한다.
+
+  - feed.xml          RSS 2.0 피드
+  - sitemap.xml       사이트맵 (글 + 시리즈/도구/검색/소개 페이지)
+  - search-index.json 검색·관련 글용 인덱스
+  - llms.txt          AI 에이전트용 블로그 안내
+
+사용법:
+  python3 scripts/build_indexes.py              # 블로그 루트에 덮어쓰기
+  python3 scripts/build_indexes.py --dry-run    # 쓰지 않고 기존 파일과 차이만 출력
+  python3 scripts/build_indexes.py --out-dir /tmp/out   # 다른 폴더에 출력
+
+새 글을 발행한 뒤 한 번 실행하면 된다. 제목은 og:title, 설명은 meta
+description, 날짜는 <time datetime="..."> 또는 파일명의 날짜를 쓴다.
+태그는 watchlist.json의 도구 이름이 제목·본문에 등장하면 붙인다.
+
+주의: 기존 feed.xml/llms.txt의 제목·설명은 손으로 다듬은 문구라,
+재생성하면 og:title/meta description 기준으로 바뀐다.
+"""
+
+import argparse
+import difflib
+import html
+import json
+import re
+import sys
+from datetime import date, datetime, timezone, timedelta
+from email.utils import format_datetime
+from html.parser import HTMLParser
+from pathlib import Path
+
+BASE_URL = "https://notes.restatolabs.com"
+ROOT = Path(__file__).resolve().parent.parent
+KST = timezone(timedelta(hours=9))
+
+SERIES = [
+    ("model-news-", "모델 뉴스"),
+    ("stack-news-", "스택 노트"),
+    ("feature-", "기능 하나씩"),
+]
+# 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
+SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3}
+STATIC_PAGES = ["series-model.html", "series-stack.html", "series-feature.html",
+                "search.html", "about.html"]
+
+
+class PostParser(HTMLParser):
+    """og 메타, h1, time, article 본문 텍스트를 뽑는다."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.meta = {}
+        self.h1 = ""
+        self.datetime = ""
+        self.text_parts = []
+        self._in_article = 0
+        self._in_h1 = False
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "meta":
+            key = a.get("property") or a.get("name")
+            if key and a.get("content"):
+                self.meta[key] = a["content"]
+        elif tag == "article" and "post" in (a.get("class") or ""):
+            self._in_article += 1
+        elif tag == "time" and a.get("datetime") and not self.datetime:
+            self.datetime = a["datetime"][:10]
+        elif tag == "h1":
+            self._in_h1 = True
+        if self._in_article and tag in ("script", "style"):
+            self._skip += 1
+
+    def handle_endtag(self, tag):
+        if tag == "article" and self._in_article:
+            self._in_article -= 1
+        elif tag == "h1":
+            self._in_h1 = False
+        if self._in_article and tag in ("script", "style") and self._skip:
+            self._skip -= 1
+
+    def handle_data(self, data):
+        if self._in_h1:
+            self.h1 += data
+        if self._in_article and not self._skip:
+            self.text_parts.append(data)
+
+
+def series_of(filename):
+    for prefix, name in SERIES:
+        if filename.startswith(prefix):
+            return name
+    return "소개"
+
+
+def load_posts(root):
+    tools = []
+    watchlist = root / "watchlist.json"
+    if watchlist.exists():
+        tools = [p["name"] for p in json.loads(watchlist.read_text())["projects"]]
+
+    files = sorted(root.glob("model-news-*.html")) + sorted(root.glob("stack-news-*.html")) \
+        + sorted(root.glob("feature-*.html"))
+    if (root / "hello.html").exists():
+        files.append(root / "hello.html")
+
+    posts = []
+    for path in files:
+        parser = PostParser()
+        parser.feed(path.read_text(encoding="utf-8"))
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", path.name)
+        date_str = parser.datetime or (m.group(1) if m else "")
+        title = parser.meta.get("og:title") or parser.h1.strip()
+        desc = parser.meta.get("description") or parser.meta.get("og:description", "")
+        text = re.sub(r"\s+", " ", " ".join(parser.text_parts)).strip()
+        haystack = (title + " " + text).lower()
+        tags = [t for t in tools if t.lower() in haystack]
+        series = series_of(path.name)
+        posts.append({
+            "title": title,
+            "url": path.name,
+            "series": series,
+            "date": date_str,
+            "tags": tags or [series],
+            "summary": desc,
+            "text": text[:4000],
+        })
+    return posts
+
+
+def sort_key(post):
+    return (post["date"], SERIES_ORDER.get(post["series"], 9))
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def build_feed(posts):
+    items = []
+    for p in sorted(posts, key=sort_key, reverse=True):
+        d = datetime.strptime(p["date"], "%Y-%m-%d").replace(hour=9, tzinfo=KST)
+        url = f"{BASE_URL}/{p['url']}"
+        items.append(f"""    <item>
+      <title>{esc(p['title'])}</title>
+      <link>{url}</link>
+      <guid isPermaLink="true">{url}</guid>
+      <pubDate>{format_datetime(d)}</pubDate>
+      <category>{esc(p['series'])}</category>
+      <description>{esc(p['summary'])}</description>
+    </item>""")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>노트</title>
+    <link>{BASE_URL}/</link>
+    <description>허깅페이스 모델 소식, LLM 도구 릴리스 해설, 기능 하나씩 탐구하는 블로그입니다. 모델 뉴스는 매일, 스택 노트는 월요일, 기능 탐구는 수요일에 올라갑니다.</description>
+    <language>ko</language>
+    <atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+
+
+def build_sitemap(root, posts):
+    latest = max((p["date"] for p in posts), default=date.today().isoformat())
+    entries = [(f"{BASE_URL}/", latest, "daily", "1.0")]
+    for p in sorted(posts, key=sort_key, reverse=True):
+        if p["url"] == "hello.html":
+            entries.append((f"{BASE_URL}/hello.html", p["date"], "monthly", "0.5"))
+        else:
+            entries.append((f"{BASE_URL}/{p['url']}", p["date"], "never", "0.8"))
+    static = [n for n in STATIC_PAGES if (root / n).exists()]
+    static += sorted(p.name for p in root.glob("tool-*.html"))
+    for name in static:
+        mtime = datetime.fromtimestamp((root / name).stat().st_mtime).date().isoformat()
+        freq, prio = ("monthly", "0.5") if name == "about.html" else ("weekly", "0.6")
+        entries.append((f"{BASE_URL}/{name}", mtime, freq, prio))
+    urls = "\n".join(f"""  <url>
+    <loc>{loc}</loc>
+    <lastmod>{lastmod}</lastmod>
+    <changefreq>{freq}</changefreq>
+    <priority>{prio}</priority>
+  </url>""" for loc, lastmod, freq, prio in entries)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{urls}
+</urlset>
+"""
+
+
+def build_search_index(posts):
+    items = [{k: p[k] for k in ("title", "url", "series", "date", "tags", "summary", "text")}
+             for p in sorted(posts, key=sort_key)]
+    return json.dumps(items, ensure_ascii=False, indent=2) + "\n"
+
+
+def build_llms(posts):
+    lines = "\n".join(
+        f"- [{p['title']}]({BASE_URL}/{p['url']}): {p['summary']} ({p['date']})"
+        for p in sorted(posts, key=sort_key, reverse=True))
+    return f"""# 노트
+
+> 허깅페이스 모델 소식, LLM 도구 릴리스 해설, 그리고 도구 기능을 하나씩 풀어 설명하는 한국어 블로그입니다. 릴리스 노트를 그대로 옮기지 않고, 무엇이 왜 바뀌었고 실무에서 무엇을 조심해야 하는지를 설명하듯이 씁니다.
+
+주소: {BASE_URL}/
+RSS: {BASE_URL}/feed.xml
+사이트맵: {BASE_URL}/sitemap.xml
+
+## 시리즈
+
+이 블로그는 세 가지 시리즈로 운영됩니다. 새 글은 아래 파일명 규칙으로 계속 추가됩니다.
+
+### 모델 뉴스 (매일)
+
+허깅페이스에 올라온 주목할 모델을 매일 정리합니다. 양자화·GGUF 같은 파생 모델은 걷어내고 원본 모델 위주로 골라, 무엇이 새롭고 왜 주목받는지 설명합니다.
+파일명 규칙: `model-news-YYYY-MM-DD.html`
+
+### 스택 노트 (매주 월요일)
+
+LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰는 LLM 도구들의 새 릴리스를 해설합니다. 중요한 변경과 그것이 왜 추가됐는지, 업그레이드 전에 확인할 점을 다룹니다. 챙기는 도구 목록은 계속 늘어날 수 있습니다.
+파일명 규칙: `stack-news-YYYY-MM-DD.html`
+
+### 기능 하나씩 (매주 수요일)
+
+도구 하나의 기능 하나를 골라 깊이 파는 글입니다. 무엇인지, 왜 유용한지, 어떻게 쓰는지(코드·설정 예시 포함), 주의할 점을 차근차근 설명합니다.
+파일명 규칙: `feature-YYYY-MM-DD.html`
+
+## 글 목록
+
+{lines}
+
+## 에이전트를 위한 안내
+
+- 최신 글 목록은 메인 페이지({BASE_URL}/)와 RSS 피드(feed.xml)에서 확인할 수 있습니다.
+- 전체 글 목록과 최종 수정일은 sitemap.xml에 있습니다.
+- 글은 정적 HTML이며, 본문은 `<article>` 안에 들어 있습니다. JavaScript 실행 없이 읽을 수 있습니다.
+- 새 글은 위 파일명 규칙대로 날짜가 붙어 추가되므로, 날짜를 바꿔 URL을 추측하기보다는 피드나 사이트맵에서 실제 링크를 확인하세요.
+- 인용할 때는 글 제목과 URL을 함께 밝혀 주세요.
+
+## 시리즈 모아보기
+- 모델 뉴스: {BASE_URL}/series-model.html
+- 스택 노트: {BASE_URL}/series-stack.html
+- 기능 하나씩: {BASE_URL}/series-feature.html
+- 검색: {BASE_URL}/search.html
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description="블로그 인덱스 파일 재생성")
+    ap.add_argument("--dry-run", action="store_true", help="쓰지 않고 기존 파일과 차이만 출력")
+    ap.add_argument("--out-dir", type=Path, help="출력 폴더 (기본: 블로그 루트)")
+    args = ap.parse_args()
+
+    posts = load_posts(ROOT)
+    if not posts:
+        print("글을 찾지 못했습니다.", file=sys.stderr)
+        return 1
+    outputs = {
+        "feed.xml": build_feed(posts),
+        "sitemap.xml": build_sitemap(ROOT, posts),
+        "search-index.json": build_search_index(posts),
+        "llms.txt": build_llms(posts),
+    }
+    out_dir = args.out_dir or ROOT
+    for name, content in outputs.items():
+        existing = ROOT / name
+        old = existing.read_text(encoding="utf-8") if existing.exists() else ""
+        if old == content:
+            print(f"{name}: 변경 없음")
+        else:
+            diff = list(difflib.unified_diff(old.splitlines(), content.splitlines(), lineterm=""))
+            added = sum(1 for l in diff if l.startswith("+") and not l.startswith("+++"))
+            removed = sum(1 for l in diff if l.startswith("-") and not l.startswith("---"))
+            print(f"{name}: +{added} -{removed} 줄")
+            if args.dry_run:
+                print("\n".join(diff[:40]))
+        if not args.dry_run:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / name).write_text(content, encoding="utf-8")
+    print(f"글 {len(posts)}개 기준" + (" (dry-run, 쓰지 않음)" if args.dry_run else f" → {out_dir}"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
