@@ -27,10 +27,10 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 
 ## 글 목록
 
-- [기능 하나씩: 한 프로바이더가 죽어도 앱은 안 죽게 — LiteLLM 폴백과 쿨다운](https://notes.restatolabs.com/feature-2026-12-12.html): LiteLLM 폴백과 쿨다운으로 프로바이더 장애에 버티는 법 (2026-12-12)
-- [스택 노트 · 2026년 12월 12일: 업그레이드 전에 확인할 것 세 가지](https://notes.restatolabs.com/stack-news-2026-12-12.html): LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 릴리스 해설 (2026-12-12)
-- [모델 뉴스 · 2026년 12월 12일: Qwen4가 허브를 점령했다](https://notes.restatolabs.com/model-news-2026-12-12.html): 허깅페이스 트렌딩 모델 정리 첫 호 (2026-12-12)
-- [블로그를 시작합니다](https://notes.restatolabs.com/hello.html): 블로그 소개 (2026-12-12)
+- [한 프로바이더가 죽어도 앱은 안 죽게: LiteLLM 폴백과 쿨다운](https://notes.restatolabs.com/feature-2026-12-12.html): LiteLLM의 재시도, 폴백, 쿨다운은 서로 다른 층에서 동작합니다. 세 가지를 구분해서 설정하는 법과 비용·지연 함정을 정리했어요. (2026-12-12)
+- [스택 노트: 업그레이드 전에 확인할 것 세 가지](https://notes.restatolabs.com/stack-news-2026-12-12.html): LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code의 이번 주 변경 중 실제로 챙길 것만 골라, 무슨 의미인지까지 정리했습니다. (2026-12-12)
+- [Qwen4가 허브를 점령했다, 그리고 조용히 올라온 모델들](https://notes.restatolabs.com/model-news-2026-12-12.html): 허깅페이스에 올라온 주목할 모델들을 매일 정리하는 모델 뉴스, 첫 번째 호입니다. (2026-12-12)
+- [노트를 시작합니다](https://notes.restatolabs.com/hello.html): LLM 모델과 도구 소식을 매일·매주 정리하는 블로그, 노트 소개입니다. 모델 뉴스, 스택 노트, 기능 하나씩 세 가지 시리즈가 올라옵니다. (2026-12-12)
 
 ## 에이전트를 위한 안내
 
