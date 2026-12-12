@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 624" width="720" height="624" role="img" aria-labelledby="title desc">
+  <title id="title">오늘의 주목 모델 한눈에 보기</title>
+  <desc id="desc">헤드라인인 Qwen4-35B-A3B 멀티모달 MoE와, 음성 인식 Cohere Transcribe 2, 3B 에이전트 실험 Nanbeige4.3-3B, 영상 생성 LTX-2.5를 종류와 특징으로 정리했습니다. 아래에는 짧은 소식 다섯 건이 있습니다.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fbfaf7; }
+      .box { fill: #ffffff; stroke: #ddd8cc; stroke-width: 1.5; }
+      .box-accent { fill: #e3f0ed; stroke: #0e6e63; stroke-width: 1.8; }
+      .box-soft { fill: #f6f2e9; stroke: #ddd8cc; stroke-width: 1.5; }
+      .chip { fill: #0e6e63; }
+      .chip-soft { fill: #e3f0ed; }
+      .chip-text { fill: #ffffff; font-size: 13.5px; font-weight: 700; text-anchor: middle; }
+      .chip-soft-text { fill: #0a554c; font-size: 13.5px; font-weight: 700; text-anchor: middle; }
+      .head { fill: #1c1f23; font-size: 20px; font-weight: 700; }
+      .name { fill: #1c1f23; font-size: 18.5px; font-weight: 700; }
+      .sub { fill: #5d646c; font-size: 15px; }
+      .point { fill: #0a554c; font-size: 15px; font-weight: 700; }
+      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="720" height="624" rx="16"/>
+  <text class="head" x="36" y="52">오늘의 주목 모델, 한눈에</text>
+  <text class="sub" x="36" y="80">큰 모델 하나와 파생 생태계, 그리고 좁고 빠른 실무 모델들</text>
+
+  <!-- 헤드라인 -->
+  <rect class="box-accent" x="36" y="104" width="648" height="132" rx="14"/>
+  <rect class="chip" x="60" y="126" width="86" height="28" rx="14"/>
+  <text class="chip-text" x="103" y="145">헤드라인</text>
+  <text class="name" x="160" y="147">Qwen4-35B-A3B</text>
+  <text class="sub" x="60" y="184">멀티모달 MoE · 전체 35B 중 토큰마다 3B만 활성화 · 1M 컨텍스트</text>
+  <text class="point" x="60" y="214">공개 며칠 만에 GGUF·FP8·언센서드 파생이 줄줄이 — 허브의 중심</text>
+
+  <!-- 주목할 새 모델 3종 -->
+  <rect class="box" x="36" y="256" width="210" height="196" rx="14"/>
+  <rect class="chip-soft" x="56" y="276" width="76" height="28" rx="14"/>
+  <text class="chip-soft-text" x="94" y="295">음성 인식</text>
+  <text class="name" x="56" y="336">Cohere</text>
+  <text class="name" x="56" y="362">Transcribe 2</text>
+  <text class="sub" x="56" y="392">2B · Nano 450M</text>
+  <text class="sub" x="56" y="416">14개 언어, 단어 단위</text>
+  <text class="sub" x="56" y="440">타임스탬프 추가</text>
+
+  <rect class="box" x="255" y="256" width="210" height="196" rx="14"/>
+  <rect class="chip-soft" x="275" y="276" width="104" height="28" rx="14"/>
+  <text class="chip-soft-text" x="327" y="295">텍스트 · 에이전트</text>
+  <text class="name" x="275" y="336">Nanbeige</text>
+  <text class="name" x="275" y="362">4.3-3B</text>
+  <text class="sub" x="275" y="392">3B 루프드 트랜스포머</text>
+  <text class="sub" x="275" y="416">작은 모델로 에이전트</text>
+  <text class="sub" x="275" y="440">작업 어디까지 가나</text>
+
+  <rect class="box" x="474" y="256" width="210" height="196" rx="14"/>
+  <rect class="chip-soft" x="494" y="276" width="76" height="28" rx="14"/>
+  <text class="chip-soft-text" x="532" y="295">영상 생성</text>
+  <text class="name" x="494" y="336">LTX-2.5</text>
+  <text class="sub" x="494" y="392">이미지→영상,</text>
+  <text class="sub" x="494" y="416">텍스트→영상 모두 지원</text>
+  <text class="sub" x="494" y="440">다운로드 약 310만</text>
+
+  <!-- 짧은 소식 -->
+  <rect class="box-soft" x="36" y="472" width="648" height="116" rx="14"/>
+  <text class="point" x="60" y="506">짧게 보는 소식</text>
+  <text class="sub" x="60" y="538">MedGemma 2 (의료 멀티모달) · Magenta RealTime 3 (실시간 음악)</text>
+  <text class="sub" x="60" y="564">Ideogram 4.6-dev (이미지 편집) · Clef 2 (초저지연 판단) · Inkling-2-Mini-Base</text>
+</svg>
