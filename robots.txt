@@ -40,4 +40,4 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-Sitemap: https://restato.github.io/notes/sitemap.xml
+Sitemap: https://notes.restatolabs.com/sitemap.xml
