@@ -1,0 +1,35 @@
+{
+  "comment": "스택 노트에서 챙길 프로젝트 목록. 새 도구를 쓰기 시작하면 여기에 한 줄 추가하면 된다. repo는 GitHub owner/name 형식.",
+  "projects": [
+    {
+      "desc": "여러 LLM API를 하나의 인터페이스로 묶어주는 게이트웨이/프록시",
+      "name": "LiteLLM",
+      "repo": "BerriAI/litellm"
+    },
+    {
+      "desc": "LLM 앱 트레이싱·평가·프롬프트 관리 플랫폼",
+      "name": "Langfuse",
+      "repo": "langfuse/langfuse"
+    },
+    {
+      "desc": "고처리량 LLM 추론 엔진",
+      "name": "vLLM",
+      "repo": "vllm-project/vllm"
+    },
+    {
+      "desc": "Nous Research의 자기개선형 오픈소스 에이전트",
+      "name": "Hermes Agent",
+      "repo": "NousResearch/hermes-agent"
+    },
+    {
+      "desc": "상태 기반 에이전트 워크플로 프레임워크",
+      "name": "LangGraph",
+      "repo": "langchain-ai/langgraph"
+    },
+    {
+      "desc": "Anthropic의 터미널 코딩 에이전트",
+      "name": "Claude Code",
+      "repo": "anthropics/claude-code"
+    }
+  ]
+}
