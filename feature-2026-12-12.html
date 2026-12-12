@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LiteLLM 폴백·쿨다운 · 기능 하나씩 · Junsu의 블로그</title>
+  <title>LiteLLM 폴백·쿨다운 · 기능 하나씩 · 노트</title>
   <meta name="description" content="LiteLLM의 재시도, 폴백, 쿨다운은 서로 다른 층에서 동작합니다. 세 가지를 구분해서 설정하는 법과 비용·지연 함정을 정리했어요.">
+  <link rel="canonical" href="https://restato.github.io/notes/feature-2026-12-12.html">
+  <meta property="og:title" content="한 프로바이더가 죽어도 앱은 안 죽게: LiteLLM 폴백과 쿨다운">
+  <meta property="og:description" content="LiteLLM의 재시도, 폴백, 쿨다운은 서로 다른 층에서 동작합니다. 세 가지를 구분해서 설정하는 법과 비용·지연 함정을 정리했어요.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://restato.github.io/notes/feature-2026-12-12.html">
+  <meta property="og:site_name" content="노트">
   <link rel="stylesheet" href="style.css">
   <style>
     article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
@@ -13,7 +19,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="./">Junsu의 블로그</a>
+    <a class="logo" href="./">노트</a>
     <nav><a href="https://github.com/restato">GitHub</a></nav>
   </header>
   <main>
@@ -73,6 +79,6 @@ router_settings:
       <p class="news-source">기준: 2026년 12월 12일 확인한 LiteLLM 공식 문서 — <a href="https://docs.litellm.ai/docs/proxy/reliability">Fallbacks (Provider Failover)</a>, <a href="https://docs.litellm.ai/docs/router/api_reference/configuration">Router configuration and defaults</a>. 기본값(<code>num_retries</code> 2, <code>cooldown_time</code> 5초, <code>allowed_fails</code> 3, <code>max_fallbacks</code> 5)은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
     </article>
   </main>
-  <footer>© 2026 Junsu · Built with Muse</footer>
+  <footer>© 2026 노트</footer>
 </body>
 </html>
