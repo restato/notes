@@ -20,6 +20,31 @@
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-default.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "노트",
+    "url": "https://notes.restatolabs.com/",
+    "description": "LiteLLM, Langfuse, vLLM 같은 LLM 도구와 허깅페이스 모델을 직접 쓰면서 배운 것, 릴리스에서 챙길 것, 기능 하나하나의 동작 방식을 기록합니다.",
+    "inLanguage": "ko-KR",
+    "publisher": {
+      "@type": "Organization",
+      "name": "노트",
+      "url": "https://notes.restatolabs.com/"
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://notes.restatolabs.com/search.html?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
 </head>
 <body>
   <header class="site-header">
@@ -27,6 +52,8 @@
     <nav>
       <a href="#series">시리즈</a>
       <a href="#recent">최근 글</a>
+      <a href="about.html">소개</a>
+      <a href="tools.html">도구</a>
       <a href="search.html">검색</a>
       <a href="feed.xml">RSS</a>
       <a href="https://github.com/restato">GitHub</a>
