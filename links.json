@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-14",
+    "title": "CopilotKit OpenBot — 모델과 에이전트를 골라 쓰는 셀프호스팅 봇 워크스페이스",
+    "url": "https://github.com/CopilotKit/openbot",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "앱 템플릿은 MIT, 메모리·학습을 맡는 Intelligence는 별도 라이선스. AG-UI로 기존 에이전트 연결, 봇마다 컴퓨터, 정책·승인·감사 중심 설계.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
     "title": "Cloudflare clef-2 — 문장 대신 확률을 내놓는 결정 모델",
     "url": "https://huggingface.co/Cloudflare/clef-2",
     "source": "Hugging Face",
