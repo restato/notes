@@ -268,3 +268,15 @@ article.post > img { border-radius: var(--radius); margin: 1.5em 0; }
 article.post h2, article.post h3 { scroll-margin-top: 72px; }
 article.post p a { text-decoration: underline; text-underline-offset: 3px; }
 .comments { min-height: 200px; margin-top: 3rem; }
+
+/* 대표 비주얼 */
+.hero-figure { margin: 0 0 2.2em; }
+.hero-figure svg { width: 100%; border-radius: 24px; display: block; }
+.post-card.featured { padding: 0; overflow: hidden; }
+.post-card.featured .card-banner svg { width: 100%; display: block; }
+.post-card.featured .card-body { padding: 32px 36px 36px; }
+.post-card.featured h3 { font-size: 2rem; }
+@media (max-width: 720px) {
+  .post-card.featured .card-body { padding: 26px 24px 28px; }
+  .post-card.featured h3 { font-size: 1.5rem; }
+}
