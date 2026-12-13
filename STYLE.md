@@ -153,3 +153,5 @@
 ## 대표 비주얼과 홈 피처드 카드
 - 글 상단 lead 문단 바로 아래에 hero-figure 인라인 SVG 대표 비주얼을 넣는다. 기존 글의 시리즈별 그라데이션을 참고해 글 주제에 맞게 변형한다 (모델 뉴스 보라→하늘, 스택 노트 파랑→초록, 기능 하나씩 보라→핑크).
 - index.html에서는 새 글 카드를 featured 큰 카드(card-banner + card-body 구조)로 최근 글 맨 앞에 넣고, 이전 featured 카드는 일반 post-card로 되돌린다.
+
+- 모델 뉴스에서 다룬 모델은 models.html의 MODELS 목록에도 추가한다 (id, 한줄 설명, 글 파일명, 날짜).
