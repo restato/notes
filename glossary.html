@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>용어집 — 노트</title>
+  <meta name="description" content="토큰, KV 캐시, 양자화, RAG처럼 LLM을 쓰다 자주 만나는 용어를 짧고 쉽게 풀어 둔 용어집입니다.">
+  <link rel="canonical" href="https://notes.restatolabs.com/glossary.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="노트">
+  <meta property="og:title" content="용어집 — 노트">
+  <meta property="og:description" content="LLM 실무 용어를 짧고 쉽게 풀어 둔 용어집입니다.">
+  <meta property="og:url" content="https://notes.restatolabs.com/glossary.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <style>
+    .glossary-search { width:100%; appearance:none; background:var(--surface); color:var(--text); border:none;
+      border-radius:999px; padding:14px 24px; font:inherit; font-size:1rem; margin:0 0 8px; }
+    .glossary-search:focus { outline:2px solid var(--accent); outline-offset:2px; }
+    .term-cat { margin-top:56px; }
+    .term-cat h2 { font-size:1.6rem; letter-spacing:-.025em; margin:0 0 20px; }
+    .term-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .term-card { background:var(--surface); border-radius:var(--radius); padding:28px; }
+    .term-card h3 { margin:0 0 8px; font-size:1.2rem; letter-spacing:-.02em; }
+    .term-card p { color:var(--muted); margin:0; line-height:1.65; }
+    .term-empty { color:var(--muted); display:none; margin-top:40px; }
+    @media (max-width:720px){ .term-grid{grid-template-columns:1fr;} .term-card{padding:24px;} }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#series">시리즈</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="glossary.html">용어집</a>
+      <a href="about.html">소개</a>
+      <a href="tools.html">도구</a>
+      <a href="search.html">검색</a>
+      <a href="feed.xml">RSS</a>
+      <a href="https://github.com/restato">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">용어집</p>
+      <h1>자주 만나는 용어,<br>짧게 풀어 둡니다.</h1>
+      <p class="lead">LLM 도구와 모델을 쓰다 보면 계속 등장하는 말들입니다. 정확한 정의보다, 실무에서 왜 중요한지를 중심으로 적었습니다.</p>
+    </section>
+    <input class="glossary-search" id="q" type="search" placeholder="용어 검색 (예: 캐시, 양자화, RAG)" aria-label="용어 검색">
+<section class="term-cat"><h2>모델 기초</h2><div class="term-grid"><article class="term-card" data-search="토큰 모델이 텍스트를 읽고 쓰는 최소 단위입니다. 한국어는 대략 한 글자에서 한 단어 사이, 영어는 4자 안팎이 토큰 하나가 됩니다. api 요금과 컨텍스트 길이가 모두 토큰 기준으로 계산됩니다."><h3>토큰</h3><p>모델이 텍스트를 읽고 쓰는 최소 단위입니다. 한국어는 대략 한 글자에서 한 단어 사이, 영어는 4자 안팎이 토큰 하나가 됩니다. API 요금과 컨텍스트 길이가 모두 토큰 기준으로 계산됩니다.</p></article><article class="term-card" data-search="컨텍스트 윈도우 모델이 한 번에 볼 수 있는 입력과 출력 토큰의 총량입니다. 이 범위를 넘으면 앞부분을 잊거나 요청이 거절됩니다. 길다고 항상 좋은 건 아니고, 길수록 비용과 지연이 늘어납니다."><h3>컨텍스트 윈도우</h3><p>모델이 한 번에 볼 수 있는 입력과 출력 토큰의 총량입니다. 이 범위를 넘으면 앞부분을 잊거나 요청이 거절됩니다. 길다고 항상 좋은 건 아니고, 길수록 비용과 지연이 늘어납니다.</p></article><article class="term-card" data-search="어텐션 문장 속 각 토큰이 다른 토큰 중 어디에 주목할지 계산하는 장치입니다. 대명사가 무엇을 가리키는지 같은 관계를 여기서 파악합니다. 트랜스포머 구조의 핵심입니다."><h3>어텐션</h3><p>문장 속 각 토큰이 다른 토큰 중 어디에 주목할지 계산하는 장치입니다. 대명사가 무엇을 가리키는지 같은 관계를 여기서 파악합니다. 트랜스포머 구조의 핵심입니다.</p></article><article class="term-card" data-search="moe (전문가 혼합) 모델 안에 전문가 모듈을 여러 개 두고, 토큰마다 일부만 골라 쓰는 구조입니다. 전체 파라미터는 크지만 실제로 계산하는 양은 적어 속도와 품질을 함께 노릴 수 있습니다. 대신 메모리는 전체 크기를 다 차지합니다."><h3>MoE (전문가 혼합)</h3><p>모델 안에 전문가 모듈을 여러 개 두고, 토큰마다 일부만 골라 쓰는 구조입니다. 전체 파라미터는 크지만 실제로 계산하는 양은 적어 속도와 품질을 함께 노릴 수 있습니다. 대신 메모리는 전체 크기를 다 차지합니다.</p></article><article class="term-card" data-search="임베딩 텍스트를 의미가 가까운 것끼리 가까이 놓이는 숫자 벡터로 바꾸는 것입니다. 검색, 분류, 추천에서 비슷한 문장을 찾는 데 씁니다. rag의 검색 단계도 임베딩으로 동작합니다."><h3>임베딩</h3><p>텍스트를 의미가 가까운 것끼리 가까이 놓이는 숫자 벡터로 바꾸는 것입니다. 검색, 분류, 추천에서 비슷한 문장을 찾는 데 씁니다. RAG의 검색 단계도 임베딩으로 동작합니다.</p></article><article class="term-card" data-search="온도 (temperature) 답변의 무작위성을 조절하는 값입니다. 낮으면 일관되고 보수적인 답이, 높으면 다양하지만 엉뚱해질 수 있는 답이 나옵니다. 사실 확인이 중요한 작업은 낮게 두는 편이 안전합니다."><h3>온도 (temperature)</h3><p>답변의 무작위성을 조절하는 값입니다. 낮으면 일관되고 보수적인 답이, 높으면 다양하지만 엉뚱해질 수 있는 답이 나옵니다. 사실 확인이 중요한 작업은 낮게 두는 편이 안전합니다.</p></article></div></section>
+<section class="term-cat"><h2>추론과 성능</h2><div class="term-grid"><article class="term-card" data-search="프리필 / 디코드 추론은 두 단계로 나뉩니다. 프리필은 입력 전체를 한 번에 읽는 단계, 디코드는 토큰을 하나씩 만들어 내는 단계입니다. 긴 입력은 프리필이, 긴 출력은 디코드가 시간을 잡아먹습니다."><h3>프리필 / 디코드</h3><p>추론은 두 단계로 나뉩니다. 프리필은 입력 전체를 한 번에 읽는 단계, 디코드는 토큰을 하나씩 만들어 내는 단계입니다. 긴 입력은 프리필이, 긴 출력은 디코드가 시간을 잡아먹습니다.</p></article><article class="term-card" data-search="kv 캐시 이미 계산한 어텐션 중간 결과를 저장해 두는 메모리입니다. 덕분에 새 토큰을 만들 때 앞부분을 다시 계산하지 않습니다. 컨텍스트가 길고 동시 요청이 많을수록 kv 캐시가 메모리를 크게 차지합니다."><h3>KV 캐시</h3><p>이미 계산한 어텐션 중간 결과를 저장해 두는 메모리입니다. 덕분에 새 토큰을 만들 때 앞부분을 다시 계산하지 않습니다. 컨텍스트가 길고 동시 요청이 많을수록 KV 캐시가 메모리를 크게 차지합니다.</p></article><article class="term-card" data-search="배치 여러 요청을 묶어 한 번에 처리하는 방식입니다. gpu 활용률이 올라가 처리량이 좋아지지만, 묶는 동안 기다리는 만큼 개별 응답은 늦어질 수 있습니다. vllm 같은 엔진은 요청을 계속 끼워 넣는 연속 배칭을 씁니다."><h3>배치</h3><p>여러 요청을 묶어 한 번에 처리하는 방식입니다. GPU 활용률이 올라가 처리량이 좋아지지만, 묶는 동안 기다리는 만큼 개별 응답은 늦어질 수 있습니다. vLLM 같은 엔진은 요청을 계속 끼워 넣는 연속 배칭을 씁니다.</p></article><article class="term-card" data-search="ttft 요청을 보낸 뒤 첫 토큰이 도착하기까지의 시간입니다. 사용자가 느끼는 반응 속도를 좌우합니다. 입력이 길수록, 큐가 밀릴수록 길어집니다."><h3>TTFT</h3><p>요청을 보낸 뒤 첫 토큰이 도착하기까지의 시간입니다. 사용자가 느끼는 반응 속도를 좌우합니다. 입력이 길수록, 큐가 밀릴수록 길어집니다.</p></article><article class="term-card" data-search="처리량 단위 시간에 처리하는 토큰 수입니다. 보통 초당 토큰으로 표시합니다. 지연 시간과 트레이드오프 관계라, 서비스 성격에 따라 어느 쪽을 우선할지 정해야 합니다."><h3>처리량</h3><p>단위 시간에 처리하는 토큰 수입니다. 보통 초당 토큰으로 표시합니다. 지연 시간과 트레이드오프 관계라, 서비스 성격에 따라 어느 쪽을 우선할지 정해야 합니다.</p></article><article class="term-card" data-search="스트리밍 답변 전체가 완성되기를 기다리지 않고 토큰이 생기는 대로 흘려보내는 방식입니다. 체감 대기 시간이 크게 줄어듭니다. 중간에 끊겼을 때의 처리도 함께 설계해야 합니다."><h3>스트리밍</h3><p>답변 전체가 완성되기를 기다리지 않고 토큰이 생기는 대로 흘려보내는 방식입니다. 체감 대기 시간이 크게 줄어듭니다. 중간에 끊겼을 때의 처리도 함께 설계해야 합니다.</p></article><article class="term-card" data-search="프롬프트 캐싱 자주 반복되는 프롬프트 앞부분의 계산 결과를 재사용하는 기능입니다. 시스템 프롬프트가 긴 에이전트에서 비용과 ttft를 함께 줄여 줍니다. 캐시가 맞는 조건은 제공자마다 다릅니다."><h3>프롬프트 캐싱</h3><p>자주 반복되는 프롬프트 앞부분의 계산 결과를 재사용하는 기능입니다. 시스템 프롬프트가 긴 에이전트에서 비용과 TTFT를 함께 줄여 줍니다. 캐시가 맞는 조건은 제공자마다 다릅니다.</p></article></div></section>
+<section class="term-cat"><h2>모델 다루기</h2><div class="term-grid"><article class="term-card" data-search="양자화 모델 가중치를 더 적은 비트로 표현해 크기와 메모리 사용량을 줄이는 기법입니다. 품질이 조금 떨어질 수 있지만 훨씬 작은 gpu에 올릴 수 있습니다. int4면 원래 크기의 대략 4분의 1 수준입니다."><h3>양자화</h3><p>모델 가중치를 더 적은 비트로 표현해 크기와 메모리 사용량을 줄이는 기법입니다. 품질이 조금 떨어질 수 있지만 훨씬 작은 GPU에 올릴 수 있습니다. INT4면 원래 크기의 대략 4분의 1 수준입니다.</p></article><article class="term-card" data-search="fp8 / int4 양자화에 쓰는 숫자 형식입니다. fp8은 8비트 부동소수점, int4는 4비트 정수입니다. 비트가 적을수록 가볍고 빠르지만 품질 손실 위험이 커집니다."><h3>FP8 / INT4</h3><p>양자화에 쓰는 숫자 형식입니다. FP8은 8비트 부동소수점, INT4는 4비트 정수입니다. 비트가 적을수록 가볍고 빠르지만 품질 손실 위험이 커집니다.</p></article><article class="term-card" data-search="vram gpu에 붙은 메모리로, 모델 가중치와 kv 캐시가 여기 올라갑니다. 모델이 vram에 안 들어가면 아예 못 돌리거나 급격히 느려집니다. 모델 선택의 첫 번째 제약입니다."><h3>VRAM</h3><p>GPU에 붙은 메모리로, 모델 가중치와 KV 캐시가 여기 올라갑니다. 모델이 VRAM에 안 들어가면 아예 못 돌리거나 급격히 느려집니다. 모델 선택의 첫 번째 제약입니다.</p></article><article class="term-card" data-search="파인튜닝 이미 학습된 모델을 특정 데이터로 추가 학습시키는 것입니다. 말투나 출력 형식을 맞추는 데 강하지만, 데이터 준비와 평가가 필요합니다. 지식 주입 용도라면 rag가 먼저인 경우가 많습니다."><h3>파인튜닝</h3><p>이미 학습된 모델을 특정 데이터로 추가 학습시키는 것입니다. 말투나 출력 형식을 맞추는 데 강하지만, 데이터 준비와 평가가 필요합니다. 지식 주입 용도라면 RAG가 먼저인 경우가 많습니다.</p></article><article class="term-card" data-search="lora 모델 전체를 고치지 않고 작은 어댑터 행렬만 학습하는 파인튜닝 방식입니다. 학습 비용과 저장 공간이 크게 줄어듭니다. 어댑터만 갈아 끼워 여러 용도로 쓸 수도 있습니다."><h3>LoRA</h3><p>모델 전체를 고치지 않고 작은 어댑터 행렬만 학습하는 파인튜닝 방식입니다. 학습 비용과 저장 공간이 크게 줄어듭니다. 어댑터만 갈아 끼워 여러 용도로 쓸 수도 있습니다.</p></article><article class="term-card" data-search="rag 질문과 관련된 문서를 먼저 검색해 프롬프트에 넣고 답하게 하는 방식입니다. 모델이 모르는 최신 정보나 사내 문서를 다룰 때 씁니다. 품질은 검색이 얼마나 정확히 찾아오느냐에 달려 있습니다."><h3>RAG</h3><p>질문과 관련된 문서를 먼저 검색해 프롬프트에 넣고 답하게 하는 방식입니다. 모델이 모르는 최신 정보나 사내 문서를 다룰 때 씁니다. 품질은 검색이 얼마나 정확히 찾아오느냐에 달려 있습니다.</p></article></div></section>
+<section class="term-cat"><h2>운영과 에이전트</h2><div class="term-grid"><article class="term-card" data-search="에이전트 모델이 도구 호출과 관찰을 반복하며 목표를 향해 스스로 다음 행동을 정하는 구조입니다. 단순 질의응답보다 강력하지만, 단계가 길어질수록 비용과 실패 지점이 늘어납니다."><h3>에이전트</h3><p>모델이 도구 호출과 관찰을 반복하며 목표를 향해 스스로 다음 행동을 정하는 구조입니다. 단순 질의응답보다 강력하지만, 단계가 길어질수록 비용과 실패 지점이 늘어납니다.</p></article><article class="term-card" data-search="도구 호출 모델이 함수나 api를 호출하겠다고 구조화된 형태로 요청하는 기능입니다. 실제 실행은 애플리케이션이 하고 결과를 다시 모델에 돌려줍니다. 인자 검증은 반드시 코드 쪽에서 해야 합니다."><h3>도구 호출</h3><p>모델이 함수나 API를 호출하겠다고 구조화된 형태로 요청하는 기능입니다. 실제 실행은 애플리케이션이 하고 결과를 다시 모델에 돌려줍니다. 인자 검증은 반드시 코드 쪽에서 해야 합니다.</p></article><article class="term-card" data-search="트레이싱 요청 하나가 거친 모델 호출, 도구 실행, 지연과 비용을 단계별로 기록하는 것입니다. 에이전트가 왜 그런 답을 냈는지 추적할 때 필수입니다. langfuse 같은 도구가 이 역할을 합니다."><h3>트레이싱</h3><p>요청 하나가 거친 모델 호출, 도구 실행, 지연과 비용을 단계별로 기록하는 것입니다. 에이전트가 왜 그런 답을 냈는지 추적할 때 필수입니다. Langfuse 같은 도구가 이 역할을 합니다.</p></article><article class="term-card" data-search="가드레일 입력과 출력을 검사해 위험한 요청이나 부적절한 답을 막는 장치입니다. 프롬프트 인젝션, 개인정보 유출, 정책 위반 등을 걸러 냅니다. 모델만 믿지 말고 코드로 한 겹 더 두는 게 원칙입니다."><h3>가드레일</h3><p>입력과 출력을 검사해 위험한 요청이나 부적절한 답을 막는 장치입니다. 프롬프트 인젝션, 개인정보 유출, 정책 위반 등을 걸러 냅니다. 모델만 믿지 말고 코드로 한 겹 더 두는 게 원칙입니다.</p></article><article class="term-card" data-search="평가 (evals) 모델이나 프롬프트 변경이 실제로 좋아졌는지 데이터셋으로 측정하는 일입니다. 감으로 고르면 한쪽이 좋아질 때 다른 쪽이 나빠지는 걸 놓칩니다. 대표 케이스를 모아 자동 채점하는 것부터 시작하면 됩니다."><h3>평가 (evals)</h3><p>모델이나 프롬프트 변경이 실제로 좋아졌는지 데이터셋으로 측정하는 일입니다. 감으로 고르면 한쪽이 좋아질 때 다른 쪽이 나빠지는 걸 놓칩니다. 대표 케이스를 모아 자동 채점하는 것부터 시작하면 됩니다.</p></article><article class="term-card" data-search="폴백 한 프로바이더나 모델이 실패하면 다른 것으로 자동 전환하는 구성입니다. 장애 때 서비스를 살리는 보험입니다. 전환 시 품질과 비용이 달라지는 점은 감안해야 합니다."><h3>폴백</h3><p>한 프로바이더나 모델이 실패하면 다른 것으로 자동 전환하는 구성입니다. 장애 때 서비스를 살리는 보험입니다. 전환 시 품질과 비용이 달라지는 점은 감안해야 합니다.</p></article><article class="term-card" data-search="레이트 리밋 단위 시간당 호출 횟수나 토큰 수의 상한입니다. 제공자 쪽 제한에 걸리면 429 오류가 돌아옵니다. 재시도 간격을 늘려 가며 다시 보내는 백오프 전략이 필요합니다."><h3>레이트 리밋</h3><p>단위 시간당 호출 횟수나 토큰 수의 상한입니다. 제공자 쪽 제한에 걸리면 429 오류가 돌아옵니다. 재시도 간격을 늘려 가며 다시 보내는 백오프 전략이 필요합니다.</p></article></div></section>
+    <p class="term-empty" id="empty">찾는 용어가 없습니다. 다른 말로 검색해 보세요.</p>
+  </main>
+  <script>
+  document.getElementById("q").addEventListener("input", function (e) {
+    var q = e.target.value.trim().toLowerCase();
+    var any = false;
+    document.querySelectorAll(".term-card").forEach(function (card) {
+      var show = !q || card.dataset.search.indexOf(q) !== -1;
+      card.style.display = show ? "" : "none";
+      if (show) any = true;
+    });
+    document.querySelectorAll(".term-cat").forEach(function (sec) {
+      var visible = Array.prototype.some.call(sec.querySelectorAll(".term-card"), function (c) { return c.style.display !== "none"; });
+      sec.style.display = visible ? "" : "none";
+    });
+    document.getElementById("empty").style.display = any ? "none" : "block";
+  });
+  </script>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
