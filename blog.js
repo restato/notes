@@ -31,6 +31,34 @@
   ].join("\n");
   document.head.appendChild(style);
 
+
+  // 테마 토글: 헤더에 버튼 추가, 선택은 localStorage에 저장
+  try {
+    var saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.setAttribute("data-theme", saved);
+  } catch (e) {}
+  var nav = document.querySelector(".site-header nav");
+  if (nav) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-toggle";
+    btn.setAttribute("aria-label", "다크 모드 전환");
+    function currentDark() {
+      var th = document.documentElement.getAttribute("data-theme");
+      if (th) return th === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function paint() { btn.textContent = currentDark() ? "☀" : "☾"; }
+    paint();
+    btn.addEventListener("click", function () {
+      var next = currentDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      paint();
+    });
+    nav.appendChild(btn);
+  }
+
   var article = document.querySelector("article.post") || document.querySelector("main");
   if (!article) return;
 
@@ -160,6 +188,26 @@
     .then(function (posts) {
       var me = posts.filter(function (p) { return p.url === current; })[0];
       if (!me) return;
+
+      // 이전/다음 글 (같은 시리즈, 날짜순)
+      var same = posts.filter(function (p) { return p.series === me.series; })
+        .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      var idx = same.map(function (p) { return p.url; }).indexOf(current);
+      if (idx !== -1 && same.length > 1) {
+        var pn = document.createElement("nav");
+        pn.className = "prev-next";
+        pn.setAttribute("aria-label", "이전 글과 다음 글");
+        [["prev", same[idx - 1], "‹ 이전 글"], ["next", same[idx + 1], "다음 글 ›"]].forEach(function (x) {
+          if (!x[1]) { pn.appendChild(document.createElement("span")); return; }
+          var a = document.createElement("a");
+          a.href = x[1].url;
+          a.className = "pn-" + x[0];
+          var l = document.createElement("span"); l.className = "pn-label"; l.textContent = x[2];
+          var ti = document.createElement("span"); ti.className = "pn-title"; ti.textContent = x[1].title;
+          a.appendChild(l); a.appendChild(ti); pn.appendChild(a);
+        });
+        article.appendChild(pn);
+      }
       var scored = posts
         .filter(function (p) { return p.url !== current; })
         .map(function (p) {
