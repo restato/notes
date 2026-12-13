@@ -143,8 +143,10 @@
 - [ ] `index.html` 최근 글 카드 추가 (`<!-- MODEL_NEWS_CARDS -->` 아래)
 - [ ] 해당 시리즈 페이지 카드 추가 (`<!-- SERIES_POSTS -->` 아래)
 - [ ] 관련 도구 페이지 카드 추가 (`<!-- TOOL_POSTS -->` 아래)
-- [ ] `python3 scripts/build_indexes.py` 실행
-      (feed.xml, sitemap.xml, search-index.json, llms.txt 재생성)
+- [ ] 발행은 git push로 한다: ~/workspace/notes에서 커밋 후
+      GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o ProxyCommand='nc -X connect -x hatch-egress-proxy:3128 %h %p'" git push
+      인덱스 재생성(feed/sitemap/search/llms)과 링크 검사는 CI가 한다.
+      push 전 git pull --rebase로 최신 상태를 맞춘다.
 - [ ] 발행 후 글 URL이 실제로 열리는지 확인
 - [ ] `python3 scripts/indexnow.py https://notes.restatolabs.com/<글파일명>`
       으로 검색엔진에 알림
