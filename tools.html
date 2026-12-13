@@ -48,26 +48,32 @@
       <div class="series-grid">
         <article class="series-card">
           <h3><a href="tool-litellm.html">LiteLLM</a></h3>
+          <p class="tool-version" data-repo="BerriAI/litellm">최신 버전 확인 중…</p>
           <p>여러 LLM API를 하나의 인터페이스로 묶어주는 게이트웨이/프록시</p>
         </article>
         <article class="series-card">
           <h3><a href="tool-langfuse.html">Langfuse</a></h3>
+          <p class="tool-version" data-repo="langfuse/langfuse">최신 버전 확인 중…</p>
           <p>LLM 앱 트레이싱·평가·프롬프트 관리 플랫폼</p>
         </article>
         <article class="series-card">
           <h3><a href="tool-vllm.html">vLLM</a></h3>
+          <p class="tool-version" data-repo="vllm-project/vllm">최신 버전 확인 중…</p>
           <p>고처리량 LLM 추론 엔진</p>
         </article>
         <article class="series-card">
           <h3><a href="tool-hermes-agent.html">Hermes Agent</a></h3>
+          <p class="tool-version" data-repo="NousResearch/hermes-agent">최신 버전 확인 중…</p>
           <p>Nous Research의 자기개선형 오픈소스 에이전트</p>
         </article>
         <article class="series-card">
           <h3><a href="tool-langgraph.html">LangGraph</a></h3>
+          <p class="tool-version" data-repo="langchain-ai/langgraph">최신 버전 확인 중…</p>
           <p>상태 기반 에이전트 워크플로 프레임워크</p>
         </article>
         <article class="series-card">
           <h3><a href="tool-claude-code.html">Claude Code</a></h3>
+          <p class="tool-version" data-repo="anthropics/claude-code">최신 버전 확인 중…</p>
           <p>Anthropic의 터미널 코딩 에이전트</p>
         </article>
       </div>
@@ -79,5 +85,14 @@
   </footer>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="blog.js" defer></script>
+<script>
+  document.querySelectorAll(".tool-version").forEach(function(el){
+    fetch("https://api.github.com/repos/" + el.dataset.repo + "/releases/latest")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        el.textContent = d ? "최신 " + d.tag_name + " · " + d.published_at.slice(0,10) : "";
+      }).catch(function(){ el.textContent = ""; });
+  });
+  </script>
 </body>
 </html>
