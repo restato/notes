@@ -102,11 +102,17 @@
 기존 글을 복사해 구조를 맞춥니다. 빠뜨리기 쉬운 것들:
 
 - head: meta description, canonical, OG 메타(og:title/description/type/
-  url/site_name/image), twitter 카드, 파비콘 링크, theme-color,
-  JSON-LD BlogPosting
+  url/site_name/locale/image와 image:width·height·type·alt),
+  twitter 카드(card/title/description/image/image:alt), 파비콘 링크,
+  theme-color, JSON-LD BlogPosting
+- description/og:description/twitter:description은 같은 문장으로
+  80~120자를 맞춥니다. 너무 짧으면 미리보기에서 내용이 안 보이고,
+  너무 길면 메시지 앱에서 잘립니다.
 - og:image: 글 제목으로 만든 1200x630 PNG를 `images/og-<글파일명>.png`로
-  만들어 넣습니다. 기존 OG 이미지의 스타일(종이색 배경, 딥 틸 포인트,
-  시리즈 칩)을 따릅니다.
+  만들어 넣습니다. `scripts/make_og.py`로 생성합니다
+  (`--title/--chip/--subtitle/--color/--out`, 전체 재생성은 `--all`).
+  시리즈 색상: 모델 뉴스 보라, 스택 노트 파랑, 기능 하나씩 핑크,
+  팁 초록. 정적 페이지도 공용 기본 이미지 대신 페이지 전용 카드를 씁니다.
 - 본문 끝: giscus 댓글 섹션과 `blog.js` 스크립트(목차·읽는 시간·
   관련 글·공유 버튼이 자동으로 붙습니다), 방문자 통계 스니펫
 - 날짜는 `<time datetime="YYYY-MM-DD">`로 적습니다.
