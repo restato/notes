@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-label="일반 LLM과 clef-2의 출력 방식 비교">
+<rect width="720" height="360" rx="16" fill="#f6f6f8"/>
+<text x="36" y="48" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d1d1f">일반 LLM: 토큰을 하나씩 생성</text>
+<g font-family="sans-serif" font-size="16" fill="#1d1d1f">
+<rect x="36" y="70" width="120" height="44" rx="10" fill="#ffffff" stroke="#c7c7cc"/><text x="62" y="98">상태+질문</text>
+<text x="164" y="98" fill="#6e6e73">→</text>
+<rect x="196" y="70" width="72" height="44" rx="10" fill="#ffffff" stroke="#c7c7cc"/><text x="214" y="98">토큰 1</text>
+<text x="276" y="98" fill="#6e6e73">→</text>
+<rect x="308" y="70" width="72" height="44" rx="10" fill="#ffffff" stroke="#c7c7cc"/><text x="326" y="98">토큰 2</text>
+<text x="388" y="98" fill="#6e6e73">→ … →</text>
+<rect x="462" y="70" width="150" height="44" rx="10" fill="#ffffff" stroke="#c7c7cc"/><text x="488" y="98">문장 파싱 필요</text>
+<text x="36" y="146" fill="#6e6e73" font-size="15">답이 길수록 패스가 늘고, 형식이 깨지면 파싱부터 실패합니다.</text>
+</g>
+<line x1="36" y1="178" x2="684" y2="178" stroke="#d2d2d7"/>
+<text x="36" y="220" font-family="sans-serif" font-size="20" font-weight="700" fill="#1d1d1f">clef-2: 한 번의 패스로 타입 있는 답</text>
+<g font-family="sans-serif" font-size="16" fill="#1d1d1f">
+<rect x="36" y="242" width="120" height="44" rx="10" fill="#ffffff" stroke="#c7c7cc"/><text x="62" y="270">상태+질문</text>
+<text x="164" y="270" fill="#6e6e73">→</text>
+<rect x="196" y="242" width="150" height="44" rx="10" fill="#e9e4ff" stroke="#7d5cff"/><text x="224" y="270">포워드 패스 1회</text>
+<text x="354" y="270" fill="#6e6e73">→</text>
+<rect x="386" y="228" width="226" height="72" rx="10" fill="#ffffff" stroke="#7d5cff"/>
+<text x="406" y="256">확률 0.87 · 선택 B · 점수 4.2</text>
+<text x="406" y="282" fill="#6e6e73" font-size="14">그대로 코드에서 사용</text>
+<text x="36" y="332" fill="#6e6e73" font-size="15">단, 카드가 경고하듯 확률은 보정(calibration)되지 않았습니다.</text>
+</g>
+</svg>

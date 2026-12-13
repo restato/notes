@@ -1,6 +1,51 @@
 [
   {
     "date": "2026-12-14",
+    "title": "Cloudflare clef-2 — 문장 대신 확률을 내놓는 결정 모델",
+    "url": "https://huggingface.co/Cloudflare/clef-2",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "상태와 질문을 주면 한 번의 패스로 확률·선택·점수를 반환. Qwen4 백본, Apache-2.0, 확률은 보정되지 않았다는 경고 포함.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-14",
+    "title": "facebook/grog3d — 사진 한 장에서 PBR 3D 메시로",
+    "url": "https://huggingface.co/facebook/grog3d",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "기하·재질·복사를 나눠 맡는 흐름 모델 3개로 텍스처 입힌 3D 생성. H100 약 223초·20GB(제작사 측정), 비상업 연구 라이선스.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
+    "title": "weightspacelabs/theta-3B — 가중치를 데이터로 먹는 모델",
+    "url": "https://huggingface.co/weightspacelabs/theta-3B",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "다른 모델의 가중치를 인코딩해 복원·생성·편집·검색하는 가중치 공간 기초 모델. MIT, 벤치마크 표는 없음.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
+    "title": "facebook/universal-brain-base — 뇌 신호용 기초 인코더",
+    "url": "https://huggingface.co/facebook/universal-brain-base",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "EEG·MEG·fNIRS를 하나의 85M 인코더로. 최고 점수는 LARGE 버전 결과이고 공개 base는 부분 데이터 학습, CC BY-NC.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Cohere Transcribe 2.0 / nano — 14개 언어 음성 인식",
+    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "2B와 0.5B nano 모두 Apache-2.0, 오늘 새벽 갱신으로 트렌딩 재진입. 영어 WER 등 수치는 제작사 발표, 긴 음성은 평균 제외.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
     "title": "Self-Improvement Memory — 하네스 수정 이유까지 옮기기",
     "url": "https://arxiv.org/abs/2611.18856",
     "source": "arXiv",
