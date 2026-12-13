@@ -55,6 +55,7 @@
       <a href="series-model.html">시리즈</a>
       <a href="series-tip.html">팁</a>
       <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
       <a href="models.html">모델</a>
       <a href="gpus.html">GPU</a>
       <a href="glossary.html">용어집</a>
@@ -123,6 +124,33 @@
         <p>허깅페이스 트렌딩 상단은 Qwen4 생태계가 차지했습니다. 파생 모델을 걷어내고 원본 중심으로 오늘 볼 만한 것들을 정리했어요.</p>
       </article>
     </section>
+    <section id="links" class="recent-section">
+      <h2 class="section-title">오늘의 링크</h2>
+      <style>
+        .home-link-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+        .home-link-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:16px 2px;border-bottom:1px solid var(--border)}
+        .home-link-list a{color:var(--text);font-weight:650;line-height:1.45}
+        .home-link-list a:hover{color:var(--accent)}
+        .home-link-meta{color:var(--faint);font-size:.88rem;white-space:nowrap}
+        .home-link-summary{grid-column:1/-1;color:var(--muted);margin:0;line-height:1.6}
+        .home-links-more{margin:18px 0 0}
+        @media(max-width:720px){.home-link-list li{grid-template-columns:1fr}.home-link-meta{white-space:normal}}
+      </style>
+      <ul class="home-link-list" id="home-link-list"><li><span class="home-link-summary">링크를 불러오는 중입니다.</span></li></ul>
+      <p class="home-links-more"><a href="links.html">링크 전체 보기 ›</a></p>
+      <script>
+      fetch("links.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(data){
+        var items=(Array.isArray(data)?data:[]).slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.importance-a.importance;});
+        var latest=items.length?items[0].date:"";
+        items=items.filter(function(item){return item.date===latest;}).slice(0,5);
+        function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+        document.getElementById("home-link-list").innerHTML=items.map(function(item){
+          return '<li><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.title)+'</a><span class="home-link-meta">'+esc(item.source)+' · '+esc(item.tag)+'</span><p class="home-link-summary">'+esc(item.summary)+'</p></li>';
+        }).join("")||'<li><span class="home-link-summary">아직 모은 링크가 없습니다.</span></li>';
+      }).catch(function(){document.getElementById("home-link-list").innerHTML='<li><span class="home-link-summary">링크를 불러오지 못했습니다.</span></li>';});
+      </script>
+    </section>
+
     <section class="subscribe">
       <h2>새 글을 이메일로 받아보세요</h2>
       <p>모델 뉴스와 스택 노트, 기능 탐구를 하루 한 번 묶어서 보내드립니다.</p>
