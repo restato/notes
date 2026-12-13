@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-14",
+    "title": "NVIDIA Auto Ontology — 개념과 데이터 사이의 지도",
+    "url": "https://github.com/NVIDIA/auto-ontology",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "스키마·메타데이터·쿼리 이력으로 온톨로지 초안을 만들고 전문가 인증 뒤 MCP·API로 제공. text-to-SQL 답변에 SQL과 근거 단계를 함께 반환.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-14",
     "title": "DeepEval JevEval — 질문·확률·고정 집계로 나누는 평가",
     "url": "https://deepeval.com/docs/metrics-jev-eval",
     "source": "DeepEval 공식 문서",

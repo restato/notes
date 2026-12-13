@@ -1,0 +1,59 @@
+<svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Auto Ontology 흐름</title>
+  <desc id="desc">스키마와 쿼리 이력에서 온톨로지 초안을 만들고 전문가가 인증한 뒤 에이전트가 검색과 SQL 검증을 거쳐 답합니다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { fill:#f8fafc; stroke:#cbd5e1; stroke-width:2; }
+      .accent { fill:#ecfdf5; stroke:#16a34a; stroke-width:2; }
+      .human { fill:#eff6ff; stroke:#2563eb; stroke-width:2; }
+      .agent { fill:#f5f3ff; stroke:#7c3aed; stroke-width:2; }
+      .title { font:700 30px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#111827; }
+      .body { font:400 23px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#475569; }
+      .small { font:600 20px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#64748b; }
+      .line { stroke:#64748b; stroke-width:3; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="60" y="64" class="small">1 · 초안 생성</text>
+  <rect x="50" y="92" width="300" height="150" rx="22" class="box"/>
+  <text x="200" y="145" text-anchor="middle" class="title">원본 데이터</text>
+  <text x="200" y="190" text-anchor="middle" class="body">스키마 · 메타데이터</text>
+  <text x="200" y="222" text-anchor="middle" class="body">쿼리 이력 · 샘플 값</text>
+
+  <path d="M360 167 H445" class="line"/>
+  <rect x="455" y="92" width="300" height="150" rx="22" class="accent"/>
+  <text x="605" y="145" text-anchor="middle" class="title">온톨로지 초안</text>
+  <text x="605" y="190" text-anchor="middle" class="body">개념 · 매핑 · 관계</text>
+  <text x="605" y="222" text-anchor="middle" class="body">지표 SQL · 출처</text>
+
+  <path d="M765 167 H850" class="line"/>
+  <rect x="860" y="92" width="290" height="150" rx="22" class="human"/>
+  <text x="1005" y="145" text-anchor="middle" class="title">전문가 인증</text>
+  <text x="1005" y="190" text-anchor="middle" class="body">정의 수정 · 실제 질문 시험</text>
+  <text x="1005" y="222" text-anchor="middle" class="body">믿을 수 있는 지도</text>
+
+  <path d="M1005 252 V330" class="line"/>
+  <text x="60" y="356" class="small">2 · 지도 안에서 답변</text>
+  <rect x="860" y="382" width="290" height="150" rx="22" class="agent"/>
+  <text x="1005" y="435" text-anchor="middle" class="title">답할 수 있나?</text>
+  <text x="1005" y="480" text-anchor="middle" class="body">개념 범위 확인</text>
+  <text x="1005" y="512" text-anchor="middle" class="body">없으면 되묻기</text>
+
+  <path d="M850 457 H765" class="line"/>
+  <rect x="455" y="382" width="300" height="150" rx="22" class="agent"/>
+  <text x="605" y="435" text-anchor="middle" class="title">검색 · SQL 검증</text>
+  <text x="605" y="480" text-anchor="middle" class="body">retrieve → run_sql</text>
+  <text x="605" y="512" text-anchor="middle" class="body">카탈로그와 조인 확인</text>
+
+  <path d="M445 457 H360" class="line"/>
+  <rect x="50" y="382" width="300" height="150" rx="22" class="accent"/>
+  <text x="200" y="435" text-anchor="middle" class="title">답변 + 근거</text>
+  <text x="200" y="480" text-anchor="middle" class="body">숫자 · 실행 SQL</text>
+  <text x="200" y="512" text-anchor="middle" class="body">해석과 조인 단계</text>
+
+  <path d="M605 382 C605 320 605 300 605 252" class="line" stroke-dasharray="8 8"/>
+  <text x="628" y="318" class="small">수정·인증은 다음 질문에 반영</text>
+</svg>

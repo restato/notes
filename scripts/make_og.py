@@ -69,6 +69,7 @@ PAGES = {
     "og-nemotron-cascade-2026-12-14": ("논문 읽기", "섞지 말고 순서대로 가르쳤더니 14B가 선생을 넘었다", "Nemotron-Cascade · Cascade RL, 점수의 조건까지.", "green"),
     "og-stt-compare-2026-12-14": ("비교 분석 · STT", "한국어 STT, 영어 순위를 버리고 다시 골랐다", "Cohere Transcribe 2 · Qwen3-ASR · Whisper · 한국어 CER 기준.", "blue"),
     "og-jeveval-2026-12-14": ("도구 탐구 · DeepEval", "심판에게 점수를 묻지 말고 질문을 쪼개라: DeepEval JevEval", "질문은 사람이, 확률은 Jev가, 점수는 고정된 가중평균으로.", "teal"),
+    "og-auto-ontology-2026-12-14": ("도구 탐구 · auto-ontology", "스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology", "개념과 데이터 사이의 지도, 초안은 자동으로 인증은 사람이.", "teal"),
 }
 
 

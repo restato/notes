@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology · 노트</title>
+  <meta name="description" content="NVIDIA Auto Ontology는 스키마·메타데이터·쿼리 이력으로 온톨로지 초안을 만들고, 전문가 인증 뒤 MCP·API로 에이전트에 제공합니다. text-to-SQL 신뢰도를 높이는 구조와 도입 조건을 봤다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/auto-ontology-2026-12-14.html">
+  <meta property="og:title" content="스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology">
+  <meta property="og:description" content="NVIDIA Auto Ontology는 스키마·메타데이터·쿼리 이력으로 온톨로지 초안을 만들고, 전문가 인증 뒤 MCP·API로 에이전트에 제공합니다. text-to-SQL 신뢰도를 높이는 구조와 도입 조건을 봤다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/auto-ontology-2026-12-14.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-auto-ontology-2026-12-14.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-auto-ontology-2026-12-14.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology — 노트">
+  <meta name="twitter:title" content="스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology">
+  <meta name="twitter:description" content="NVIDIA Auto Ontology는 스키마·메타데이터·쿼리 이력으로 온톨로지 초안을 만들고, 전문가 인증 뒤 MCP·API로 에이전트에 제공합니다. text-to-SQL 신뢰도를 높이는 구조와 도입 조건을 봤다.">
+  <meta name="twitter:image:alt" content="스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology — 노트">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology",
+    "description": "NVIDIA Auto Ontology는 스키마·메타데이터·쿼리 이력으로 온톨로지 초안을 만들고, 전문가 인증 뒤 MCP·API로 에이전트에 제공합니다. text-to-SQL 신뢰도를 높이는 구조와 도입 조건을 봤다.",
+    "datePublished": "2026-12-14",
+    "url": "https://notes.restatolabs.com/auto-ontology-2026-12-14.html",
+    "image": "https://notes.restatolabs.com/images/og-auto-ontology-2026-12-14.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/auto-ontology-2026-12-14.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="stt.html">STT</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · auto-ontology <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
+      <h1>스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology</h1>
+      <p class="lead">text-to-SQL 에이전트에서 무서운 건 느린 답이 아니라 그럴듯하게 틀린 숫자입니다. 테이블 목록을 프롬프트에 넣어 줘도 "매출"을 어느 컬럼으로, 어떤 조인으로, 어떤 기준으로 계산해야 하는지는 남습니다. NVIDIA Auto Ontology는 이 빈칸을 온톨로지, 즉 업무 개념과 실제 데이터 사이의 지도로 채우려는 도구입니다. 이름의 Auto는 초안까지만이라는 점이 중요합니다.</p>
+      <figure class="hero-figure" aria-hidden="true"><svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="1200" height="520" fill="url(#g)"/><g font-family="-apple-system,BlinkMacSystemFont,sans-serif" fill="#ffffff"><text x="600" y="150" text-anchor="middle" font-size="54" font-weight="750">개념에서 데이터까지, 지도를 먼저</text><text x="600" y="270" text-anchor="middle" font-size="36" font-weight="650">스키마 · 쿼리 이력 → 온톨로지 초안 → 인증</text><text x="600" y="380" text-anchor="middle" font-size="30" opacity="0.92">답변에는 SQL과 근거 단계를 함께</text></g></svg></figure>
+
+      <h2>왜 스키마만으로는 부족한가</h2>
+      <p>데이터베이스 스키마는 저장 구조를 알려 줍니다. 하지만 업무 질문은 보통 개념으로 들어옵니다. "활성 고객", "인식 매출", "지난주 출고 주문" 같은 말은 컬럼 이름과 일대일로 대응하지 않습니다. 시스템마다 같은 개념을 다르게 정의했을 수도 있고, 계산식이 쿼리 이력 속에만 숨어 있을 수도 있습니다.</p>
+      <p>그래서 에이전트에게 필요한 건 테이블 전체 목록보다, 질문의 개념이 어디에 있고 어떻게 연결되며 어떻게 계산되는지를 알려 주는 공유 지도입니다. Auto Ontology에서 온톨로지는 바로 그 지도입니다. 개념, 매핑, 관계, 지표, 출처, 인증 상태를 한곳에 둡니다.</p>
+      <table>
+        <tr><th>질문</th><th>지도에 적는 것</th><th>예</th></tr>
+        <tr><td>무슨 뜻인가</td><td>개념과 동의어</td><td>Customer, Invoice Line 같은 용어와 설명</td></tr>
+        <tr><td>어디에 있는가</td><td>테이블·컬럼 매핑</td><td>용어를 실제 컬럼 속성에 연결</td></tr>
+        <tr><td>무엇과 연결되는가</td><td>조인 관계</td><td>선언된 키와 데이터로 확인한 추론 링크</td></tr>
+        <tr><td>어떻게 계산하는가</td><td>검토된 SQL 속성</td><td>마진 같은 지표를 같은 식으로 재사용</td></tr>
+        <tr><td>어디서 왔는가</td><td>출처와 실행 SQL</td><td>답변마다 SQL과 단계를 반환</td></tr>
+        <tr><td>믿어도 되는가</td><td>전문가 인증</td><td>검토된 이름·설명·속성을 표시</td></tr>
+      </table>
+
+      <h2>Auto는 초안, 인증은 사람 몫</h2>
+      <p>저장소 README가 가장 먼저 선을 긋는 지점이 여기입니다. Auto Ontology는 스키마, 메타데이터, 쿼리 이력에서 온톨로지 초안을 만들고 시스템 사이의 정의를 맞추는 일을 돕습니다. 하지만 재무가 매출을 언제 인식하는지, 어떤 고객을 활성으로 볼지처럼 스키마에 없는 업무 판단은 전문가가 고치고 인증해야 합니다.</p>
+      <p>이 구분이 없으면 자동 생성된 설명이 곧 정답처럼 굳어 버립니다. 반대로 초안을 기계가 만들면 전문가는 빈 문서에서 시작하지 않고, 틀린 정의와 애매한 계산식 같은 판단 지점에 시간을 쓸 수 있습니다. 도구의 가치는 "사람을 빼는 것"이 아니라 검토 비용을 줄이는 데 있습니다.</p>
+
+      <h2>어떻게 동작하나: 만들고, 인증하고, 답한다</h2>
+      <figure>
+        <img src="images/auto-ontology-flow.svg" alt="Auto Ontology 흐름: 스키마·메타데이터·쿼리 이력을 수집해 온톨로지 초안을 만들고, 전문가가 인증한 뒤, 에이전트가 검색·SQL 검증·제출 단계를 거쳐 SQL과 함께 답한다">
+        <figcaption>생성과 답변을 분리한 구조입니다. 지도는 사람이 인증하고, 에이전트는 그 지도 안에서만 길을 찾습니다.</figcaption>
+      </figure>
+      <h3>1. 초안 생성</h3>
+      <p>수집 서비스가 원본 데이터베이스에서 테이블, 컬럼, 키, 뷰, 쿼리 이력을 읽습니다. 테이블과 컬럼은 임베딩해 pgvector에 넣고, 값 프로파일링으로 실제 데이터 모양을 확인합니다. 모델은 외래 키 후보와 연결 테이블을 찾고, 컬럼 설명과 용어를 제안합니다.</p>
+      <p>테이블을 가로지르는 단계에서는 비슷한 스키마 복사본을 용어 패밀리로 묶고, 외래 키를 참조 대상 용어에 연결합니다. 추론한 링크는 데이터로 확인될 때만 남깁니다. 쿼리 이력에서는 SQL 속성 후보를 뽑아, 자주 쓰이던 계산식을 지도 안에 넣을 수 있게 합니다. 결과는 Postgres와 pgvector에 저장되고, Apache Ossie YAML로 가져오거나 내보낼 수 있습니다.</p>
+      <h3>2. 실제 질문으로 인증</h3>
+      <p>초안은 채팅에서 실제 질문으로 시험하거나, MCP의 <code>check_answerable</code>과 <code>ask_question</code>으로 확인할 수 있습니다. 용어, 설명, SQL 속성, 관계를 UI나 API로 고치고, 맞다고 판단한 항목을 인증합니다. 수정 내용은 다시 임베딩되어 다음 질문부터 반영됩니다.</p>
+      <p>여기서 <code>check_answerable</code>이 중요합니다. 데이터에 광고 지출이 없는데 광고수익률을 물으면, 억지로 SQL을 만드는 대신 답할 수 있는 범위와 없는 개념을 알려 주고 확인을 요청하는 흐름을 만들 수 있습니다. 모른다고 말할 수 있는 구조가 신뢰도의 일부입니다.</p>
+      <h3>3. 지도 안에서 답하기</h3>
+      <p>답변 에이전트는 스키마 전체를 들고 시작하지 않습니다. <code>retrieve</code>로 개념, 컬럼 의미, 계산식, 조인 경로를 검색하고, <code>run_sql</code>로 값을 확인하거나 초안을 시험하고, <code>submit</code>으로 최종 쿼리를 제출합니다. 실행 전에는 테이블과 컬럼 이름이 카탈로그에 있는지, 검색에서 드러난 범위 안의 테이블인지 검사합니다.</p>
+      <p>답변에는 SQL과 단계가 함께 돌아옵니다. 숫자만 받는 것보다 훨씬 낫습니다. 어떤 용어로 해석했고, 어떤 조인을 탔고, 어떤 필터 값을 검증했는지 볼 수 있어야 사람이 틀린 지점을 짚을 수 있으니까요.</p>
+
+      <h2>기존 방식과 뭐가 다른가</h2>
+      <table>
+        <tr><th>방식</th><th>강점</th><th>약해지는 지점</th></tr>
+        <tr><td>스키마를 프롬프트에 넣기</td><td>바로 시작할 수 있음</td><td>개념 정의와 계산식이 없고, 스키마가 커지면 컨텍스트를 압박함</td></tr>
+        <tr><td>문서 RAG</td><td>설명 문서와 정책 검색에 강함</td><td>조인 경로와 지표 계산을 실행 가능한 형태로 보장하기 어려움</td></tr>
+        <tr><td>수작업 시맨틱 모델</td><td>정의가 정확하고 거버넌스가 분명함</td><td>처음 만드는 비용이 크고, 원본이 바뀌면 유지가 무거움</td></tr>
+        <tr><td>Auto Ontology</td><td>초안 자동 생성, 인증, MCP·API 제공, SQL 근거 반환</td><td>별도 스택 운영과 전문가 검토가 필요함</td></tr>
+      </table>
+      <p>핵심 차이는 컨텍스트를 매번 프롬프트로 조립하느냐, 재사용 가능한 자산으로 관리하느냐입니다. 질문이 다양하고, 데이터 소스가 많고, 정의가 팀과 에이전트 사이에서 공유돼야 한다면 지도 쪽이 유리합니다. 반대로 잘 모델링된 소스 하나에 질문 집합이 고정돼 있다면 직접 SQL이 더 단순할 수 있다고 README도 말합니다.</p>
+
+      <h2>구성과 사용법</h2>
+      <p>가벼운 라이브러리라기보다 운영 스택에 가깝습니다. 웹 UI와 API 게이트웨이는 Next.js, 백엔드와 수집 서비스는 FastAPI, 저장소는 Postgres와 pgvector를 씁니다. MCP 서버는 읽기 전용 도구를 제공하며, REST API와 CLI, 에이전트 스킬도 있습니다.</p>
+      <p>빠른 시작은 Docker Compose 기준입니다. 저장소를 복제하고 <code>.env</code>에 모델 API 키와 비밀번호, 연결 문자열을 넣은 뒤 샘플 데이터베이스를 적재하고 전체 스택을 띄웁니다. 기본 모델은 NVIDIA NIM을 가리키지만, 역할별 엔드포인트를 바꿔 자체 호스팅 NIM이나 OpenAI 호환 엔드포인트를 쓸 수도 있습니다. 역할은 추론, 비추론, 임베딩, 재순위 네 가지입니다.</p>
+      <pre><code>git clone https://github.com/NVIDIA/auto-ontology.git
+cd auto-ontology
+cp .env.example .env
+# .env에 모델 키, 비밀번호, CONNECTION_STRINGS 설정
+docker compose up -d --build</code></pre>
+      <p>연결 대상은 PostgreSQL, MySQL, Snowflake, Databricks, ClickHouse, Trino, BigQuery, DuckDB, SQLite 등 README에 열거된 여러 엔진입니다. 다만 실제 도입 전에는 자기 엔진과 권한 모델, 쿼리 이력 노출 범위를 먼저 확인해야 합니다. 샘플로 되는 것과 운영 데이터에서 되는 것은 다릅니다.</p>
+
+      <h2>벤치마크는 어떻게 봐야 하나</h2>
+      <p>README는 BIRD-Interact와 BEAVER 리더보드 1위 배지를 내세웁니다. 둘 다 모호한 입력과 크고 지저분한 데이터베이스에서 text-to-SQL 정확도를 보는 공개 벤치마크라고 설명합니다. 다만 이 글에서는 점수와 세부 조건을 독립적으로 재측정하지 않았으므로, 제작사 저장소가 내세우는 결과로만 봐야 합니다.</p>
+      <p>더 중요한 평가법은 README가 제안하는 방식입니다. 같은 에이전트에 온톨로지를 붙였을 때와 붙이지 않았을 때를 비교해 정확도, 도구 호출 수, 토큰 사용량이 얼마나 좋아지는지 재는 것입니다. 자기 조직의 실제 질문과 검증된 정답으로 평가해야 합니다. 공개 리더보드보다 이 차이가 도입 여부를 결정합니다.</p>
+      <p>2026년 12월 14일 확인한 최신 릴리스는 1.4.0입니다. 대화 기록에서 답을 찾는 기능, BigQuery 커넥터, 부풀려진 집계와 빈 결과 검사, 외래 키 추론 개선 등이 들어갔습니다. 특히 조인으로 행이 중복돼 합계가 부풀려지는 경우를 검사하는 기능은 text-to-SQL에서 실제로 자주 터지는 오류를 겨냥합니다.</p>
+
+      <h2>써볼 만한가</h2>
+      <p>조건이 맞으면 써볼 만합니다. 데이터 소스가 여러 개고, 같은 개념을 두고 정의가 갈리고, 에이전트 답변이 업무 숫자로 쓰인다면 온톨로지는 장식이 아니라 안전장치입니다. MCP로 기존 에이전트에 붙일 수 있고, Apache 2.0 라이선스라 내부 검토를 시작하기에도 부담이 적습니다.</p>
+      <p>대신 세 가지는 처음부터 계산에 넣어야 합니다.</p>
+      <ul>
+        <li><strong>운영 무게.</strong> 웹 앱, 백엔드, 수집 서비스, Postgres, 모델 엔드포인트를 함께 운영합니다. README는 백엔드와 수집 서비스 포트를 사설망에 두라고 경고합니다. 수집 서비스에는 자체 인증이 없기 때문입니다. Compose가 여러 서비스를 호스트에 여는 빠른 시작 구성도 신뢰할 수 있는 기계에서만 써야 합니다.</li>
+        <li><strong>데이터 경계.</strong> 스키마와 샘플 값, 쿼리 이력이 모델 호출에 들어갈 수 있습니다. 외부 모델을 쓰면 어디까지 나가는지, 자체 호스팅이 필요한지 먼저 정해야 합니다. 예측 기능을 켜면 별도 서비스로 행 데이터가 나갈 수 있어 기본값이 꺼져 있는 점도 확인해야 합니다.</li>
+        <li><strong>인증 인력.</strong> 초안이 좋아도 업무 정의를 승인할 사람이 없으면 지도는 금방 낡습니다. 지표 소유자와 데이터 소유자가 검토 흐름에 들어와야 합니다.</li>
+      </ul>
+      <p>작게 시작하는 방법이 적당합니다. 질문이 많고 정의 충돌이 잦은 도메인 하나를 골라, 실제 질문 30~50개와 정답 SQL을 준비한 뒤 온톨로지 유무로 정확도와 호출 수를 비교하세요. 좋아지는 폭이 운영 비용을 이기면 그때 넓히면 됩니다.</p>
+      <p>정리하면 Auto Ontology의 핵심은 자동 생성이 아닙니다. 업무 개념과 데이터 사이의 지도를 만들고, 사람이 인증하고, 에이전트가 그 지도 안에서 SQL과 근거를 내놓게 하는 구조입니다. 숫자를 틀리면 안 되는 에이전트라면, 모델을 키우기 전에 지도부터 의심해 볼 만합니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 14일 확인한 NVIDIA <a href="https://github.com/NVIDIA/auto-ontology">auto-ontology 저장소 README</a>, <a href="https://github.com/NVIDIA/auto-ontology/blob/main/docs/architecture.md">아키텍처 문서</a>, <a href="https://github.com/NVIDIA/auto-ontology/releases">릴리스 노트</a>. 최신 릴리스는 1.4.0, 라이선스는 Apache 2.0으로 확인했습니다. BIRD-Interact와 BEAVER 1위는 저장소 배지 기준의 제작사 주장이며, 이 글에서 독립 재측정하지 않았습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
