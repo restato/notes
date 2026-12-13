@@ -48,13 +48,27 @@
       if (th) return th === "dark";
       return window.matchMedia("(prefers-color-scheme: dark)").matches;
     }
-    function paint() { btn.textContent = currentDark() ? "☀" : "☾"; }
+    function paint() {
+      var dark = currentDark();
+      btn.textContent = dark ? "☀" : "☾";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    }
+    function syncGiscus(theme) {
+      var frame = document.querySelector("iframe.giscus-frame");
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: theme } } },
+          "https://giscus.app"
+        );
+      }
+    }
     paint();
     btn.addEventListener("click", function () {
       var next = currentDark() ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
       paint();
+      syncGiscus(next);
     });
     nav.appendChild(btn);
   }
@@ -93,7 +107,7 @@
     pre.appendChild(b);
   });
 
-  var article = document.querySelector("article.post") || document.querySelector("main");
+  var article = document.querySelector("article.post");
   if (!article) return;
 
   // 읽는 시간: 한국어 기준 분당 약 500자
