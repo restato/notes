@@ -31,7 +31,7 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - [한 프로바이더가 죽어도 앱은 안 죽게: LiteLLM 폴백과 쿨다운](https://notes.restatolabs.com/feature-2026-12-12.html): LiteLLM의 재시도, 폴백, 쿨다운은 서로 다른 층에서 동작합니다. 세 가지를 구분해서 설정하는 법과 비용·지연 함정을 정리했어요. (2026-12-12)
 - [스택 노트: 업그레이드 전에 확인할 것 세 가지](https://notes.restatolabs.com/stack-news-2026-12-12.html): LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code의 이번 주 변경 중 실제로 챙길 것만 골라, 무슨 의미인지까지 정리했습니다. (2026-12-12)
 - [Qwen4가 허브를 점령했다, 그리고 조용히 올라온 모델들](https://notes.restatolabs.com/model-news-2026-12-12.html): 허깅페이스에 올라온 주목할 모델들을 매일 정리하는 모델 뉴스, 첫 번째 호입니다. (2026-12-12)
-- [노트를 시작합니다](https://notes.restatolabs.com/hello.html): LLM 모델과 도구 소식을 매일·매주 정리하는 블로그, 노트 소개입니다. 모델 뉴스, 스택 노트, 기능 하나씩 세 가지 시리즈가 올라옵니다. (2026-12-12)
+- [노트를 시작합니다](https://notes.restatolabs.com/hello.html): LLM 모델과 도구 소식을 매일·매주 정리하는 블로그, 노트 소개입니다. 모델 뉴스, 스택 노트, 기능 하나씩, 팁, 월간 회고 시리즈가 올라옵니다. (2026-12-12)
 
 ## 에이전트를 위한 안내
 
@@ -53,3 +53,4 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - 모델: https://notes.restatolabs.com/models.html — 주요·트렌딩 모델의 다운로드·좋아요·최근 업데이트, 파라미터 수와 VRAM 추정, 추천 GPU와 AWS·GCP·Azure 시간당 비용, 비교와 차트
 - GPU: https://notes.restatolabs.com/gpus.html — 소비자용·데이터센터·Apple 통합 메모리 GPU의 VRAM, 메모리 대역폭, 구매가와 클라우드 시간당 비용, 탑재 가능한 모델
 - 용어집: https://notes.restatolabs.com/glossary.html — LLM 실무 용어를 쉽게 풀어 설명
+- 오늘의 링크: https://notes.restatolabs.com/links.html — 모델·도구·논문·인프라에서 볼 만한 외부 링크 큐레이션
