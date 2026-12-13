@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>모델 한눈에 — 노트</title>
   <meta name="description" content="모델 뉴스에서 다룬 허깅페이스 모델들을 다운로드, 좋아요, 최근 업데이트 기준으로 한눈에 비교합니다. 수치는 허깅페이스에서 실시간으로 가져옵니다.">
   <link rel="canonical" href="https://notes.restatolabs.com/models.html">
@@ -14,6 +15,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-default.png">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -69,20 +71,35 @@
     .gpu-box .cost { color:var(--muted); }
     .cost-note { color:var(--faint); font-size:.88rem; margin:32px 0 0; line-height:1.7; }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "모델 한눈에 — 노트",
+    "url": "https://notes.restatolabs.com/models.html",
+    "inLanguage": "ko-KR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "노트",
+      "url": "https://notes.restatolabs.com/"
+    },
+    "description": "모델 뉴스에서 다룬 허깅페이스 모델들을 다운로드, 좋아요, 최근 업데이트 기준으로 한눈에 비교합니다. 수치는 허깅페이스에서 실시간으로 가져옵니다."
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
     <a class="logo" href="./">노트</a>
     <nav>
-      <a href="index.html#series">시리즈</a>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
       <a href="index.html#recent">최근 글</a>
       <a href="models.html">모델</a>
       <a href="gpus.html">GPU</a>
-      <a href="about.html">소개</a>
+      <a href="glossary.html">용어집</a>
       <a href="tools.html">도구</a>
+      <a href="about.html">소개</a>
       <a href="search.html">검색</a>
-      <a href="feed.xml">RSS</a>
-      <a href="https://github.com/restato">GitHub</a>
     </nav>
   </header>
   <main>
