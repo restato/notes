@@ -38,6 +38,17 @@
     "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code — 챙겨보는 LLM 도구별 글 모아보기."
   }
   </script>
+  <style>
+    .timeline-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+    .timeline-card{background:var(--surface);border-radius:20px;padding:26px 28px}
+    .timeline-card h3{margin:0 0 14px;font-size:1.05rem}
+    .timeline-list{list-style:none;margin:0;padding:0}
+    .timeline-list li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border)}
+    .timeline-list li:first-child{border-top:none}
+    .timeline-date{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .timeline-list a{font-weight:600;text-decoration:none}
+    .timeline-pre{color:var(--muted);font-size:.78rem}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -46,10 +57,13 @@
       <a href="series-model.html">시리즈</a>
       <a href="series-tip.html">팁</a>
       <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
       <a href="models.html">모델</a>
       <a href="gpus.html">GPU</a>
       <a href="glossary.html">용어집</a>
       <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
       <a href="about.html">소개</a>
       <a href="search.html">검색</a>
     </nav>
@@ -97,6 +111,11 @@
         </article>
       </div>
     </section>
+    <section class="series-section" id="version-timeline">
+      <h2 class="section-title">버전 타임라인</h2>
+      <p class="lead">도구별 최근 릴리즈 다섯 개씩, GitHub에서 바로 불러옵니다.</p>
+      <div class="timeline-grid" id="timeline-grid"></div>
+    </section>
   </main>
   <footer>
     <span>© 2026 노트</span>
@@ -112,6 +131,33 @@
         el.textContent = d ? "최신 " + d.tag_name + " · " + d.published_at.slice(0,10) : "";
       }).catch(function(){ el.textContent = ""; });
   });
+  </script>
+<script>
+  (function(){
+    var tools=[{name:"LiteLLM",repo:"BerriAI/litellm"},{name:"Langfuse",repo:"langfuse/langfuse"},{name:"vLLM",repo:"vllm-project/vllm"},{name:"Hermes Agent",repo:"NousResearch/hermes-agent"},{name:"LangGraph",repo:"langchain-ai/langgraph"},{name:"Claude Code",repo:"anthropics/claude-code"}];
+    var grid=document.getElementById("timeline-grid"),section=document.getElementById("version-timeline"),shown=0,done=0;
+    tools.forEach(function(tool){
+      var card=document.createElement("article");card.className="timeline-card";
+      card.innerHTML="<h3>"+tool.name+"</h3>";grid.appendChild(card);
+      fetch("https://api.github.com/repos/"+tool.repo+"/releases?per_page=5")
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(list){
+          if(!list||!list.length){card.remove();return;}
+          var ul=document.createElement("ul");ul.className="timeline-list";
+          list.forEach(function(rel){
+            var li=document.createElement("li");
+            var date=document.createElement("span");date.className="timeline-date";date.textContent=(rel.published_at||"").slice(0,10);
+            var a=document.createElement("a");a.href=rel.html_url;a.target="_blank";a.rel="noopener";a.textContent=rel.tag_name;
+            li.appendChild(date);li.appendChild(a);
+            if(rel.prerelease){var pre=document.createElement("span");pre.className="timeline-pre";pre.textContent="프리릴리스";li.appendChild(pre);}
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);shown++;
+        })
+        .catch(function(){card.remove();})
+        .finally(function(){done++;if(done===tools.length&&shown===0)section.remove();});
+    });
+  })();
   </script>
 </body>
 </html>
