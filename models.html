@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모델 한눈에 — 노트</title>
+  <meta name="description" content="모델 뉴스에서 다룬 허깅페이스 모델들을 다운로드, 좋아요, 최근 업데이트 기준으로 한눈에 비교합니다. 수치는 허깅페이스에서 실시간으로 가져옵니다.">
+  <link rel="canonical" href="https://notes.restatolabs.com/models.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="노트">
+  <meta property="og:title" content="모델 한눈에 — 노트">
+  <meta property="og:description" content="다룬 모델들을 다운로드·좋아요·업데이트 순으로 비교합니다.">
+  <meta property="og:url" content="https://notes.restatolabs.com/models.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <style>
+    .model-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 28px; }
+    .model-controls select, .model-controls input {
+      appearance:none; background:var(--surface); color:var(--text); border:none;
+      border-radius:999px; padding:10px 18px; font:inherit; font-size:.95rem;
+    }
+    .model-controls input { flex:1; min-width:180px; }
+    .model-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .model-card { background:var(--surface); border-radius:var(--radius); padding:28px; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+    .model-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .model-card .org { color:var(--accent); font-size:.85rem; font-weight:600; margin:0 0 4px; }
+    .model-card h3 { margin:0 0 6px; font-size:1.35rem; letter-spacing:-.02em; word-break:break-all; }
+    .model-card h3 a { color:var(--text); }
+    .model-card .note { color:var(--muted); margin:0 0 18px; font-size:1rem; line-height:1.6; }
+    .model-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 18px; }
+    .model-stats div b { display:block; font-size:1.25rem; letter-spacing:-.02em; }
+    .model-stats div span { color:var(--faint); font-size:.82rem; }
+    .model-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--faint); font-size:.88rem; }
+    .compare-check { display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--muted); }
+    .compare-wrap { margin-top:56px; overflow-x:auto; }
+    .compare-wrap table { width:100%; border-collapse:collapse; font-size:.98rem; }
+    .compare-wrap th, .compare-wrap td { padding:12px 16px; text-align:left; border-bottom:1px solid color-mix(in srgb, var(--border) 70%, transparent); white-space:nowrap; }
+    .compare-wrap th { color:var(--muted); font-weight:600; font-size:.9rem; }
+    .updated-at { color:var(--faint); font-size:.92rem; margin:-8px 0 28px; }
+    @media (max-width:720px){ .model-grid{grid-template-columns:1fr;} .model-card{padding:24px;} }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#series">시리즈</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="models.html">모델</a>
+      <a href="about.html">소개</a>
+      <a href="tools.html">도구</a>
+      <a href="search.html">검색</a>
+      <a href="feed.xml">RSS</a>
+      <a href="https://github.com/restato">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">모델 뉴스에서 다룬 모델들</p>
+      <h1>모델, 한눈에.</h1>
+      <p class="lead">다운로드와 좋아요, 마지막 업데이트를 허깅페이스에서 실시간으로 가져옵니다. 체크하면 아래에서 나란히 비교할 수 있어요.</p>
+    </section>
+    <p class="updated-at" id="updated-at">수치를 불러오는 중…</p>
+    <div class="model-controls">
+      <input id="q" type="search" placeholder="모델 검색" aria-label="모델 검색">
+      <select id="type" aria-label="종류 필터"><option value="">모든 종류</option></select>
+      <select id="sort" aria-label="정렬">
+        <option value="downloads">다운로드순</option>
+        <option value="likes">좋아요순</option>
+        <option value="updated">최근 업데이트순</option>
+        <option value="featured">다룬 날짜순</option>
+      </select>
+    </div>
+    <div class="model-grid" id="grid"></div>
+    <section class="compare-wrap" id="compare" hidden>
+      <h2 class="section-title">비교</h2>
+      <table><thead><tr><th>모델</th><th>종류</th><th>다운로드</th><th>좋아요</th><th>라이선스</th><th>마지막 업데이트</th><th>다룬 글</th></tr></thead>
+      <tbody id="compare-body"></tbody></table>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script>
+  // 모델 뉴스에서 다룬 모델 목록. 새 글마다 여기에 추가합니다.
+  var MODELS = [
+    { id: "Qwen/Qwen4-35B-A3B", note: "트렌딩 상단을 점령한 Qwen4 생태계의 중심 모델.", post: "model-news-2026-12-12.html", featured: "2026-12-12" },
+    { id: "CohereLabs/cohere-transcribe-2.0", note: "Cohere의 음성 인식 모델.", post: "model-news-2026-12-12.html", featured: "2026-12-12" },
+    { id: "Nanbeige/Nanbeige4.3-3B", note: "작은 체급으로 주목받은 3B 모델.", post: "model-news-2026-12-12.html", featured: "2026-12-12" },
+    { id: "Lightricks/LTX-2.5", note: "이미지를 영상으로 바꾸는 LTX 시리즈.", post: "model-news-2026-12-12.html", featured: "2026-12-12" },
+    { id: "Zyphra/ZAYA1.5-8B-Diffusion", note: "초안과 검수를 한 모델에서 해 스스로 두 배 빨라진 8B.", post: "model-news-2026-12-13.html", featured: "2026-12-13" },
+    { id: "ACE-Music/ACE-Music-V1-Flash", note: "로컬에서 노래를 만드는 음악 생성 모델.", post: "model-news-2026-12-13.html", featured: "2026-12-13" },
+    { id: "Aleph-Alpha/Bienenelfe-Mini", note: "훈련 단계별 체크포인트를 전부 공개한 모델.", post: "model-news-2026-12-13.html", featured: "2026-12-13" },
+    { id: "baidu/Unlimited-SVG", note: "이미지를 편집 가능한 SVG로 다시 그리는 모델.", post: "model-news-2026-12-13.html", featured: "2026-12-13" }
+  ];
+  var TYPE_KO = {
+    "text-generation": "텍스트 생성", "image-text-to-text": "이미지+텍스트",
+    "automatic-speech-recognition": "음성 인식", "image-to-video": "이미지→영상",
+    "text-to-audio": "텍스트→오디오", "text-to-image": "텍스트→이미지",
+    "image-to-text": "이미지→텍스트", "audio-classification": "오디오 분류"
+  };
+  var data = [];
+  var compareSet = new Set();
+  function fmt(n) {
+    if (n == null) return "—";
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+    return String(n);
+  }
+  function ago(iso) {
+    if (!iso) return "—";
+    var d = Math.floor((Date.now() - new Date(iso)) / 864e5);
+    if (d <= 0) return "오늘";
+    if (d === 1) return "어제";
+    if (d < 30) return d + "일 전";
+    if (d < 365) return Math.floor(d / 30) + "개월 전";
+    return Math.floor(d / 365) + "년 전";
+  }
+  function render() {
+    var q = document.getElementById("q").value.toLowerCase();
+    var type = document.getElementById("type").value;
+    var sort = document.getElementById("sort").value;
+    var rows = data.filter(function (m) {
+      return (!q || m.id.toLowerCase().includes(q)) && (!type || m.pipeline === type);
+    }).sort(function (a, b) {
+      if (sort === "downloads") return (b.downloads || 0) - (a.downloads || 0);
+      if (sort === "likes") return (b.likes || 0) - (a.likes || 0);
+      if (sort === "updated") return new Date(b.updated || 0) - new Date(a.updated || 0);
+      return a.featured < b.featured ? 1 : -1;
+    });
+    document.getElementById("grid").innerHTML = rows.map(function (m) {
+      var parts = m.id.split("/");
+      return '<article class="model-card">' +
+        '<p class="org">' + parts[0] + ' · ' + (TYPE_KO[m.pipeline] || m.pipeline || "기타") + '</p>' +
+        '<h3><a href="https://huggingface.co/' + m.id + '" target="_blank" rel="noopener">' + parts.slice(1).join("/") + '</a></h3>' +
+        '<p class="note">' + m.note + '</p>' +
+        '<div class="model-stats">' +
+        '<div><b>' + fmt(m.downloads) + '</b><span>다운로드</span></div>' +
+        '<div><b>' + fmt(m.likes) + '</b><span>좋아요</span></div>' +
+        '<div><b>' + ago(m.updated) + '</b><span>마지막 업데이트</span></div></div>' +
+        '<div class="model-foot"><span>' + m.featured + ' 글에서 다룸 · <a href="' + m.post + '">글 보기</a></span>' +
+        '<label class="compare-check"><input type="checkbox" data-id="' + m.id + '"' + (compareSet.has(m.id) ? " checked" : "") + '> 비교</label></div>' +
+        '</article>';
+    }).join("") || '<p class="updated-at">조건에 맞는 모델이 없어요.</p>';
+    document.querySelectorAll(".compare-check input").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        if (cb.checked) compareSet.add(cb.dataset.id); else compareSet.delete(cb.dataset.id);
+        renderCompare();
+      });
+    });
+    renderCompare();
+  }
+  function renderCompare() {
+    var rows = data.filter(function (m) { return compareSet.has(m.id); });
+    var wrap = document.getElementById("compare");
+    wrap.hidden = rows.length < 2;
+    if (wrap.hidden) return;
+    document.getElementById("compare-body").innerHTML = rows.map(function (m) {
+      return "<tr><td><b>" + m.id + "</b></td><td>" + (TYPE_KO[m.pipeline] || m.pipeline || "—") +
+        "</td><td>" + fmt(m.downloads) + "</td><td>" + fmt(m.likes) + "</td><td>" + (m.license || "—") +
+        "</td><td>" + ago(m.updated) + "</td><td><a href=\"" + m.post + "\">글</a></td></tr>";
+    }).join("");
+  }
+  Promise.all(MODELS.map(function (m) {
+    return fetch("https://huggingface.co/api/models/" + m.id)
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) {
+        return Object.assign({}, m, {
+          pipeline: d.pipeline_tag, downloads: d.downloads, likes: d.likes,
+          updated: d.lastModified, license: d.cardData && d.cardData.license
+        });
+      }).catch(function () { return Object.assign({}, m, {}); });
+  })).then(function (rows) {
+    data = rows;
+    var types = [...new Set(rows.map(function (m) { return m.pipeline; }).filter(Boolean))];
+    var sel = document.getElementById("type");
+    types.forEach(function (t) {
+      var o = document.createElement("option");
+      o.value = t; o.textContent = TYPE_KO[t] || t; sel.appendChild(o);
+    });
+    document.getElementById("updated-at").textContent =
+      "수치 기준: " + new Date().toLocaleString("ko-KR") + " · 허깅페이스 실시간";
+    render();
+  });
+  ["q", "type", "sort"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", render);
+  });
+  </script>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
