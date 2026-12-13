@@ -13,6 +13,9 @@
   --border: #d2d2d7;
   --code-bg: #f5f5f7;
   --code-text: #1d1d1f;
+  --tok-keyword: #9333a6; --tok-string: #b42318; --tok-number: #005cc5;
+  --tok-comment: #6e6e73; --tok-function: #14707a; --tok-key: #9a6700;
+  --tok-type: #6f42c1; --tok-attr: #9a6700; --tok-constant: #005cc5;
   --nav-bg: rgba(251, 251, 253, .8);
   --shadow: 0 4px 24px rgba(0, 0, 0, .06);
   --radius: 18px;
@@ -33,6 +36,9 @@
     --border: #424245;
     --code-bg: #1d1d1f;
     --code-text: #f5f5f7;
+    --tok-keyword: #f78fe7; --tok-string: #ffa198; --tok-number: #79c0ff;
+    --tok-comment: #8b949e; --tok-function: #5fd0c5; --tok-key: #e3b341;
+    --tok-type: #dabaff; --tok-attr: #e3b341; --tok-constant: #79c0ff;
     --nav-bg: rgba(22, 22, 23, .8);
     --shadow: 0 4px 24px rgba(0, 0, 0, .4);
   }
@@ -215,6 +221,15 @@ pre {
   font-size: .9rem; line-height: 1.65;
 }
 pre code { background: none; padding: 0; font-size: inherit; }
+/* 코드 하이라이트 토큰 (blog.js) */
+.tok-keyword { color: var(--tok-keyword); }
+.tok-string { color: var(--tok-string); }
+.tok-number, .tok-constant { color: var(--tok-number); }
+.tok-comment { color: var(--tok-comment); font-style: italic; }
+.tok-function { color: var(--tok-function); }
+.tok-key { color: var(--tok-key); }
+.tok-type { color: var(--tok-type); }
+.tok-attr { color: var(--tok-attr); }
 
 /* 표 */
 article.post table {
@@ -300,12 +315,16 @@ article.post p a { text-decoration: underline; text-underline-offset: 3px; }
   --bg:#fff; --surface:#f5f5f7; --surface-muted:#f5f5f7; --text:#1d1d1f;
   --muted:#6e6e73; --faint:#6e6e73; --accent:#0066cc; --accent-soft:#e8f0fe;
   --accent-strong:#004499; --border:#d2d2d7; --code-bg:#f5f5f7; --code-text:#1d1d1f;
+  --tok-keyword:#9333a6; --tok-string:#b42318; --tok-number:#005cc5; --tok-comment:#6e6e73;
+  --tok-function:#14707a; --tok-key:#9a6700; --tok-type:#6f42c1; --tok-attr:#9a6700; --tok-constant:#005cc5;
   --nav-bg:rgba(251,251,253,.8); --shadow:0 4px 24px rgba(0,0,0,.06); color-scheme:light;
 }
 :root[data-theme="dark"] {
   --bg:#000; --surface:#1d1d1f; --surface-muted:#1d1d1f; --text:#f5f5f7;
   --muted:#a1a1a6; --faint:#86868b; --accent:#2997ff; --accent-soft:#12283d;
   --accent-strong:#66b3ff; --border:#424245; --code-bg:#1d1d1f; --code-text:#f5f5f7;
+  --tok-keyword:#f78fe7; --tok-string:#ffa198; --tok-number:#79c0ff; --tok-comment:#8b949e;
+  --tok-function:#5fd0c5; --tok-key:#e3b341; --tok-type:#dabaff; --tok-attr:#e3b341; --tok-constant:#79c0ff;
   --nav-bg:rgba(22,22,23,.8); --shadow:0 4px 24px rgba(0,0,0,.4); color-scheme:dark;
 }
 .theme-toggle {

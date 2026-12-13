@@ -95,6 +95,142 @@
     onScroll();
   }
 
+  // 코드 하이라이트: 외부 라이브러리 없이 Python/YAML/JSON/bash/TOML만 가볍게
+  // <code class="language-python">처럼 언어가 적혀 있으면 그걸 쓰고, 없으면 내용으로 감지합니다.
+  // 토큰을 span으로 감싸기만 하므로 복사되는 텍스트는 원본과 같습니다.
+  (function highlightCode() {
+    var KEYWORDS = {
+      python: "and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield",
+      bash: "if then else elif fi for while do done case esac function in echo export local return set unset shift source alias",
+      yaml: "true false null yes no on off",
+      json: "true false null",
+      toml: "true false"
+    };
+    var CONSTANTS = "True False None self cls";
+    var COMMANDS = "pip pip3 python python3 curl wget git docker npm npx node vllm litellm claude codex uv uvx brew apt sudo chmod mkdir cd ls cat grep sed awk ssh scp rsync make cargo go java ollama huggingface-cli hf";
+
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function span(cls, s) { return '<span class="tok-' + cls + '">' + esc(s) + "</span>"; }
+
+    function detect(text) {
+      var t = text.replace(/^\s+/, "");
+      if (/^[[{]/.test(t) && /"[^"\n]+"\s*:/.test(t)) return "json";
+      if (/^\s*\[[^\]\n]+\]\s*$/m.test(text) && /^\s*[\w.-]+\s*=\s*["'\d[]/m.test(text)) return "toml";
+      if (/^\s*(from\s+[\w.]+\s+import|import\s+[\w.]+|def\s+\w+\s*\(|class\s+\w+|async\s+def)\b/m.test(text) ||
+          /^\s*(return|raise|yield|await|print)\b/m.test(text) ||
+          /^\s*\w+\s*=\s*(\[|\{|[\w.]+\()/m.test(text)) return "python";
+      if (/^\s*(-\s+)?[\w.-]+:\s*(\S.*)?$/m.test(text) &&
+          !/^\s*(pip|curl|export|vllm|litellm)\b/m.test(text)) return "yaml";
+      return "bash";
+    }
+
+    // 언어별 토큰 규칙: [클래스, 정규식(현재 위치에서만 매칭)]
+    function rules(lang) {
+      var comment = lang === "json" ? null : ["comment", /(?:^|\s)(#[^\n]*)/];
+      var str = ["string", /(?:[rbfuRBFU]{0,2})?(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/];
+      var num = ["number", /\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?\b/];
+      var list = [];
+      if (lang === "json") {
+        list.push(["key", /"(?:\\.|[^"\\])*"(?=\s*:)/], str, num);
+      } else if (lang === "yaml") {
+        list.push(comment,
+          ["key", /[\w.-]+(?=\s*:(?:\s|$))/],
+          str, num,
+          ["attr", /--?[\w-]+/]);
+      } else if (lang === "toml") {
+        list.push(comment,
+          ["type", /^\s*\[[^\]\n]+\]/],
+          ["key", /[\w.-]+(?=\s*=)/],
+          str, num);
+      } else if (lang === "bash") {
+        list.push(comment,
+          str,
+          ["attr", /--[\w][\w-]*/],
+          ["attr", /(?:^|\s)(-[a-zA-Z]\b)/],
+          ["constant", /\$\{?\w+\}?/],
+          ["key", /\b[A-Z][A-Z0-9_]{2,}(?==)/],
+          num);
+      } else { // python
+        list.push(comment,
+          ["attr", /@[\w.]+/],
+          str, num);
+      }
+      return list.filter(Boolean);
+    }
+
+    function highlight(text, lang) {
+      var kw = {};
+      (KEYWORDS[lang] || "").split(" ").forEach(function (w) { kw[w] = 1; });
+      var cons = {};
+      CONSTANTS.split(" ").forEach(function (w) { cons[w] = 1; });
+      var cmds = {};
+      COMMANDS.split(" ").forEach(function (w) { cmds[w] = 1; });
+      var pats = rules(lang).map(function (r) {
+        return [r[0], new RegExp(r[1].source, "ym")];
+      });
+      var ident = /[A-Za-z_][\w-]*/y;
+      var out = "", i = 0, expectName = false;
+      while (i < text.length) {
+        var matched = false;
+        for (var p = 0; p < pats.length; p++) {
+          var re = pats[p][1];
+          re.lastIndex = i;
+          var m = re.exec(text);
+          if (!m) continue;
+          // 주석/짧은 플래그는 앞 공백을 캡처에 포함하므로 공백은 그대로 둡니다.
+          var tok = m[1] !== undefined ? m[1] : m[0];
+          var lead = m[0].length - tok.length;
+          if (lead > 0) out += esc(text.slice(i, i + lead));
+          out += span(pats[p][0], tok);
+          i += m[0].length;
+          matched = true;
+          expectName = false;
+          break;
+        }
+        if (matched) continue;
+        ident.lastIndex = i;
+        var id = ident.exec(text);
+        if (id) {
+          var word = id[0];
+          var rest = text.slice(i + word.length);
+          var cls = null;
+          if (expectName) cls = "function";
+          else if (kw[word]) cls = "keyword";
+          else if (lang === "python" && cons[word]) cls = "constant";
+          else if (lang === "bash" && cmds[word] &&
+                   /(?:^|\n)\s*$/.test(text.slice(Math.max(0, i - 40), i))) cls = "function";
+          else if (/^\s*\(/.test(rest)) cls = "function";
+          else if (lang === "python" && /^[A-Z][A-Z0-9_]+$/.test(word)) cls = "constant";
+          else if (lang === "python" && /^[A-Z]/.test(word)) cls = "type";
+          out += cls ? span(cls, word) : esc(word);
+          expectName = lang === "python" && (word === "def" || word === "class");
+          i += word.length;
+          continue;
+        }
+        out += esc(text[i]);
+        if (!/\s/.test(text[i])) expectName = false;
+        i++;
+      }
+      return out;
+    }
+
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var code = pre.querySelector("code");
+      if (!code || code.querySelector(".tok-keyword, .tok-string, .tok-comment")) return;
+      var lang = null;
+      var m = /(?:language|lang)-(\w+)/.exec(code.className + " " + pre.className);
+      if (m) lang = m[1].toLowerCase();
+      if (lang === "py") lang = "python";
+      if (lang === "sh" || lang === "shell" || lang === "zsh") lang = "bash";
+      if (lang === "yml") lang = "yaml";
+      if (!KEYWORDS[lang]) lang = detect(code.textContent);
+      code.setAttribute("data-lang", lang);
+      code.innerHTML = highlight(code.textContent, lang);
+    });
+  })();
+
   // 코드 블록 복사 버튼
   document.querySelectorAll("pre").forEach(function (pre) {
     var b = document.createElement("button");
