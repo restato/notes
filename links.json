@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "NOOA — 에이전트를 파이썬 클래스 하나로 (NVIDIA)",
+    "url": "https://github.com/NVIDIA-NeMo/labs-OO-Agents",
+    "source": "GitHub / LinkedIn 소개",
+    "tag": "도구",
+    "summary": "프롬프트·툴 스키마·콜백 대신 파이썬 클래스 하나로 에이전트를 정의. 본문이 ...인 메서드는 런타임에 LLM이 구현. 연구 단계라 샌드박스 필수.",
+    "importance": 2
+  },
+  {
     "date": "2026-12-13",
     "title": "Qwen4-35B-A3B 모델 카드",
     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B?inference_api=true&inference_provider=primeintellect",
