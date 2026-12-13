@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>GPU 한눈에 — 노트</title>
   <meta name="description" content="LLM을 띄우는 GPU들을 VRAM, 메모리 대역폭, 클라우드 시간당 비용으로 비교하고, 어떤 모델이 올라가는지 확인합니다.">
   <link rel="canonical" href="https://notes.restatolabs.com/gpus.html">
@@ -14,6 +15,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-default.png">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -48,20 +50,35 @@
     .cost-note { color:var(--faint); font-size:.88rem; margin:32px 0 0; line-height:1.7; }
     @media (max-width:720px){ .charts,.gpu-grid{grid-template-columns:1fr;} .gpu-card{padding:24px;} .bar-row{grid-template-columns:100px 1fr 56px;} }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "GPU 한눈에 — 노트",
+    "url": "https://notes.restatolabs.com/gpus.html",
+    "inLanguage": "ko-KR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "노트",
+      "url": "https://notes.restatolabs.com/"
+    },
+    "description": "LLM을 띄우는 GPU들을 VRAM, 메모리 대역폭, 클라우드 시간당 비용으로 비교하고, 어떤 모델이 올라가는지 확인합니다."
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
     <a class="logo" href="./">노트</a>
     <nav>
-      <a href="index.html#series">시리즈</a>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
       <a href="index.html#recent">최근 글</a>
       <a href="models.html">모델</a>
       <a href="gpus.html">GPU</a>
-      <a href="about.html">소개</a>
+      <a href="glossary.html">용어집</a>
       <a href="tools.html">도구</a>
+      <a href="about.html">소개</a>
       <a href="search.html">검색</a>
-      <a href="feed.xml">RSS</a>
-      <a href="https://github.com/restato">GitHub</a>
     </nav>
   </header>
   <main>
