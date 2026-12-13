@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>프롬프트 앞머리에 날짜를 넣으면 캐시가 죽는다 · 팁 · 노트</title>
+  <meta name="description" content="vLLM 프리픽스 캐싱은 켜는 것보다 프롬프트 순서가 중요합니다. 변하는 값은 뒤로, 고정된 지침은 앞으로 옮기는 것만으로 재계산을 줄일 수 있어요.">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-13-1452.html">
+  <meta property="og:title" content="프롬프트 앞머리에 날짜를 넣으면 캐시가 죽는다: vLLM 프리픽스 캐싱">
+  <meta property="og:description" content="vLLM 프리픽스 캐싱은 켜는 것보다 프롬프트 순서가 중요합니다. 변하는 값은 뒤로, 고정된 지침은 앞으로 옮기는 것만으로 재계산을 줄일 수 있어요.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-13-1452.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-13-1452.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-13-1452.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "프롬프트 앞머리에 날짜를 넣으면 캐시가 죽는다: vLLM 프리픽스 캐싱",
+    "description": "vLLM 프리픽스 캐싱은 켜는 것보다 프롬프트 순서가 중요합니다. 변하는 값은 뒤로, 고정된 지침은 앞으로 옮기는 것만으로 재계산을 줄일 수 있어요.",
+    "datePublished": "2026-12-13",
+    "url": "https://notes.restatolabs.com/tip-2026-12-13-1452.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-13-1452.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-13-1452.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · vLLM</p>
+      <time datetime="2026-12-13">2026년 12월 13일 일요일</time>
+      <h1>프롬프트 앞머리에 날짜를 넣으면 캐시가 죽는다: vLLM 프리픽스 캐싱</h1>
+      <p class="lead"><strong>문제:</strong> 시스템 프롬프트가 매번 똑같은데도 vLLM 응답이 첫 토큰까지 한참 걸린다면, 프롬프트 맨 앞에 오늘 날짜나 요청 ID 같은 변하는 값이 끼어 있을 가능성이 큽니다.</p>
+      <figure class="hero-figure" aria-hidden="true"><svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9f0a"/><stop offset="1" stop-color="#0e6e63"/></linearGradient></defs><rect width="1200" height="520" fill="url(#g)"/><g fill="#ffffff"><rect x="140" y="150" width="150" height="70" rx="14" opacity="0.95"/><rect x="310" y="150" width="150" height="70" rx="14" opacity="0.95"/><rect x="480" y="150" width="150" height="70" rx="14" opacity="0.95"/><rect x="650" y="150" width="150" height="70" rx="14" opacity="0.45"/><rect x="140" y="300" width="150" height="70" rx="14" opacity="0.95"/><rect x="310" y="300" width="150" height="70" rx="14" opacity="0.95"/><rect x="480" y="300" width="150" height="70" rx="14" opacity="0.95"/><rect x="650" y="300" width="150" height="70" rx="14" opacity="0.45"/></g><path d="M140 430 L800 430" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.5"/></svg></figure>
+
+      <h2>해결 방법: 고정된 건 앞으로, 변하는 건 뒤로</h2>
+      <pre><code># 나쁜 순서 — 날짜가 맨 앞이라 뒤가 전부 새로 계산됨
+messages = [
+    {"role": "system", "content": f"오늘은 {today}입니다.\n{긴_고정_지침}"},
+    {"role": "user", "content": question},
+]
+
+# 좋은 순서 — 고정 지침이 앞, 날짜는 뒤쪽으로
+messages = [
+    {"role": "system", "content": 긴_고정_지침},
+    {"role": "user", "content": f"(오늘 날짜: {today})\n{question}"},
+]</code></pre>
+      <p>서버 쪽은 보통 손댈 게 없습니다. vLLM V1 엔진에서는 프리픽스 캐싱이 기본으로 켜져 있어요. 구버전이거나 명시하고 싶다면 <code>vllm serve &lt;모델&gt; --enable-prefix-caching</code>으로 켜고, 반대로 끄려면 <code>--no-enable-prefix-caching</code>을 씁니다.</p>
+
+      <h2>왜 되는지</h2>
+      <p>vLLM의 자동 프리픽스 캐싱(APC)은 이전 요청의 KV 캐시를 블록 단위로 저장해 두고, 새 요청이 같은 접두사(prefix)로 시작하면 그 부분을 다시 계산하지 않고 재사용합니다. 핵심은 각 블록의 해시가 그 앞의 모든 토큰까지 포함한다는 점이에요. 그래서 중간에 토큰 하나만 달라져도 그 블록부터 끝까지 전부 다시 계산합니다. 뒤쪽 문장이 아무리 똑같아도 소용없어요. 날짜·사용자 이름·요청 ID처럼 요청마다 바뀌는 값을 뒤로 밀수록, 앞에서 공유되는 고정 구간이 길어져 재사용되는 블록이 늘어납니다. 도구 스키마나 RAG 문서처럼 길고 고정된 덩어리일수록 효과가 커요.</p>
+      <p>잘 되고 있는지는 메트릭으로 확인할 수 있습니다. <code>vllm:prefix_cache_hits</code> 증가분을 <code>vllm:prefix_cache_queries</code> 증가분으로 나누면 토큰 기준 적중률이에요.</p>
+
+      <h2>주의할 점</h2>
+      <p>프리픽스 캐싱은 프롬프트를 읽는 프리필 단계만 줄여 줍니다. 토큰을 생성하는 디코딩 속도는 그대로이니, 출력이 긴 작업에서는 체감이 작을 수 있어요.</p>
+
+      <p class="news-source">기준: 2026년 12월 13일 확인한 vLLM 공식 문서 — <a href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/">Automatic Prefix Caching</a>. V1 엔진에서 기본 활성화되는 동작과 메트릭 이름은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
