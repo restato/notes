@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>하네스만 옮기면 기본보다 못하다: 수정 이유를 같이 옮겨라 · 노트</title>
+  <meta name="description" content="Claude용으로 다듬은 에이전트 하네스를 Gemini로 옮기면 기본 하네스보다 못해집니다. 수정 이유와 예상·결과를 기록한 SIM이 그 간극을 어떻게 메우는지 논문으로 확인했어요.">
+  <meta name="difficulty" content="심화">
+  <link rel="canonical" href="https://notes.restatolabs.com/self-improvement-memory-2026-12-14.html">
+  <meta property="og:title" content="하네스만 옮기면 기본보다 못하다: 수정 이유를 같이 옮겨라">
+  <meta property="og:description" content="Claude용으로 다듬은 에이전트 하네스를 Gemini로 옮기면 기본 하네스보다 못해집니다. 수정 이유와 예상·결과를 기록한 SIM이 그 간극을 어떻게 메우는지 논문으로 확인했어요.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/self-improvement-memory-2026-12-14.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-self-improvement-memory-2026-12-14.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-self-improvement-memory-2026-12-14.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="하네스만 옮기면 기본보다 못하다: 수정 이유를 같이 옮겨라 — 노트">
+  <meta name="twitter:title" content="하네스만 옮기면 기본보다 못하다: 수정 이유를 같이 옮겨라">
+  <meta name="twitter:description" content="Claude용으로 다듬은 에이전트 하네스를 Gemini로 옮기면 기본 하네스보다 못해집니다. 수정 이유와 예상·결과를 기록한 SIM이 그 간극을 어떻게 메우는지 논문으로 확인했어요.">
+  <meta name="twitter:image:alt" content="하네스만 옮기면 기본보다 못하다: 수정 이유를 같이 옮겨라 — 노트">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "하네스만 옮기면 기본보다 못하다: 수정 이유를 같이 옮겨라",
+    "description": "Claude용으로 다듬은 에이전트 하네스를 Gemini로 옮기면 기본 하네스보다 못해집니다. 수정 이유와 예상·결과를 기록한 SIM이 그 간극을 어떻게 메우는지 논문으로 확인했어요.",
+    "datePublished": "2026-12-14",
+    "url": "https://notes.restatolabs.com/self-improvement-memory-2026-12-14.html",
+    "image": "https://notes.restatolabs.com/images/og-self-improvement-memory-2026-12-14.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/self-improvement-memory-2026-12-14.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="stt.html">STT</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">논문 읽기 · 에이전트 하네스 <span class="difficulty difficulty-advanced">심화</span></p>
+      <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
+      <h1>하네스만 옮기면 기본보다 못하다: 수정 이유를 같이 옮겨라</h1>
+      <p class="lead">모델을 바꾸면 프롬프트와 도구 호출 규칙, 완료 판정 같은 <strong>하네스</strong>를 그대로 들고 가는 게 자연스러워 보입니다. 그런데 Claude Opus 5.5에 맞춰 다듬은 하네스를 Gemini 3.8 Flash에 붙이자, 네 도메인 모두에서 손대지 않은 기본 하네스보다 점수가 낮았습니다. Self-Improvement Memory(SIM) 논문의 답은 단순합니다. 하네스 코드만 옮기지 말고, <strong>왜 고쳤고, 뭘 기대했고, 실제로 어땠는지</strong>를 같이 옮기라는 겁니다.</p>
+
+      <h2>왜 하네스만 옮기면 안 되나</h2>
+      <p>하네스는 모델 바깥에서 맥락을 조립하고, 도구를 쥐여 주고, 실행 흐름과 종료 조건을 정하는 코드와 프롬프트의 묶음입니다. 모델 가중치를 건드리지 않고도 성능을 올릴 수 있어서, 요즘은 실행 궤적과 점수를 보고 하네스를 자동으로 고치는 최적화 루프까지 돌립니다. 논문은 이걸 재귀적 자기개선(RSI)이라고 부릅니다.</p>
+      <p>문제는 그 최적화가 특정 모델의 버릇에 맞춰진다는 점입니다. 어떤 모델은 완료 선언을 너무 일찍 해서 검증 게이트를 세게 걸어 뒀는데, 다른 모델은 그 게이트에 걸려 멀쩡한 작업을 끝내지 못할 수 있습니다. 도구 출력 형식을 파싱하는 보정 코드는 원래 모델의 출력 습관을 전제로 합니다. 즉 하네스의 각 수정은 "이 모델이 이런 실수를 하더라"는 진단과 한 몸인데, 코드만 옮기면 진단은 버려지고 처방만 남습니다.</p>
+      <p>숫자로 보면 이렇습니다. Opus 5.5로 진화시킨 하네스를 Gemini 3.8 Flash에 처음 붙인 시점의 held-out 점수는, Gemini의 기본(seed) 하네스보다 텍스트 분류에서 0.60점, 워크스페이스 과제에서 5.48점 낮았습니다. 네 도메인 전부에서 그랬어요. 더 나쁜 건, 그 상태로 최적화를 이어 가도 하네스만 들고 간 조건은 세 도메인에서 끝내 기본 하네스에서 새로 시작한 조건을 따라잡지 못했다는 점입니다. 왜 그 수정이 거기 있는지 모르는 최적화기는, 남의 처방을 함부로 건드리지 못하거나, 건드려도 같은 시도를 반복합니다.</p>
+
+      <figure>
+        <img src="images/self-improvement-memory.svg" alt="워크스페이스 과제 held-out 점수 막대그래프. 기본 하네스 73.89, Opus에서 진화한 하네스를 Gemini에 이식한 직후 68.41, 하네스만 이어서 최적화하면 73.42, 문제 진단만 기록하면 79.22, SIM 전체 기록을 쓰면 84.75" width="1200" height="520">
+        <figcaption>이식 직후엔 기본보다 못하지만, 수정 이력이 있으면 같은 예산으로 훨씬 멀리 갑니다.</figcaption>
+      </figure>
+
+      <h2>SIM: 수정 이유·예상·결과를 기록한다</h2>
+      <p>SIM은 과제를 푸는 모델의 메모리가 아니라, 하네스를 고치는 최적화기의 메모리입니다. 기록 단위는 수정 하나가 아니라 <strong>반복되는 문제</strong> 하나입니다. "너무 일찍 완료를 선언한다" 같은 근본 원인 가설 아래에, 그 문제를 노린 시도들이 순서대로 쌓입니다. 시도마다 네 가지를 적습니다.</p>
+      <table>
+        <tr><th>기록 항목</th><th>내용</th><th>왜 필요한가</th></tr>
+        <tr><td>문제(근본 원인)</td><td>어떤 실패를 고치려 했는가</td><td>새 모델에서도 같은 실패가 있는지 대조할 기준</td></tr>
+        <tr><td>수정과 이유</td><td>무엇을 왜 바꿨는가</td><td>처방이 어떤 진단을 전제했는지 복원</td></tr>
+        <tr><td>예상</td><td>평가 전에 "이 과제들이 고쳐질 것"이라고 적어 둔 예측</td><td>사후 합리화를 막고, 예측이 빗나간 시도도 정보가 됨</td></tr>
+        <tr><td>결과와 맥락</td><td>실제로 고쳐진/못 고친 과제, 점수, 어떤 모델·벤치마크·라운드였는지</td><td>새 환경에서 이 증거를 얼마나 믿을지 판단</td></tr>
+      </table>
+      <p>최적화 루프에서는 수정안을 제안하는 쪽과 고르는 쪽 모두 이 기록 전체를 봅니다. 그래서 새 모델에서 같은 실패가 보이면 옛 처방을 그대로 쓰거나 손봐서 쓰고, 실패 양상이 다르면 옛 수정을 걷어낼 근거가 생깁니다. 새 시도는 같은 문제 항목에 덧붙고, 새 문제가 보이면 항목이 하나 늘어납니다. 실패한 시도도 지우지 않는 게 중요합니다. "이 방향은 이미 해 봤고 안 됐다"는 기록이 없으면 최적화기는 같은 골목을 다시 팝니다.</p>
+      <p>논문 사례 하나가 이 차이를 잘 보여 줍니다. 코딩 과제에서 물려받은 완료 게이트를 두고, 기록이 있는 쪽은 "실행 여부를 검증한다"는 원래 의도를 유지하면서 새 벤치마크에 맞는 검사(가능한 해인지, 최적 해인지)를 얹었습니다. 기록이 없는 쪽은 게이트를 조였다가 교착을 두 번 수리했고, 심지어 그 게이트를 자기 첫 라운드에서 만든 것으로 착각했습니다. 요구사항은 이어받아야 하고 구현은 고쳐야 하는데, 그 구분은 코드만 봐서는 안 보입니다.</p>
+
+      <h2>숫자는 조건과 함께</h2>
+      <p>위 그림의 워크스페이스 수치는 이렇게 읽어야 합니다. JobBench·GDPval·APEX-Agents를 같은 비중으로 평균 낸 held-out 점수이고, 채점에는 Gemini 3.8 Flash가 심판으로 들어갑니다. 세 조건 모두 같은 진화 하네스(68.41)에서 시작해 10라운드, 라운드당 후보 5개, 과제당 5회 실행이라는 같은 예산을 썼고, 다른 건 기록의 양뿐입니다. 하네스만이면 73.42, 문제 진단만 기록하면 79.22, 전체 기록이면 84.75. 소개 글에서 본 "68.41→84.75 vs 73.42"는 논문 수치와 정확히 일치합니다.</p>
+      <p>다만 이건 조건당 한 번의 실행입니다. 최적화 자체의 흔들림까지 잰 게 아니에요. 반복 실험은 코딩 도메인에서 따로 했습니다. 독립적으로 진화시킨 하네스 10개를 각각 기록 있음/없음으로 나눠 이어서 최적화했더니, 10쌍 중 9쌍에서 기록 있는 쪽이 높았고 평균 차이는 <strong>+2.36점</strong>(95% 신뢰구간 1.05~3.68, p=0.003)이었습니다. 소개 글의 +2.36은 이 수치입니다. 반면 같이 돌던 +2.14라는 숫자는 논문 v2 본문과 부록 표에서 찾지 못했습니다. 데이터셋을 바꿔 이어 가는 실험에서는 기록 있는 쪽이 하네스만인 쪽보다 2.43~4.35점 높았고, 모델을 바꾸는 실험에서는 3.60~11.33점 높았으니, +2.14를 대표값처럼 쓰는 건 근거가 약합니다.</p>
+      <p>또 하나 짚을 조건이 있습니다. 이 비교에서 "SIM"은 물려받은 기록만이 아니라, 새 환경에서 최적화를 이어 가는 동안 기록을 계속 쌓는 절차 전체입니다. 그리고 기록은 검색이나 요약 없이 전부 프롬프트에 들어갑니다. 기록이 길어지면 토큰 비용이 어떻게 되는지, 오래된 증거를 언제 버릴지는 논문이 다루지 않습니다. 호환되는 하네스 인터페이스가 전제라는 점도요. 모델이 바뀌어 도구 호출 방식 자체가 달라지면 이식 자체가 성립하지 않습니다.</p>
+
+      <h2>실무로 가져오면: 하네스 변경 로그</h2>
+      <p>자동 최적화를 돌리지 않아도 교훈은 그대로 쓸 수 있습니다. 프롬프트 한 줄, 재시도 규칙 하나를 고칠 때마다 커밋 메시지에 "fix prompt"만 남기면, 모델을 바꾸는 날 그 수정이 왜 거기 있는지 아무도 모릅니다. SIM의 형식을 빌리면 변경 로그는 이렇게 됩니다.</p>
+      <pre><code># harness-log/2026-12-14-completion-gate.md
+문제: 모델이 테스트를 돌리지 않고 완료를 선언함 (실패 궤적 12건 중 5건)
+수정: 완료 선언 전에 테스트 실행 로그가 있는지 검사하는 게이트 추가
+예상: 조기 완료 실패가 줄고, 정상 완료는 막히지 않을 것
+결과: 조기 완료 5건→1건, 정상 완료 차단 0건 (평가셋 40개, 모델 A 기준)
+맥락: 모델 A, 코딩 과제. 모델 B로 바꾸면 게이트 강도부터 재검증할 것</code></pre>
+      <ul>
+        <li><strong>예상을 평가 전에 적으세요.</strong> 결과를 보고 이유를 붙이면 모든 수정이 그럴듯해 보입니다. 예측이 빗나간 기록이 다음 판단을 가장 많이 바꿉니다.</li>
+        <li><strong>실패한 시도도 남기세요.</strong> 되돌린 수정은 "해 봤고 안 됐다"는 증거입니다. 지우면 다음 사람(이나 다음 모델)이 같은 시도를 반복합니다.</li>
+        <li><strong>모델을 바꿀 때는 하네스를 통째로 믿지도, 통째로 버리지도 마세요.</strong> 기록을 보고 수정마다 "이 진단은 새 모델에도 해당하나"를 묻는 게 순서입니다. 기본 하네스와의 점수 비교를 먼저 재는 것도 잊지 말고요. 이식한 하네스가 기본보다 못할 수 있다는 게 이 논문의 출발점입니다.</li>
+        <li><strong>진단만 적는 걸로는 부족합니다.</strong> 문제 목록만 기록한 조건은 결과가 들쭉날쭉했습니다(하네스만인 쪽보다 -1.82~+2.40점). 시도와 결과가 같이 있어야 판단이 됩니다.</li>
+      </ul>
+      <p>한줄로 줄이면: 하네스는 코드가 아니라 <strong>진단과 처방의 쌍</strong>입니다. 모델이 바뀌는 속도를 생각하면, 수정 이유를 적어 두는 비용은 이식할 때 몇 배로 돌아옵니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 14일 확인한 <a href="https://arxiv.org/abs/2611.18856">arXiv:2611.18856</a> 논문 v2(2026년 11월 29일 개정) 본문과 부록 표. 점수는 논문 발표 기준이며 조건은 본문에 적었습니다. 소개 글의 +2.14점은 v2에서 확인하지 못해 대표 수치로 쓰지 않았습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
