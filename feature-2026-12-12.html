@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>LiteLLM 폴백·쿨다운 · 기능 하나씩 · 노트</title>
   <meta name="description" content="LiteLLM의 재시도, 폴백, 쿨다운은 서로 다른 층에서 동작합니다. 세 가지를 구분해서 설정하는 법과 비용·지연 함정을 정리했어요.">
   <link rel="canonical" href="https://notes.restatolabs.com/feature-2026-12-12.html">
@@ -48,13 +49,23 @@
     "inLanguage": "ko-KR"
   }
   </script>
-  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 </head>
 <body>
   <header class="site-header">
     <a class="logo" href="./">노트</a>
-    <nav><a href="https://github.com/restato">GitHub</a></nav>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
   </header>
   <main>
     <article class="post">
@@ -117,8 +128,6 @@ router_settings:
 
       <p class="news-source">기준: 2026년 12월 12일 확인한 LiteLLM 공식 문서 — <a href="https://docs.litellm.ai/docs/proxy/reliability">Fallbacks (Provider Failover)</a>, <a href="https://docs.litellm.ai/docs/router/api_reference/configuration">Router configuration and defaults</a>. 기본값(<code>num_retries</code> 2, <code>cooldown_time</code> 5초, <code>allowed_fails</code> 3, <code>max_fallbacks</code> 5)은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
     </article>
-  </main>
-  <footer>© 2026 노트</footer>
   <section class="comments">
     <script src="https://giscus.app/client.js"
             data-repo="restato/notes"
@@ -137,6 +146,11 @@ router_settings:
             async>
     </script>
   </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
   <script src="blog.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
