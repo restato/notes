@@ -298,6 +298,51 @@
     }
   } catch (e) {}
 
+  // 글쓴이 페르소나: personas.json의 시리즈 매핑으로 자동 표시
+  if (cur !== "about.html" && !article.querySelector(".post-byline")) {
+    var eyebrow = article.querySelector(".eyebrow");
+    var seriesName = eyebrow ? eyebrow.textContent.split("·")[0].trim() : "";
+    fetch("personas.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var personas = data && Array.isArray(data.personas) ? data.personas : [];
+        var persona = personas.filter(function (item) {
+          return item && Array.isArray(item.series) && item.series.indexOf(seriesName) !== -1;
+        })[0] || personas.filter(function (item) {
+          return item && item.id === (data && data.fallback);
+        })[0] || personas[0];
+        if (!persona || !persona.id || !persona.name || article.querySelector(".post-byline")) return;
+
+        var byline = document.createElement("p");
+        byline.className = "post-byline";
+        var link = document.createElement("a");
+        link.className = "persona-link";
+        link.href = "personas.html#" + encodeURIComponent(persona.id);
+        link.setAttribute("aria-label", persona.name + " 글쓴이 소개 보기");
+        var avatar = document.createElement("span");
+        avatar.className = "persona-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.style.setProperty("--persona",
+          /^#[0-9a-f]{6}$/i.test(String(persona.color || "")) ? persona.color : "#0066cc");
+        avatar.textContent = String(persona.initials || persona.name).slice(0, 2);
+        var name = document.createElement("span");
+        name.textContent = persona.name;
+        link.appendChild(avatar);
+        link.appendChild(name);
+        byline.appendChild(link);
+        if (seriesName) {
+          var role = document.createElement("span");
+          role.className = "post-byline-series";
+          role.textContent = seriesName + " 담당";
+          byline.appendChild(role);
+        }
+        var anchorEl = article.querySelector("time") || eyebrow;
+        if (anchorEl) anchorEl.insertAdjacentElement("afterend", byline);
+        else article.insertAdjacentElement("afterbegin", byline);
+      })
+      .catch(function () { /* 페르소나를 못 불러오면 조용히 생략 */ });
+  }
+
   // 이 글에서 얻은 것: meta description 요약 박스 (공유 박스 앞)
   var descMeta = document.querySelector('meta[name="description"]');
   if (descMeta && descMeta.content && !article.querySelector(".takeaway")) {

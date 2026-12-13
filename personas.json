@@ -1,0 +1,69 @@
+{
+  "fallback": "field-recorder",
+  "personas": [
+    {
+      "color": "#7d3fc4",
+      "id": "dawn-collector",
+      "initials": "새벽",
+      "intro": "매일 올라오는 새 모델을 훑어, 파생 모델을 걷어내고 왜 나왔는지까지 챙깁니다.",
+      "name": "새벽수집가",
+      "series": [
+        "모델 뉴스"
+      ]
+    },
+    {
+      "color": "#0066cc",
+      "id": "release-keeper",
+      "initials": "릴리",
+      "intro": "쓰는 도구들의 릴리스에서 깨지는 변경과 기본값 변화를 골라 업그레이드 전에 알립니다.",
+      "name": "릴리스지기",
+      "series": [
+        "스택 노트"
+      ]
+    },
+    {
+      "color": "#c2185b",
+      "id": "feature-detective",
+      "initials": "기능",
+      "intro": "도구 기능 하나의 동작 방식과 함정을 파고들어, 설정값 하나하나의 뜻을 풀어 씁니다.",
+      "name": "기능탐정",
+      "series": [
+        "기능 하나씩",
+        "도구 탐구"
+      ]
+    },
+    {
+      "color": "#1a7f37",
+      "id": "one-line-crafter",
+      "initials": "한줄",
+      "intro": "바로 써먹는 짧은 팁을 문제, 해결, 주의점 순서로 군더더기 없이 정리합니다.",
+      "name": "한줄장인",
+      "series": [
+        "팁"
+      ]
+    },
+    {
+      "color": "#5e48c4",
+      "id": "paper-checker",
+      "initials": "논문",
+      "intro": "논문과 비교 결과를 측정 조건까지 확인해, 숫자가 어디까지 믿을 만한지 따집니다.",
+      "name": "논문검증자",
+      "series": [
+        "논문 읽기",
+        "비교 분석"
+      ]
+    },
+    {
+      "color": "#0b7285",
+      "id": "field-recorder",
+      "initials": "현장",
+      "intro": "실무에서 부딪힌 비용과 운영 문제를 기록하고, 한 달의 흐름을 차분히 돌아봅니다.",
+      "name": "현장기록자",
+      "series": [
+        "실무 노트",
+        "월간 회고",
+        "소개"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>글쓴이 · 노트</title>
+  <meta name="description" content="노트의 글을 시리즈별로 맡는 가상 페르소나를 소개합니다. 모델 뉴스, 스택 노트, 기능 탐구, 팁, 논문 읽기, 실무 기록 담당을 한눈에 볼 수 있어요.">
+  <link rel="canonical" href="https://notes.restatolabs.com/personas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="노트">
+  <meta property="og:title" content="글쓴이 · 노트">
+  <meta property="og:description" content="노트의 글을 시리즈별로 맡는 가상 페르소나를 소개합니다. 모델 뉴스, 스택 노트, 기능 탐구, 팁, 논문 읽기, 실무 기록 담당을 한눈에 볼 수 있어요.">
+  <meta property="og:url" content="https://notes.restatolabs.com/personas.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-personas.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-personas.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="글쓴이 · 노트">
+  <meta name="twitter:title" content="글쓴이 · 노트">
+  <meta name="twitter:description" content="노트의 글을 시리즈별로 맡는 가상 페르소나를 소개합니다. 모델 뉴스, 스택 노트, 기능 탐구, 팁, 논문 읽기, 실무 기록 담당을 한눈에 볼 수 있어요.">
+  <meta name="twitter:image:alt" content="글쓴이 · 노트">
+  <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <style>
+    .personas-hero{padding:64px 0 36px;text-align:left}
+    .personas-hero h1{font-size:clamp(2.35rem,5.5vw,3.6rem);margin-bottom:14px}
+    .personas-hero .lead{margin:0;max-width:760px;font-size:1.15rem}
+    .personas-status{color:var(--faint);font-size:.9rem;margin:0 0 14px}
+    .persona-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .persona-card{background:var(--surface);border-radius:20px;padding:20px;scroll-margin-top:90px}
+    .persona-card:target{outline:2px solid var(--persona);outline-offset:2px}
+    .persona-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .persona-avatar-large{width:44px;height:44px;font-size:.92rem}
+    .persona-head h2{font-size:1.22rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 5px}
+    .persona-series{display:flex;flex-wrap:wrap;gap:6px}
+    .persona-series span{color:var(--persona);background:color-mix(in srgb,var(--persona) 11%,transparent);border-radius:999px;padding:2px 8px;font-size:.76rem;font-weight:750;line-height:1.45}
+    .persona-intro{color:var(--muted);line-height:1.62;margin:0}
+    .persona-posts{border-top:1px solid color-mix(in srgb,var(--border) 65%,transparent);margin-top:16px;padding-top:13px}
+    .persona-posts h3{color:var(--faint);font-size:.82rem;margin:0 0 8px}
+    .persona-posts ul{list-style:none;margin:0;padding:0}
+    .persona-posts li{margin:6px 0;line-height:1.45}
+    .persona-posts a{color:var(--text);font-weight:650}
+    .persona-posts time{color:var(--faint);font-size:.82rem;margin-left:7px;white-space:nowrap}
+    .persona-empty{color:var(--faint);font-size:.92rem;margin:0}
+    @media(max-width:720px){.personas-hero{padding:44px 0 28px}.persona-grid{grid-template-columns:1fr}.persona-card{padding:18px}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CollectionPage","name":"글쓴이 · 노트","url":"https://notes.restatolabs.com/personas.html","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"노트","url":"https://notes.restatolabs.com/"},"description":"노트의 글을 시리즈별로 맡는 가상 페르소나 소개입니다."}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#feed">피드</a>
+      <a href="links.html">링크</a>
+      <a href="personas.html">글쓴이</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="stt.html">STT</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero personas-hero">
+      <p class="eyebrow">글쓴이</p>
+      <h1>시리즈마다<br>맡은 얼굴이 다릅니다.</h1>
+      <p class="lead">여기 있는 이름은 실제 사람이 아니라, 글의 성격에 맞춰 나눈 가상 페르소나입니다. 새 글에는 시리즈에 맞는 글쓴이가 자동으로 붙습니다.</p>
+    </section>
+    <p class="personas-status" id="personas-status" aria-live="polite">글쓴이 목록을 불러오는 중입니다.</p>
+    <div class="persona-grid" id="persona-grid"></div>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script>
+  (function(){
+    "use strict";
+    function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+    function safeColor(c){return /^#[0-9a-f]{6}$/i.test(String(c||""))?c:"#0066cc";}
+    function safePostUrl(u){return /^[a-z0-9][a-z0-9._-]*\.html$/i.test(String(u||""))?u:"#";}
+    function dateLabel(d){var p=String(d||"").split("-");return p.length===3?Number(p[1])+"월 "+Number(p[2])+"일":"";}
+    function fetchJson(url){return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+    Promise.allSettled([fetchJson("personas.json"),fetchJson("search-index.json")]).then(function(results){
+      var data=results[0].status==="fulfilled"?results[0].value:null;
+      var posts=results[1].status==="fulfilled"&&Array.isArray(results[1].value)?results[1].value:[];
+      var personas=data&&Array.isArray(data.personas)?data.personas:[];
+      if(!personas.length)throw new Error("personas");
+      document.getElementById("persona-grid").innerHTML=personas.map(function(persona){
+        var color=safeColor(persona.color);
+        var series=Array.isArray(persona.series)?persona.series:[];
+        var recent=posts.filter(function(post){return series.indexOf(post.series)!==-1;})
+          .sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,3);
+        return '<article class="persona-card" id="'+esc(persona.id)+'" style="--persona:'+esc(color)+'">'+
+          '<div class="persona-head"><span class="persona-avatar persona-avatar-large" style="--persona:'+esc(color)+'" aria-hidden="true">'+esc(persona.initials||String(persona.name||"?").slice(0,2))+'</span>'+
+          '<div><h2>'+esc(persona.name)+'</h2><div class="persona-series">'+series.map(function(name){return '<span>'+esc(name)+'</span>';}).join("")+'</div></div></div>'+
+          '<p class="persona-intro">'+esc(persona.intro)+'</p>'+
+          '<div class="persona-posts"><h3>최근 글</h3>'+(recent.length?'<ul>'+recent.map(function(post){
+            return '<li><a href="'+esc(safePostUrl(post.url))+'">'+esc(post.title)+'</a><time datetime="'+esc(post.date)+'">'+esc(dateLabel(post.date))+'</time></li>';
+          }).join("")+'</ul>':'<p class="persona-empty">아직 이 페르소나의 글이 없습니다.</p>')+'</div></article>';
+      }).join("");
+      document.getElementById("personas-status").textContent=personas.length+"명의 가상 페르소나가 시리즈를 나눠 맡고 있어요.";
+      var target=location.hash&&document.getElementById(location.hash.slice(1));
+      if(target)target.scrollIntoView({block:"start"});
+    }).catch(function(){
+      document.getElementById("personas-status").textContent="글쓴이 목록을 불러오지 못했습니다. 잠시 뒤 다시 확인해 주세요.";
+    });
+  })();
+  </script>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
