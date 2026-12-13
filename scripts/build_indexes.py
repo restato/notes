@@ -47,7 +47,7 @@ SERIES = [
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5}
 STATIC_PAGES = ["series-model.html", "series-stack.html", "series-feature.html", "series-tip.html",
-                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html"]
+                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html"]
 
 
 class PostParser(HTMLParser):
@@ -261,6 +261,7 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - 모델: {BASE_URL}/models.html — 주요·트렌딩 모델의 다운로드·좋아요·최근 업데이트, 파라미터 수와 VRAM 추정, 추천 GPU와 AWS·GCP·Azure 시간당 비용, 비교와 차트
 - GPU: {BASE_URL}/gpus.html — 소비자용·데이터센터·Apple 통합 메모리 GPU의 VRAM, 메모리 대역폭, 구매가와 클라우드 시간당 비용, 탑재 가능한 모델
 - 용어집: {BASE_URL}/glossary.html — LLM 실무 용어를 쉽게 풀어 설명
+- 오늘의 링크: {BASE_URL}/links.html — 모델·도구·논문·인프라에서 볼 만한 외부 링크 큐레이션
 """
 
 
