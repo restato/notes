@@ -148,17 +148,29 @@
   }
 
 
+  function expertInitials(expert) {
+    if (expert.initials) return expert.initials;
+    var name = String(expert.name || "").replace(/\s*\([^)]*\)\s*/g, " ").trim();
+    var words = name.split(/\s+/).filter(Boolean);
+    if (!words.length) return "?";
+    if (/^[가-힣]{2,}$/.test(words[0])) return words[0].slice(0, 2);
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+
   function expertItems(data) {
     if (!data || !Array.isArray(data.experts)) return [];
     var domains = {};
     (Array.isArray(data.domains) ? data.domains : []).forEach(function (domain) {
-      if (domain && domain.id) domains[domain.id] = domain.label || domain.id;
+      if (domain && domain.id) domains[domain.id] = domain;
     });
     return data.experts.filter(function (expert) {
       return expert && expert.id && expert.name && (expert.lastActivity || (expert.latest && expert.latest.date));
     }).map(function (expert, index) {
       var latest = expert.latest || {};
       var external = /^https:\/\//i.test(String(latest.url || ""));
+      var domain = domains[expert.domain] || {};
+      var color = /^#[0-9a-f]{6}$/i.test(String(domain.color || "")) ? domain.color : "#175cd3";
       return {
         type: "expert",
         categories: ["expert"],
@@ -171,7 +183,14 @@
         date: latest.date || expert.lastActivity,
         time: "",
         difficulty: "",
-        source: [expert.name, domains[expert.domain]].filter(Boolean).join(" · "),
+        source: expert.name,
+        domainLabel: domain.label || "",
+        avatar: {
+          initials: expertInitials(expert),
+          color: color,
+          name: expert.name,
+          profileUrl: safeUrl("experts.html#" + expert.id, false)
+        },
         importance: 2,
         order: 2000 - index,
         read: false
@@ -218,19 +237,28 @@
     }
     if (item.read) meta.push('<span class="feed-read">읽음</span>');
     if (item.source) meta.push('<span class="feed-source">' + esc(item.source) + "</span>");
+    if (item.domainLabel) meta.push('<span class="feed-domain-chip">' + esc(item.domainLabel) + "</span>");
     if (item.external) meta.push('<span class="feed-external">외부 링크 ↗</span>');
 
     var dateText = dateLabel(item.date) + (item.time ? " " + item.time : "");
     var linkAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    var avatar = item.avatar
+      ? '<a class="feed-avatar" href="' + esc(item.avatar.profileUrl) + '" style="--avatar:' + esc(item.avatar.color) +
+        '" aria-label="' + esc(item.avatar.name) + ' 프로필 보기">' + esc(item.avatar.initials) + "</a>"
+      : "";
+    var articleStyle = item.avatar ? ' style="--kind:' + esc(item.avatar.color) + '"' : "";
 
-    return '<article class="feed-item ' + item.chipClass + '">' +
-      '<div class="feed-item-top">' +
-        '<span class="feed-chip">' + esc(item.chip) + "</span>" +
-        meta.join("") +
-        '<time datetime="' + esc(item.date + (item.time ? "T" + item.time : "")) + '">' + esc(dateText) + "</time>" +
+    return '<article class="feed-item ' + item.chipClass + (item.avatar ? " feed-item-expert" : "") + '"' + articleStyle + ">" +
+      avatar +
+      '<div class="feed-item-body">' +
+        '<div class="feed-item-top">' +
+          '<span class="feed-chip">' + esc(item.chip) + "</span>" +
+          meta.join("") +
+          '<time datetime="' + esc(item.date + (item.time ? "T" + item.time : "")) + '">' + esc(dateText) + "</time>" +
+        "</div>" +
+        '<h3><a href="' + esc(item.url) + '"' + linkAttrs + ">" + esc(item.title) + "</a></h3>" +
+        (item.summary ? "<p>" + esc(item.summary) + "</p>" : "") +
       "</div>" +
-      '<h3><a href="' + esc(item.url) + '"' + linkAttrs + ">" + esc(item.title) + "</a></h3>" +
-      (item.summary ? "<p>" + esc(item.summary) + "</p>" : "") +
     "</article>";
   }
 
