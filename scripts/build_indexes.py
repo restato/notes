@@ -48,9 +48,10 @@ SERIES = [
     ("nemotron-", "논문 읽기"),
     ("jeveval-", "도구 탐구"),
     ("auto-ontology-", "도구 탐구"),
+    ("coding-agent-tokens-", "실무 노트"),
 ]
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
-SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8}
+SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
 STATIC_PAGES = ["series-model.html", "series-stack.html", "series-feature.html", "series-tip.html",
                 "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "calculator.html", "recipes.html", "stt.html"]
 
@@ -117,7 +118,8 @@ def load_posts(root):
         + sorted(root.glob("stt-compare-*.html")) \
         + sorted(root.glob("nemotron-*.html")) \
         + sorted(root.glob("jeveval-*.html")) \
-        + sorted(root.glob("auto-ontology-*.html"))
+        + sorted(root.glob("auto-ontology-*.html")) \
+        + sorted(root.glob("coding-agent-tokens-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 

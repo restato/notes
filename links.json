@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-14",
+    "title": "Jev Engineering for Coding Agents — KV 캐시가 만든 설계 뒤집기 (비공식 노트)",
+    "url": "https://jevforagents.com/media/Jev-Engineering-for-Coding-Agents.pdf",
+    "source": "jevforagents.com (TypeSafe 창업자 노트의 제3자 정리)",
+    "tag": "인프라",
+    "summary": "토큰은 코드 작성이 아니라 읽기와 재처리에서 샌다는 주장과 라우팅 산수. 수치는 예시적 추정이라 근거 수준을 나눠 봐야 함.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
     "title": "NVIDIA Auto Ontology — 개념과 데이터 사이의 지도",
     "url": "https://github.com/NVIDIA/auto-ontology",
     "source": "GitHub",
