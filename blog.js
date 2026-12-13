@@ -59,6 +59,40 @@
     nav.appendChild(btn);
   }
 
+
+  // 읽기 진행 바 (글 페이지)
+  if (document.querySelector("article.post")) {
+    var bar = document.createElement("div");
+    bar.className = "reading-progress";
+    document.body.appendChild(bar);
+    var onScroll = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 코드 블록 복사 버튼
+  document.querySelectorAll("pre").forEach(function (pre) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "code-copy";
+    b.textContent = "복사";
+    b.addEventListener("click", function () {
+      var code = pre.querySelector("code");
+      var text = code ? code.innerText : pre.innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          b.textContent = "복사됐어요";
+          setTimeout(function () { b.textContent = "복사"; }, 2000);
+        });
+      }
+    });
+    pre.appendChild(b);
+  });
+
   var article = document.querySelector("article.post") || document.querySelector("main");
   if (!article) return;
 
