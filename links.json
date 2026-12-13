@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-14",
+    "title": "Nemotron-Cascade: 도메인 순서대로 거는 Cascade RL (NVIDIA)",
+    "url": "https://arxiv.org/abs/2512.13607",
+    "source": "arXiv",
+    "tag": "논문",
+    "summary": "RLHF→지시→수학→코드→SWE 순서의 순차 RL로 14B가 코딩에서 671B 선생을 앞선 레시피. IOI·SWE 점수는 test-time scaling 조건.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-14",
     "title": "NOOA — 에이전트를 파이썬 클래스 하나로 (NVIDIA)",
     "url": "https://github.com/NVIDIA-NeMo/labs-OO-Agents",
     "source": "GitHub / LinkedIn 소개",
