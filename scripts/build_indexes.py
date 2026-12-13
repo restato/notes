@@ -46,6 +46,7 @@ SERIES = [
     ("nooa-", "도구 탐구"),
     ("stt-compare-", "비교 분석"),
     ("nemotron-", "논문 읽기"),
+    ("jeveval-", "도구 탐구"),
 ]
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8}
@@ -113,7 +114,8 @@ def load_posts(root):
         + sorted(root.glob("feature-*.html")) + sorted(root.glob("tip-*.html")) \
         + sorted(root.glob("retro-*.html")) + sorted(root.glob("nooa-*.html")) \
         + sorted(root.glob("stt-compare-*.html")) \
-        + sorted(root.glob("nemotron-*.html"))
+        + sorted(root.glob("nemotron-*.html")) \
+        + sorted(root.glob("jeveval-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 

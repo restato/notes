@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-14",
+    "title": "DeepEval JevEval — 질문·확률·고정 집계로 나누는 평가",
+    "url": "https://deepeval.com/docs/metrics-jev-eval",
+    "source": "DeepEval 공식 문서",
+    "tag": "도구",
+    "summary": "LLM 심판에게 점수를 만들게 하지 않고 Noul·Score·Choice 질문을 Jev가 확률로 답해 가중평균으로 계산. TypeSafe API 키 필요.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
     "title": "Nemotron-Cascade: 도메인 순서대로 거는 Cascade RL (NVIDIA)",
     "url": "https://arxiv.org/abs/2512.13607",
     "source": "arXiv",
