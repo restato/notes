@@ -131,6 +131,7 @@ def load_posts(root):
             "date": date_str,
             "tags": tags or [series],
             "summary": desc,
+            "difficulty": parser.meta.get("difficulty", ""),
             # 관련 글·검색 스니펫용 경량 인덱스: 본문 앞부분만 담는다.
             # (search.html 스니펫은 이 범위 안에서 찾고, 못 찾으면 summary로 폴백)
             "text": text[:500],
@@ -201,7 +202,7 @@ def build_sitemap(root, posts):
 
 
 def build_search_index(posts):
-    items = [{k: p[k] for k in ("title", "url", "series", "date", "tags", "summary", "text")}
+    items = [{k: p[k] for k in ("title", "url", "series", "date", "tags", "summary", "difficulty", "text")}
              for p in sorted(posts, key=sort_key)]
     return json.dumps(items, ensure_ascii=False, indent=2) + "\n"
 

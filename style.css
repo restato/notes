@@ -143,6 +143,12 @@ main { max-width: var(--content); margin: 0 auto; padding: 0 22px 96px; }
 .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .post-meta, .post-card time { color: var(--faint); font-size: .9rem; margin: 0 0 10px; }
 .tag { color: var(--accent); font-weight: 600; margin-right: 10px; }
+.difficulty { display: inline-block; font-size: .78rem; font-weight: 700; line-height: 1;
+  padding: 4px 9px; border-radius: 999px; margin-right: 10px; vertical-align: 1px; }
+.difficulty-intro { color: #1a7f37; background: rgba(26,127,55,.12); }
+.difficulty-practical { color: #0969da; background: rgba(9,105,218,.12); }
+.difficulty-advanced { color: #8250df; background: rgba(130,80,223,.14); }
+.eyebrow .difficulty { margin: 0 0 0 8px; }
 .post-card h3 { margin: 0 0 10px; font-size: 1.55rem; line-height: 1.35; letter-spacing: -.025em; }
 .post-card h3 a { color: var(--text); }
 .post-card h3 a:hover { text-decoration: none; }

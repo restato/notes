@@ -128,6 +128,7 @@
           var p = x.post;
           return '<article class="post-card">' +
             '<p class="post-meta"><span class="tag">' + esc(p.series) + '</span> ' +
+            (p.difficulty ? '<span class="difficulty difficulty-' + ({'입문':'intro','실무':'practical','심화':'advanced'}[p.difficulty] || 'practical') + '">' + esc(p.difficulty) + '</span> ' : '') +
             '<time datetime="' + esc(p.date) + '">' + esc(p.date) + "</time></p>" +
             '<h3><a href="' + esc(p.url) + '">' + highlight(p.title, terms) + "</a></h3>" +
             "<p>" + highlight(snippet(p, terms), terms) + "</p></article>";

@@ -6,6 +6,7 @@
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>프롬프트 앞머리에 날짜를 넣으면 캐시가 죽는다 · 팁 · 노트</title>
   <meta name="description" content="vLLM 프리픽스 캐싱은 켜는 것보다 프롬프트 순서가 중요합니다. 변하는 값은 뒤로, 고정된 지침은 앞으로 옮기는 것만으로 재계산을 줄일 수 있어요.">
+  <meta name="difficulty" content="심화">
   <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-13-1452.html">
   <meta property="og:title" content="프롬프트 앞머리에 날짜를 넣으면 캐시가 죽는다: vLLM 프리픽스 캐싱">
   <meta property="og:description" content="vLLM 프리픽스 캐싱은 켜는 것보다 프롬프트 순서가 중요합니다. 변하는 값은 뒤로, 고정된 지침은 앞으로 옮기는 것만으로 재계산을 줄일 수 있어요.">
@@ -61,7 +62,7 @@
   </header>
   <main>
     <article class="post">
-      <p class="eyebrow">팁 · vLLM</p>
+      <p class="eyebrow">팁 · vLLM <span class="difficulty difficulty-advanced">심화</span></p>
       <time datetime="2026-12-13">2026년 12월 13일 일요일</time>
       <h1>프롬프트 앞머리에 날짜를 넣으면 캐시가 죽는다: vLLM 프리픽스 캐싱</h1>
       <p class="lead"><strong>문제:</strong> 시스템 프롬프트가 매번 똑같은데도 vLLM 응답이 첫 토큰까지 한참 걸린다면, 프롬프트 맨 앞에 오늘 날짜나 요청 ID 같은 변하는 값이 끼어 있을 가능성이 큽니다.</p>

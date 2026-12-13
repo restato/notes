@@ -140,6 +140,11 @@
 - [ ] 벤치마크가 자체 측정/제작사 발표로 구분돼 있는가
 - [ ] 그림에 캡션과 alt가 있고, 다크 모드에서도 읽히는가
 - [ ] 메타·OG·JSON-LD·파비콘·댓글·공유·통계 요소가 다 들어갔는가
+- [ ] 난이도 표시: head에 `<meta name="difficulty" content="입문|실무|심화">`,
+      글 상단 eyebrow와 모든 글 카드 post-meta에
+      `<span class="difficulty difficulty-intro|difficulty-practical|difficulty-advanced">입문|실무|심화</span>` 배지.
+      기준: 입문=배경지식 없이 읽힘(모델 뉴스·소개), 실무=도구를 써 본 사람 대상 설정·운영,
+      심화=내부 동작·성능 원리까지 파고듦
 - [ ] `index.html` 최근 글 카드 추가 (`<!-- MODEL_NEWS_CARDS -->` 아래)
 - [ ] 해당 시리즈 페이지 카드 추가 (`<!-- SERIES_POSTS -->` 아래)
 - [ ] 관련 도구 페이지 카드 추가 (`<!-- TOOL_POSTS -->` 아래)
