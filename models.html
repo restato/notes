@@ -51,7 +51,7 @@
     .tabs button { appearance:none; border:none; cursor:pointer; background:var(--surface); color:var(--muted);
       font:inherit; font-weight:600; padding:10px 20px; border-radius:999px; }
     .tabs button.active { background:var(--text); color:var(--bg); }
-    .charts { display:grid; grid-template-columns:1.6fr 1fr; gap:16px; margin:0 0 40px; }
+    .charts { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin:0 0 40px; }
     .chart-card { background:var(--surface); border-radius:var(--radius); padding:28px; }
     .chart-card h3 { margin:0 0 20px; font-size:1.15rem; letter-spacing:-.02em; }
     .bar-row { display:grid; grid-template-columns:150px 1fr 52px; gap:12px; align-items:center; margin:0 0 12px; font-size:.88rem; }
@@ -99,11 +99,23 @@
     </div>
     <div class="charts">
       <section class="chart-card"><h3>다운로드 상위</h3><div id="chart-downloads"></div></section>
+      <section class="chart-card"><h3>시간당 비용 (AWS, 로그)</h3><div id="chart-cost"></div></section>
       <section class="chart-card"><h3>종류별 분포</h3><div id="chart-types"></div><ul class="legend" id="chart-legend"></ul></section>
     </div>
     <div class="model-controls">
       <input id="q" type="search" placeholder="모델 검색" aria-label="모델 검색">
       <select id="type" aria-label="종류 필터"><option value="">모든 종류</option></select>
+      
+      <select id="quant" aria-label="양자화">
+        <option value="fp8">FP8</option><option value="bf16">BF16</option><option value="int4">INT4</option>
+      </select>
+      <select id="mygpu" aria-label="내 장비">
+        <option value="0">내 장비로 되나?</option>
+        <option value="12">RTX 3060 12GB</option><option value="16">RTX 4060 Ti 16GB</option>
+        <option value="24">RTX 4090 24GB</option><option value="32">RTX 5090 32GB</option>
+        <option value="48">L40S 48GB</option><option value="64">Mac 64GB 통합</option>
+        <option value="80">H100 80GB</option><option value="128">Mac 128GB 통합</option>
+      </select>
       <select id="sort" aria-label="정렬">
         <option value="downloads">다운로드순</option>
         <option value="likes">좋아요순</option>
@@ -198,16 +210,18 @@
     var p = paramsOf(m);
     if (!p) return "";
     var bf16 = Math.ceil(p * 2 * 1.2), fp8 = Math.ceil(p * 1.2), int4 = Math.ceil(p * 0.6);
+    var q = (document.getElementById("quant")||{}).value || "fp8";
+    var need = q === "bf16" ? bf16 : q === "int4" ? int4 : fp8;
     var gpu, count;
-    if (fp8 <= 22) { gpu = "L4 24GB"; count = 1; }
-    else if (fp8 <= 44) { gpu = "L40S 48GB"; count = 1; }
-    else if (fp8 <= 76) { gpu = "H100 80GB"; count = 1; }
-    else { gpu = "H100 80GB"; count = Math.ceil(fp8 / 76); }
+    if (need <= 22) { gpu = "L4 24GB"; count = 1; }
+    else if (need <= 44) { gpu = "L40S 48GB"; count = 1; }
+    else if (need <= 76) { gpu = "H100 80GB"; count = 1; }
+    else { gpu = "H100 80GB"; count = Math.ceil(need / 76); }
     var pr = GPU_PRICE[gpu];
     function cost(v) { return v == null ? "—" : "$" + (v * count).toFixed(2); }
     var monthly = pr.aws ? " · AWS 월 약 $" + Math.round(pr.aws * count * 730).toLocaleString() : "";
     return '<div class="gpu-box"><b>' + p + 'B 파라미터</b> · VRAM BF16 약 ' + bf16 + 'GB / FP8 약 ' + fp8 + 'GB / INT4 약 ' + int4 + 'GB<br>' +
-      '추천 <b>' + gpu + ' × ' + count + '</b> (FP8 기준)<br>' +
+      '추천 <b>' + gpu + ' × ' + count + '</b> (' + q.toUpperCase() + ' 기준)<br>' +
       '<span class="cost">시간당 AWS ' + cost(pr.aws) + ' · GCP ' + cost(pr.gcp) + ' · Azure ' + cost(pr.azure) + monthly + '</span></div>';
   }
   function fmt(n) {
@@ -230,7 +244,11 @@
     var type = document.getElementById("type").value;
     var sort = document.getElementById("sort").value;
     var rows = data.filter(function (m) {
-      return (!q || m.id.toLowerCase().includes(q)) && (!type || m.pipeline === type);
+      var my = parseFloat(document.getElementById("mygpu").value || 0);
+      var p = paramsOf(m);
+      var qq = document.getElementById("quant").value;
+      var need = p ? Math.ceil(p * (qq==="bf16"?2.4:qq==="int4"?0.6:1.2)) : 9999;
+      return (!q || m.id.toLowerCase().includes(q)) && (!type || m.pipeline === type) && (!my || need <= my);
     }).sort(function (a, b) {
       if (sort === "downloads") return (b.downloads || 0) - (a.downloads || 0);
       if (sort === "likes") return (b.likes || 0) - (a.likes || 0);
@@ -242,7 +260,7 @@
       return '<article class="model-card">' +
         '<p class="org">' + parts[0] + ' · ' + (TYPE_KO[m.pipeline] || m.pipeline || "기타") + '</p>' +
         '<h3><a href="https://huggingface.co/' + m.id + '" target="_blank" rel="noopener">' + parts.slice(1).join("/") + '</a></h3>' +
-        '<p class="note">' + m.note + '</p>' +
+        '<p class="note">' + (m.rank ? m.rank + '위' + (m.delta ? ' · ' + m.delta : '') + (m.note ? ' · ' : '') : '') + m.note + '</p>' +
         gpuInfo(m) + '<div class="model-stats">' +
         '<div><b>' + fmt(m.downloads) + '</b><span>다운로드</span></div>' +
         '<div><b>' + fmt(m.likes) + '</b><span>좋아요</span></div>' +
@@ -263,7 +281,8 @@
   function gpuCells(m) {
     var p = paramsOf(m);
     if (!p) return "<td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>";
-    var fp8 = Math.ceil(p * 1.2), gpu, count;
+    var q = (document.getElementById("quant")||{}).value || "fp8";
+    var fp8 = Math.ceil(p * (q==="bf16"?2.4:q==="int4"?0.6:1.2)), gpu, count;
     if (fp8 <= 22) { gpu = "L4 24GB"; count = 1; }
     else if (fp8 <= 44) { gpu = "L40S 48GB"; count = 1; }
     else if (fp8 <= 76) { gpu = "H100 80GB"; count = 1; }
@@ -292,6 +311,20 @@
       return '<div class="bar-row"><span class="name">' + m.id.split("/").slice(1).join("/") +
         '</span><div class="bar-track"><div class="bar-fill" style="width:' + w + '%"></div></div>' +
         '<span class="val">' + fmt(m.downloads) + '</span></div>';
+    }).join("");
+    
+    var costRows = data.map(function(m){
+      var p = paramsOf(m); if (!p) return null;
+      var q = (document.getElementById("quant")||{}).value || "fp8";
+      var need = Math.ceil(p * (q==="bf16"?2.4:q==="int4"?0.6:1.2));
+      var gpu = need<=22?"L4 24GB":need<=44?"L40S 48GB":"H100 80GB";
+      var count = need<=76?1:Math.ceil(need/76);
+      return { name:m.id.split("/").slice(1).join("/"), cost:GPU_PRICE[gpu].aws*count };
+    }).filter(Boolean).sort(function(a,b){return b.cost-a.cost;}).slice(0,8);
+    var cmax = Math.log10(((costRows[0]||{}).cost||10)+1);
+    document.getElementById("chart-cost").innerHTML = costRows.map(function(r){
+      var w = Math.max(4, Math.log10(r.cost+1)/cmax*100);
+      return '<div class="bar-row"><span class="name">' + r.name + '</span><div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:linear-gradient(90deg,#ff9f0a,#ff6482)"></div></div><span class="val">$' + r.cost.toFixed(2) + '</span></div>';
     }).join("");
     var counts = {};
     data.forEach(function(m){ var k = TYPE_KO[m.pipeline] || m.pipeline || "기타"; counts[k] = (counts[k]||0)+1; });
@@ -333,14 +366,21 @@
     fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=30")
       .then(function(r){ return r.json(); })
       .then(function(list){
-        trendingData = list.map(function(d){
-          return { id:d.id, note:"", post:"", featured:"", pipeline:d.pipeline_tag,
+        trendingData = list.map(function(d,i){
+          return { id:d.id, note:"", post:"", featured:"", rank:i+1, pipeline:d.pipeline_tag,
             downloads:d.downloads, likes:d.likes, updated:d.lastModified,
             license:d.cardData && d.cardData.license };
         });
         document.getElementById("updated-at").textContent =
           "수치 기준: " + new Date().toLocaleString("ko-KR") + " · 허깅페이스 실시간";
-        setMode("trending");
+        fetch("trending-history.json").then(function(r){return r.ok?r.json():[];}).then(function(hist){
+          var prev = hist.length > 1 ? hist[hist.length-2].models : (hist[0] && hist[0].date !== new Date().toISOString().slice(0,10) ? hist[hist.length-1].models : []);
+          trendingData.forEach(function(m){
+            var pi = prev.indexOf(m.id);
+            m.delta = pi === -1 ? (prev.length ? "신규 진입" : "") : (pi+1 > m.rank ? "▲" + (pi+1-m.rank) : pi+1 < m.rank ? "▼" + (m.rank-pi-1) : "—");
+          });
+          setMode("trending");
+        }).catch(function(){ setMode("trending"); });
       });
   });
 
@@ -384,8 +424,8 @@
       "수치 기준: " + new Date().toLocaleString("ko-KR") + " · 허깅페이스 실시간";
     if (mode === "featured") { drawCharts(); render(); }
   });
-  ["q", "type", "sort"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", render);
+  ["q", "type", "sort", "quant", "mygpu"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function(){ drawCharts(); render(); });
   });
   </script>
   <script src="blog.js" defer></script>
