@@ -46,6 +46,23 @@
     .compare-wrap th { color:var(--muted); font-weight:600; font-size:.9rem; }
     .updated-at { color:var(--faint); font-size:.92rem; margin:-8px 0 28px; }
     @media (max-width:720px){ .model-grid{grid-template-columns:1fr;} .model-card{padding:24px;} }
+  
+    .tabs { display:flex; gap:8px; margin:0 0 24px; }
+    .tabs button { appearance:none; border:none; cursor:pointer; background:var(--surface); color:var(--muted);
+      font:inherit; font-weight:600; padding:10px 20px; border-radius:999px; }
+    .tabs button.active { background:var(--text); color:var(--bg); }
+    .charts { display:grid; grid-template-columns:1.6fr 1fr; gap:16px; margin:0 0 40px; }
+    .chart-card { background:var(--surface); border-radius:var(--radius); padding:28px; }
+    .chart-card h3 { margin:0 0 20px; font-size:1.15rem; letter-spacing:-.02em; }
+    .bar-row { display:grid; grid-template-columns:150px 1fr 52px; gap:12px; align-items:center; margin:0 0 12px; font-size:.88rem; }
+    .bar-row .name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
+    .bar-track { height:14px; border-radius:7px; background:color-mix(in srgb, var(--border) 40%, transparent); overflow:hidden; }
+    .bar-fill { height:100%; border-radius:7px; background:linear-gradient(90deg,#5e5ce6,#64d2ff); }
+    .bar-row .val { text-align:right; font-weight:600; }
+    .legend { list-style:none; margin:16px 0 0; padding:0; font-size:.92rem; color:var(--muted); }
+    .legend li { display:flex; align-items:center; gap:8px; margin:6px 0; }
+    .legend i { width:12px; height:12px; border-radius:4px; display:inline-block; }
+    @media (max-width:720px){ .charts{grid-template-columns:1fr;} .bar-row{grid-template-columns:110px 1fr 48px;} }
   </style>
 </head>
 <body>
@@ -69,6 +86,15 @@
       <p class="lead">다운로드와 좋아요, 마지막 업데이트를 허깅페이스에서 실시간으로 가져옵니다. 체크하면 아래에서 나란히 비교할 수 있어요.</p>
     </section>
     <p class="updated-at" id="updated-at">수치를 불러오는 중…</p>
+    
+    <div class="tabs" role="tablist">
+      <button id="tab-featured" class="active">다룬 모델</button>
+      <button id="tab-trending">지금 트렌딩</button>
+    </div>
+    <div class="charts">
+      <section class="chart-card"><h3>다운로드 상위</h3><div id="chart-downloads"></div></section>
+      <section class="chart-card"><h3>종류별 분포</h3><div id="chart-types"></div><ul class="legend" id="chart-legend"></ul></section>
+    </div>
     <div class="model-controls">
       <input id="q" type="search" placeholder="모델 검색" aria-label="모델 검색">
       <select id="type" aria-label="종류 필터"><option value="">모든 종류</option></select>
@@ -108,7 +134,7 @@
     "text-to-audio": "텍스트→오디오", "text-to-image": "텍스트→이미지",
     "image-to-text": "이미지→텍스트", "audio-classification": "오디오 분류"
   };
-  var data = [];
+  var data = []; var featuredData = []; var trendingData = []; var mode = "featured";
   var compareSet = new Set();
   function fmt(n) {
     if (n == null) return "—";
@@ -147,7 +173,7 @@
         '<div><b>' + fmt(m.downloads) + '</b><span>다운로드</span></div>' +
         '<div><b>' + fmt(m.likes) + '</b><span>좋아요</span></div>' +
         '<div><b>' + ago(m.updated) + '</b><span>마지막 업데이트</span></div></div>' +
-        '<div class="model-foot"><span>' + m.featured + ' 글에서 다룸 · <a href="' + m.post + '">글 보기</a></span>' +
+        '<div class="model-foot"><span>' + (m.post ? m.featured + ' 글에서 다룸 · <a href="' + m.post + '">글 보기</a>' : '트렌딩') + '</span>' +
         '<label class="compare-check"><input type="checkbox" data-id="' + m.id + '"' + (compareSet.has(m.id) ? " checked" : "") + '> 비교</label></div>' +
         '</article>';
     }).join("") || '<p class="updated-at">조건에 맞는 모델이 없어요.</p>';
@@ -167,9 +193,68 @@
     document.getElementById("compare-body").innerHTML = rows.map(function (m) {
       return "<tr><td><b>" + m.id + "</b></td><td>" + (TYPE_KO[m.pipeline] || m.pipeline || "—") +
         "</td><td>" + fmt(m.downloads) + "</td><td>" + fmt(m.likes) + "</td><td>" + (m.license || "—") +
-        "</td><td>" + ago(m.updated) + "</td><td><a href=\"" + m.post + "\">글</a></td></tr>";
+         "</td><td>" + ago(m.updated) + "</td><td>" + (m.post ? "<a href=\"" + m.post + "\">글</a>" : "—") + "</td></tr>";
     }).join("");
   }
+
+  function drawCharts() {
+    var top = data.slice().sort(function(a,b){return (b.downloads||0)-(a.downloads||0);}).slice(0,8);
+    var max = Math.log10((top[0] && top[0].downloads) || 10);
+    document.getElementById("chart-downloads").innerHTML = top.map(function(m){
+      var w = Math.max(4, Math.log10(m.downloads||1) / max * 100);
+      return '<div class="bar-row"><span class="name">' + m.id.split("/").slice(1).join("/") +
+        '</span><div class="bar-track"><div class="bar-fill" style="width:' + w + '%"></div></div>' +
+        '<span class="val">' + fmt(m.downloads) + '</span></div>';
+    }).join("");
+    var counts = {};
+    data.forEach(function(m){ var k = TYPE_KO[m.pipeline] || m.pipeline || "기타"; counts[k] = (counts[k]||0)+1; });
+    var entries = Object.entries(counts).sort(function(a,b){return b[1]-a[1];});
+    var colors = ["#5e5ce6","#64d2ff","#30d158","#ff9f0a","#ff6482","#bf5af2","#ffd60a","#86868b"];
+    var total = data.length || 1, acc = 0, r = 70, c = 2 * Math.PI * r;
+    var circles = entries.map(function(e,i){
+      var frac = e[1]/total, dash = frac*c;
+      var s = '<circle r="'+r+'" cx="90" cy="90" fill="none" stroke="'+colors[i%colors.length]+
+        '" stroke-width="26" stroke-dasharray="'+dash+' '+(c-dash)+'" stroke-dashoffset="'+(-acc*c)+
+        '" transform="rotate(-90 90 90)"/>';
+      acc += frac; return s;
+    }).join("");
+    document.getElementById("chart-types").innerHTML =
+      '<svg viewBox="0 0 180 180" style="width:180px;display:block;margin:0 auto">' + circles +
+      '<text x="90" y="86" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">' + total + '</text>' +
+      '<text x="90" y="108" text-anchor="middle" font-size="13" fill="currentColor" opacity=".55">개 모델</text></svg>';
+    document.getElementById("chart-legend").innerHTML = entries.map(function(e,i){
+      return '<li><i style="background:'+colors[i%colors.length]+'"></i>' + e[0] + ' · ' + e[1] + '개</li>';
+    }).join("");
+  }
+  function setMode(m) {
+    mode = m;
+    document.getElementById("tab-featured").classList.toggle("active", m==="featured");
+    document.getElementById("tab-trending").classList.toggle("active", m==="trending");
+    data = m === "featured" ? featuredData : trendingData;
+    var sel = document.getElementById("type");
+    sel.innerHTML = '<option value="">모든 종류</option>';
+    [...new Set(data.map(function(x){return x.pipeline;}).filter(Boolean))].forEach(function(tp){
+      var o=document.createElement("option"); o.value=tp; o.textContent=TYPE_KO[tp]||tp; sel.appendChild(o);
+    });
+    drawCharts(); render();
+  }
+  document.getElementById("tab-featured").addEventListener("click", function(){ setMode("featured"); });
+  document.getElementById("tab-trending").addEventListener("click", function(){
+    if (trendingData.length) { setMode("trending"); return; }
+    document.getElementById("updated-at").textContent = "트렌딩 불러오는 중…";
+    fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=30")
+      .then(function(r){ return r.json(); })
+      .then(function(list){
+        trendingData = list.map(function(d){
+          return { id:d.id, note:"", post:"", featured:"", pipeline:d.pipeline_tag,
+            downloads:d.downloads, likes:d.likes, updated:d.lastModified,
+            license:d.cardData && d.cardData.license };
+        });
+        document.getElementById("updated-at").textContent =
+          "수치 기준: " + new Date().toLocaleString("ko-KR") + " · 허깅페이스 실시간";
+        setMode("trending");
+      });
+  });
   Promise.all(MODELS.map(function (m) {
     return fetch("https://huggingface.co/api/models/" + m.id)
       .then(function (r) { return r.ok ? r.json() : {}; })
@@ -180,7 +265,7 @@
         });
       }).catch(function () { return Object.assign({}, m, {}); });
   })).then(function (rows) {
-    data = rows;
+    featuredData = rows; data = rows;
     var types = [...new Set(rows.map(function (m) { return m.pipeline; }).filter(Boolean))];
     var sel = document.getElementById("type");
     types.forEach(function (t) {
@@ -189,7 +274,7 @@
     });
     document.getElementById("updated-at").textContent =
       "수치 기준: " + new Date().toLocaleString("ko-KR") + " · 허깅페이스 실시간";
-    render();
+    drawCharts(); render();
   });
   ["q", "type", "sort"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", render);
