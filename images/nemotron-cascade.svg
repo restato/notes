@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Nemotron-Cascade의 Cascade RL 단계</title>
+  <desc id="desc">도메인을 섞어 한 번에 학습하지 않고 RLHF, 지시 따르기, 수학, 코딩, 소프트웨어 수리 순서로 차례차례 강화학습합니다. 앞 단계 능력이 뒤 단계에서 무너지지 않는지가 핵심입니다.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fbfaf7; }
+      .head { fill: #1c1f23; font-size: 20px; font-weight: 700; }
+      .sub { fill: #5d646c; font-size: 14.5px; }
+      .stage { fill: #ffffff; stroke: #ddd8cc; stroke-width: 1.5; }
+      .glow { fill: #76b900; opacity: 0; }
+      .t { fill: #1c1f23; font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .ts { fill: #5d646c; font-size: 13px; text-anchor: middle; }
+      .arrow { fill: #0e6e63; font-size: 22px; font-weight: 700; text-anchor: middle; }
+      .point { fill: #0a554c; font-size: 15px; font-weight: 700; }
+      .warn { fill: #92400e; font-size: 15px; font-weight: 700; }
+      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+      @keyframes stageOn { 0%, 100% { opacity: 0; } 8%, 22% { opacity: .28; } 34% { opacity: 0; } }
+      .glow { animation: stageOn 7.5s ease-in-out infinite; }
+      .s2 { animation-delay: 1.5s; } .s3 { animation-delay: 3s; }
+      .s4 { animation-delay: 4.5s; } .s5 { animation-delay: 6s; }
+      @media (prefers-reduced-motion: reduce) {
+        .glow { animation: none; opacity: 0; }
+      }
+    </style>
+  </defs>
+  <rect class="bg" width="720" height="360" rx="16"/>
+  <text class="head" x="36" y="50">섞어서 한 번에가 아니라, 차례차례</text>
+  <text class="sub" x="36" y="78">일반적인 것부터 전문적인 것으로, 겹치지 않는 프롬프트로 단계를 나눕니다.</text>
+
+  <g>
+    <rect class="stage" x="36" y="116" width="116" height="96" rx="14"/>
+    <rect class="glow" x="36" y="116" width="116" height="96" rx="14"/>
+    <text class="t" x="94" y="158">RLHF</text>
+    <text class="ts" x="94" y="184">선호 정렬</text>
+    <text class="arrow" x="162" y="172">→</text>
+
+    <rect class="stage" x="172" y="116" width="116" height="96" rx="14"/>
+    <rect class="glow s2" x="172" y="116" width="116" height="96" rx="14"/>
+    <text class="t" x="230" y="158">IF-RL</text>
+    <text class="ts" x="230" y="184">지시 따르기</text>
+    <text class="arrow" x="298" y="172">→</text>
+
+    <rect class="stage" x="308" y="116" width="116" height="96" rx="14"/>
+    <rect class="glow s3" x="308" y="116" width="116" height="96" rx="14"/>
+    <text class="t" x="366" y="158">Math RL</text>
+    <text class="ts" x="366" y="184">수학</text>
+    <text class="arrow" x="434" y="172">→</text>
+
+    <rect class="stage" x="444" y="116" width="116" height="96" rx="14"/>
+    <rect class="glow s4" x="444" y="116" width="116" height="96" rx="14"/>
+    <text class="t" x="502" y="158">Code RL</text>
+    <text class="ts" x="502" y="184">경쟁 프로그래밍</text>
+    <text class="arrow" x="570" y="172">→</text>
+
+    <rect class="stage" x="580" y="116" width="116" height="96" rx="14"/>
+    <rect class="glow s5" x="580" y="116" width="116" height="96" rx="14"/>
+    <text class="t" x="638" y="158">SWE RL</text>
+    <text class="ts" x="638" y="184">소프트웨어 수리</text>
+  </g>
+
+  <text class="point" x="36" y="268">핵심 질문: 뒤 단계가 앞 단계의 능력을 무너뜨리지 않는가</text>
+  <text class="sub" x="36" y="298">보상 단계가 없는 능력(도구 호출)은 이 파이프라인 밖이라 밀릴 수 있습니다.</text>
+  <text class="warn" x="36" y="330">그래서 순위는 조건과 함께 읽어야 합니다 — 본문 표 참고.</text>
+</svg>

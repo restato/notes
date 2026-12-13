@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">프리픽스 캐싱: 변하는 값이 앞이면 뒤가 전부 다시 계산된다</title>
+  <desc id="desc">날짜가 프롬프트 맨 앞에 있으면 그 뒤의 고정 지침 블록까지 전부 다시 계산합니다. 고정 지침을 앞에 두면 그 블록들은 캐시에서 재사용되고, 뒤의 날짜와 질문만 새로 계산합니다.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fbfaf7; }
+      .head { fill: #1c1f23; font-size: 20px; font-weight: 700; }
+      .sub { fill: #5d646c; font-size: 14.5px; }
+      .rowlabel { fill: #1c1f23; font-size: 16px; font-weight: 700; }
+      .blk-var { fill: #fdf3ec; stroke: #d9a06b; stroke-width: 1.8; }
+      .blk-recompute { fill: #ffffff; stroke: #d9a06b; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .blk-cached { fill: #e3f0ed; stroke: #0e6e63; stroke-width: 1.8; }
+      .blk-new { fill: #e8f0fe; stroke: #1c6dd9; stroke-width: 1.8; }
+      .t { fill: #1c1f23; font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .ts { font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .warm { fill: #92400e; }
+      .teal { fill: #0a554c; }
+      .blue { fill: #1558b0; }
+      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+      @keyframes recompute { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+      @keyframes reuse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+      .anim-re { animation: recompute 2.4s ease-in-out infinite; }
+      .anim-ok { animation: reuse 2.4s ease-in-out infinite; }
+      .d1 { animation-delay: .3s; } .d2 { animation-delay: .6s; } .d3 { animation-delay: .9s; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-re, .anim-ok { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect class="bg" width="720" height="440" rx="16"/>
+  <text class="head" x="36" y="50">같은 프롬프트, 순서만 바꿨을 뿐</text>
+  <text class="sub" x="36" y="78">블록 해시는 앞 토큰까지 포함합니다. 앞에서 달라지면 그 뒤는 전부 무효가 됩니다.</text>
+
+  <text class="rowlabel" x="36" y="128">나쁜 순서</text>
+  <g>
+    <rect class="blk-var" x="36" y="142" width="120" height="64" rx="12"/>
+    <text class="t" x="96" y="170">오늘 날짜</text>
+    <text class="ts warm" x="96" y="192">매번 변함</text>
+    <g class="anim-re">
+      <rect class="blk-recompute" x="168" y="142" width="150" height="64" rx="12"/>
+      <text class="t" x="243" y="170">고정 지침</text>
+      <text class="ts warm" x="243" y="192">다시 계산</text>
+    </g>
+    <g class="anim-re d1">
+      <rect class="blk-recompute" x="330" y="142" width="150" height="64" rx="12"/>
+      <text class="t" x="405" y="170">고정 지침</text>
+      <text class="ts warm" x="405" y="192">다시 계산</text>
+    </g>
+    <g class="anim-re d2">
+      <rect class="blk-recompute" x="492" y="142" width="150" height="64" rx="12"/>
+      <text class="t" x="567" y="170">고정 지침</text>
+      <text class="ts warm" x="567" y="192">다시 계산</text>
+    </g>
+  </g>
+  <text class="sub" x="36" y="234">뒤 문장이 똑같아도 소용없습니다. 첫 블록부터 캐시가 어긋납니다.</text>
+
+  <text class="rowlabel" x="36" y="292">좋은 순서</text>
+  <g>
+    <g class="anim-ok">
+      <rect class="blk-cached" x="36" y="306" width="150" height="64" rx="12"/>
+      <text class="t" x="111" y="334">고정 지침</text>
+      <text class="ts teal" x="111" y="356">캐시 재사용</text>
+    </g>
+    <g class="anim-ok d1">
+      <rect class="blk-cached" x="198" y="306" width="150" height="64" rx="12"/>
+      <text class="t" x="273" y="334">고정 지침</text>
+      <text class="ts teal" x="273" y="356">캐시 재사용</text>
+    </g>
+    <g class="anim-ok d2">
+      <rect class="blk-cached" x="360" y="306" width="150" height="64" rx="12"/>
+      <text class="t" x="435" y="334">고정 지침</text>
+      <text class="ts teal" x="435" y="356">캐시 재사용</text>
+    </g>
+    <rect class="blk-new" x="522" y="306" width="162" height="64" rx="12"/>
+    <text class="t" x="603" y="334">날짜 + 질문</text>
+    <text class="ts blue" x="603" y="356">여기만 새로 계산</text>
+  </g>
+  <text class="sub" x="36" y="400">변하는 값을 뒤로 밀수록 앞에서 공유되는 고정 구간이 길어집니다.</text>
+</svg>

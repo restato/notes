@@ -78,7 +78,10 @@
       <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
       <h1>한국어 STT, 영어 순위를 버리고 다시 골랐다</h1>
       <p class="lead">음성 인식 모델을 고를 때 제일 먼저 보이는 숫자는 영어 WER입니다. 그런데 한국어 회의록을 뽑는 게 목적이면 그 순위는 거의 쓸모가 없습니다. Cohere Transcribe 2, Qwen3-ASR, Whisper — 세 계열 모두 한국어를 지원하지만, 한국어 성능의 근거는 모델마다 다른 데이터셋, 다른 채점 방식으로 흩어져 있어요. 흩어진 숫자를 조건째로 놓고 보니 결론은 하나로 안 모입니다. 낭독체는 Cohere, 일상 대화는 Qwen 한국어 파인튜닝판, 전화 음성은 Whisper. 어떤 음성을 전사하느냐가 모델 선택보다 먼저입니다.</p>
-      <figure class="hero-figure" aria-hidden="true"><svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e6e63"/><stop offset="1" stop-color="#64d2ff"/></linearGradient></defs><rect width="1200" height="520" fill="url(#g)"/><g font-family="-apple-system,BlinkMacSystemFont,sans-serif" fill="#ffffff"><text x="600" y="140" text-anchor="middle" font-size="56" font-weight="750">한국어 CER로 다시 보기</text><g font-size="30" font-weight="650"><text x="200" y="250">낭독체</text><text x="200" y="330">일상 대화</text><text x="200" y="410">전화 음성</text></g><g font-size="30"><text x="480" y="250">Cohere Transcribe 2 · 2.28%</text><text x="480" y="330">Qwen 한국어판 · 6.08%</text><text x="480" y="410">Whisper large-v3 · 4.97%</text></g></g></svg></figure>
+      <figure>
+        <img src="images/stt-korean-cer.svg" alt="상황별 한국어 CER 막대그래프. 낭독체는 Transcribe 2 2.28%, 일상 대화는 Qwen 한국어판 6.08%, 전화 음성은 Whisper large-v3 4.97%가 가장 낮다. 패널마다 조건이 달라 패널 안에서만 비교해야 한다" width="720" height="560">
+        <figcaption>상황마다 1위가 다릅니다. 패널끼리는 조건이 달라 비교하면 안 됩니다.</figcaption>
+      </figure>
 
       <h2>먼저, 한국어 숫자를 읽는 법</h2>
       <p>한국어는 띄어쓰기가 사람마다 달라서 단어 오류율(WER)로 재면 표기 습관이 오류로 잡힙니다. 그래서 한국어 벤치마크는 보통 글자 오류율(CER)을 씁니다. 그런데 CER도 채점 규칙에 따라 숫자가 크게 움직여요. 띄어쓰기와 문장부호, 숫자 표기(3개와 세 개), 영문 약어 표기(AI와 에이아이)를 오류로 셀 것인가가 대표적입니다.</p>

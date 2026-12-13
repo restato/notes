@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">상황별 한국어 CER 비교</title>
+  <desc id="desc">낭독체 FLEURS에서는 Cohere Transcribe 2가 2.28%로 가장 낮고, 일상 대화 KsponSpeech에서는 Qwen 한국어 파인튜닝판이 6.08%로 가장 낮으며, 전화 음성에서는 Whisper large-v3가 4.97%로 가장 낮습니다. 패널마다 측정 조건이 달라 패널 안끼리만 비교해야 합니다.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fbfaf7; }
+      .head { fill: #1c1f23; font-size: 20px; font-weight: 700; }
+      .sub { fill: #5d646c; font-size: 14px; }
+      .panel { fill: #1c1f23; font-size: 16px; font-weight: 700; }
+      .cond { fill: #5d646c; font-size: 13px; }
+      .name { fill: #1c1f23; font-size: 14px; text-anchor: end; }
+      .val { fill: #1c1f23; font-size: 14px; font-weight: 700; }
+      .bar-best { fill: #0e6e63; }
+      .bar { fill: #b9c6c2; }
+      .axis { stroke: #ddd8cc; stroke-width: 1.5; }
+      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+    </style>
+  </defs>
+  <rect class="bg" width="720" height="560" rx="16"/>
+  <text class="head" x="36" y="48">한국어 CER, 상황마다 1위가 다르다</text>
+  <text class="sub" x="36" y="74">낮을수록 좋습니다. 패널마다 측정 조건이 달라 패널 안에서만 비교하세요.</text>
+
+  <!-- 낭독체: scale 28px per 1% -->
+  <text class="panel" x="36" y="118">낭독체</text>
+  <text class="cond" x="110" y="118">FLEURS 한국어 · 제작사 모델 카드 표</text>
+  <line class="axis" x1="238" y1="130" x2="238" y2="262"/>
+  <g>
+    <text class="name" x="228" y="152">Transcribe 2</text>
+    <rect class="bar-best" x="238" y="136" width="64" height="22" rx="6"/>
+    <text class="val" x="310" y="152">2.28%</text>
+    <text class="name" x="228" y="186">Transcribe 2 Nano</text>
+    <rect class="bar" x="238" y="170" width="75" height="22" rx="6"/>
+    <text class="val" x="321" y="186">2.67%</text>
+    <text class="name" x="228" y="220">Whisper turbo</text>
+    <rect class="bar" x="238" y="204" width="75" height="22" rx="6"/>
+    <text class="val" x="321" y="220">2.68%</text>
+    <text class="name" x="228" y="254">Whisper large-v3</text>
+    <rect class="bar" x="238" y="238" width="75" height="22" rx="6"/>
+    <text class="val" x="321" y="254">2.69%</text>
+  </g>
+
+  <!-- 일상 대화 -->
+  <text class="panel" x="36" y="306">일상 대화</text>
+  <text class="cond" x="110" y="306">KsponSpeech clean · kocer 채점</text>
+  <line class="axis" x1="238" y1="318" x2="238" y2="416"/>
+  <g>
+    <text class="name" x="228" y="340">Qwen3-ASR 한국어판</text>
+    <rect class="bar-best" x="238" y="324" width="170" height="22" rx="6"/>
+    <text class="val" x="416" y="340">6.08%</text>
+    <text class="name" x="228" y="374">Qwen3-ASR-1.7B</text>
+    <rect class="bar" x="238" y="358" width="243" height="22" rx="6"/>
+    <text class="val" x="489" y="374">8.69%</text>
+    <text class="name" x="228" y="408">Whisper large-v3</text>
+    <rect class="bar" x="238" y="392" width="310" height="22" rx="6"/>
+    <text class="val" x="556" y="408">11.06%</text>
+  </g>
+
+  <!-- 전화 음성 -->
+  <text class="panel" x="36" y="460">전화 음성</text>
+  <text class="cond" x="110" y="460">kocer 채점 · Cohere는 공개 측정 없음</text>
+  <line class="axis" x1="238" y1="472" x2="238" y2="536"/>
+  <g>
+    <text class="name" x="228" y="494">Whisper large-v3</text>
+    <rect class="bar-best" x="238" y="478" width="139" height="22" rx="6"/>
+    <text class="val" x="385" y="494">4.97%</text>
+    <text class="name" x="228" y="528">Qwen3-ASR-1.7B</text>
+    <rect class="bar" x="238" y="512" width="299" height="22" rx="6"/>
+    <text class="val" x="545" y="528">10.69%</text>
+  </g>
+</svg>

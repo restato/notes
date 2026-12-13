@@ -24,6 +24,18 @@
       .flow-warm { stroke: #b45309; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; }
       .label { fill: #0a554c; font-size: 14.5px; font-weight: 700; }
       .label-warm { fill: #92400e; font-size: 14.5px; font-weight: 700; }
+      .request-dot { fill: #0e6e63; stroke: #ffffff; stroke-width: 2.5; animation: requestFlow 6s ease-in-out infinite; }
+      @keyframes requestFlow {
+        0%, 8% { transform: translateY(0); opacity: 0; }
+        14% { opacity: 1; }
+        30%, 40% { transform: translateY(121px); }
+        56%, 66% { transform: translateY(249px); }
+        80%, 88% { transform: translateY(377px); }
+        96%, 100% { transform: translateY(505px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .request-dot { animation: none; opacity: 0; }
+      }
       text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
     </style>
   </defs>
@@ -90,4 +102,5 @@
   <text class="sub" x="520" y="448">지나면 자동 복귀</text>
 
   <path class="flow-warm" d="M496 440 C 462 440, 462 450, 430 450" marker-end="url(#arrow-warm)"/>
+  <circle class="request-dot" cx="238" cy="73" r="9"/>
 </svg>

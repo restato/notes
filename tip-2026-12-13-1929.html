@@ -76,7 +76,10 @@
       <time datetime="2026-12-13">2026년 12월 13일 일요일</time>
       <h1>모델을 바꿨더니 temperature 때문에 죽는다: LiteLLM drop_params</h1>
       <p class="lead"><strong>문제:</strong> 폴백으로 다른 모델로 넘어갔거나 모델 이름만 바꿨는데, <code>temperature</code>나 <code>seed</code> 같은 파라미터를 지원하지 않는다는 예외로 요청 전체가 죽는 경우가 있습니다. 모델은 멀쩡히 답할 수 있는데 말이죠.</p>
-      <figure class="hero-figure" aria-hidden="true"><svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e6e63"/><stop offset="1" stop-color="#1c6dd9"/></linearGradient></defs><rect width="1200" height="520" fill="url(#g)"/><g fill="#ffffff"><rect x="130" y="120" width="220" height="64" rx="32" opacity="0.95"/><rect x="390" y="120" width="220" height="64" rx="32" opacity="0.95"/><rect x="650" y="120" width="220" height="64" rx="32" opacity="0.35"/><rect x="910" y="120" width="160" height="64" rx="32" opacity="0.95"/><path d="M600 230 L760 230 L680 360 Z" opacity="0.9"/><rect x="130" y="400" width="220" height="64" rx="32" opacity="0.95"/><rect x="390" y="400" width="220" height="64" rx="32" opacity="0.95"/><rect x="910" y="400" width="160" height="64" rx="32" opacity="0.95"/></g><path d="M760 210 L760 330" stroke="#ffffff" stroke-width="6" stroke-dasharray="4 14" opacity="0.7"/></svg></figure>
+      <figure>
+        <img src="images/tip-drop-params.svg" alt="drop_params 흐름: 요청 파라미터 중 모델이 지원하지 않는 seed만 제거되고 temperature와 tools는 그대로 전달된다" width="720" height="400">
+        <figcaption>예외로 죽는 대신, 못 받는 파라미터만 빠집니다.</figcaption>
+      </figure>
 
       <h2>해결 방법: drop_params 한 줄</h2>
       <pre><code># 프록시 config.yaml — 전체에 적용

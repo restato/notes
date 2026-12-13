@@ -78,7 +78,6 @@
       <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
       <h1>코딩 에이전트는 코드 쓰는 데 돈을 안 쓴다: 토큰은 읽기와 재처리에서 샌다</h1>
       <p class="lead">코딩 에이전트 요금 명세서를 뜯어 보면 이상한 점이 있습니다. 정작 코드 작성은 토큰의 한 자릿수 비중이고, 돈은 파일을 읽고, 검색 결과를 훑고, 긴 명령 출력을 다시 읽는 데서 나갑니다. 여기에 "쉬운 일은 싼 모델로"라는 직관까지 뒤집는 산수가 붙습니다. TypeSafe 창업자의 설계 노트를 제3자가 정리한 비공식 문서 <em>Jev Engineering for Coding Agents</em>를 원본으로 읽고, 주장과 근거를 나눠서 따져 봤습니다.</p>
-      <figure class="hero-figure" aria-hidden="true"><svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs><rect width="1200" height="520" fill="url(#g)"/><g font-family="-apple-system,BlinkMacSystemFont,sans-serif" fill="#ffffff"><text x="600" y="150" text-anchor="middle" font-size="54" font-weight="750">쓰는 게 아니라 읽는 게 비싸다</text><text x="600" y="270" text-anchor="middle" font-size="36" font-weight="650">읽기 · 검색 · 명령 출력 ≈ 토큰의 2/3</text><text x="600" y="380" text-anchor="middle" font-size="30" opacity="0.92">맥락을 쌓지 말고, 질의마다 조립하라</text></g></svg></figure>
 
       <p>먼저 출처부터 분명히 하겠습니다. 이 PDF는 TypeSafe의 공식 문서가 아닙니다. 표지에 "독립적으로 편집했고 TypeSafe와 무관하며 보증받지 않았다"고 적혀 있고, 창업자 Diogo Almeida의 설계 노트를 편집자가 제공받아 정리한 2026년 9월자 합성 문서입니다. 즉 아이디어의 출처는 창업자 노트지만, 문장과 수치는 편집 과정을 거쳤습니다. 그래서 아래에서는 수치를 인용할 때마다 그 수치가 실측인지, 예시 계산인지, 가설인지를 같이 적겠습니다.</p>
 
