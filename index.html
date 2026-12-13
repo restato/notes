@@ -61,7 +61,7 @@
     <nav>
       <a href="series-model.html">시리즈</a>
       <a href="series-tip.html">팁</a>
-      <a href="index.html#recent">최근 글</a>
+      <a href="index.html#feed">피드</a>
       <a href="links.html">링크</a>
       <a href="models.html">모델</a>
       <a href="gpus.html">GPU</a>
@@ -75,10 +75,10 @@
     </nav>
   </header>
   <main>
-    <section class="hero">
+    <section class="hero home-hero">
       <p class="eyebrow">LLM 도구 · 모델 · 실무 기록</p>
-      <h1>쓰면서 배운 것들을<br>기록합니다.</h1>
-      <p class="lead">LiteLLM, Langfuse, vLLM 같은 도구를 실제로 굴리면서 부딪힌 것들, 릴리스에서 정말 챙겨야 할 변경, 새 모델이 왜 주목받는지 — 나중에 다시 찾아볼 수 있게 풀어서 적어 둡니다.</p>
+      <h1>도구와 모델을 쓰면서<br>배운 것들.</h1>
+      <p class="lead">새 글, 짧은 팁, 모아 둔 링크와 새 모델 소식을 최신순으로 흘려보냅니다. 긴 글은 왜 바뀌었고 무엇을 조심해야 하는지까지 풀어서 적습니다.</p>
     </section>
 
     <section class="dashboard-strip" aria-label="지금 한눈에">
@@ -100,6 +100,31 @@
           <li>기능 하나씩 <span>수요일</span></li>
         </ul>
       </div>
+    </section>
+
+
+    <span id="recent" class="feed-anchor" aria-hidden="true"></span>
+    <section id="feed" class="feed-section" aria-labelledby="feed-title">
+      <div class="feed-heading">
+        <h2 class="section-title" id="feed-title">피드</h2>
+        <p>글 · 팁 · 링크 · 새 모델을 최신순으로</p>
+      </div>
+      <div class="feed-filters" role="group" aria-label="피드 분류">
+        <button class="feed-filter active" type="button" data-feed-filter="all" aria-pressed="true">전체 <span class="feed-filter-count"></span></button>
+        <button class="feed-filter" type="button" data-feed-filter="post" aria-pressed="false">글 <span class="feed-filter-count"></span></button>
+        <button class="feed-filter" type="button" data-feed-filter="tip" aria-pressed="false">팁 <span class="feed-filter-count"></span></button>
+        <button class="feed-filter" type="button" data-feed-filter="link" aria-pressed="false">링크 <span class="feed-filter-count"></span></button>
+        <button class="feed-filter" type="button" data-feed-filter="model" aria-pressed="false">모델 <span class="feed-filter-count"></span></button>
+      </div>
+      <p class="feed-status" id="feed-status" aria-live="polite"></p>
+      <div id="feed-list"><p class="feed-loading">피드를 불러오는 중입니다.</p></div>
+      <button class="feed-more" id="feed-more" type="button" hidden>더 보기</button>
+      <noscript><p class="feed-empty">피드를 보려면 자바스크립트가 필요합니다. <a href="series-model.html">시리즈에서 글 보기</a></p></noscript>
+    </section>
+    <section id="popular" class="recent-section" aria-labelledby="popular-title">
+      <h2 class="section-title" id="popular-title">많이 읽는 글</h2>
+      <p class="popular-note">시리즈별로 골라 둔 대표 글입니다.</p>
+      <ol class="popular-list" id="popular-list"><li class="popular-loading">글을 불러오는 중입니다.</li></ol>
     </section>
 
     <section id="series" class="series-section">
@@ -127,151 +152,6 @@
         </article>
       </div>
     </section>
-
-    <section id="recent" class="recent-section">
-      <h2 class="section-title">최근 글</h2>
-      <!-- MODEL_NEWS_CARDS -->
-      <article class="post-card featured">
-        <div class="card-body">
-        <p class="post-meta"><span class="tag">논문 읽기</span> <span class="difficulty difficulty-advanced">심화</span> <time datetime="2026-12-14">2026년 12월 14일</time></p>
-        <h3><a href="self-improvement-memory-2026-12-14.html">하네스만 옮기면 기본보다 못하다: 수정 이유를 같이 옮겨라</a></h3>
-        <p>Claude용 하네스를 Gemini로 옮기면 기본 하네스보다 점수가 낮았습니다. 문제·수정·예상·결과를 기록한 SIM이 그 간극을 메우는 방식과 수치의 조건을 따졌습니다.</p>
-        </div>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">실무 노트</span> <span class="difficulty difficulty-practical">실무</span> <time datetime="2026-12-14">2026년 12월 14일</time></p>
-        <h3><a href="coding-agent-tokens-2026-12-14.html">코딩 에이전트는 코드 쓰는 데 돈을 안 쓴다: 토큰은 읽기와 재처리에서 샌다</a></h3>
-        <p>읽기와 검색이 토큰의 절반 가까이, 싼 모델 라우팅이 비싸지는 산수, KV 캐시가 만든 설계까지. 비공식 노트 원본의 근거 수준을 나눠 따졌습니다.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">도구 탐구</span> <span class="difficulty difficulty-practical">실무</span> <time datetime="2026-12-14">2026년 12월 14일</time></p>
-        <h3><a href="auto-ontology-2026-12-14.html">스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology</a></h3>
-        <p>업무 개념과 실제 데이터 사이의 지도를 자동 초안으로 만들고 전문가가 인증하는 구조. text-to-SQL 숫자를 믿을 수 있게 만드는 조건까지.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">도구 탐구</span> <span class="difficulty difficulty-practical">실무</span> <time datetime="2026-12-14">2026년 12월 14일</time></p>
-        <h3><a href="jeveval-2026-12-14.html">심판에게 점수를 묻지 말고 질문을 쪼개라: DeepEval JevEval</a></h3>
-        <p>LLM 심판의 점수가 왜 흔들리는지, 질문·확률·고정 집계로 나누면 뭐가 달라지는지. Langfuse 평가와의 역할 구분까지.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">비교 분석</span> <span class="difficulty difficulty-practical">실무</span> <time datetime="2026-12-14">2026년 12월 14일</time></p>
-        <h3><a href="stt-compare-2026-12-14.html">한국어 STT, 영어 순위를 버리고 다시 골랐다</a></h3>
-        <p>Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 CER 기준으로 비교했습니다. 비교 페이지에서 브라우저 데모도 바로 해볼 수 있어요.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">논문 읽기</span> <span class="difficulty difficulty-advanced">심화</span> <time datetime="2026-12-14">2026년 12월 14일</time></p>
-        <h3><a href="nemotron-cascade-2026-12-14.html">섞지 말고 순서대로 가르쳤더니 14B가 선생을 넘었다: Nemotron-Cascade</a></h3>
-        <p>도메인을 섞지 않고 순서대로 RL을 걸면 무슨 일이 생기는지. IOI·SWE 점수의 test-time scaling 조건과, 보상표 밖에 있던 도구 호출이 밀린 이유.</p>
-      </article>
-      <article class="post-card">
-                <p class="post-meta"><span class="tag">도구 탐구</span> <span class="difficulty difficulty-practical">실무</span> <time datetime="2026-12-14">2026년 12월 14일</time></p>
-        <h3><a href="nooa-2026-12-14.html">메서드 본문이 ...이면 LLM이 채운다: NVIDIA NOOA</a></h3>
-        <p>프롬프트·툴 스키마·콜백을 파이썬 클래스 하나로. 본문이 ...인 메서드를 LLM이 구현하는 방식과 샌드박스가 필수인 이유.</p>
-      </article>
-      <article class="post-card">
-<p class="post-meta"><span class="tag">팁</span> <span class="difficulty difficulty-practical">실무</span> <time datetime="2026-12-13">2026년 12월 13일</time></p>
-<h3><a href="tip-2026-12-13-1929.html">모델을 바꿨더니 temperature 때문에 죽는다: LiteLLM drop_params</a></h3>
-<p>지원하지 않는 파라미터 하나 때문에 요청 전체가 죽지 않게, 그 파라미터만 빼고 보내는 설정 한 줄.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">팁</span> <span class="difficulty difficulty-advanced">심화</span> <time datetime="2026-12-13">2026년 12월 13일</time></p>
-        <h3><a href="tip-2026-12-13-1452.html">프롬프트 앞머리에 날짜를 넣으면 캐시가 죽는다: vLLM 프리픽스 캐싱</a></h3>
-        <p>고정된 지침은 앞으로, 날짜 같은 변하는 값은 뒤로. 순서만 바꿔도 프리필 재계산을 줄일 수 있습니다.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">모델 뉴스</span> <span class="difficulty difficulty-intro">입문</span> <time datetime="2026-12-13">2026년 12월 13일</time></p>
-        <h3><a href="model-news-2026-12-13.html">초안도 검수도 한 번에: 8B 모델이 스스로를 두 배 빠르게 만든 법</a></h3>
-        <p>ZAYA1.5는 토큰 일곱 개를 미리 써 놓고 같은 패스에서 검수합니다. ACE Music, Bienenelfe-Mini, Unlimited-SVG까지 오늘의 모델 소식.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">기능 하나씩</span> <span class="difficulty difficulty-practical">실무</span> <time datetime="2026-12-12">2026년 12월 12일</time></p>
-        <h3><a href="feature-2026-12-12.html">한 프로바이더가 죽어도 앱은 안 죽게: LiteLLM 폴백과 쿨다운</a></h3>
-        <p>재시도는 같은 그룹, 폴백은 다른 그룹, 쿨다운은 디플로이먼트 제외 — 세 층을 구분해서 설정하는 법과 비용·지연 함정.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">스택 노트</span> <span class="difficulty difficulty-practical">실무</span> <time datetime="2026-12-12">2026년 12월 12일</time></p>
-        <h3><a href="stack-news-2026-12-12.html">업그레이드 전에 확인할 것 세 가지</a></h3>
-        <p>LiteLLM 설치 방식 변경, LangGraph 스트리밍 deprecation, vLLM 도커 기본값 변경 — 이번 주 릴리스에서 손이 갈 만한 것만 골랐습니다.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">모델 뉴스</span> <span class="difficulty difficulty-intro">입문</span> <time datetime="2026-12-12">2026년 12월 12일</time></p>
-        <h3><a href="model-news-2026-12-12.html">Qwen4가 허브를 점령했다, 그리고 조용히 올라온 모델들</a></h3>
-        <p>허깅페이스 트렌딩 상단은 Qwen4 생태계가 차지했습니다. 파생 모델을 걷어내고 원본 중심으로 오늘 볼 만한 것들을 정리했어요.</p>
-      </article>
-    </section>
-    <section id="popular" class="recent-section" aria-labelledby="popular-title">
-      <h2 class="section-title" id="popular-title">많이 읽는 글</h2>
-      <p class="popular-note">시리즈별로 골라 둔 대표 글입니다.</p>
-      <style>
-        .popular-note{color:var(--muted);margin:-18px 0 28px;line-height:1.6}
-        .popular-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-        .popular-list li{background:var(--surface);border-radius:20px;padding:24px}
-        .popular-rank{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);font-weight:750;margin-bottom:16px}
-        .popular-list h3{font-size:1.18rem;line-height:1.4;letter-spacing:-.02em;margin:0 0 10px}
-        .popular-list h3 a{color:var(--text)}
-        .popular-list h3 a:hover{color:var(--accent)}
-        .popular-summary{color:var(--muted);line-height:1.6;margin:0}
-        .popular-loading{color:var(--muted)}
-        @media(max-width:720px){.popular-list{grid-template-columns:1fr}.popular-list li{padding:22px}}
-      </style>
-      <ol class="popular-list" id="popular-list"><li class="popular-loading">글을 불러오는 중입니다.</li></ol>
-      <script>
-      fetch("search-index.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(data){
-        var preferred=["모델 뉴스","스택 노트","기능 하나씩","팁","월간 회고"];
-        var posts=(Array.isArray(data)?data:[]).slice().sort(function(a,b){
-          return String(b.date||"").localeCompare(String(a.date||"")) || String(b.url||"").localeCompare(String(a.url||""));
-        });
-        var picked=[];
-        preferred.forEach(function(series){
-          var post=posts.find(function(item){return item.series===series;});
-          if(post)picked.push(post);
-        });
-        posts.forEach(function(post){
-          if(picked.length<5 && post.series!=="소개" && picked.indexOf(post)===-1)picked.push(post);
-        });
-        function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-        function dateLabel(s){
-          var parts=String(s||"").split("-");
-          return parts.length===3 ? Number(parts[0])+"년 "+Number(parts[1])+"월 "+Number(parts[2])+"일" : s;
-        }
-        document.getElementById("popular-list").innerHTML=picked.slice(0,5).map(function(post,index){
-          return '<li><span class="popular-rank" aria-label="'+(index+1)+'번째">'+(index+1)+'</span>'+
-            '<p class="post-meta"><span class="tag">'+esc(post.series)+'</span> <time datetime="'+esc(post.date)+'">'+esc(dateLabel(post.date))+'</time></p>'+
-            '<h3><a href="'+esc(post.url)+'">'+esc(post.title)+'</a></h3>'+
-            '<p class="popular-summary">'+esc(post.summary)+'</p></li>';
-        }).join("")||'<li class="popular-loading">아직 고른 글이 없습니다.</li>';
-      }).catch(function(){
-        document.getElementById("popular-list").innerHTML='<li class="popular-loading">글을 불러오지 못했습니다.</li>';
-      });
-      </script>
-    </section>
-    <section id="links" class="recent-section">
-      <h2 class="section-title">오늘의 링크</h2>
-      <style>
-        .home-link-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
-        .home-link-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:16px 2px;border-bottom:1px solid var(--border)}
-        .home-link-list a{color:var(--text);font-weight:650;line-height:1.45}
-        .home-link-list a:hover{color:var(--accent)}
-        .home-link-meta{color:var(--faint);font-size:.88rem;white-space:nowrap}
-        .home-link-summary{grid-column:1/-1;color:var(--muted);margin:0;line-height:1.6}
-        .home-links-more{margin:18px 0 0}
-        @media(max-width:720px){.home-link-list li{grid-template-columns:1fr}.home-link-meta{white-space:normal}}
-      </style>
-      <ul class="home-link-list" id="home-link-list"><li><span class="home-link-summary">링크를 불러오는 중입니다.</span></li></ul>
-      <p class="home-links-more"><a href="links.html">링크 전체 보기 ›</a></p>
-      <script>
-      fetch("links.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(data){
-        var items=(Array.isArray(data)?data:[]).slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.importance-a.importance;});
-        var latest=items.length?items[0].date:"";
-        items=items.filter(function(item){return item.date===latest;}).slice(0,5);
-        function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-        document.getElementById("home-link-list").innerHTML=items.map(function(item){
-          return '<li><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.title)+'</a><span class="home-link-meta">'+esc(item.source)+' · '+esc(item.tag)+'</span><p class="home-link-summary">'+esc(item.summary)+'</p></li>';
-        }).join("")||'<li><span class="home-link-summary">아직 모은 링크가 없습니다.</span></li>';
-      }).catch(function(){document.getElementById("home-link-list").innerHTML='<li><span class="home-link-summary">링크를 불러오지 못했습니다.</span></li>';});
-      </script>
-    </section>
-
     <section class="subscribe">
       <h2>새 글을 이메일로 받아보세요</h2>
       <p>모델 뉴스와 스택 노트, 기능 탐구를 하루 한 번 묶어서 보내드립니다.</p>
@@ -288,51 +168,6 @@
   </footer>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="blog.js" defer></script>
-  <script>
-  (function(){
-    // 트렌딩 1위 모델
-    fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=1")
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){
-        if(!d || !d.length) return;
-        var m = d[0], link = document.getElementById("dash-trending-link");
-        link.textContent = m.id;
-        link.href = "https://huggingface.co/" + m.id;
-        var parts = [];
-        if(m.pipeline_tag) parts.push(m.pipeline_tag);
-        if(typeof m.downloads === "number") parts.push("다운로드 " + m.downloads.toLocaleString("ko-KR"));
-        if(typeof m.likes === "number") parts.push("좋아요 " + m.likes.toLocaleString("ko-KR"));
-        document.getElementById("dash-trending-sub").textContent = parts.join(" · ");
-        document.getElementById("dash-trending").hidden = false;
-      }).catch(function(){});
-
-    // watchlist 도구 최신 릴리즈
-    var tools = [
-      ["LiteLLM","BerriAI/litellm","tool-litellm.html"],
-      ["Langfuse","langfuse/langfuse","tool-langfuse.html"],
-      ["vLLM","vllm-project/vllm","tool-vllm.html"],
-      ["Hermes Agent","NousResearch/hermes-agent","tool-hermes-agent.html"],
-      ["LangGraph","langchain-ai/langgraph","tool-langgraph.html"],
-      ["Claude Code","anthropics/claude-code","tool-claude-code.html"],
-      ["RisingWave","risingwavelabs/risingwave","tool-risingwave.html"]
-    ];
-    var list = document.getElementById("dash-tool-list");
-    tools.forEach(function(tool){
-      fetch("https://api.github.com/repos/" + tool[1] + "/releases/latest")
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(d){
-          if(!d || !d.tag_name) return;
-          var li = document.createElement("li");
-          var a = document.createElement("a");
-          a.href = tool[2]; a.textContent = tool[0];
-          var span = document.createElement("span");
-          span.textContent = d.tag_name;
-          li.appendChild(a); li.appendChild(span);
-          list.appendChild(li);
-          document.getElementById("dash-tools").hidden = false;
-        }).catch(function(){});
-    });
-  })();
-  </script>
+  <script src="home-feed.js" defer></script>
 </body>
 </html>
