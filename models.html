@@ -63,6 +63,11 @@
     .legend li { display:flex; align-items:center; gap:8px; margin:6px 0; }
     .legend i { width:12px; height:12px; border-radius:4px; display:inline-block; }
     @media (max-width:720px){ .charts{grid-template-columns:1fr;} .bar-row{grid-template-columns:110px 1fr 48px;} }
+  
+    .gpu-box { background:color-mix(in srgb, var(--border) 22%, transparent); border-radius:14px; padding:16px 18px; margin:0 0 18px; font-size:.92rem; line-height:1.7; }
+    .gpu-box b { letter-spacing:-.01em; }
+    .gpu-box .cost { color:var(--muted); }
+    .cost-note { color:var(--faint); font-size:.88rem; margin:32px 0 0; line-height:1.7; }
   </style>
 </head>
 <body>
@@ -109,9 +114,10 @@
     <div class="model-grid" id="grid"></div>
     <section class="compare-wrap" id="compare" hidden>
       <h2 class="section-title">비교</h2>
-      <table><thead><tr><th>모델</th><th>종류</th><th>다운로드</th><th>좋아요</th><th>라이선스</th><th>마지막 업데이트</th><th>다룬 글</th></tr></thead>
+      <table><thead><tr><th>모델</th><th>종류</th><th>다운로드</th><th>좋아요</th><th>라이선스</th><th>마지막 업데이트</th><th>파라미터</th><th>추천 GPU</th><th>AWS $/시간</th><th>GCP $/시간</th><th>Azure $/시간</th><th>다룬 글</th></tr></thead>
       <tbody id="compare-body"></tbody></table>
     </section>
+  <p class="cost-note">비용은 2026년 12월 미국 리전 온디맨드 단가 기준 추정치예요. L4 24GB AWS $0.80·GCP $0.71, L40S 48GB AWS $1.86, A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 80GB AWS $6.88·GCP $11.06·Azure $6.98 (GPU·시간당). VRAM은 가중치 + 20% 여유로 계산했고, 실제 필요량은 컨텍스트 길이·배치·프레임워크에 따라 달라져요. 스팟/약정 할인은 보통 50~80% 저렴합니다.</p>
   </main>
   <footer>
     <span>© 2026 노트</span>
@@ -161,6 +167,49 @@
   };
   var data = []; var featuredData = []; var trendingData = []; var mode = "featured";
   var compareSet = new Set();
+
+  // 파라미터 수 (B 단위, 대략) — VRAM/비용 추정용
+  var PARAMS = {
+    "google/gemma-4-31B-it":31, "google/gemma-4-E4B-it":4, "google/gemma-3-27b-it":27,
+    "deepseek-ai/DeepSeek-V3.2":671, "deepseek-ai/DeepSeek-V4.1-Flash":284, "deepseek-ai/DeepSeek-R1":671,
+    "openai/gpt-oss-120b":117, "openai/gpt-oss-20b":21, "zai-org/GLM-5.3-Flash":106,
+    "moonshotai/Kimi-K3":1040, "Qwen/Qwen4-35B-A3B":35, "Qwen/Qwen3-235B-A22B":235,
+    "mistralai/Mistral-7B-Instruct-v0.3":7, "meta-llama/Llama-3.1-405B-FP8":405,
+    "microsoft/Phi-3-mini-4k-instruct":3.8, "openai/whisper-large-v3":1.5,
+    "black-forest-labs/FLUX.1-dev":12, "stabilityai/stable-diffusion-3.5-large":8,
+    "sentence-transformers/all-MiniLM-L6-v2":0.02, "BAAI/bge-m3":0.6,
+    "CohereLabs/cohere-transcribe-2.0":2, "Nanbeige/Nanbeige4.3-3B":3,
+    "Lightricks/LTX-2.5":19, "Zyphra/ZAYA1.5-8B-Diffusion":8,
+    "ACE-Music/ACE-Music-V1-Flash":3.5, "Aleph-Alpha/Bienenelfe-Mini":3, "baidu/Unlimited-SVG":8
+  };
+  // 시간당 온디맨드 단가 (USD/GPU, 2026-12 미국 리전 기준 대략)
+  var GPU_PRICE = {
+    "L4 24GB":   { aws:0.80, gcp:0.71, azure:0.80 },
+    "L40S 48GB": { aws:1.86, gcp:null, azure:null },
+    "A100 80GB": { aws:3.43, gcp:5.07, azure:3.67 },
+    "H100 80GB": { aws:6.88, gcp:11.06, azure:6.98 }
+  };
+  function paramsOf(m) {
+    if (PARAMS[m.id]) return PARAMS[m.id];
+    var hit = m.id.match(/(\d+(?:\.\d+)?)B/i);
+    return hit ? parseFloat(hit[1]) : null;
+  }
+  function gpuInfo(m) {
+    var p = paramsOf(m);
+    if (!p) return "";
+    var bf16 = Math.ceil(p * 2 * 1.2), fp8 = Math.ceil(p * 1.2), int4 = Math.ceil(p * 0.6);
+    var gpu, count;
+    if (fp8 <= 22) { gpu = "L4 24GB"; count = 1; }
+    else if (fp8 <= 44) { gpu = "L40S 48GB"; count = 1; }
+    else if (fp8 <= 76) { gpu = "H100 80GB"; count = 1; }
+    else { gpu = "H100 80GB"; count = Math.ceil(fp8 / 76); }
+    var pr = GPU_PRICE[gpu];
+    function cost(v) { return v == null ? "—" : "$" + (v * count).toFixed(2); }
+    var monthly = pr.aws ? " · AWS 월 약 $" + Math.round(pr.aws * count * 730).toLocaleString() : "";
+    return '<div class="gpu-box"><b>' + p + 'B 파라미터</b> · VRAM BF16 약 ' + bf16 + 'GB / FP8 약 ' + fp8 + 'GB / INT4 약 ' + int4 + 'GB<br>' +
+      '추천 <b>' + gpu + ' × ' + count + '</b> (FP8 기준)<br>' +
+      '<span class="cost">시간당 AWS ' + cost(pr.aws) + ' · GCP ' + cost(pr.gcp) + ' · Azure ' + cost(pr.azure) + monthly + '</span></div>';
+  }
   function fmt(n) {
     if (n == null) return "—";
     if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
@@ -194,7 +243,7 @@
         '<p class="org">' + parts[0] + ' · ' + (TYPE_KO[m.pipeline] || m.pipeline || "기타") + '</p>' +
         '<h3><a href="https://huggingface.co/' + m.id + '" target="_blank" rel="noopener">' + parts.slice(1).join("/") + '</a></h3>' +
         '<p class="note">' + m.note + '</p>' +
-        '<div class="model-stats">' +
+        gpuInfo(m) + '<div class="model-stats">' +
         '<div><b>' + fmt(m.downloads) + '</b><span>다운로드</span></div>' +
         '<div><b>' + fmt(m.likes) + '</b><span>좋아요</span></div>' +
         '<div><b>' + ago(m.updated) + '</b><span>마지막 업데이트</span></div></div>' +
@@ -210,6 +259,19 @@
     });
     renderCompare();
   }
+
+  function gpuCells(m) {
+    var p = paramsOf(m);
+    if (!p) return "<td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>";
+    var fp8 = Math.ceil(p * 1.2), gpu, count;
+    if (fp8 <= 22) { gpu = "L4 24GB"; count = 1; }
+    else if (fp8 <= 44) { gpu = "L40S 48GB"; count = 1; }
+    else if (fp8 <= 76) { gpu = "H100 80GB"; count = 1; }
+    else { gpu = "H100 80GB"; count = Math.ceil(fp8 / 76); }
+    var pr = GPU_PRICE[gpu];
+    function c(v){ return v == null ? "—" : "$" + (v*count).toFixed(2); }
+    return "<td>" + p + "B</td><td>" + gpu + " × " + count + "</td><td>" + c(pr.aws) + "</td><td>" + c(pr.gcp) + "</td><td>" + c(pr.azure) + "</td>";
+  }
   function renderCompare() {
     var rows = data.filter(function (m) { return compareSet.has(m.id); });
     var wrap = document.getElementById("compare");
@@ -218,7 +280,7 @@
     document.getElementById("compare-body").innerHTML = rows.map(function (m) {
       return "<tr><td><b>" + m.id + "</b></td><td>" + (TYPE_KO[m.pipeline] || m.pipeline || "—") +
         "</td><td>" + fmt(m.downloads) + "</td><td>" + fmt(m.likes) + "</td><td>" + (m.license || "—") +
-         "</td><td>" + ago(m.updated) + "</td><td>" + (m.post ? "<a href=\"" + m.post + "\">글</a>" : "—") + "</td></tr>";
+         "</td><td>" + ago(m.updated) + "</td>" + gpuCells(m) + "<td>" + (m.post ? "<a href=\"" + m.post + "\">글</a>" : "—") + "</td></tr>";
     }).join("");
   }
 
