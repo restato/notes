@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>Claude Code · 노트</title>
   <meta name="description" content="Claude Code 관련 글 모아보기. Anthropic의 터미널 코딩 에이전트.">
   <link rel="canonical" href="https://notes.restatolabs.com/tool-claude-code.html">
@@ -20,19 +21,22 @@
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-default.png">
-  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 </head>
 <body>
   <header class="site-header">
     <a class="logo" href="./">노트</a>
     <nav>
-      <a href="./#series">시리즈</a>
-      <a href="./#recent">최근 글</a>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="glossary.html">용어집</a>
       <a href="tools.html">도구</a>
+      <a href="about.html">소개</a>
       <a href="search.html">검색</a>
-      <a href="feed.xml">RSS</a>
-      <a href="https://github.com/restato">GitHub</a>
     </nav>
   </header>
   <main>
@@ -58,5 +62,6 @@
     <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
   </footer>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="blog.js" defer></script>
 </body>
 </html>
