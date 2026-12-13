@@ -98,6 +98,21 @@ img, video, svg { max-width: 100%; height: auto; }
 .site-header nav a { color: var(--text); opacity: .85; padding: 10px 2px; transition: opacity .15s; }
 .site-header nav a:hover { opacity: 1; text-decoration: none; }
 
+/* 탐색 탭 — 모델·GPU·STT·도구·레시피·계산기 */
+.explore-tabs {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  padding: 28px 0 0; font-size: .9rem;
+}
+.explore-tabs a {
+  color: var(--muted); background: var(--surface);
+  padding: 8px 18px; border-radius: 999px;
+  transition: color .15s, background .15s;
+}
+.explore-tabs a:hover { color: var(--text); text-decoration: none; }
+.explore-tabs a.active { color: #fff; background: var(--accent); font-weight: 600; }
+.explore-grid .explore-card { display: block; margin: 0; color: var(--text); }
+.explore-grid .explore-card:hover { text-decoration: none; }
+
 main { max-width: var(--content); margin: 0 auto; padding: 0 22px 96px; }
 
 /* 히어로 */
@@ -502,7 +517,7 @@ pre { position: relative; }
 
 /* 인쇄 / PDF */
 @media print {
-  .site-header, footer, .comments, .giscus, .subscribe,
+  .site-header, footer, .explore-tabs, .comments, .giscus, .subscribe,
   .share-box, .theme-toggle, .reading-progress, .code-copy,
   .prev-next, .related-posts { display: none !important; }
   body { background: #fff !important; color: #000 !important; }
