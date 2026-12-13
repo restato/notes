@@ -1,0 +1,37 @@
+[
+ {
+  "date": "2026-12-13",
+  "models": [
+   "Qwen/Qwen4-35B-A3B",
+   "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+   "unsloth/Qwen4-35B-A3B-GGUF",
+   "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+   "ideogram-ai/Ideogram-4.6-dev",
+   "CohereLabs/cohere-transcribe-2.0",
+   "Nanbeige/Nanbeige4.3-3B",
+   "baidu/Unlimited-SVG",
+   "ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "ACE-Music/ACE-Music-V1-Flash",
+   "GensPI/Vidu-S3",
+   "Amazon-FMR/Ergo",
+   "Lightricks/LTX-2.5",
+   "strata-engine/Qwen4-35B-A3B-Strata",
+   "ukisai/Swift-Qwen4-35B-A3B",
+   "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+   "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+   "google/magenta-realtime-3",
+   "CohereLabs/cohere-transcribe-2.0-nano",
+   "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+   "jesdga/Qwen4-35B-A3B-Basalt",
+   "thinkingmachines/Inkling-2-Mini",
+   "thinkingmachines/Inkling-2-Mini-Base",
+   "Cactus-Compute/mirage",
+   "facebook/universal-brain-base",
+   "LumineResearch/Lumine2",
+   "openbmb/MiniCPM5-15B-A2.5B",
+   "weightspacelabs/theta-3B",
+   "SteelmanLabs/Dexter-1-0.8B",
+   "BILGEM-AI/Bilge-9B-base"
+  ]
+ }
+]
