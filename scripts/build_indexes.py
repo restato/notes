@@ -43,9 +43,10 @@ SERIES = [
     ("feature-", "기능 하나씩"),
     ("tip-", "팁"),
     ("retro-", "월간 회고"),
+    ("nooa-", "도구 탐구"),
 ]
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
-SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5}
+SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6}
 STATIC_PAGES = ["series-model.html", "series-stack.html", "series-feature.html", "series-tip.html",
                 "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "calculator.html", "recipes.html"]
 
@@ -108,7 +109,7 @@ def load_posts(root):
 
     files = sorted(root.glob("model-news-*.html")) + sorted(root.glob("stack-news-*.html")) \
         + sorted(root.glob("feature-*.html")) + sorted(root.glob("tip-*.html")) \
-        + sorted(root.glob("retro-*.html"))
+        + sorted(root.glob("retro-*.html")) + sorted(root.glob("nooa-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 
