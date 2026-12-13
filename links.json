@@ -1,0 +1,74 @@
+[
+  {
+    "date": "2026-12-13",
+    "title": "Qwen4-35B-A3B 모델 카드",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B?inference_api=true&inference_provider=primeintellect",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "35B 중 3B만 활성화하는 MoE 구조와 100만 토큰 컨텍스트, MTP 갱신 내용을 공식 카드에서 확인할 수 있습니다.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-13",
+    "title": "vLLM v0.35.0 릴리스 노트",
+    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "Python 3.14와 CUDA 13.2로 기본 환경이 바뀌어, 업그레이드 전에 확장 모듈과 Docker 이미지를 점검해야 합니다.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-13",
+    "title": "LiteLLM v1.113.0 변경점",
+    "url": "https://whatsnew.fyi/product/litellm/releases/v1.113.0",
+    "source": "What's New",
+    "tag": "도구",
+    "summary": "패스스루 경로 권한과 Langfuse 로깅 관련 수정이 포함돼 운영 중인 프록시 설정 확인이 필요합니다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Langfuse 릴리스 모아보기",
+    "url": "https://releases.sh/langfuse/langfuse",
+    "source": "Releases.sh",
+    "tag": "도구",
+    "summary": "최근 버전들의 트레이싱 설정, 알림, 내보내기 변경을 날짜순으로 빠르게 훑을 수 있습니다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-13",
+    "title": "SwiftReboot: 추론 엔진 재시작 빠르게 하기",
+    "url": "https://arxiv.org/abs/2612.16000v1",
+    "source": "arXiv",
+    "tag": "논문",
+    "summary": "자원을 세밀하게 재사용해 LLM 서빙 엔진 재시작과 첫 토큰 응답을 앞당기는 시스템을 제안합니다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-13",
+    "title": "BitExact LLM: 하드웨어가 달라도 같은 결과",
+    "url": "https://arxiv.org/abs/2612.14014",
+    "source": "arXiv",
+    "tag": "논문",
+    "summary": "배치와 하드웨어 차이로 흔들리는 BF16 추론 결과를 비트 단위로 재현하려는 접근을 다룹니다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-13",
+    "title": "vLLM과 SGLang, 셀프호스팅 추론 선택지 비교",
+    "url": "https://platform-monkey.com/guides/vllm-vs-sglang",
+    "source": "Platform Monkey",
+    "tag": "인프라",
+    "summary": "두 엔진의 최신 릴리스를 기준으로 처리량, 생태계, 운영 조건에 따른 선택 기준을 비교합니다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-13",
+    "title": "허깅페이스 트렌딩 모델 주간 다이제스트",
+    "url": "https://github.com/HuggerHustle/ai-radar/issues/416",
+    "source": "GitHub",
+    "tag": "모델",
+    "summary": "Qwen4 생태계와 LTX-2.5 등 한 주 동안 허브에서 주목받은 모델 흐름을 한 번에 볼 수 있습니다.",
+    "importance": 1
+  }
+]
