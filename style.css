@@ -348,6 +348,23 @@ pre { position: relative; }
 .post .subscribe { margin-top:3rem; padding:40px 32px; }
 @media (max-width:720px){ .post .subscribe{padding:32px 20px;} }
 
+
+/* 홈 대시보드 스트립 */
+.dashboard-strip { display:grid; grid-template-columns:1.2fr 1.4fr 1fr; gap:16px; margin-top:8px; animation:rise .7s cubic-bezier(.22,1,.36,1) .04s both; }
+.dash-card { background:var(--surface); border-radius:var(--radius); padding:22px 24px; min-width:0; }
+.dash-label { color:var(--accent); font-size:.82rem; font-weight:700; letter-spacing:.02em; margin:0 0 10px; }
+.dash-main { font-size:1.15rem; font-weight:700; letter-spacing:-.02em; line-height:1.35; margin:0; overflow-wrap:anywhere; }
+.dash-main a { color:var(--text); }
+.dash-sub { color:var(--muted); font-size:.88rem; margin:8px 0 0; }
+.dash-tool-list, .dash-schedule { list-style:none; margin:0; padding:0; font-size:.92rem; }
+.dash-tool-list { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; }
+.dash-tool-list li, .dash-schedule li { display:flex; justify-content:space-between; gap:10px; }
+.dash-tool-list a { color:var(--text); font-weight:600; white-space:nowrap; }
+.dash-tool-list span, .dash-schedule span { color:var(--muted); white-space:nowrap; }
+.dash-schedule li { padding:2px 0; }
+@media (max-width:860px){ .dashboard-strip{grid-template-columns:1fr;} }
+@media (prefers-reduced-motion:reduce){ .dashboard-strip{animation:none;} }
+
 /* 인쇄 / PDF */
 @media print {
   .site-header, footer, .comments, .giscus, .subscribe,
