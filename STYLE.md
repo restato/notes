@@ -149,3 +149,7 @@
 - [ ] `python3 scripts/indexnow.py https://notes.restatolabs.com/<글파일명>`
       으로 검색엔진에 알림
 - [ ] 본문 링크가 깨지지 않았는지, 내부 링크가 맞는 페이지를 가리키는지 확인
+
+## 대표 비주얼과 홈 피처드 카드
+- 글 상단 lead 문단 바로 아래에 hero-figure 인라인 SVG 대표 비주얼을 넣는다. 기존 글의 시리즈별 그라데이션을 참고해 글 주제에 맞게 변형한다 (모델 뉴스 보라→하늘, 스택 노트 파랑→초록, 기능 하나씩 보라→핑크).
+- index.html에서는 새 글 카드를 featured 큰 카드(card-banner + card-body 구조)로 최근 글 맨 앞에 넣고, 이전 featured 카드는 일반 post-card로 되돌린다.
