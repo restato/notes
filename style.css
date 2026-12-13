@@ -433,6 +433,7 @@ pre { position: relative; }
 .feed-item.kind-practice { --kind:#0b7285; }
 .feed-item.kind-link { --kind:#86868b; }
 .feed-item.kind-retro { --kind:#a15c07; }
+.feed-item.kind-expert { --kind:#175cd3; }
 .feed-item-top { display:flex; align-items:center; flex-wrap:wrap; gap:7px 9px; margin-bottom:9px; }
 .feed-chip {
   color:var(--kind); background:color-mix(in srgb,var(--kind) 11%,transparent);

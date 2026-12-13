@@ -147,8 +147,40 @@
     return items;
   }
 
+
+  function expertItems(data) {
+    if (!data || !Array.isArray(data.experts)) return [];
+    var domains = {};
+    (Array.isArray(data.domains) ? data.domains : []).forEach(function (domain) {
+      if (domain && domain.id) domains[domain.id] = domain.label || domain.id;
+    });
+    return data.experts.filter(function (expert) {
+      return expert && expert.id && expert.name && (expert.lastActivity || (expert.latest && expert.latest.date));
+    }).map(function (expert, index) {
+      var latest = expert.latest || {};
+      var external = /^https:\/\//i.test(String(latest.url || ""));
+      return {
+        type: "expert",
+        categories: ["expert"],
+        chip: "참조",
+        chipClass: "kind-expert",
+        title: latest.title || (expert.name + " 최근 활동"),
+        summary: latest.summary || expert.intro || "",
+        url: external ? safeUrl(latest.url, true) : safeUrl("experts.html#" + expert.id, false),
+        external: external,
+        date: latest.date || expert.lastActivity,
+        time: "",
+        difficulty: "",
+        source: [expert.name, domains[expert.domain]].filter(Boolean).join(" · "),
+        importance: 2,
+        order: 2000 - index,
+        read: false
+      };
+    });
+  }
+
   function sortItems(items) {
-    var typeOrder = { post: 4, tip: 3, model: 2, link: 1 };
+    var typeOrder = { post: 5, tip: 4, expert: 3, model: 2, link: 1 };
     return items.sort(function (a, b) {
       return String(b.date).localeCompare(String(a.date)) ||
         String(b.time).localeCompare(String(a.time)) ||
@@ -277,13 +309,15 @@
   Promise.allSettled([
     fetchJson("search-index.json"),
     fetchJson("links.json"),
-    fetchText("models.html")
+    fetchText("models.html"),
+    fetchJson("experts.json")
   ]).then(function (results) {
     var posts = results[0].status === "fulfilled" ? results[0].value : [];
     var links = results[1].status === "fulfilled" ? results[1].value : [];
     var models = results[2].status === "fulfilled" ? modelItems(results[2].value) : [];
+    var experts = results[3] && results[3].status === "fulfilled" ? expertItems(results[3].value) : [];
 
-    state.items = sortItems(postItems(posts).concat(linkItems(links), models));
+    state.items = sortItems(postItems(posts).concat(linkItems(links), models, experts));
     render();
     renderPopular(posts);
 
