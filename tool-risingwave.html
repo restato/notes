@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>RisingWave · 노트</title>
+  <meta name="description" content="RisingWave 관련 글을 모았습니다. SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스의 머티리얼라이즈드 뷰, CDC 연동, 운영 주의점과 릴리스 변경을 찾아볼 수 있어요.">
+  <link rel="canonical" href="https://notes.restatolabs.com/tool-risingwave.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="노트">
+  <meta property="og:title" content="RisingWave · 노트">
+  <meta property="og:description" content="RisingWave 관련 글을 모았습니다. SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스의 머티리얼라이즈드 뷰, CDC 연동, 운영 주의점과 릴리스 변경을 찾아볼 수 있어요.">
+  <meta property="og:url" content="https://notes.restatolabs.com/tool-risingwave.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tool-risingwave.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tool-risingwave.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="RisingWave · 노트 — 노트">
+  <meta name="twitter:title" content="RisingWave · 노트">
+  <meta name="twitter:description" content="RisingWave 관련 글을 모았습니다. SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스의 머티리얼라이즈드 뷰, CDC 연동, 운영 주의점과 릴리스 변경을 찾아볼 수 있어요.">
+  <meta name="twitter:image:alt" content="RisingWave · 노트 — 노트">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="stt.html">STT</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">도구 모아보기</p>
+      <h1>RisingWave</h1>
+      <p class="lead">SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스입니다. Kafka나 데이터베이스 변경(CDC)으로 들어오는 데이터를 머티리얼라이즈드 뷰로 계속 최신 상태로 유지해요.</p>
+      <p>PostgreSQL 프로토콜로 접속할 수 있어 익숙한 SQL과 도구로 실시간 집계를 조회할 수 있습니다. 최신 릴리스는 <span class="tool-version" data-repo="risingwavelabs/risingwave">확인 중…</span></p>
+    </section>
+
+    <section class="recent-section">
+      <h2 class="section-title">관련 글</h2>
+      <!-- TOOL_POSTS -->
+      <p>아직 관련 글이 없어요. 릴리스에서 챙길 변경은 스택 노트에서 다룰 예정입니다.</p>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="blog.js" defer></script>
+<script>
+  document.querySelectorAll(".tool-version").forEach(function(el){
+    fetch("https://api.github.com/repos/" + el.dataset.repo + "/releases/latest")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ el.textContent = d ? d.tag_name + " · " + d.published_at.slice(0,10) : ""; })
+      .catch(function(){ el.textContent = ""; });
+  });
+  </script>
+</body>
+</html>

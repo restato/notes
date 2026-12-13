@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>도구 모아보기 · 노트</title>
-  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
+  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
   <link rel="canonical" href="https://notes.restatolabs.com/tools.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
   <meta property="og:title" content="도구 모아보기 · 노트">
-  <meta property="og:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
+  <meta property="og:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
   <meta property="og:url" content="https://notes.restatolabs.com/tools.html">
   <meta property="og:locale" content="ko_KR">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
@@ -26,7 +26,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="도구 모아보기 · 노트 — 노트">
   <meta name="twitter:title" content="도구 모아보기 · 노트">
-  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
+  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
   <meta name="twitter:image:alt" content="도구 모아보기 · 노트 — 노트">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -42,7 +42,7 @@
       "name": "노트",
       "url": "https://notes.restatolabs.com/"
     },
-    "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code — 챙겨보는 LLM 도구별 글 모아보기."
+    "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 챙겨보는 LLM 도구별 글 모아보기."
   }
   </script>
   <style>
@@ -117,6 +117,11 @@
           <p class="tool-version" data-repo="anthropics/claude-code">최신 버전 확인 중…</p>
           <p>Anthropic의 터미널 코딩 에이전트</p>
         </article>
+        <article class="series-card">
+          <h3><a href="tool-risingwave.html">RisingWave</a></h3>
+          <p class="tool-version" data-repo="risingwavelabs/risingwave">최신 버전 확인 중…</p>
+          <p>SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스</p>
+        </article>
       </div>
     </section>
     <section class="series-section" id="version-timeline">
@@ -142,7 +147,7 @@
   </script>
 <script>
   (function(){
-    var tools=[{name:"LiteLLM",repo:"BerriAI/litellm"},{name:"Langfuse",repo:"langfuse/langfuse"},{name:"vLLM",repo:"vllm-project/vllm"},{name:"Hermes Agent",repo:"NousResearch/hermes-agent"},{name:"LangGraph",repo:"langchain-ai/langgraph"},{name:"Claude Code",repo:"anthropics/claude-code"}];
+    var tools=[{name:"LiteLLM",repo:"BerriAI/litellm"},{name:"Langfuse",repo:"langfuse/langfuse"},{name:"vLLM",repo:"vllm-project/vllm"},{name:"Hermes Agent",repo:"NousResearch/hermes-agent"},{name:"LangGraph",repo:"langchain-ai/langgraph"},{name:"Claude Code",repo:"anthropics/claude-code"},{name:"RisingWave",repo:"risingwavelabs/risingwave"}];
     var grid=document.getElementById("timeline-grid"),section=document.getElementById("version-timeline"),shown=0,done=0;
     tools.forEach(function(tool){
       var card=document.createElement("article");card.className="timeline-card";

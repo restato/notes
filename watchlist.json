@@ -30,6 +30,11 @@
       "desc": "Anthropic의 터미널 코딩 에이전트",
       "name": "Claude Code",
       "repo": "anthropics/claude-code"
+    },
+    {
+      "desc": "SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스",
+      "name": "RisingWave",
+      "repo": "risingwavelabs/risingwave"
     }
   ]
 }

@@ -50,6 +50,7 @@ PAGES = {
     "og-tool-hermes-agent": ("도구 모아보기", "Hermes Agent", "Nous Research의 자기개선형 오픈소스 에이전트.", "teal"),
     "og-tool-langgraph": ("도구 모아보기", "LangGraph", "상태 기반 에이전트 워크플로 프레임워크.", "teal"),
     "og-tool-claude-code": ("도구 모아보기", "Claude Code", "Anthropic의 터미널 코딩 에이전트.", "teal"),
+    "og-tool-risingwave": ("도구 모아보기", "RisingWave", "SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스.", "teal"),
     "og-series-model": ("시리즈 · 매일", "모델 뉴스", "볼 만한 새 모델을 매일 골라, 왜 나왔는지까지 정리합니다.", "violet"),
     "og-series-stack": ("시리즈 · 월요일", "스택 노트", "도구 릴리스에서 챙길 변경만 골라 매주 정리합니다.", "blue"),
     "og-series-feature": ("시리즈 · 수요일", "기능 하나씩", "도구 기능 하나를 동작 방식부터 함정까지 파고듭니다.", "pink"),
