@@ -309,3 +309,18 @@ article.post p a { text-decoration: underline; text-underline-offset: 3px; }
 .prev-next .pn-title { font-weight:700; letter-spacing:-.02em; line-height:1.4; }
 .prev-next .pn-next { text-align:right; }
 @media (max-width:720px){ .prev-next{grid-template-columns:1fr;} .prev-next .pn-next{text-align:left;} }
+
+/* 읽기 진행 바 / 코드 복사 */
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: var(--accent); z-index: 20;
+}
+pre { position: relative; }
+.code-copy {
+  position: absolute; top: 10px; right: 10px;
+  appearance: none; border: none; cursor: pointer;
+  background: color-mix(in srgb, var(--border) 45%, transparent);
+  color: var(--muted); font: inherit; font-size: .8rem; font-weight: 600;
+  padding: 5px 12px; border-radius: 999px;
+}
+.code-copy:hover { color: var(--text); }
