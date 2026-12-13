@@ -155,3 +155,4 @@
 - index.html에서는 새 글 카드를 featured 큰 카드(card-banner + card-body 구조)로 최근 글 맨 앞에 넣고, 이전 featured 카드는 일반 post-card로 되돌린다.
 
 - 모델 뉴스에서 다룬 모델은 models.html의 MODELS 목록에도 추가한다 (id, 한줄 설명, 글 파일명, 날짜).
+- 모델 뉴스 발행 시 trending-history.json에 오늘 날짜와 트렌딩 상위 30개 모델 id 목록을 추가한다 (같은 날짜 항목이 있으면 교체).
