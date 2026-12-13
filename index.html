@@ -60,7 +60,9 @@
       <a href="gpus.html">GPU</a>
       <a href="glossary.html">용어집</a>
       <a href="tools.html">도구</a>
-      <a href="about.html">소개</a>
+      <a href="recipes.html">레시피</a>
+<a href="calculator.html">계산기</a>
+<a href="about.html">소개</a>
       <a href="search.html">검색</a>
     </nav>
   </header>
@@ -69,6 +71,27 @@
       <p class="eyebrow">LLM 도구 · 모델 · 실무 기록</p>
       <h1>쓰면서 배운 것들을<br>기록합니다.</h1>
       <p class="lead">LiteLLM, Langfuse, vLLM 같은 도구를 실제로 굴리면서 부딪힌 것들, 릴리스에서 정말 챙겨야 할 변경, 새 모델이 왜 주목받는지 — 나중에 다시 찾아볼 수 있게 풀어서 적어 둡니다.</p>
+    </section>
+
+    <section class="dashboard-strip" aria-label="지금 한눈에">
+      <div class="dash-card" id="dash-trending" hidden>
+        <p class="dash-label">지금 트렌딩 1위</p>
+        <p class="dash-main"><a id="dash-trending-link" href="models.html"></a></p>
+        <p class="dash-sub" id="dash-trending-sub"></p>
+      </div>
+      <div class="dash-card dash-tools" id="dash-tools" hidden>
+        <p class="dash-label">도구 최신 버전</p>
+        <ul class="dash-tool-list" id="dash-tool-list"></ul>
+      </div>
+      <div class="dash-card">
+        <p class="dash-label">발행 일정</p>
+        <ul class="dash-schedule">
+          <li>모델 뉴스 <span>매일 08:30</span></li>
+          <li>팁 <span>하루 세 번</span></li>
+          <li>스택 노트 <span>월요일</span></li>
+          <li>기능 하나씩 <span>수요일</span></li>
+        </ul>
+      </div>
     </section>
 
     <section id="series" class="series-section">
@@ -167,5 +190,50 @@
   </footer>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="blog.js" defer></script>
+  <script>
+  (function(){
+    // 트렌딩 1위 모델
+    fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=1")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !d.length) return;
+        var m = d[0], link = document.getElementById("dash-trending-link");
+        link.textContent = m.id;
+        link.href = "https://huggingface.co/" + m.id;
+        var parts = [];
+        if(m.pipeline_tag) parts.push(m.pipeline_tag);
+        if(typeof m.downloads === "number") parts.push("다운로드 " + m.downloads.toLocaleString("ko-KR"));
+        if(typeof m.likes === "number") parts.push("좋아요 " + m.likes.toLocaleString("ko-KR"));
+        document.getElementById("dash-trending-sub").textContent = parts.join(" · ");
+        document.getElementById("dash-trending").hidden = false;
+      }).catch(function(){});
+
+    // watchlist 도구 최신 릴리즈
+    var tools = [
+      ["LiteLLM","BerriAI/litellm","tool-litellm.html"],
+      ["Langfuse","langfuse/langfuse","tool-langfuse.html"],
+      ["vLLM","vllm-project/vllm","tool-vllm.html"],
+      ["Hermes Agent","NousResearch/hermes-agent","tool-hermes-agent.html"],
+      ["LangGraph","langchain-ai/langgraph","tool-langgraph.html"],
+      ["Claude Code","anthropics/claude-code","tool-claude-code.html"]
+    ];
+    var list = document.getElementById("dash-tool-list");
+    tools.forEach(function(tool){
+      fetch("https://api.github.com/repos/" + tool[1] + "/releases/latest")
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          if(!d || !d.tag_name) return;
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = tool[2]; a.textContent = tool[0];
+          var span = document.createElement("span");
+          span.textContent = d.tag_name;
+          li.appendChild(a); li.appendChild(span);
+          list.appendChild(li);
+          document.getElementById("dash-tools").hidden = false;
+        }).catch(function(){});
+    });
+  })();
+  </script>
 </body>
 </html>
