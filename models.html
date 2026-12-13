@@ -88,7 +88,8 @@
     <p class="updated-at" id="updated-at">수치를 불러오는 중…</p>
     
     <div class="tabs" role="tablist">
-      <button id="tab-featured" class="active">다룬 모델</button>
+      <button id="tab-major" class="active">주요 모델</button>
+      <button id="tab-featured">다룬 모델</button>
       <button id="tab-trending">지금 트렌딩</button>
     </div>
     <div class="charts">
@@ -128,11 +129,35 @@
     { id: "Aleph-Alpha/Bienenelfe-Mini", note: "훈련 단계별 체크포인트를 전부 공개한 모델.", post: "model-news-2026-12-13.html", featured: "2026-12-13" },
     { id: "baidu/Unlimited-SVG", note: "이미지를 편집 가능한 SVG로 다시 그리는 모델.", post: "model-news-2026-12-13.html", featured: "2026-12-13" }
   ];
+  
+  var MAJOR = [
+    ["google/gemma-4-31B-it","Google Gemma 4 31B, 멀티모달 지시 모델."],
+    ["google/gemma-4-E4B-it","Gemma 4 경량 E4B, 온디바이스 지향."],
+    ["google/gemma-3-27b-it","Gemma 3 27B 멀티모달."],
+    ["deepseek-ai/DeepSeek-V3.2","DeepSeek V3.2, 대형 MoE."],
+    ["deepseek-ai/DeepSeek-V4.1-Flash","DeepSeek V4.1 Flash."],
+    ["deepseek-ai/DeepSeek-R1","추론 특화 R1."],
+    ["openai/gpt-oss-120b","OpenAI 오픈 웨이트 120B."],
+    ["openai/gpt-oss-20b","OpenAI 오픈 웨이트 20B."],
+    ["zai-org/GLM-5.3-Flash","GLM 5.3 Flash 멀티모달."],
+    ["moonshotai/Kimi-K3","Moonshot Kimi K3."],
+    ["Qwen/Qwen4-35B-A3B","Qwen4 35B-A3B MoE."],
+    ["Qwen/Qwen3-235B-A22B","Qwen3 대형 MoE 235B."],
+    ["mistralai/Mistral-7B-Instruct-v0.3","Mistral 7B 지시 모델."],
+    ["meta-llama/Llama-3.1-405B-FP8","Llama 3.1 405B FP8."],
+    ["microsoft/Phi-3-mini-4k-instruct","Microsoft Phi-3 mini."],
+    ["openai/whisper-large-v3","Whisper 음성 인식 대형."],
+    ["black-forest-labs/FLUX.1-dev","FLUX.1 이미지 생성."],
+    ["stabilityai/stable-diffusion-3.5-large","Stable Diffusion 3.5 Large."],
+    ["sentence-transformers/all-MiniLM-L6-v2","가장 널리 쓰이는 임베딩 모델."],
+    ["BAAI/bge-m3","다국어 임베딩 bge-m3."]
+  ].map(function(x){ return { id:x[0], note:x[1], post:"", featured:"" }; });
+  var majorData = [];
   var TYPE_KO = {
     "text-generation": "텍스트 생성", "image-text-to-text": "이미지+텍스트",
     "automatic-speech-recognition": "음성 인식", "image-to-video": "이미지→영상",
     "text-to-audio": "텍스트→오디오", "text-to-image": "텍스트→이미지",
-    "image-to-text": "이미지→텍스트", "audio-classification": "오디오 분류"
+    "image-to-text": "이미지→텍스트", "audio-classification": "오디오 분류", "sentence-similarity": "임베딩", "any-to-any": "멀티모달"
   };
   var data = []; var featuredData = []; var trendingData = []; var mode = "featured";
   var compareSet = new Set();
@@ -173,7 +198,7 @@
         '<div><b>' + fmt(m.downloads) + '</b><span>다운로드</span></div>' +
         '<div><b>' + fmt(m.likes) + '</b><span>좋아요</span></div>' +
         '<div><b>' + ago(m.updated) + '</b><span>마지막 업데이트</span></div></div>' +
-        '<div class="model-foot"><span>' + (m.post ? m.featured + ' 글에서 다룸 · <a href="' + m.post + '">글 보기</a>' : '트렌딩') + '</span>' +
+        '<div class="model-foot"><span>' + (m.post ? m.featured + ' 글에서 다룸 · <a href="' + m.post + '">글 보기</a>' : '주요 모델') + '</span>' +
         '<label class="compare-check"><input type="checkbox" data-id="' + m.id + '"' + (compareSet.has(m.id) ? " checked" : "") + '> 비교</label></div>' +
         '</article>';
     }).join("") || '<p class="updated-at">조건에 맞는 모델이 없어요.</p>';
@@ -228,9 +253,10 @@
   }
   function setMode(m) {
     mode = m;
+    document.getElementById("tab-major").classList.toggle("active", m==="major");
     document.getElementById("tab-featured").classList.toggle("active", m==="featured");
     document.getElementById("tab-trending").classList.toggle("active", m==="trending");
-    data = m === "featured" ? featuredData : trendingData;
+    data = m === "major" ? majorData : m === "featured" ? featuredData : trendingData;
     var sel = document.getElementById("type");
     sel.innerHTML = '<option value="">모든 종류</option>';
     [...new Set(data.map(function(x){return x.pipeline;}).filter(Boolean))].forEach(function(tp){
@@ -255,6 +281,26 @@
         setMode("trending");
       });
   });
+
+  function fetchList(list) {
+    return Promise.all(list.map(function (m) {
+      return fetch("https://huggingface.co/api/models/" + m.id)
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (d) {
+          return Object.assign({}, m, {
+            pipeline: d.pipeline_tag, downloads: d.downloads, likes: d.likes,
+            updated: d.lastModified, license: d.cardData && d.cardData.license
+          });
+        }).catch(function () { return Object.assign({}, m, {}); });
+    }));
+  }
+  document.getElementById("tab-major").addEventListener("click", function(){ setMode("major"); });
+  fetchList(MAJOR).then(function(rows){
+    majorData = rows;
+    document.getElementById("updated-at").textContent =
+      "수치 기준: " + new Date().toLocaleString("ko-KR") + " · 허깅페이스 실시간";
+    setMode("major");
+  });
   Promise.all(MODELS.map(function (m) {
     return fetch("https://huggingface.co/api/models/" + m.id)
       .then(function (r) { return r.ok ? r.json() : {}; })
@@ -265,7 +311,7 @@
         });
       }).catch(function () { return Object.assign({}, m, {}); });
   })).then(function (rows) {
-    featuredData = rows; data = rows;
+    featuredData = rows; if (mode === "featured") data = rows;
     var types = [...new Set(rows.map(function (m) { return m.pipeline; }).filter(Boolean))];
     var sel = document.getElementById("type");
     types.forEach(function (t) {
@@ -274,7 +320,7 @@
     });
     document.getElementById("updated-at").textContent =
       "수치 기준: " + new Date().toLocaleString("ko-KR") + " · 허깅페이스 실시간";
-    drawCharts(); render();
+    if (mode === "featured") { drawCharts(); render(); }
   });
   ["q", "type", "sort"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", render);
