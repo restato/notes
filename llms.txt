@@ -45,4 +45,11 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - 모델 뉴스: https://notes.restatolabs.com/series-model.html
 - 스택 노트: https://notes.restatolabs.com/series-stack.html
 - 기능 하나씩: https://notes.restatolabs.com/series-feature.html
+- 팁: https://notes.restatolabs.com/series-tip.html — 바로 써먹는 짧은 팁, 하루 세 번
 - 검색: https://notes.restatolabs.com/search.html
+
+## 도구·모델·GPU 페이지
+- 도구: https://notes.restatolabs.com/tools.html — 챙기는 LLM 도구들의 최신 릴리스 버전과 날짜, 도구별 모아보기
+- 모델: https://notes.restatolabs.com/models.html — 주요·트렌딩 모델의 다운로드·좋아요·최근 업데이트, 파라미터 수와 VRAM 추정, 추천 GPU와 AWS·GCP·Azure 시간당 비용, 비교와 차트
+- GPU: https://notes.restatolabs.com/gpus.html — 소비자용·데이터센터·Apple 통합 메모리 GPU의 VRAM, 메모리 대역폭, 구매가와 클라우드 시간당 비용, 탑재 가능한 모델
+- 용어집: https://notes.restatolabs.com/glossary.html — LLM 실무 용어를 쉽게 풀어 설명
