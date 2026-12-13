@@ -55,6 +55,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://notes.restatolabs.com/series-tip.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://notes.restatolabs.com/search.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -85,32 +91,38 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://notes.restatolabs.com/tool-claude-code.html</loc>
+    <loc>https://notes.restatolabs.com/glossary.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://notes.restatolabs.com/tool-claude-code.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://notes.restatolabs.com/tool-hermes-agent.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://notes.restatolabs.com/tool-langfuse.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://notes.restatolabs.com/tool-langgraph.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://notes.restatolabs.com/tool-litellm.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
