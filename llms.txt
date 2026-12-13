@@ -27,6 +27,7 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 
 ## 글 목록
 
+- [초안도 검수도 한 번에: 8B 모델이 스스로를 두 배 빠르게 만든 법](https://notes.restatolabs.com/model-news-2026-12-13.html): Zyphra의 ZAYA1.5-8B-Diffusion은 토큰 일곱 개를 미리 써 놓고 같은 패스에서 검수합니다. ACE Music, Bienenelfe-Mini, Unlimited-SVG까지 오늘의 모델 소식을 정리했어요. (2026-12-13)
 - [한 프로바이더가 죽어도 앱은 안 죽게: LiteLLM 폴백과 쿨다운](https://notes.restatolabs.com/feature-2026-12-12.html): LiteLLM의 재시도, 폴백, 쿨다운은 서로 다른 층에서 동작합니다. 세 가지를 구분해서 설정하는 법과 비용·지연 함정을 정리했어요. (2026-12-12)
 - [스택 노트: 업그레이드 전에 확인할 것 세 가지](https://notes.restatolabs.com/stack-news-2026-12-12.html): LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code의 이번 주 변경 중 실제로 챙길 것만 골라, 무슨 의미인지까지 정리했습니다. (2026-12-12)
 - [Qwen4가 허브를 점령했다, 그리고 조용히 올라온 모델들](https://notes.restatolabs.com/model-news-2026-12-12.html): 허깅페이스에 올라온 주목할 모델들을 매일 정리하는 모델 뉴스, 첫 번째 호입니다. (2026-12-12)
