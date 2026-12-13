@@ -27,7 +27,14 @@
     ".share-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}",
     ".share-btn.copied{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}",
     ".share-feedback{color:var(--accent-strong);font-size:.9rem;font-weight:600;opacity:0;transition:opacity .2s}",
-    ".share-feedback.show{opacity:1}"
+    ".share-feedback.show{opacity:1}",
+    ".read-badge{display:inline-block;background:var(--accent-soft);color:var(--accent-strong);border-radius:999px;padding:.1rem .6rem;font-size:.78rem;font-weight:700;margin-left:.5rem;vertical-align:middle}",
+    ".series-progress{color:var(--muted);font-size:.95rem;margin:.5rem 0 0}",
+    ".series-progress .bar{height:6px;background:var(--surface-muted);border-radius:999px;margin-top:.4rem;overflow:hidden}",
+    ".series-progress .bar i{display:block;height:100%;background:var(--accent);border-radius:999px}",
+    ".takeaway{background:var(--surface);border-radius:20px;padding:28px 32px;margin-top:3rem}",
+    ".takeaway h2{font-size:1.05rem;margin:0 0 .5rem}",
+    ".takeaway p{margin:0;color:var(--muted);line-height:1.65}"
   ].join("\n");
   document.head.appendChild(style);
 
@@ -107,8 +114,65 @@
     pre.appendChild(b);
   });
 
+
+  // 시리즈 완독 체크: 읽은 글 기록, 시리즈 페이지에 읽음 표시와 진행률
+  var READ_KEY = "read-posts";
+  function readSet() {
+    try { return JSON.parse(localStorage.getItem(READ_KEY) || "[]"); } catch (e) { return []; }
+  }
+  if (/^series-/.test(location.pathname.split("/").pop() || "")) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".post-card"));
+    var read = readSet();
+    var done = 0;
+    cards.forEach(function (card) {
+      var a = card.querySelector("a[href]");
+      if (!a) return;
+      var file = a.getAttribute("href").split("/").pop().split("#")[0];
+      if (read.indexOf(file) !== -1) {
+        done++;
+        var badge = document.createElement("span");
+        badge.className = "read-badge";
+        badge.textContent = "읽음";
+        var title = card.querySelector("h2, h3") || a;
+        title.appendChild(badge);
+      }
+    });
+    if (cards.length) {
+      var hero = document.querySelector(".hero") || document.querySelector("main");
+      if (hero) {
+        var prog = document.createElement("div");
+        prog.className = "series-progress";
+        prog.innerHTML = done + "/" + cards.length + " 읽음" +
+          '<div class="bar"><i style="width:' + Math.round(done / cards.length * 100) + '%"></i></div>';
+        hero.appendChild(prog);
+      }
+    }
+  }
+
   var article = document.querySelector("article.post");
   if (!article) return;
+
+  // 이 글을 읽음 기록
+  try {
+    var cur = location.pathname.split("/").pop();
+    var set = readSet();
+    if (cur && set.indexOf(cur) === -1) {
+      set.push(cur);
+      localStorage.setItem(READ_KEY, JSON.stringify(set));
+    }
+  } catch (e) {}
+
+  // 이 글에서 얻은 것: meta description 요약 박스 (공유 박스 앞)
+  var descMeta = document.querySelector('meta[name="description"]');
+  if (descMeta && descMeta.content && !article.querySelector(".takeaway")) {
+    var tk = document.createElement("section");
+    tk.className = "takeaway";
+    tk.setAttribute("aria-label", "이 글에서 얻은 것");
+    var th = document.createElement("h2"); th.textContent = "이 글에서 얻은 것";
+    var tp = document.createElement("p"); tp.textContent = descMeta.content;
+    tk.appendChild(th); tk.appendChild(tp);
+    article.appendChild(tk);
+  }
 
   // 읽는 시간: 한국어 기준 분당 약 500자
   var text = (article.innerText || "").replace(/\s+/g, "");
