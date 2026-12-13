@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>실전 레시피 — 노트</title>
+  <meta name="description" content="vLLM 서빙, LiteLLM 라우팅, Langfuse 트레이싱처럼 자주 하는 구성을 목표·준비물·단계·주의점으로 정리한 실전 레시피입니다.">
+  <link rel="canonical" href="https://notes.restatolabs.com/recipes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="노트">
+  <meta property="og:title" content="실전 레시피 — 노트">
+  <meta property="og:description" content="자주 하는 구성을 단계별로 정리한 실전 레시피입니다.">
+  <meta property="og:url" content="https://notes.restatolabs.com/recipes.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-default.png">
+  <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <style>
+    .recipe-index { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:40px 0 8px; }
+    .recipe-index a { background:var(--surface); border-radius:var(--radius); padding:24px 28px; color:var(--text); }
+    .recipe-index a:hover { text-decoration:none; }
+    .recipe-index b { display:block; letter-spacing:-.02em; margin-bottom:6px; }
+    .recipe-index span { color:var(--muted); font-size:.92rem; line-height:1.55; }
+    .recipe { margin-top:72px; }
+    .recipe h2 { font-size:1.9rem; letter-spacing:-.03em; margin:0 0 12px; }
+    .recipe h3 { margin:32px 0 10px; letter-spacing:-.02em; }
+    .recipe p, .recipe li { line-height:1.7; }
+    .recipe .goal { color:var(--muted); font-size:1.05rem; margin:0 0 8px; }
+    .recipe .warn { background:var(--surface); border-radius:var(--radius); padding:20px 24px; margin-top:24px; }
+    .recipe .warn p { margin:0; }
+    @media (max-width:720px){ .recipe-index{grid-template-columns:1fr;} }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CollectionPage","name":"실전 레시피 — 노트","url":"https://notes.restatolabs.com/recipes.html","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"노트","url":"https://notes.restatolabs.com/"},"description":"자주 하는 구성을 단계별로 정리한 실전 레시피입니다."}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="recipes.html">레시피</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">실전 레시피</p>
+      <h1>자주 하는 구성,<br>그대로 따라 하면 됩니다.</h1>
+      <p class="lead">목표, 준비물, 단계별 명령, 주의점 순서로 정리했습니다. 기준 버전은 2026년 12월 시점의 각 도구 최신 릴리스입니다.</p>
+    </section>
+    <nav class="recipe-index" aria-label="레시피 목록">
+      <a href="#vllm-h100"><b>1. H100에 Qwen4-35B-A3B 서빙</b><span>vLLM으로 OpenAI 호환 엔드포인트 열기</span></a>
+      <a href="#litellm-routing"><b>2. LiteLLM 멀티 프로바이더 라우팅</b><span>폴백과 쿨다운까지 한 번에</span></a>
+      <a href="#langfuse-tracing"><b>3. Langfuse 트레이싱 붙이기</b><span>호출 기록을 단계별로 남기기</span></a>
+      <a href="#rtx4090-int4"><b>4. RTX 4090에 32B 모델 INT4</b><span>24GB VRAM에 맞추는 법</span></a>
+      <a href="#claude-code-proxy"><b>5. Claude Code + LiteLLM 프록시</b><span>다른 모델로 코딩 에이전트 돌리기</span></a>
+      <a href="#langgraph-checkpoint"><b>6. LangGraph 체크포인터</b><span>죽어도 이어서 도는 에이전트</span></a>
+    </nav>
+
+    <section class="recipe" id="vllm-h100">
+      <h2>1. H100에 Qwen4-35B-A3B vLLM 서빙</h2>
+      <p class="goal">목표: H100 80GB 한 장에서 MoE 모델을 OpenAI 호환 API로 띄웁니다. 기준: vLLM v0.35.0.</p>
+      <h3>준비물</h3>
+      <ul>
+        <li>H100 80GB, CUDA 드라이버가 잡힌 리눅스</li>
+        <li>디스크 100GB 이상 (가중치 + 캐시)</li>
+      </ul>
+      <h3>단계</h3>
+      <pre><code>pip install -U vllm
+
+vllm serve Qwen/Qwen4-35B-A3B \
+  --host 0.0.0.0 --port 8000 \
+  --max-model-len 32768 \
+  --gpu-memory-utilization 0.92</code></pre>
+      <p>다른 터미널에서 확인합니다.</p>
+      <pre><code>curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Qwen/Qwen4-35B-A3B",
+       "messages":[{"role":"user","content":"안녕하세요"}]}'</code></pre>
+      <div class="warn"><p><b>주의:</b> MoE는 활성 파라미터가 3B라도 가중치 전체(35B)가 메모리에 올라갑니다. BF16이면 약 70GB라 H100 80GB에 겨우 들어가고 KV 캐시 공간이 좁아집니다. 동시 요청이 많으면 FP8 양자화 체크포인트를 쓰거나 <code>--max-model-len</code>을 줄이세요. 외부에 열 때는 <code>--api-key</code>를 꼭 붙이세요.</p></div>
+    </section>
+
+    <section class="recipe" id="litellm-routing">
+      <h2>2. LiteLLM으로 멀티 프로바이더 라우팅 + 폴백</h2>
+      <p class="goal">목표: 앱은 모델 이름 하나만 부르고, 장애 시 다른 프로바이더로 자동 전환합니다. 기준: LiteLLM v1.113.0.</p>
+      <h3>준비물</h3>
+      <ul><li>프로바이더 API 키 2개 이상</li><li>파이썬 3.10+</li></ul>
+      <h3>단계</h3>
+      <pre><code>pip install 'litellm[proxy]'</code></pre>
+      <p><code>config.yaml</code>을 만듭니다.</p>
+      <pre><code>model_list:
+  - model_name: main
+    litellm_params:
+      model: anthropic/claude-sonnet-4-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: main-backup
+    litellm_params:
+      model: openai/gpt-5
+      api_key: os.environ/OPENAI_API_KEY
+
+router_settings:
+  fallbacks: [{"main": ["main-backup"]}]
+  num_retries: 2
+  cooldown_time: 60
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY</code></pre>
+      <pre><code>litellm --config config.yaml --port 4000</code></pre>
+      <p>앱에서는 OpenAI SDK로 <code>base_url="http://localhost:4000"</code>, 모델 이름 <code>main</code>을 부르면 됩니다.</p>
+      <div class="warn"><p><b>주의:</b> 폴백 모델은 품질과 비용이 다릅니다. 프롬프트가 특정 모델의 도구 호출 형식에 기대고 있으면 전환 시 깨질 수 있으니, 폴백 경로도 테스트하세요. 쿨다운 중에는 해당 배포가 라우팅에서 빠집니다.</p></div>
+    </section>
+
+    <section class="recipe" id="langfuse-tracing">
+      <h2>3. Langfuse 트레이싱 붙이기</h2>
+      <p class="goal">목표: LLM 호출의 입력·출력·지연·비용을 단계별로 기록합니다. 기준: Langfuse Python SDK v3.</p>
+      <h3>준비물</h3>
+      <ul><li>Langfuse 프로젝트 키 (클라우드 또는 셀프호스팅)</li></ul>
+      <h3>단계</h3>
+      <pre><code>pip install langfuse
+export LANGFUSE_PUBLIC_KEY=pk-lf-...
+export LANGFUSE_SECRET_KEY=sk-lf-...
+export LANGFUSE_HOST=https://cloud.langfuse.com</code></pre>
+      <p>OpenAI SDK를 쓰는 코드라면 import 한 줄만 바꾸면 됩니다.</p>
+      <pre><code>from langfuse.openai import OpenAI
+
+client = OpenAI()
+resp = client.chat.completions.create(
+    model="gpt-5",
+    messages=[{"role": "user", "content": "안녕하세요"}],
+    name="greeting",          # 트레이스 이름
+    metadata={"user_id": "u1"},
+)</code></pre>
+      <p>여러 단계로 이뤄진 에이전트는 <code>@observe()</code> 데코레이터로 함수 단위 스팬을 만들면 호출 트리가 그대로 보입니다.</p>
+      <div class="warn"><p><b>주의:</b> 프롬프트에 개인정보가 들어가면 그대로 저장됩니다. 마스킹이 필요하면 SDK의 마스킹 함수를 설정하세요. 짧은 스크립트는 종료 전에 <code>langfuse.flush()</code>를 호출해야 기록이 유실되지 않습니다.</p></div>
+    </section>
+
+    <section class="recipe" id="rtx4090-int4">
+      <h2>4. RTX 4090에 32B 모델 INT4로 올리기</h2>
+      <p class="goal">목표: VRAM 24GB에 32B급 모델을 양자화해서 로컬 서빙합니다. 기준: vLLM v0.35.0.</p>
+      <h3>준비물</h3>
+      <ul><li>RTX 4090 24GB</li><li>INT4(AWQ/GPTQ) 양자화 체크포인트</li></ul>
+      <h3>단계</h3>
+      <p>32B를 INT4로 줄이면 가중치가 약 18GB, KV 캐시까지 24GB 안에 들어갑니다. 양자화 체크포인트를 골라 그대로 서빙합니다.</p>
+      <pre><code>vllm serve Qwen/Qwen3-32B-AWQ \
+  --quantization awq_marlin \
+  --max-model-len 16384 \
+  --gpu-memory-utilization 0.95 \
+  --port 8000</code></pre>
+      <p>메모리가 모자라면 컨텍스트부터 줄이는 게 순서입니다. KV 캐시는 컨텍스트 길이에 비례합니다.</p>
+      <div class="warn"><p><b>주의:</b> INT4는 품질 손실이 있습니다. 코딩·수학처럼 정밀도가 중요한 작업은 FP8 14B급과 비교해 보고 고르세요. 양자화 체크포인트는 출처가 검증된 것만 쓰세요.</p></div>
+    </section>
+
+    <section class="recipe" id="claude-code-proxy">
+      <h2>5. Claude Code + LiteLLM 프록시</h2>
+      <p class="goal">목표: Claude Code의 백엔드를 LiteLLM 프록시로 바꿔 다른 모델이나 자체 엔드포인트로 돌립니다. 기준: LiteLLM v1.113.0.</p>
+      <h3>준비물</h3>
+      <ul><li>LiteLLM 프록시 (레시피 2)</li><li>Claude Code 설치</li></ul>
+      <h3>단계</h3>
+      <p>프록시 설정에 Anthropic 형식으로 노출할 모델을 등록합니다. LiteLLM은 <code>/v1/messages</code> 엔드포인트로 Anthropic API 형식을 받아 줍니다.</p>
+      <pre><code>model_list:
+  - model_name: claude-sonnet-4-5
+    litellm_params:
+      model: openai/gpt-5
+      api_key: os.environ/OPENAI_API_KEY</code></pre>
+      <p>Claude Code 쪽은 환경 변수 두 개로 방향을 바꿉니다.</p>
+      <pre><code>export ANTHROPIC_BASE_URL=http://localhost:4000
+export ANTHROPIC_AUTH_TOKEN=$LITELLM_MASTER_KEY
+claude</code></pre>
+      <div class="warn"><p><b>주의:</b> 도구 호출 형식과 프롬프트 캐싱 동작이 모델마다 달라, 에이전트 품질이 크게 흔들릴 수 있습니다. 비용 절감이 목적이면 작은 작업부터 맡겨 보고, 큰 리팩토링은 원래 모델로 돌리는 식의 분담이 현실적입니다.</p></div>
+    </section>
+
+    <section class="recipe" id="langgraph-checkpoint">
+      <h2>6. LangGraph 체크포인터로 재시작 가능한 에이전트</h2>
+      <p class="goal">목표: 프로세스가 죽어도 대화 상태가 남아 이어서 실행됩니다. 기준: LangGraph 1.x.</p>
+      <h3>준비물</h3>
+      <ul><li>파이썬 3.10+, <code>langgraph</code></li><li>운영용이면 Postgres</li></ul>
+      <h3>단계</h3>
+      <pre><code>pip install langgraph langgraph-checkpoint-postgres</code></pre>
+      <pre><code>from langgraph.checkpoint.postgres import PostgresSaver
+from langgraph.graph import StateGraph, MessagesState, START
+
+def call_model(state: MessagesState):
+    ...  # 모델 호출
+
+builder = StateGraph(MessagesState)
+builder.add_node("model", call_model)
+builder.add_edge(START, "model")
+
+with PostgresSaver.from_conn_string(DB_URI) as checkpointer:
+    checkpointer.setup()  # 최초 1회 테이블 생성
+    graph = builder.compile(checkpointer=checkpointer)
+    config = {"configurable": {"thread_id": "user-42"}}
+    graph.invoke({"messages": [("user", "안녕")]}, config)</code></pre>
+      <p>같은 <code>thread_id</code>로 다시 부르면 이전 상태 위에서 이어집니다. 개발 중에는 <code>MemorySaver</code>로 충분합니다.</p>
+      <div class="warn"><p><b>주의:</b> 체크포인트는 상태 전체를 저장하므로 메시지가 길어질수록 커집니다. 오래된 스레드 정리 정책을 정해 두세요. 상태 스키마를 바꾸면 옛 체크포인트와 호환이 깨질 수 있습니다.</p></div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
