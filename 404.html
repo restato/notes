@@ -42,28 +42,41 @@
     </section>
 
     <section class="recent-section">
-      <h2 class="section-title">최근 글</h2>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">기능 하나씩</span> <time datetime="2026-12-12">2026년 12월 12일</time></p>
-        <h3><a href="/feature-2026-12-12.html">한 프로바이더가 죽어도 앱은 안 죽게: LiteLLM 폴백과 쿨다운</a></h3>
-        <p>재시도는 같은 그룹, 폴백은 다른 그룹, 쿨다운은 디플로이먼트 제외 — 세 층을 구분해서 설정하는 법과 비용·지연 함정.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">스택 노트</span> <time datetime="2026-12-12">2026년 12월 12일</time></p>
-        <h3><a href="/stack-news-2026-12-12.html">업그레이드 전에 확인할 것 세 가지</a></h3>
-        <p>LiteLLM 설치 방식 변경, LangGraph 스트리밍 deprecation, vLLM 도커 기본값 변경 — 이번 주 릴리스에서 손이 갈 만한 것만 골랐습니다.</p>
-      </article>
-      <article class="post-card">
-        <p class="post-meta"><span class="tag">모델 뉴스</span> <time datetime="2026-12-12">2026년 12월 12일</time></p>
-        <h3><a href="/model-news-2026-12-12.html">Qwen4가 허브를 점령했다, 그리고 조용히 올라온 모델들</a></h3>
-        <p>허깅페이스 트렌딩 상단은 Qwen4 생태계가 차지했습니다. 파생 모델을 걷어내고 원본 중심으로 오늘 볼 만한 것들을 정리했어요.</p>
-      </article>
+      <h2 class="section-title">추천 글</h2>
+      <div id="recommended-posts"></div>
     </section>
   </main>
   <footer>
     <span>© 2026 노트</span>
     <span class="footer-links"><a href="/feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
   </footer>
+  <script>
+  (function () {
+    var box = document.getElementById("recommended-posts");
+    if (!box) return;
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+      });
+    }
+    fetch("/search-index.json")
+      .then(function (r) { return r.json(); })
+      .then(function (posts) {
+        posts.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+        box.innerHTML = posts.slice(0, 5).map(function (post) {
+          var url = "/" + String(post.url || "").replace(/^\//, "");
+          var date = post.date ? '<time datetime="' + esc(post.date) + '">' + esc(post.date) + "</time>" : "";
+          var tag = post.series ? '<span class="tag">' + esc(post.series) + "</span> " : "";
+          return '<article class="post-card"><p class="post-meta">' + tag + date + "</p>" +
+            '<h3><a href="' + esc(url) + '">' + esc(post.title) + "</a></h3>" +
+            (post.summary ? "<p>" + esc(post.summary) + "</p>" : "") + "</article>";
+        }).join("");
+      })
+      .catch(function () {
+        box.innerHTML = '<p><a href="/#recent">최근 글 보기</a></p>';
+      });
+  })();
+  </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
