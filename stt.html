@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>STT 모델 비교 — 노트</title>
+  <meta name="description" content="Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 기준으로 비교합니다. 한국어 CER 벤치마크, 라이선스, VRAM, 실행 방법과 브라우저 데모까지.">
+  <link rel="canonical" href="https://notes.restatolabs.com/stt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="노트">
+  <meta property="og:title" content="STT 모델 비교 — 노트">
+  <meta property="og:description" content="한국어 기준으로 본 Cohere Transcribe 2 · Qwen3-ASR · Whisper 비교와 브라우저 데모.">
+  <meta property="og:url" content="https://notes.restatolabs.com/stt.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-stt-compare-2026-12-14.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-stt-compare-2026-12-14.png">
+  <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <style>
+    .stt-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 28px; }
+    .stt-controls select { appearance:none; background:var(--surface); color:var(--text); border:none;
+      border-radius:999px; padding:10px 18px; font:inherit; font-size:.95rem; }
+    .stt-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .stt-card { background:var(--surface); border-radius:var(--radius); padding:28px; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+    .stt-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .stt-card .org { color:var(--accent); font-size:.85rem; font-weight:600; margin:0 0 4px; }
+    .stt-card h3 { margin:0 0 6px; font-size:1.35rem; letter-spacing:-.02em; }
+    .stt-card h3 a { color:var(--text); }
+    .ko-box { background:color-mix(in srgb, var(--accent) 10%, transparent); border-radius:14px;
+      padding:16px 18px; margin:14px 0 18px; line-height:1.7; font-size:.96rem; }
+    .ko-box b.big { font-size:1.5rem; letter-spacing:-.02em; }
+    .ko-box .cond { color:var(--muted); font-size:.86rem; }
+    .stt-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 16px; }
+    .stt-stats div b { display:block; font-size:1.15rem; letter-spacing:-.02em; }
+    .stt-stats div span { color:var(--faint); font-size:.82rem; }
+    .stt-card .note { color:var(--muted); margin:0; line-height:1.65; font-size:.97rem; }
+    .stt-card code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; }
+    .charts { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:48px 0 8px; }
+    .chart-card { background:var(--surface); border-radius:var(--radius); padding:28px; }
+    .chart-card h3 { margin:0 0 8px; font-size:1.15rem; letter-spacing:-.02em; }
+    .chart-card .cond { color:var(--muted); font-size:.88rem; line-height:1.6; margin:0 0 20px; }
+    .bar-row { display:grid; grid-template-columns:150px 1fr 56px; gap:12px; align-items:center; margin:0 0 12px; font-size:.88rem; }
+    .bar-row .name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
+    .bar-track { height:14px; border-radius:7px; background:color-mix(in srgb, var(--border) 40%, transparent); overflow:hidden; }
+    .bar-fill { height:100%; border-radius:7px; background:linear-gradient(90deg,#0e6e63,#64d2ff); }
+    .bar-fill.alt { background:linear-gradient(90deg,#5e5ce6,#bf5af2); }
+    .bar-row .val { text-align:right; font-weight:600; }
+    .demo { background:var(--surface); border-radius:var(--radius); padding:28px; margin:48px 0 0; }
+    .demo h2 { margin-top:0; }
+    .demo .row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+    .demo button { appearance:none; border:none; cursor:pointer; background:var(--text); color:var(--bg);
+      font:inherit; font-weight:600; padding:12px 22px; border-radius:999px; }
+    .demo button[disabled] { opacity:.45; cursor:default; }
+    .demo button.ghost { background:color-mix(in srgb, var(--border) 45%, transparent); color:var(--text); }
+    .demo .status { color:var(--muted); font-size:.92rem; min-height:1.4em; }
+    .demo .out { background:color-mix(in srgb, var(--border) 22%, transparent); border-radius:14px;
+      padding:18px; min-height:84px; line-height:1.7; white-space:pre-wrap; margin:0 0 12px; }
+    .demo .out span { color:var(--faint); font-size:.85rem; display:block; margin-bottom:6px; }
+    .cost-note { color:var(--faint); font-size:.88rem; margin:32px 0 0; line-height:1.7; }
+    @media (max-width:720px){ .stt-grid,.charts{grid-template-columns:1fr;} .stt-card,.chart-card,.demo{padding:24px;}
+      .bar-row{grid-template-columns:110px 1fr 50px;} }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "STT 모델 비교 — 노트",
+    "url": "https://notes.restatolabs.com/stt.html",
+    "inLanguage": "ko-KR",
+    "isPartOf": { "@type": "WebSite", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "description": "Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 CER 기준으로 비교합니다."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="stt.html">STT</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">비교 · 음성 인식</p>
+      <h1>STT 모델 비교</h1>
+      <p class="lead">한국어 전사가 목적이라면 영어 WER 순위는 별 도움이 안 됩니다. Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 CER(글자 오류율) 기준으로 놓고 봤습니다. 측정 조건이 다른 숫자는 같은 차트에 섞지 않았고, 공개 측정이 없는 칸은 없다고 적었습니다.</p>
+    </section>
+
+    <div class="stt-controls">
+      <label for="vram-filter">내 장비 VRAM</label>
+      <select id="vram-filter">
+        <option value="999">제한 없음</option>
+        <option value="4">4GB 이하</option>
+        <option value="8">8GB 이하</option>
+        <option value="12">12GB 이하</option>
+        <option value="24">24GB 이하</option>
+      </select>
+      <span class="status" id="filter-note" style="color:var(--muted);font-size:.92rem"></span>
+    </div>
+
+    <div class="stt-grid" id="stt-grid">
+      <article class="stt-card" data-vram="5">
+        <p class="org">Cohere · 2026년 12월</p>
+        <h3><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">Transcribe 2</a></h3>
+        <div class="ko-box">한국어 지원 <b>예</b> (14개 언어 중 하나)<br>
+          FLEURS 한국어 CER <b class="big">2.28%</b><br>
+          <span class="cond">제작사 모델 카드 표 기준. 독립 재측정(382클립, 띄어쓰기·문장부호 제거)에서는 1.96%. KsponSpeech 같은 한국어 일상·전화 음성 공개 측정은 아직 없습니다.</span></div>
+        <div class="stt-stats">
+          <div><b>2B</b><span>파라미터</span></div>
+          <div><b>Apache 2.0</b><span>라이선스</span></div>
+          <div><b>약 5GB</b><span>VRAM 추정 (BF16)</span></div>
+        </div>
+        <p class="note">단어 단위 타임스탬프, 언어 자동 감지, verbatim/clean 모드. 화자 분리와 커스텀 어휘, 번역은 없습니다. 실행은 Transformers, vLLM, GGUF, mlx-audio. 4초 미만 짧은 클립은 언어를 직접 지정하라는 게 제작사 안내입니다.</p>
+      </article>
+
+      <article class="stt-card" data-vram="2">
+        <p class="org">Cohere · 2026년 12월</p>
+        <h3><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano">Transcribe 2 Nano</a></h3>
+        <div class="ko-box">한국어 지원 <b>예</b> (같은 14개 언어)<br>
+          FLEURS 한국어 CER <b class="big">2.67%</b><br>
+          <span class="cond">제작사 모델 카드 표 기준. 독립 재측정에서는 2.64%로, Whisper turbo(2.94%)보다 낮았습니다.</span></div>
+        <div class="stt-stats">
+          <div><b>450M</b><span>파라미터</span></div>
+          <div><b>Apache 2.0</b><span>라이선스</span></div>
+          <div><b>약 1.1GB</b><span>VRAM 추정 (BF16)</span></div>
+        </div>
+        <p class="note">본체의 1/4 크기. 노트북·엣지·대량 처리용. 기능은 본체와 같고(타임스탬프, 언어 감지, clean 모드), 정확도만 조금 내줍니다.</p>
+      </article>
+
+      <article class="stt-card" data-vram="6">
+        <p class="org">Alibaba Qwen · 2026년 1월</p>
+        <h3><a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B">Qwen3-ASR-1.7B</a></h3>
+        <div class="ko-box">한국어 지원 <b>예</b> (30개 언어 + 중국 방언 22개)<br>
+          KsponSpeech CER <b class="big">8.69%</b> <span class="cond">(clean)</span><br>
+          <span class="cond">kocer 한국어 벤치마크 기준(띄어쓰기·숫자 표기 차이를 오류로 세지 않음). 같은 기준 FLEURS 4.25%, Zeroth 2.90%, 전화 음성 10.69%. 채점 방식이 달라 위 Cohere 표와 직접 비교하면 안 됩니다. 한국어 파인튜닝판(TeamUNIVA/qwen3_asr_1.7b_ko)은 KsponSpeech 6.08%까지 내려갑니다.</span></div>
+        <div class="stt-stats">
+          <div><b>1.7B</b><span>파라미터</span></div>
+          <div><b>Apache 2.0</b><span>라이선스</span></div>
+          <div><b>약 6GB</b><span>VRAM 추정 (BF16)</span></div>
+        </div>
+        <p class="note">오디오 인코더 + Qwen3 언어 모델 구조. 스트리밍과 오프라인 모두, 언어 식별 포함. 실행은 <code>qwen-asr</code> 패키지(Transformers/vLLM 백엔드)나 GGUF 변환본. 노래·배경음악 있는 오디오도 다룬다고 합니다.</p>
+      </article>
+
+      <article class="stt-card" data-vram="3">
+        <p class="org">Alibaba Qwen · 2026년 1월</p>
+        <h3><a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B">Qwen3-ASR-0.6B</a></h3>
+        <div class="ko-box">한국어 지원 <b>예</b> (같은 30개 언어)<br>
+          FLEURS 한국어 CER <b class="big">5.82%</b><br>
+          <span class="cond">GGUF Q8_0 변환본 측정값이라 원본 BF16 수치와 조건이 다릅니다. KsponSpeech 공개 측정은 확인하지 못했습니다.</span></div>
+        <div class="stt-stats">
+          <div><b>0.6B</b><span>파라미터</span></div>
+          <div><b>Apache 2.0</b><span>라이선스</span></div>
+          <div><b>약 2GB</b><span>VRAM 추정 (BF16)</span></div>
+        </div>
+        <p class="note">작은 쪽. 양자화하면 600MB대 파일로도 돌아갑니다. 한국어 정확도는 1.7B와 차이가 커서, 한국어가 주력이라면 1.7B 쪽이 낫습니다.</p>
+      </article>
+
+      <article class="stt-card" data-vram="10">
+        <p class="org">OpenAI · 2023년</p>
+        <h3><a href="https://huggingface.co/openai/whisper-large-v3">Whisper large-v3</a></h3>
+        <div class="ko-box">한국어 지원 <b>예</b> (약 100개 언어)<br>
+          FLEURS 한국어 CER <b class="big">2.69%</b> <span class="cond">(Cohere 카드 표)</span><br>
+          <span class="cond">kocer 기준으로는 Zeroth 2.90%, FLEURS 4.24%, KsponSpeech 11.06%(clean), 전화 음성 4.97%로 전화 음성에서 가장 강했습니다. 낭독체에서는 Qwen과 비슷하고 일상 대화(KsponSpeech)에서는 밀립니다.</span></div>
+        <div class="stt-stats">
+          <div><b>1.55B</b><span>파라미터</span></div>
+          <div><b>MIT</b><span>라이선스</span></div>
+          <div><b>약 10GB</b><span>VRAM (공식 패키지 기준)</span></div>
+        </div>
+        <p class="note">생태계가 가장 큽니다. whisper.cpp, faster-whisper, WhisperKit 등 어디서든 돌아가고, 영어 번역도 됩니다. 무음 구간에서 없는 말을 지어내는 환각은 알려진 약점입니다.</p>
+      </article>
+
+      <article class="stt-card" data-vram="6">
+        <p class="org">OpenAI · 2024년</p>
+        <h3><a href="https://huggingface.co/openai/whisper-large-v3-turbo">Whisper large-v3-turbo</a></h3>
+        <div class="ko-box">한국어 지원 <b>예</b> (약 100개 언어)<br>
+          FLEURS 한국어 CER <b class="big">2.68%</b> <span class="cond">(Cohere 카드 표)</span><br>
+          <span class="cond">독립 재측정(382클립)에서는 2.94%. KsponSpeech 공개 측정은 확인하지 못했습니다. 디코더를 줄인 구조라 비영어권에서 정확도 하락이 조금 더 크다는 게 제작사 설명입니다.</span></div>
+        <div class="stt-stats">
+          <div><b>809M</b><span>파라미터</span></div>
+          <div><b>MIT</b><span>라이선스</span></div>
+          <div><b>약 6GB</b><span>VRAM (공식 패키지 기준)</span></div>
+        </div>
+        <p class="note">디코더 32층을 4층으로 줄여 훨씬 빠릅니다. 대신 번역 기능이 없습니다. 로컬에서 한국어 회의록을 빠르게 뽑는 용도로 무난한 기본값입니다.</p>
+      </article>
+    </div>
+
+    <div class="charts">
+      <section class="chart-card">
+        <h3>FLEURS 한국어 CER — 낭독체</h3>
+        <p class="cond">Cohere 모델 카드의 FLEURS 표에서 가져온 값입니다(제작사 발표 기준). FLEURS는 조용한 환경에서 문장을 읽은 음성이라 회의·통화 성능과는 다릅니다. Qwen3-ASR은 이 표에 없어서 넣지 않았습니다.</p>
+        <div class="bar-row"><span class="name">Transcribe 2</span><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div><span class="val">2.28%</span></div>
+        <div class="bar-row"><span class="name">Transcribe 2 Nano</span><div class="bar-track"><div class="bar-fill" style="width:89%"></div></div><span class="val">2.67%</span></div>
+        <div class="bar-row"><span class="name">Whisper turbo</span><div class="bar-track"><div class="bar-fill" style="width:89%"></div></div><span class="val">2.68%</span></div>
+        <div class="bar-row"><span class="name">Whisper large-v3</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="val">2.69%</span></div>
+      </section>
+      <section class="chart-card">
+        <h3>KsponSpeech CER — 일상 대화</h3>
+        <p class="cond">kocer 한국어 벤치마크(clean, 띄어쓰기·숫자 표기 차이는 오류로 세지 않는 채점) 기준입니다. Cohere Transcribe 2는 이 벤치마크의 공개 측정이 아직 없어서 비워 뒀습니다.</p>
+        <div class="bar-row"><span class="name">Qwen3-ASR-1.7B</span><div class="bar-track"><div class="bar-fill alt" style="width:72%"></div></div><span class="val">8.69%</span></div>
+        <div class="bar-row"><span class="name">Whisper large-v3</span><div class="bar-track"><div class="bar-fill alt" style="width:92%"></div></div><span class="val">11.06%</span></div>
+        <div class="bar-row"><span class="name">Qwen 한국어판*</span><div class="bar-track"><div class="bar-fill alt" style="width:51%"></div></div><span class="val">6.08%</span></div>
+        <p class="cond" style="margin:14px 0 0">* TeamUNIVA/qwen3_asr_1.7b_ko, Qwen3-ASR-1.7B를 한국어 데이터로 추가 학습한 파인튜닝판입니다.</p>
+      </section>
+    </div>
+
+    <section class="demo" id="demo">
+      <h2>브라우저에서 바로 해보기</h2>
+      <p>서버 없이 이 페이지 안에서 전사합니다. 두 가지 방법이 있어요. <strong>브라우저 음성 인식</strong>은 Web Speech API를 쓰는데, 브라우저에 따라 음성이 외부 서버로 전송될 수 있습니다. <strong>Whisper tiny</strong>는 Transformers.js로 모델을 내려받아 이 기기 안에서만 돌립니다. tiny는 가장 작은 Whisper(39M)라 한국어 품질은 위 모델들과 비교할 수준이 아니고, "브라우저에서도 모델이 돈다"를 확인하는 용도입니다. Cohere·Qwen·Whisper large급은 브라우저에 올리기엔 무거워서 넣지 않았습니다.</p>
+      <div class="row">
+        <button id="btn-webspeech" type="button">브라우저 음성 인식 시작</button>
+        <button id="btn-record" type="button" class="ghost">녹음해서 Whisper tiny로 전사</button>
+      </div>
+      <p class="status" id="demo-status">마이크 권한이 필요합니다.</p>
+      <div class="out"><span>브라우저 음성 인식 (Web Speech API, ko-KR)</span><div id="out-webspeech">아직 결과가 없습니다.</div></div>
+      <div class="out"><span>Whisper tiny (Transformers.js, 기기 내 실행)</span><div id="out-whisper">아직 결과가 없습니다. 처음 실행하면 모델을 내려받습니다.</div></div>
+    </section>
+
+    <p class="cost-note">기준: 2026년 12월 14일 확인. VRAM은 BF16 가중치에 20% 여유를 더한 추정이며, Whisper는 공식 패키지 안내값을 썼습니다. 양자화(GGUF 등)를 쓰면 훨씬 작아집니다. 출처: <a href="https://docs.cohere.com/docs/transcribe">Cohere Transcribe 문서</a>, <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">CohereLabs 모델 카드</a>, <a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B">Qwen3-ASR-1.7B 모델 카드</a>, <a href="https://pypi.org/project/kocer/0.5.1/">kocer 한국어 벤치마크</a>, <a href="https://tadadakcode.com/posts/cohere-transcribe-2-korean-mac/">FLEURS 한국어 독립 재측정</a>. 판단 근거는 <a href="stt-compare-2026-12-14.html">분석 글</a>에 정리했습니다.</p>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script>
+    (function () {
+      var sel = document.getElementById('vram-filter');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.stt-card'));
+      var note = document.getElementById('filter-note');
+      sel.addEventListener('change', function () {
+        var limit = parseFloat(sel.value), shown = 0;
+        cards.forEach(function (c) {
+          var ok = parseFloat(c.getAttribute('data-vram')) <= limit;
+          c.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        note.textContent = limit >= 999 ? '' : shown + '개 모델이 이 VRAM 안에 들어갑니다 (BF16 추정 기준).';
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var status = document.getElementById('demo-status');
+      var btnWS = document.getElementById('btn-webspeech');
+      var outWS = document.getElementById('out-webspeech');
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        btnWS.disabled = true;
+        btnWS.textContent = '브라우저 음성 인식 미지원';
+      } else {
+        var rec = null;
+        btnWS.addEventListener('click', function () {
+          if (rec) { rec.stop(); return; }
+          rec = new SR();
+          rec.lang = 'ko-KR';
+          rec.interimResults = true;
+          rec.continuous = true;
+          var finalText = '';
+          rec.onresult = function (e) {
+            var interim = '';
+            for (var i = e.resultIndex; i < e.results.length; i++) {
+              if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+              else interim += e.results[i][0].transcript;
+            }
+            outWS.textContent = finalText + interim;
+          };
+          rec.onerror = function (e) { status.textContent = '음성 인식 오류: ' + e.error; };
+          rec.onend = function () { rec = null; btnWS.textContent = '브라우저 음성 인식 시작'; status.textContent = '종료됐습니다.'; };
+          rec.start();
+          btnWS.textContent = '듣는 중… 눌러서 종료';
+          status.textContent = '한국어로 말해 보세요.';
+        });
+      }
+
+      var btnRec = document.getElementById('btn-record');
+      var outW = document.getElementById('out-whisper');
+      var recorder = null, chunks = [], transcriberPromise = null;
+      function loadTranscriber() {
+        if (!transcriberPromise) {
+          status.textContent = 'Whisper tiny 모델을 내려받는 중입니다…';
+          transcriberPromise = import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1')
+            .then(function (m) {
+              return m.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny', { dtype: 'q8' });
+            });
+        }
+        return transcriberPromise;
+      }
+      btnRec.addEventListener('click', function () {
+        if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          status.textContent = '이 브라우저에서는 마이크 녹음을 쓸 수 없습니다.';
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          chunks = [];
+          recorder = new MediaRecorder(stream);
+          recorder.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+          recorder.onstop = function () {
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            btnRec.textContent = '녹음해서 Whisper tiny로 전사';
+            status.textContent = '전사 중입니다…';
+            var blob = new Blob(chunks, { type: recorder.mimeType });
+            blob.arrayBuffer().then(function (buf) {
+              var ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+              return ctx.decodeAudioData(buf);
+            }).then(function (audio) {
+              var data = audio.getChannelData(0);
+              return loadTranscriber().then(function (transcriber) {
+                return transcriber(data, { language: 'korean', task: 'transcribe' });
+              });
+            }).then(function (result) {
+              outW.textContent = (result && result.text) ? result.text.trim() : '(결과 없음)';
+              status.textContent = '완료됐습니다.';
+            }).catch(function (err) {
+              status.textContent = '전사 실패: ' + (err && err.message ? err.message : err);
+            });
+          };
+          recorder.start();
+          btnRec.textContent = '녹음 중… 눌러서 종료하고 전사';
+          status.textContent = '한국어로 말한 뒤 버튼을 다시 누르세요. 30초 이내가 좋습니다.';
+        }).catch(function (err) {
+          status.textContent = '마이크 권한을 얻지 못했습니다: ' + err.message;
+        });
+      });
+    })();
+  </script>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

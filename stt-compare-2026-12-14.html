@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>한국어 STT, 영어 순위를 버리고 다시 골랐다 · 노트</title>
+  <meta name="description" content="Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 CER 기준으로 비교했습니다. 낭독체는 Cohere, 일상 대화는 Qwen 한국어판, 전화 음성은 Whisper. 조건이 다른 숫자를 섞으면 안 되는 이유까지.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/stt-compare-2026-12-14.html">
+  <meta property="og:title" content="한국어 STT, 영어 순위를 버리고 다시 골랐다">
+  <meta property="og:description" content="Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 CER 기준으로 비교했습니다. 낭독체는 Cohere, 일상 대화는 Qwen 한국어판, 전화 음성은 Whisper.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/stt-compare-2026-12-14.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-stt-compare-2026-12-14.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-stt-compare-2026-12-14.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "한국어 STT, 영어 순위를 버리고 다시 골랐다",
+    "description": "Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 CER 기준으로 비교했습니다. 낭독체는 Cohere, 일상 대화는 Qwen 한국어판, 전화 음성은 Whisper.",
+    "datePublished": "2026-12-14",
+    "url": "https://notes.restatolabs.com/stt-compare-2026-12-14.html",
+    "image": "https://notes.restatolabs.com/images/og-stt-compare-2026-12-14.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/stt-compare-2026-12-14.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="series-model.html">시리즈</a>
+      <a href="series-tip.html">팁</a>
+      <a href="index.html#recent">최근 글</a>
+      <a href="links.html">링크</a>
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="stt.html">STT</a>
+      <a href="glossary.html">용어집</a>
+      <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
+      <a href="about.html">소개</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">비교 분석 · STT <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
+      <h1>한국어 STT, 영어 순위를 버리고 다시 골랐다</h1>
+      <p class="lead">음성 인식 모델을 고를 때 제일 먼저 보이는 숫자는 영어 WER입니다. 그런데 한국어 회의록을 뽑는 게 목적이면 그 순위는 거의 쓸모가 없습니다. Cohere Transcribe 2, Qwen3-ASR, Whisper — 세 계열 모두 한국어를 지원하지만, 한국어 성능의 근거는 모델마다 다른 데이터셋, 다른 채점 방식으로 흩어져 있어요. 흩어진 숫자를 조건째로 놓고 보니 결론은 하나로 안 모입니다. 낭독체는 Cohere, 일상 대화는 Qwen 한국어 파인튜닝판, 전화 음성은 Whisper. 어떤 음성을 전사하느냐가 모델 선택보다 먼저입니다.</p>
+      <figure class="hero-figure" aria-hidden="true"><svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e6e63"/><stop offset="1" stop-color="#64d2ff"/></linearGradient></defs><rect width="1200" height="520" fill="url(#g)"/><g font-family="-apple-system,BlinkMacSystemFont,sans-serif" fill="#ffffff"><text x="600" y="140" text-anchor="middle" font-size="56" font-weight="750">한국어 CER로 다시 보기</text><g font-size="30" font-weight="650"><text x="200" y="250">낭독체</text><text x="200" y="330">일상 대화</text><text x="200" y="410">전화 음성</text></g><g font-size="30"><text x="480" y="250">Cohere Transcribe 2 · 2.28%</text><text x="480" y="330">Qwen 한국어판 · 6.08%</text><text x="480" y="410">Whisper large-v3 · 4.97%</text></g></g></svg></figure>
+
+      <h2>먼저, 한국어 숫자를 읽는 법</h2>
+      <p>한국어는 띄어쓰기가 사람마다 달라서 단어 오류율(WER)로 재면 표기 습관이 오류로 잡힙니다. 그래서 한국어 벤치마크는 보통 글자 오류율(CER)을 씁니다. 그런데 CER도 채점 규칙에 따라 숫자가 크게 움직여요. 띄어쓰기와 문장부호, 숫자 표기(3개와 세 개), 영문 약어 표기(AI와 에이아이)를 오류로 셀 것인가가 대표적입니다.</p>
+      <p>실제로 같은 Whisper large-v3의 Zeroth 한국어 결과가 채점 방식에 따라 CER 6.88%와 2.90%로 갈립니다. 표기 차이만 걷어내면 절반 이하로 줄어드는 거예요. 그러니 서로 다른 출처의 CER을 한 표에 놓고 순위를 매기는 건 의미가 없습니다. 이 글에서는 같은 조건 안에서만 비교하고, 조건을 숫자 옆에 붙여 둡니다.</p>
+
+      <h2>낭독체: Cohere Transcribe 2가 앞선다</h2>
+      <p>2026년 12월에 나온 Cohere Transcribe 2는 2B 파라미터, Apache 2.0 오픈 웨이트, 14개 언어(한국어 포함) 지원입니다. 450M짜리 Nano도 같이 나왔어요. 제작사 모델 카드의 FLEURS 표에서 한국어 CER은 본체 2.28%, Nano 2.67%입니다. 같은 표에서 Whisper large-v3-turbo는 2.68%, large-v3는 2.69%예요. FLEURS는 조용한 환경에서 위키백과식 문장을 읽은 음성이니, 강의 녹음이나 또렷한 발표 전사에 가까운 조건입니다.</p>
+      <p>제작사 숫자는 제작사 숫자라, 독립 재측정도 봤습니다. FLEURS 한국어 테스트 382클립(약 80분)을 맥북에서 돌린 측정에서는 띄어쓰기·문장부호를 제거한 CER 기준 Transcribe 2가 1.96%, Nano 2.64%, Whisper turbo 2.94%로 순서가 같았습니다. 채점 조건이 달라 절대값은 다르지만, 낭독체에서 Cohere가 Whisper보다 앞선다는 방향은 두 측정 모두에서 유지됩니다.</p>
+      <p>기능 쪽도 실무에 가깝습니다. 단어 단위 타임스탬프가 모델 자체에서 나오고, 언어 자동 감지, 군말을 걷어내는 clean 모드가 있어요. 반대로 화자 분리와 커스텀 어휘, 번역은 없습니다. 회의록에서 "누가 말했는지"가 필요하면 별도 화자 분리 모델을 붙여야 합니다. 그리고 KsponSpeech 같은 한국어 일상 대화·전화 음성에 대한 공개 측정은 아직 없습니다. 낭독체 1등이라는 근거만으로 콜센터 녹취에 투입하기엔 검증이 비어 있는 셈이에요.</p>
+
+      <h2>일상 대화: Qwen3-ASR, 그리고 한국어 파인튜닝판</h2>
+      <p>Qwen3-ASR-1.7B는 30개 언어와 중국 방언 22개를 지원하는 Apache 2.0 모델로, 오디오 인코더에 Qwen3 언어 모델을 붙인 구조입니다. 스트리밍과 오프라인을 모두 지원해요. 한국어 일상 대화 데이터인 KsponSpeech에서는 kocer 채점 기준 CER 8.69%(clean)로, 같은 기준 Whisper large-v3의 11.06%보다 낮습니다. Zeroth 낭독체는 둘 다 2.90%로 같고요. 즉 또렷한 낭독에서는 비기고, 일상 대화에서는 Qwen이 앞서는 그림입니다.</p>
+      <p>여기에 한국어 데이터로 추가 학습한 파인튜닝판(TeamUNIVA/qwen3_asr_1.7b_ko)이 있습니다. 같은 벤치마크에서 KsponSpeech 6.08%, FLEURS 4.19%, Zeroth 2.32%로 원본보다 전 구간 낮아요. 라이선스도 Apache 2.0입니다. 한국어 전사가 주력이고 자체 GPU가 있다면, 지금 공개된 선택지 중에서는 이 파인튜닝판이 일상 대화 기준 가장 강한 근거를 갖고 있습니다. 다만 파인튜닝판인 만큼 다른 언어 성능은 보장되지 않으니, 다국어 음성이 섞인다면 원본이나 Cohere 쪽이 안전합니다.</p>
+      <p>작은 0.6B는 한국어 FLEURS CER이 GGUF 양자화 측정 기준 5.82%로 1.7B와 차이가 큽니다. 임베디드나 대량 처리가 아니라면 한국어가 목적인 경우 1.7B를 고르는 게 맞습니다.</p>
+
+      <h2>전화 음성과 생태계: Whisper가 여전히 기본값인 이유</h2>
+      <p>Whisper large-v3는 2023년 모델이지만 전화 음성에서는 kocer 기준 CER 4.97%로 비교군 중 가장 강했습니다. Qwen3-ASR-1.7B는 같은 조건에서 10.69%로 크게 밀려요. 저음질·전화망 음성, 상담 녹취처럼 음질이 나쁜 환경에서는 아직 Whisper가 기준점입니다.</p>
+      <p>생태계도 무시 못 합니다. whisper.cpp, faster-whisper, WhisperKit까지 실행 경로가 everywhere에 있고, 한국어 파인튜닝판도 여럿이며, 영어 번역까지 됩니다. 디코더를 4층으로 줄인 turbo(809M)는 훨씬 빠르면서 FLEURS 한국어 CER이 large-v3와 비슷해(2.68% 대 2.69%, Cohere 카드 표), 로컬 회의록 전사의 무난한 기본값이에요. 약점은 무음 구간에서 없는 말을 지어내는 환각과, 일상 대화에서 Qwen 계열에 밀리는 정확도입니다.</p>
+
+      <h2>그래서 뭘 고르면 되나</h2>
+      <table>
+        <tr><th>상황</th><th>추천</th><th>근거</th></tr>
+        <tr><td>강의·발표·또렷한 녹음, 타임스탬프 필요</td><td>Cohere Transcribe 2</td><td>FLEURS 한국어 CER 2.28%, 단어 타임스탬프 내장</td></tr>
+        <tr><td>한국어 일상 대화·회의, 자체 GPU 있음</td><td>Qwen3-ASR-1.7B 한국어판</td><td>KsponSpeech CER 6.08%로 비교군 최저</td></tr>
+        <tr><td>전화·상담 녹취, 저음질</td><td>Whisper large-v3</td><td>전화 음성 CER 4.97%로 가장 강함</td></tr>
+        <tr><td>노트북에서 빠르게, 대량 처리</td><td>Transcribe 2 Nano 또는 Whisper turbo</td><td>450M/809M, 한국어 CER은 Nano가 근소 우위</td></tr>
+        <tr><td>다국어 + 번역까지</td><td>Whisper large-v3</td><td>약 100개 언어, 영어 번역 지원</td></tr>
+      </table>
+      <p>비용으로 보면 셋 다 오픈 웨이트라 모델 자체는 무료이고, 차이는 장비입니다. BF16 기준 VRAM 추정은 Transcribe 2 약 5GB, Nano 약 1.1GB, Qwen3-ASR-1.7B 약 6GB, Whisper large-v3 약 10GB, turbo 약 6GB예요. 양자화하면 전부 더 작아집니다. 즉 최신 GPU가 없어도 대부분 돌아가고, 선택의 축은 비용보다 음성 종류와 필요한 기능(타임스탬프, 화자 분리, 번역)입니다.</p>
+      <p>마지막으로, 도입 전에 자기 데이터로 재는 걸 권합니다. 공개 벤치마크는 낭독체와 일상 대화, 전화 음성에서 순위가 뒤집히는 걸 보여줬어요. 실제 녹음 30분어치에 정답 전사를 붙여 CER을 재면, 이 글의 어떤 숫자보다 정확한 답이 나옵니다. 모델 카드와 차트, 브라우저 데모는 <a href="stt.html">STT 비교 페이지</a>에 모아 뒀습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 14일 확인. <a href="https://docs.cohere.com/docs/transcribe">Cohere Transcribe 문서</a>와 <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">모델 카드</a>(FLEURS 한국어 CER, 제작사 발표), <a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B">Qwen3-ASR-1.7B 모델 카드</a>, <a href="https://pypi.org/project/kocer/0.5.1/">kocer 한국어 벤치마크</a>(Zeroth·FLEURS·Common Voice·KsponSpeech·전화 음성, 표기 차이를 제외한 CER), <a href="https://tadadakcode.com/posts/cohere-transcribe-2-korean-mac/">FLEURS 한국어 382클립 독립 재측정</a>. 채점 조건이 다른 수치는 직접 비교하지 않았습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
