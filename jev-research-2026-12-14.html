@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>Jev는 어디로 가고, 한국어는 누가 판단하나 · 노트</title>
+  <meta name="description" content="Jev 1.14의 방향과 한국어 판단 품질을 확인하고, Solar Decide·clef-2·Laya·인코더 분류기 같은 자체 호스팅 대안과 비용·지연·프라이버시를 비교합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/jev-research-2026-12-14.html">
+  <meta property="og:title" content="Jev는 어디로 가고, 한국어는 누가 판단하나">
+  <meta property="og:description" content="Jev 1.14의 방향과 한국어 판단 품질을 확인하고, Solar Decide·clef-2·Laya·인코더 분류기 같은 자체 호스팅 대안과 비용·지연·프라이버시를 비교합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/jev-research-2026-12-14.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-jev-research-2026-12-14.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-jev-research-2026-12-14.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Jev는 어디로 가고, 한국어는 누가 판단하나 — 노트">
+  <meta name="twitter:title" content="Jev는 어디로 가고, 한국어는 누가 판단하나">
+  <meta name="twitter:description" content="Jev 1.14의 방향과 한국어 판단 품질을 확인하고, Solar Decide·clef-2·Laya·인코더 분류기 같은 자체 호스팅 대안과 비용·지연·프라이버시를 비교합니다.">
+  <meta name="twitter:image:alt" content="Jev는 어디로 가고, 한국어는 누가 판단하나 — 노트">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Jev는 어디로 가고, 한국어는 누가 판단하나",
+    "description": "Jev 1.14의 방향과 한국어 판단 품질을 확인하고, Solar Decide·clef-2·Laya·인코더 분류기 같은 자체 호스팅 대안과 비용·지연·프라이버시를 비교합니다.",
+    "datePublished": "2026-12-14",
+    "url": "https://notes.restatolabs.com/jev-research-2026-12-14.html",
+    "image": "https://notes.restatolabs.com/images/og-jev-research-2026-12-14.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/jev-research-2026-12-14.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="personas.html">글쓴이</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · Jev <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
+      <h1>Jev는 어디로 가고, 한국어는 누가 판단하나</h1>
+      <p class="lead">앞선 글에서 <a href="jeveval-2026-12-14.html">DeepEval JevEval</a>로 Jev를 평가에 쓰는 법을 봤다면, 이번에는 Jev 자체를 봅니다. 결론부터 말하면 방향은 분명합니다. Jev는 텍스트를 만드는 모델이 아니라 소프트웨어 안에 박히는 판단 부품이 되려 하고, 그 인터페이스(<code>/v1/systemone</code>)가 사실상 표준처럼 퍼지고 있습니다. 다만 한국어 판단 품질은 공식 수치가 없어서, 한국어 서비스라면 Jev를 그대로 믿기보다 같은 스키마를 쓰는 대안들과 자기 데이터로 겨뤄 봐야 합니다.</p>
+
+      <figure>
+        <img src="images/jev-research.svg" alt="한국어 상태와 질문이 Jev API, Solar Decide, 자체 호스팅 세 갈래로 갈라져 확률로 돌아오는 그림">
+        <figcaption>질문 스키마는 같아졌으니, 남는 선택은 품질 근거와 데이터가 어디서 계산되는가입니다.</figcaption>
+      </figure>
+
+      <h2>Jev가 지금 어디까지 왔나</h2>
+      <p>Jev는 TypeSafe AI의 System One 모델입니다. 상태(state)와 타입이 정해진 질문을 보내면 텍스트가 아니라 결정과 확률을 돌려줍니다. 질문은 세 가지가 기본입니다. <code>Noul</code>은 명제가 참일 확률, <code>Choice</code>는 선택지별 확률 분포, <code>Score</code>는 순서 있는 레벨별 확률입니다. 상태는 한 번만 읽고 질문 전부를 병렬로 평가하니, 질문을 늘려도 시간보다 입력 토큰 비용이 먼저 늘어나는 구조예요.</p>
+      <p>현재 최신은 2026년 10월 14일 나온 Jev 1.14(<code>jev-1.14.0</code>)이고, <code>jev-latest</code>가 이걸 가리킵니다. 1.14에서 달라진 건 세 가지입니다.</p>
+      <ul>
+        <li><strong>다국어 지원 개선</strong> — 체인지로그 첫 줄이 이겁니다. 다만 언어별 정확도 수치는 공개되지 않았습니다.</li>
+        <li><strong>Box 질문 타입 추가</strong> — 이미지 안에서 대상 위치를 바운딩 박스로 답합니다. 판단 부품이 텍스트를 넘어 이미지로 넓어지는 신호예요.</li>
+        <li><strong>이미지 입력과 긴 컨텍스트</strong> — PNG·JPEG를 상태·지시·기준 어디에나 넣을 수 있고, 전용 헤더를 보내면 요청·질문 컨텍스트가 기본 64k/32k에서 262k 토큰까지 늘어납니다. 길어질수록 느려지고 정확도가 떨어질 수 있다는 경고도 문서에 같이 적혀 있습니다.</li>
+      </ul>
+      <p>가격은 입력 100만 토큰당 0.042달러, 출력은 무료입니다. 판단 모델은 출력이 확률 몇 개라 생성 토큰 과금이 맞지 않으니, 입력만 받는 구조 자체가 이 카테고리의 가격 문법이 됐어요. 고객 데이터로 파인튜닝하지 않고 모든 계정이 같은 가중치를 쓰며, 도메인 적응은 상태에 자료를 넣고 질문의 지시·기준에 규칙을 적는 방식으로 하라고 문서가 안내합니다. 요청 데이터로 학습하지 않고, 엔터프라이즈에는 제로 데이터 보존(ZDR) 옵션이 있습니다.</p>
+      <p>생태계 쪽 움직임이 더 중요합니다. DeepEval의 JevEval, DSPy와 Pydantic AI의 Jev 모델 클래스, n8n 노드까지 붙었고, 경쟁 모델들이 같은 <code>/v1/systemone</code> 스키마를 채택하고 있습니다. 즉 Jev의 진짜 자산은 모델 하나보다 "상태 + 타입 질문 → 확률"이라는 계약이고, 이 계약을 지키면 백엔드를 갈아 끼울 수 있다는 게 이번 비교의 전제입니다.</p>
+
+      <h2>한국어 기준: 근거가 있는 것과 없는 것</h2>
+      <p>여기가 핵심입니다. Jev 1.14 체인지로그는 "다국어 지원 개선"이라고만 하고, 공식 문서 어디에도 한국어 정확도나 보정 수치는 없습니다. 이전 버전 문서에는 영어가 주 학습 언어이고 중국어·일본어·한국어 같은 CJK는 처리되지만 동등하지 않으니 자기 콘텐츠로 테스트하라는 안내가 있었다고 알려져 있는데, 지금 모델 페이지에는 그 문단 자체가 없습니다. 개선됐다는 말과 수치가 없다는 사실이 같이 있는 상태예요.</p>
+      <p>그래서 한국어 워크로드에서 Jev를 쓸 거면 순서는 이렇습니다. 실제 문의·문서 수백 건에 사람 라벨을 붙이고, Noul 확률이 라벨과 얼마나 맞는지(정확도만이 아니라 0.8이라고 말한 것 중 실제로 80%가 맞는 보정까지) 확인한 뒤 임계값을 정하는 겁니다. 확률이 보정됐다는 표현은 제작사 주장이고, 한국어에서 그 주장을 뒷받침하는 공개 근거는 확인하지 못했습니다.</p>
+      <p>한국어 쪽에서 눈여겨볼 대안은 업스테이지의 Solar Decide입니다. Solar Mini 4 기반에 같은 <code>/v1/systemone</code> 스키마를 쓰고, 한국어 이해 강점을 내세웁니다. OpenRouter 기준 입력 100만 토큰당 0.05달러(할인 표기, 정가 0.10달러로 보임), 출력 무료, 컨텍스트 512k입니다. 다만 이쪽도 한국어 판단 정확도의 공개 수치는 확인하지 못했습니다. "한국어 강점"은 기반 모델의 주장에서 이어진 것이지, 판단 과제 측정값이 아니에요. 결국 한국어에서는 Jev든 Solar Decide든 자기 라벨로 재는 수밖에 없습니다.</p>
+
+      <h2>자체 호스팅 대안</h2>
+      <p>데이터를 밖으로 못 보내는 팀을 위한 선택지는 층이 나뉩니다.</p>
+      <ul>
+        <li><strong>Cloudflare clef-2</strong> — Jev와 같은 인터페이스를 쓰는 오픈 가중치 결정 모델입니다. Apache-2.0, Qwen4-35B-A3B 백본에 스키마 헤드를 얹어 한 번의 패스로 옵션별 확률을 냅니다. 가중치가 BF16 대형이라 GPU 자원이 만만치 않고, 확률은 보정되지 않았다는 경고가 모델 카드에 있습니다. 품질은 제작사 내부 벤치마크 기준이라 독립 검증은 별개예요.</li>
+        <li><strong>Laya 멀티링구얼</strong> — mmBERT-base 인코더에 결정 헤드를 얹은 322M 모델, Apache-2.0입니다. 한국어 수치가 공개된 드문 경우인데, MASSIVE 의도 분류(선택지 20개, 무작위 0.05)에서 한국어 정확도가 0.490입니다. 쓸 만한 출발점이지만 운영 품질과는 거리가 있고, 출고 상태로는 보정이 안 돼 있어(과신) 자기 데이터로 온도를 다시 맞춰야 합니다. CPU에서도 도는 크기라 비용은 사실상 전기료 수준이에요.</li>
+        <li><strong>임베딩 + 분류기</strong> — 라벨이 고정된 분류라면 제일 오래된 방법이 제일 쌉니다. 다국어 임베딩에 로지스틱 회귀나 작은 MLP를 얹으면 수 ms, 완전한 프라이버시, 확률 보정도 자기 데이터로 직접 합니다. 대신 질문을 바꾸면 다시 학습해야 하고, 처음 보는 기준의 제로샷 판단은 못 합니다.</li>
+        <li><strong>vLLM으로 LLM 심판 자체 호스팅</strong> — 이미 GPU와 vLLM이 있다면 소형 모델을 심판으로 세우는 방법입니다. 유연하지만 생성 기반이라 지연이 수백 ms에서 초 단위, JSON 파싱 실패와 실행마다 흔들리는 점수를 감수해야 합니다. 판단 전용 모델이 나온 이유가 바로 이 흔들림이었죠.</li>
+      </ul>
+
+      <h2>비용·지연·프라이버시 비교</h2>
+      <table>
+        <tr><th></th><th>Jev 1.14</th><th>Solar Decide</th><th>clef-2 자체 호스팅</th><th>Laya / 인코더 분류기</th></tr>
+        <tr><td>비용</td><td>입력 100만 토큰당 $0.042, 출력 무료</td><td>OpenRouter 기준 $0.05, 출력 무료</td><td>GPU 상시 비용. 호출량이 적으면 API보다 비쌈</td><td>CPU 수준. 사실상 고정비만</td></tr>
+        <tr><td>지연</td><td>제작사·연동 사례 기준 대략 100ms 안팎 (왕복 포함, 조건별 상이)</td><td>공개 측정 없음</td><td>하드웨어와 배치에 따라 다름. 대형 모델이라 Jev보다 느릴 가능성</td><td>수십 ms 이하 가능 (제작사 측정 기준)</td></tr>
+        <tr><td>프라이버시</td><td>외부 전송. 학습 미사용, 엔터프라이즈 ZDR</td><td>외부 전송</td><td>데이터가 안에 머묾</td><td>데이터가 안에 머묾</td></tr>
+        <tr><td>한국어 근거</td><td>다국어 개선 주장만, 수치 없음</td><td>한국어 강점 주장만, 수치 없음</td><td>한국어 수치 없음</td><td>Laya는 MASSIVE 한국어 0.490 공개 (제작사 카드)</td></tr>
+        <tr><td>적응 방식</td><td>질문·기준 작성. 파인튜닝 없음</td><td>질문·기준 작성</td><td>질문·기준 작성, 가중치 소유</td><td>라벨 데이터로 학습·보정</td></tr>
+      </table>
+      <p>비용 감각을 잡아 보면, 상태 1,000토큰에 질문 5개를 붙인 요청은 대략 1,500토큰 안팎이라 Jev 기준 건당 0.00006달러 수준입니다. 하루 10만 건을 판단해도 6달러예요. 이 가격에서는 자체 호스팅의 GPU 상시 비용이 이기려면 호출량이 아주 많거나, 프라이버시가 비용보다 앞서는 경우여야 합니다. 반대로 라벨이 고정된 단순 분류를 하루 수백만 건 돌린다면 인코더 분류기가 여전히 답입니다.</p>
+
+      <h2>그래서 어떻게 고를까</h2>
+      <ul>
+        <li><strong>한국어 서비스, 데이터 외부 전송 가능</strong> — Jev와 Solar Decide를 같은 질문 세트로 자기 라벨 수백 건에 겨뤄 보고 고르세요. 스키마가 같아서 교체 비용이 낮습니다. 버전은 <code>jev-latest</code> 같은 별칭 대신 <code>jev-1.14.0</code>처럼 고정하고, 응답의 모델 ID를 로그에 남기는 게 문서 권고이기도 합니다.</li>
+        <li><strong>데이터가 밖으로 못 나감</strong> — 질문이 자주 바뀌는 제로샷 판단이면 clef-2, 라벨이 고정됐으면 인코더 분류기부터. 둘 다 확률 보정은 자기 데이터로 다시 해야 합니다.</li>
+        <li><strong>평가 파이프라인</strong> — 앞 글의 JevEval처럼 질문을 쪼개는 방식이 흔들림을 줄여 줍니다. 다만 그 점수의 절대값은 사람 라벨 대조 없이는 믿지 마세요.</li>
+      </ul>
+      <p>정리하면 Jev의 방향은 "판단 부품의 표준 인터페이스"이고, 그 표준을 채택한 대안들이 이미 여럿이라 종속 위험은 생각보다 낮습니다. 진짜 빈칸은 한국어 품질 근거입니다. 누가 먼저 한국어 판단 벤치마크를 공개하느냐가 이 카테고리의 다음 승부처로 보입니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 14일 확인한 TypeSafe 공식 문서 <a href="https://docs.typesafe.ai/models">Models</a>·<a href="https://docs.typesafe.ai/changelog">Model changelog</a>·<a href="https://docs.typesafe.ai/concepts/system-one">System One</a>, DeepEval <a href="https://deepeval.com/docs/metrics-jev-eval">JevEval 문서</a>, OpenRouter <a href="https://openrouter.ai/upstage/solar-decide">Solar Decide</a> 페이지, Hugging Face <a href="https://huggingface.co/Cloudflare/clef-2">Cloudflare/clef-2</a>와 <a href="https://huggingface.co/convaiinnovations/laya-multilingual/blob/main/README.md">laya-multilingual</a> 모델 카드. 가격·지연·벤치마크 수치는 각 제작사 발표 기준이며 조건이 서로 달라 직접 순위 비교는 하지 않았습니다. Jev와 Solar Decide의 한국어 판단 정확도 공개 수치는 확인하지 못했습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

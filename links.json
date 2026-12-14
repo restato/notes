@@ -1,6 +1,24 @@
 [
   {
     "date": "2026-12-14",
+    "title": "TypeSafe Jev 1.14 — 다국어 개선과 Box 질문 타입",
+    "url": "https://docs.typesafe.ai/models",
+    "source": "TypeSafe Docs",
+    "tag": "도구",
+    "summary": "Jev 최신 1.14는 이미지 Box 질문과 262k 긴 컨텍스트를 추가. 입력 100만 토큰당 $0.042, 출력 무료. 한국어 정확도 수치는 미공개.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Upstage Solar Decide — 같은 스키마, 한국어 강점 주장",
+    "url": "https://openrouter.ai/upstage/solar-decide",
+    "source": "OpenRouter",
+    "tag": "모델",
+    "summary": "Solar Mini 4 기반 System One 결정 모델. Jev와 같은 /v1/systemone 스키마, 512k 컨텍스트, 한국어 판단 수치 공개는 아직 없음.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
     "title": "RisingWave 공식 문서 — 시스템·런타임 파라미터",
     "url": "https://docs.risingwave.com/operate/view-configure-runtime-parameters",
     "source": "RisingWave Docs",

@@ -47,6 +47,7 @@ SERIES = [
     ("stt-compare-", "비교 분석"),
     ("nemotron-", "논문 읽기"),
     ("jeveval-", "도구 탐구"),
+    ("jev-research-", "도구 탐구"),
     ("auto-ontology-", "도구 탐구"),
     ("coding-agent-tokens-", "실무 노트"),
     ("self-improvement-memory-", "논문 읽기"),
@@ -131,6 +132,7 @@ def load_posts(root):
         + sorted(root.glob("stt-compare-*.html")) \
         + sorted(root.glob("nemotron-*.html")) \
         + sorted(root.glob("jeveval-*.html")) \
+        + sorted(root.glob("jev-research-*.html")) \
         + sorted(root.glob("auto-ontology-*.html")) \
         + sorted(root.glob("coding-agent-tokens-*.html")) \
         + sorted(root.glob("self-improvement-memory-*.html")) \
