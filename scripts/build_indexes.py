@@ -51,6 +51,7 @@ SERIES = [
     ("coding-agent-tokens-", "실무 노트"),
     ("self-improvement-memory-", "논문 읽기"),
     ("openbot-", "도구 탐구"),
+    ("risingwave-params-", "기능 하나씩"),
 ]
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
@@ -123,7 +124,8 @@ def load_posts(root):
         + sorted(root.glob("auto-ontology-*.html")) \
         + sorted(root.glob("coding-agent-tokens-*.html")) \
         + sorted(root.glob("self-improvement-memory-*.html")) \
-        + sorted(root.glob("openbot-*.html"))
+        + sorted(root.glob("openbot-*.html")) \
+        + sorted(root.glob("risingwave-params-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 

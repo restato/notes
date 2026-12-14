@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-14",
+    "title": "RisingWave 공식 문서 — 시스템·런타임 파라미터",
+    "url": "https://docs.risingwave.com/operate/view-configure-runtime-parameters",
+    "source": "RisingWave Docs",
+    "tag": "도구",
+    "summary": "barrier, checkpoint, streaming parallelism 등 주요 파라미터의 공식 정의와 기본값. 파라미터 시리즈 3편의 기준 문서.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-14",
     "title": "CopilotKit OpenBot — 모델과 에이전트를 골라 쓰는 셀프호스팅 봇 워크스페이스",
     "url": "https://github.com/CopilotKit/openbot",
     "source": "GitHub",
