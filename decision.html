@@ -187,10 +187,10 @@
         <div class="dec-badges"><span class="yes">Apache-2.0 공개</span><span class="yes">자체 호스팅 가능</span><span>한국어 근거 없음</span></div>
         <div class="dec-stats">
           <div><b>호스팅 $0.24</b><span>입력 100만 토큰당</span></div>
-          <div><b>64k급</b><span>컨텍스트</span></div>
+          <div><b>65,536</b><span>호스팅 컨텍스트</span></div>
           <div><b>systemone</b><span>스키마</span></div>
         </div>
-        <p class="note">Workers AI 호스팅은 비싸지만 가중치는 무료입니다. Qwen4-35B-A3B 백본에 스키마 헤드를 얹어 한 번의 패스로 옵션별 확률을 냅니다. 확률은 보정되지 않았다는 경고가 모델 카드에 있어, 자기 데이터로 다시 맞춰야 합니다.</p>
+        <p class="note">Workers AI 호스팅은 비싸지만 가중치는 무료입니다. 비전 인코더를 포함한 Qwen4-35B-A3B 백본에 joint schema head를 얹어 한 번의 패스로 모든 질문의 옵션별 확률을 내고, 호스팅판은 텍스트·JSON·이미지 최대 32장(오디오·비디오 불가)을 받습니다. 자체 호스팅은 커스텀 코드(<code>joint_schema_model.py</code>)가 필요하고 SGLang 지원은 아직 없습니다. 확률 임계값은 자기 라벨 데이터로 검증해야 하고, 한국어 판단 수치는 공개되지 않았습니다. 자세한 내용은 <a href="model-news-2026-12-14.html">모델 뉴스 글</a>에 정리했습니다.</p>
       </article>
 
       <article class="dec-card" data-selfhost="0" data-ko="1">

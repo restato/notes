@@ -77,7 +77,7 @@
     "url": "https://huggingface.co/Cloudflare/clef-2",
     "source": "Hugging Face",
     "tag": "모델",
-    "summary": "상태와 질문을 주면 한 번의 패스로 확률·선택·점수를 반환. Qwen4 백본, Apache-2.0, 확률은 보정되지 않았다는 경고 포함.",
+    "summary": "텍스트·JSON·이미지 상태와 타입 질문을 주면 한 번의 패스로 옵션별 확률을 반환하는 멀티모달 결정 모델. Qwen4-35B-A3B 백본 + joint schema head, Apache-2.0, 호스팅판 이미지 최대 32장, 한국어 수치 없음.",
     "importance": 3
   },
   {
