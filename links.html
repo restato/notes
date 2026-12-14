@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="모델, 도구, 논문, 인프라에서 오늘 볼 만한 링크를 출처와 한 줄 요약으로 모았습니다. 날짜별로 쌓이는 아카이브를 태그와 검색으로 골라 볼 수 있어요.">
   <meta name="twitter:image:alt" content="오늘의 링크 — 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
-  <link rel="stylesheet" href="style.css?v=202612141245">
+  <link rel="stylesheet" href="style.css?v=202612141250">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -33,13 +33,13 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <style>
-    .links-tools { display:flex; flex-direction:column; gap:18px; margin:0 0 42px; }
-    .links-search { width:100%; appearance:none; background:var(--surface); color:var(--text); border:none; border-radius:999px; padding:14px 24px; font:inherit; font-size:1rem; }
+    .links-tools { display:flex; flex-direction:column; gap:12px; margin:0 0 24px; }
+    .links-search { width:100%; appearance:none; background:var(--surface); color:var(--text); border:none; border-radius:999px; padding:11px 20px; font:inherit; font-size:1rem; }
     .links-search:focus { outline:2px solid var(--accent); outline-offset:2px; }
     .link-filters { display:flex; flex-wrap:wrap; gap:8px; }
     .link-filters button { appearance:none; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:999px; padding:8px 16px; font:inherit; font-size:.92rem; cursor:pointer; }
     .link-filters button[aria-pressed="true"] { background:var(--text); color:var(--bg); border-color:var(--text); }
-    .link-day { margin-top:48px; }
+    .link-day { margin-top:36px; }
     .link-day h2 { font-size:1.45rem; letter-spacing:-.025em; margin:0 0 14px; }
     .link-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--border); }
     .link-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 20px; padding:18px 2px; border-bottom:1px solid var(--border); }
@@ -67,10 +67,10 @@
     </nav>
   </header>
   <main>
-    <section class="hero">
-      <p class="eyebrow">오늘의 링크</p>
-      <h1>볼 만한 것만,<br>한 줄씩 모았습니다.</h1>
-      <p class="lead">모델과 도구, 논문과 인프라 소식 중 관심 있는 것만 골라 출처와 함께 정리합니다. 제목을 누르면 원문으로 이동합니다.</p>
+    <section class="hero compact">
+      <p class="eyebrow">모델 · 도구 · 논문 · 인프라</p>
+      <h1>오늘의 링크</h1>
+      <p class="lead">볼 만한 것만 골라 출처와 한 줄 요약으로 모았습니다. 제목을 누르면 원문으로 이동해요.</p>
     </section>
     <div class="links-tools">
       <input class="links-search" id="link-search" type="search" placeholder="링크 검색 (예: vLLM, 논문, 모델)" aria-label="링크 검색">
@@ -132,7 +132,7 @@
       .catch(function () { status.textContent = "링크를 불러오지 못했습니다. 잠시 뒤 다시 확인해 주세요."; });
   })();
   </script>
-  <script src="blog.js?v=202612141245" defer></script>
+  <script src="blog.js?v=202612141250" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
