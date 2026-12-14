@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>디시전 모델 비교 — 노트</title>
+  <meta name="description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 8개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
+  <link rel="canonical" href="https://notes.restatolabs.com/decision.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="노트">
+  <meta property="og:title" content="디시전 모델 비교 — 노트">
+  <meta property="og:description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 8개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
+  <meta property="og:url" content="https://notes.restatolabs.com/decision.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-decision.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-decision.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="디시전 모델 비교 — 노트">
+  <meta name="twitter:title" content="디시전 모델 비교 — 노트">
+  <meta name="twitter:description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 8개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
+  <meta name="twitter:image:alt" content="디시전 모델 비교 — 노트">
+  <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <style>
+    .dec-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 28px; }
+    .dec-controls button { appearance:none; border:none; cursor:pointer; background:var(--surface);
+      color:var(--text); border-radius:999px; padding:10px 18px; font:inherit; font-size:.95rem; }
+    .dec-controls button[aria-pressed="true"] { background:var(--text); color:var(--bg); font-weight:600; }
+    .dec-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .dec-card { background:var(--surface); border-radius:var(--radius); padding:28px; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+    .dec-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .dec-card .org { color:var(--accent); font-size:.85rem; font-weight:600; margin:0 0 4px; }
+    .dec-card h3 { margin:0 0 14px; font-size:1.35rem; letter-spacing:-.02em; }
+    .dec-badges { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px; }
+    .dec-badges span { font-size:.8rem; font-weight:600; border-radius:999px; padding:4px 11px;
+      background:color-mix(in srgb, var(--border) 45%, transparent); color:var(--muted); }
+    .dec-badges span.yes { background:color-mix(in srgb, #1a7f37 16%, transparent); color:#1a7f37; }
+    .dec-badges span.ko { background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); }
+    .dec-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 16px; }
+    .dec-stats div b { display:block; font-size:1.15rem; letter-spacing:-.02em; }
+    .dec-stats div span { color:var(--faint); font-size:.82rem; }
+    .dec-card .note { color:var(--muted); margin:0; line-height:1.65; font-size:.97rem; }
+    .chart-card { background:var(--surface); border-radius:var(--radius); padding:28px; margin:48px 0 8px; }
+    .chart-card h3 { margin:0 0 8px; font-size:1.15rem; letter-spacing:-.02em; }
+    .chart-card .cond { color:var(--muted); font-size:.88rem; line-height:1.6; margin:0 0 20px; }
+    .bar-row { display:grid; grid-template-columns:190px 1fr 110px; gap:12px; align-items:center; margin:0 0 12px; font-size:.88rem; }
+    .bar-row .name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
+    .bar-track { height:14px; border-radius:7px; background:color-mix(in srgb, var(--border) 40%, transparent); overflow:hidden; }
+    .bar-fill { height:100%; border-radius:7px; background:linear-gradient(90deg,#0b7285,#64d2ff); }
+    .bar-fill.open { background:linear-gradient(90deg,#1a7f37,#64d2a8); }
+    .bar-row .val { text-align:right; font-weight:600; white-space:nowrap; }
+    .cost-note { color:var(--faint); font-size:.88rem; margin:32px 0 0; line-height:1.7; }
+    @media (max-width:720px){ .dec-grid{grid-template-columns:1fr;} .dec-card,.chart-card{padding:24px;}
+      .bar-row{grid-template-columns:120px 1fr 92px;} }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "디시전 모델 비교 — 노트",
+    "url": "https://notes.restatolabs.com/decision.html",
+    "inLanguage": "ko-KR",
+    "isPartOf": { "@type": "WebSite", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "description": "디시전 모델 8개를 입력 단가, 자체 호스팅, 스키마, 한국어 근거 기준으로 비교합니다."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="personas.html">글쓴이</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <nav class="explore-tabs" aria-label="탐색">
+      <a href="models.html">모델</a>
+      <a href="gpus.html">GPU</a>
+      <a href="stt.html">STT</a>
+      <a href="decision.html" class="active" aria-current="page">디시전</a>
+      <a href="tools.html">도구</a>
+      <a href="recipes.html">레시피</a>
+      <a href="calculator.html">계산기</a>
+    </nav>
+    <section class="hero">
+      <p class="eyebrow">비교 · 판단 모델</p>
+      <h1>디시전 모델 비교</h1>
+      <p class="lead">텍스트를 만드는 대신 상태와 타입 질문을 받아 확률을 돌려주는 판단 부품, 디시전 모델 8개를 한곳에 놓았습니다. 출력은 전부 무료이고 입력 토큰만 과금하는 게 이 카테고리의 가격 문법입니다. 한국어 품질은 제작사 공개 수치가 거의 없어서, 근거가 있는 칸과 주장만 있는 칸을 구분해 적었습니다.</p>
+    </section>
+
+    <div class="dec-controls">
+      <button type="button" id="filter-selfhost" aria-pressed="false">자체 호스팅 가능</button>
+      <button type="button" id="filter-ko" aria-pressed="false">한국어 실측 있음</button>
+      <span id="filter-note" style="color:var(--muted);font-size:.92rem"></span>
+    </div>
+
+    <div class="dec-grid" id="dec-grid">
+      <article class="dec-card" data-selfhost="0" data-ko="1">
+        <p class="org">TypeSafe AI</p>
+        <h3>Jev 1.14</h3>
+        <div class="dec-badges"><span>가중치 닫힘</span><span>자체 호스팅 불가</span><span class="ko">한국어 실측 83.3%*</span></div>
+        <div class="dec-stats">
+          <div><b>$0.042</b><span>입력 100만 토큰당</span></div>
+          <div><b>64k</b><span>컨텍스트 (긴 모드 262k)</span></div>
+          <div><b>systemone</b><span>스키마 (원조)</span></div>
+        </div>
+        <p class="note">카테고리를 연 원조. Noul·Choice·Score에 이미지 Box 질문까지 있고, 1.14에서 다국어 지원이 개선됐다고 합니다. 다만 언어별 정확도 수치는 공개되지 않았습니다. *한국어 실측은 게임 채팅 신고 90건의 독립 측정(ReportJevBench)으로, 표본이 작아 일반화는 어렵습니다.</p>
+      </article>
+
+      <article class="dec-card" data-selfhost="1" data-ko="0">
+        <p class="org">Perplexity</p>
+        <h3>pplx-decider v1.3 / Flash</h3>
+        <div class="dec-badges"><span class="yes">Apache-2.0 공개</span><span class="yes">자체 호스팅 가능</span><span>한국어 근거 없음</span></div>
+        <div class="dec-stats">
+          <div><b>$0.02 / $0.01</b><span>입력 100만 토큰당</span></div>
+          <div><b>256k</b><span>컨텍스트</span></div>
+          <div><b>systemone 계열</b><span>스키마 (/v1/decisions)</span></div>
+        </div>
+        <p class="note">호스팅 API와 자체 호스팅을 같은 모델로 오갈 수 있는 대형 선택지. 27B 가중치가 Apache-2.0이고 4B Flash는 맥 로컬 실행 앱도 있습니다. 웹 검색으로 근거를 붙이는 그라운딩 옵션(검색 건당 $0.001)과 locate 질문이 특징입니다. 한국어 수치는 없습니다.</p>
+      </article>
+
+      <article class="dec-card" data-selfhost="0" data-ko="0">
+        <p class="org">OpenAI</p>
+        <h3>Decisions API (GPT-6 Luna)</h3>
+        <div class="dec-badges"><span>가중치 닫힘</span><span>자체 호스팅 불가</span><span>한국어 근거 없음</span></div>
+        <div class="dec-stats">
+          <div><b>$0.10</b><span>입력 100만 토큰당</span></div>
+          <div><b>약 1M</b><span>컨텍스트</span></div>
+          <div><b>자체 스키마</b><span>predicate/choice/score</span></div>
+        </div>
+        <p class="note">systemone 진영과 달리 자체 스키마를 쓰는 쪽. 가격은 플랫폼 프리미엄이 붙은 0.10달러지만, 이미 OpenAI 플랫폼을 쓰고 있다면 붙이는 비용이 가장 낮습니다. 한국어 판단 수치는 확인하지 못했습니다.</p>
+      </article>
+
+      <article class="dec-card" data-selfhost="0" data-ko="0">
+        <p class="org">Google</p>
+        <h3>Gemini Decision 1</h3>
+        <div class="dec-badges"><span>가중치 닫힘</span><span>자체 호스팅 불가</span><span>한국어 근거 없음</span></div>
+        <div class="dec-stats">
+          <div><b>$0.10</b><span>입력 100만 토큰당</span></div>
+          <div><b>—</b><span>컨텍스트 미확인</span></div>
+          <div><b>미확인</b><span>스키마</span></div>
+        </div>
+        <p class="note">Gemini API에서 제공되는 판단 모델. OpenAI와 같은 0.10달러 플랫폼 가격대입니다. 컨텍스트와 스키마 형태, 한국어 근거는 아직 확인하지 못해 비워 뒀습니다.</p>
+      </article>
+
+      <article class="dec-card" data-selfhost="0" data-ko="0">
+        <p class="org">Microsoft</p>
+        <h3>Microsoft-Decision-1.1</h3>
+        <div class="dec-badges"><span>가중치 닫힘</span><span>자체 호스팅 불가</span><span>한국어 근거 없음</span></div>
+        <div class="dec-stats">
+          <div><b>$0.042</b><span>입력 100만 토큰당</span></div>
+          <div><b>—</b><span>컨텍스트 미확인</span></div>
+          <div><b>systemone</b><span>스키마</span></div>
+        </div>
+        <p class="note">Jev의 기준 가격 0.042달러에 정확히 맞춘 기업용 경로. Azure Foundry 안에서 쓸 수 있어 이미 Azure에 데이터가 있는 조직이 붙이기 쉽습니다. 한국어 수치는 없습니다.</p>
+      </article>
+
+      <article class="dec-card" data-selfhost="1" data-ko="0">
+        <p class="org">Liquid AI</p>
+        <h3>d1.2 / ultra</h3>
+        <div class="dec-badges"><span class="yes">소형 모델 공개</span><span class="yes">자체 호스팅 가능</span><span>한국어 근거 없음</span></div>
+        <div class="dec-stats">
+          <div><b>$0.02 / $0.042</b><span>입력 100만 토큰당</span></div>
+          <div><b>질문당 64k</b><span>컨텍스트</span></div>
+          <div><b>systemone</b><span>스키마</span></div>
+        </div>
+        <p class="note">이미지와 오디오 입력까지 받는 쪽. 소형 모델 가중치가 공개돼 있어 엣지·온디바이스 판단 부품으로 시험할 수 있습니다. 한국어 근거는 확인하지 못했습니다.</p>
+      </article>
+
+      <article class="dec-card" data-selfhost="1" data-ko="0">
+        <p class="org">Cloudflare</p>
+        <h3>Clef-2</h3>
+        <div class="dec-badges"><span class="yes">Apache-2.0 공개</span><span class="yes">자체 호스팅 가능</span><span>한국어 근거 없음</span></div>
+        <div class="dec-stats">
+          <div><b>호스팅 $0.24</b><span>입력 100만 토큰당</span></div>
+          <div><b>64k급</b><span>컨텍스트</span></div>
+          <div><b>systemone</b><span>스키마</span></div>
+        </div>
+        <p class="note">Workers AI 호스팅은 비싸지만 가중치는 무료입니다. Qwen4-35B-A3B 백본에 스키마 헤드를 얹어 한 번의 패스로 옵션별 확률을 냅니다. 확률은 보정되지 않았다는 경고가 모델 카드에 있어, 자기 데이터로 다시 맞춰야 합니다.</p>
+      </article>
+
+      <article class="dec-card" data-selfhost="0" data-ko="1">
+        <p class="org">Upstage</p>
+        <h3>Solar Decide</h3>
+        <div class="dec-badges"><span>가중치 닫힘</span><span>자체 호스팅 불가</span><span class="ko">한국어 실측 57.8%*</span></div>
+        <div class="dec-stats">
+          <div><b>$0.10</b><span>입력 100만 토큰당 (OpenRouter $0.05)</span></div>
+          <div><b>512k</b><span>컨텍스트</span></div>
+          <div><b>systemone</b><span>스키마</span></div>
+        </div>
+        <p class="note">Solar Mini 4 기반, 한국어 강점을 내세우는 베타. 다만 제작사가 공개한 한국어 판단 정확도 수치는 없고, *표본 90건 독립 실측에서는 Jev(83.3%)보다 낮았습니다. "한국어 회사 모델이니 더 잘 판단하겠지"라는 가정이 자동으로 성립하지 않는다는 경고로 읽어야 합니다.</p>
+      </article>
+    </div>
+
+    <section class="chart-card">
+      <h3>입력 단가 — 100만 토큰당 (출력 무료)</h3>
+      <p class="cond">로그 스케일, 변형이 있는 모델은 가장 싼 변형 기준입니다. 초록 막대는 가중치가 공개돼 자체 호스팅이 가능한 모델입니다. Clef-2는 호스팅 가격이라 비싸 보이지만 가중치는 무료예요. Solar Decide는 정가 기준이고 OpenRouter에서는 $0.05로 보입니다.</p>
+      <div class="bar-row"><span class="name">pplx-decider Flash</span><div class="bar-track"><div class="bar-fill open" style="width:12%"></div></div><span class="val">$0.01</span></div>
+      <div class="bar-row"><span class="name">Liquid d1.2</span><div class="bar-track"><div class="bar-fill open" style="width:31%"></div></div><span class="val">$0.02</span></div>
+      <div class="bar-row"><span class="name">Jev 1.14</span><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div><span class="val">$0.042</span></div>
+      <div class="bar-row"><span class="name">Microsoft-Decision-1.1</span><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div><span class="val">$0.042</span></div>
+      <div class="bar-row"><span class="name">OpenAI Decisions</span><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div><span class="val">$0.10</span></div>
+      <div class="bar-row"><span class="name">Gemini Decision 1</span><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div><span class="val">$0.10</span></div>
+      <div class="bar-row"><span class="name">Solar Decide</span><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div><span class="val">$0.10</span></div>
+      <div class="bar-row"><span class="name">Clef-2 (호스팅)</span><div class="bar-track"><div class="bar-fill open" style="width:100%"></div></div><span class="val">$0.24</span></div>
+    </section>
+
+    <p class="cost-note">기준: 2026년 12월 14일 확인. 가격·컨텍스트는 각 제작사 발표 기준이며 조건이 서로 달라 품질 순위와는 무관합니다. 한국어 실측은 표본 90건의 독립 측정(ReportJevBench) 하나뿐이고, 나머지 모델은 제작사 공개 한국어 판단 수치를 확인하지 못했습니다. 판단 근거와 자체 호스팅 대안(Laya, 인코더 분류기, vLLM 심판)까지는 <a href="jev-research-2026-12-14.html">Jev 리서치 글</a>에 정리했습니다.</p>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script>
+    (function () {
+      var btns = {
+        selfhost: document.getElementById('filter-selfhost'),
+        ko: document.getElementById('filter-ko')
+      };
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.dec-card'));
+      var note = document.getElementById('filter-note');
+      function apply() {
+        var wantSelf = btns.selfhost.getAttribute('aria-pressed') === 'true';
+        var wantKo = btns.ko.getAttribute('aria-pressed') === 'true';
+        var shown = 0;
+        cards.forEach(function (c) {
+          var ok = (!wantSelf || c.getAttribute('data-selfhost') === '1') &&
+                   (!wantKo || c.getAttribute('data-ko') === '1');
+          c.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        note.textContent = (wantSelf || wantKo) ? shown + '개 모델이 조건에 맞습니다.' : '';
+      }
+      Object.keys(btns).forEach(function (k) {
+        btns[k].addEventListener('click', function () {
+          var on = btns[k].getAttribute('aria-pressed') === 'true';
+          btns[k].setAttribute('aria-pressed', on ? 'false' : 'true');
+          apply();
+        });
+      });
+    })();
+  </script>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
