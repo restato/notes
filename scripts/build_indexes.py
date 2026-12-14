@@ -141,7 +141,8 @@ def load_posts(root):
         + sorted(root.glob("openbot-*.html")) \
         + sorted(root.glob("risingwave-params-*.html")) \
         + sorted(root.glob("risingwave-deep-*.html")) \
-        + sorted(root.glob("agent-eval-*.html"))
+        + sorted(root.glob("agent-eval-*.html")) \
+        + sorted(root.glob("clef-2-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 
