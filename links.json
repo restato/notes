@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-14",
+    "title": "Perplexity pplx-decider v1.3 — 가중치 공개 디시전 모델",
+    "url": "https://docs.perplexity.ai/docs/decisions/decisions",
+    "source": "Perplexity Docs",
+    "tag": "모델",
+    "summary": "27B $0.02, 4B Flash $0.01(입력 100만 토큰당, 출력 무료). Apache-2.0 가중치 공개, 256k 컨텍스트, 웹 그라운딩 옵션.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-14",
     "title": "TypeSafe Jev 1.14 — 다국어 개선과 Box 질문 타입",
     "url": "https://docs.typesafe.ai/models",
     "source": "TypeSafe Docs",
