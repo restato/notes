@@ -1,57 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="title desc">
-  <title id="title">LiteLLM drop_params 동작</title>
-  <desc id="desc">요청 파라미터 중 대상 모델이 지원하지 않는 것만 LiteLLM이 제거하고, 나머지는 그대로 모델에 전달합니다. 끄면 예외로 요청 전체가 실패합니다.</desc>
-  <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#0e6e63"/>
-    </marker>
-    <style>
-      .bg { fill: #fbfaf7; }
-      .head { fill: #1c1f23; font-size: 20px; font-weight: 700; }
-      .sub { fill: #5d646c; font-size: 14.5px; }
-      .box { fill: #ffffff; stroke: #ddd8cc; stroke-width: 1.5; }
-      .box-accent { fill: #e3f0ed; stroke: #0e6e63; stroke-width: 1.8; }
-      .chip { fill: #e8f0fe; stroke: #1c6dd9; stroke-width: 1.4; }
-      .chip-drop { fill: #fdf3ec; stroke: #d9a06b; stroke-width: 1.4; stroke-dasharray: 5 4; }
-      .t { fill: #1c1f23; font-size: 15px; font-weight: 700; text-anchor: middle; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
-      .label { fill: #0a554c; font-size: 14px; font-weight: 700; text-anchor: middle; }
-      .warm { fill: #92400e; font-size: 14px; font-weight: 700; text-anchor: middle; }
-      .arrow { stroke: #0e6e63; stroke-width: 2.4; fill: none; }
-      .arrow-warm { stroke: #b45309; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; }
-      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
-    </style>
-  </defs>
-  <rect class="bg" width="720" height="400" rx="16"/>
-  <text class="head" x="36" y="50">못 받는 파라미터만 빼고, 나머지는 그대로</text>
+<svg viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="t">못 받는 파라미터만 빼고, 나머지는 그대로</title><desc id="d">temperature, seed, tools가 담긴 요청이 LiteLLM drop_params 체를 지나면 지원하지 않는 seed만 제거되고 temperature와 tools는 모델에 그대로 전달됩니다.</desc>
+<style>
+.flow{animation:flow 5.2s linear infinite}
+.flow.d2{animation-delay:-1.3s}.flow.d3{animation-delay:-2.6s}.flow.d4{animation-delay:-3.9s}
+@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:.9}82%{opacity:.9}100%{transform:translateX(var(--dx,600px));opacity:0}}
+.ring{animation:ring 5.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes ring{0%,12%{transform:translateX(0);opacity:0}20%{opacity:1}72%,86%{transform:translateX(var(--dx,600px));opacity:1}96%,100%{transform:translateX(var(--dx,600px));opacity:0}}
+.pulse{animation:pulse 5.2s ease-in-out infinite}
+@keyframes pulse{0%,68%{transform:scale(1)}78%{transform:scale(1.04)}92%,100%{transform:scale(1)}}
+.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hl{animation:hl 6s ease-in-out infinite}
+@keyframes hl{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flow,.ring,.pulse,.grow,.hl{animation:none}.flow{opacity:.9}.ring{opacity:1}}
 
-  <text class="sub" x="36" y="96">내 요청</text>
-  <g>
-    <rect class="chip" x="36" y="108" width="150" height="44" rx="22"/>
-    <text class="t mono" x="111" y="136">temperature</text>
-    <rect class="chip-drop" x="36" y="164" width="150" height="44" rx="22"/>
-    <text class="t mono" x="111" y="192">seed</text>
-    <rect class="chip" x="36" y="220" width="150" height="44" rx="22"/>
-    <text class="t mono" x="111" y="248">tools</text>
-  </g>
-
-  <path class="arrow" d="M196 186 L252 186" marker-end="url(#ah)"/>
-  <rect class="box-accent" x="262" y="130" width="196" height="112" rx="14"/>
-  <text class="t" x="360" y="172">LiteLLM</text>
-  <text class="t mono" x="360" y="200">drop_params</text>
-  <text class="label" x="360" y="226">지원 표와 대조</text>
-
-  <path class="arrow" d="M468 160 L524 160" marker-end="url(#ah)"/>
-  <text class="label" x="496" y="146">통과</text>
-  <rect class="box" x="534" y="108" width="150" height="104" rx="14"/>
-  <text class="t" x="609" y="148">모델</text>
-  <text class="sub" x="609" y="176" text-anchor="middle">temperature · tools</text>
-  <text class="sub" x="609" y="196" text-anchor="middle">그대로 전달</text>
-
-  <path class="arrow-warm" d="M400 242 L400 300" marker-end="url(#ah)"/>
-  <rect class="chip-drop" x="300" y="308" width="200" height="48" rx="12"/>
-  <text class="warm" x="400" y="330">지원 안 하는 seed만 제거</text>
-  <text class="sub" x="400" y="350" text-anchor="middle">예외 대신 조용히 빠짐</text>
-
-  <text class="sub" x="36" y="384">끄면 기본 동작은 예외 — 파라미터 하나 때문에 요청 전체가 죽습니다.</text>
+</style>
+<defs>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" rx="28" fill="#ffffff"/>
+<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">못 받는 파라미터만 빼고, 나머지는 그대로</text>
+<text x="54" y="112" font-size="19" fill="#6e6e73">LiteLLM drop_params — 체로 거르듯 지원 안 하는 것만 떨어뜨립니다</text>
+<g font-size="15" font-weight="600"><rect x="1092" y="42" width="54" height="42" rx="21" fill="#e9f6ec"/><circle cx="1122" cy="63" r="7" fill="none" stroke="#1a7f37" stroke-width="3"/><text x="1140" y="69" fill="#1a7f37">팁</text></g>
+<g filter="url(#soft)"><rect x="54" y="190" width="264" height="300" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="186" y="240" font-size="22" font-weight="800" fill="#1d1d1f" text-anchor="middle" >내 요청</text><rect x="90" y="272" width="192" height="52" rx="14" fill="#fff" stroke="#e5e5ea" stroke-width="1.5" /><text x="186.0" y="304.48" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" >temperature</text><rect x="90" y="338" width="192" height="52" rx="14" fill="#fff" stroke="#86868b" stroke-width="1.5"  stroke-dasharray="6 5"/><text x="186.0" y="370.48" font-size="18" font-weight="700" fill="#6e6e73" text-anchor="middle" >seed</text><rect x="90" y="404" width="192" height="52" rx="14" fill="#fff" stroke="#e5e5ea" stroke-width="1.5" /><text x="186.0" y="436.48" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" >tools</text><text x="600" y="222" font-size="24" font-weight="800" fill="#1a7f37" text-anchor="middle" >LiteLLM</text><text x="600" y="252" font-size="20" font-weight="700" fill="#1d1d1f" text-anchor="middle" >drop_params</text><path d="M470 282 H730 L660 420 H540 Z" fill="#e9f6ec" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round"/><line x1="513" y1="286" x2="560" y2="416" stroke="#bfe3c8" stroke-width="2.5"/><line x1="557" y1="286" x2="580" y2="416" stroke="#bfe3c8" stroke-width="2.5"/><line x1="600" y1="286" x2="600" y2="416" stroke="#bfe3c8" stroke-width="2.5"/><line x1="643" y1="286" x2="620" y2="416" stroke="#bfe3c8" stroke-width="2.5"/><line x1="687" y1="286" x2="640" y2="416" stroke="#bfe3c8" stroke-width="2.5"/><line x1="487" y1="316" x2="713" y2="316" stroke="#bfe3c8" stroke-width="2.5"/><line x1="504" y1="350" x2="696" y2="350" stroke="#bfe3c8" stroke-width="2.5"/><line x1="522" y1="384" x2="678" y2="384" stroke="#bfe3c8" stroke-width="2.5"/><text x="600" y="456" font-size="16" font-weight="600" fill="#6e6e73" text-anchor="middle" >지원 표와 대조</text><line x1="330" y1="298" x2="458" y2="320" stroke="#1a7f37" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><line x1="330" y1="430" x2="458" y2="392" stroke="#1a7f37" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><line x1="742" y1="320" x2="870" y2="320" stroke="#1a7f37" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><line x1="742" y1="392" x2="870" y2="398" stroke="#1a7f37" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><circle class="flow" style="--dx:90px" cx="350" cy="306" r="6" fill="#1a7f37"/><circle class="flow d2" style="--dx:90px" cx="350" cy="306" r="6" fill="#1a7f37"/><circle class="flow d3" style="--dx:90px" cx="350" cy="306" r="6" fill="#1a7f37"/><circle class="flow" style="--dx:90px" cx="760" cy="320" r="6" fill="#1a7f37"/><circle class="flow d2" style="--dx:90px" cx="760" cy="320" r="6" fill="#1a7f37"/><circle class="flow d3" style="--dx:90px" cx="760" cy="320" r="6" fill="#1a7f37"/><path d="M600 424 C600 480 560 500 520 522" fill="none" stroke="#86868b" stroke-width="2.5" stroke-dasharray="6 7"/><rect x="424" y="522" width="150" height="48" rx="14" fill="#fff" stroke="#86868b" stroke-width="1.5"  stroke-dasharray="6 5"/><text x="499.0" y="552.48" font-size="18" font-weight="700" fill="#6e6e73" text-anchor="middle" >seed</text><path d="M583 537 L601 555 M601 537 L583 555" stroke="#e03131" stroke-width="3.5" stroke-linecap="round"/><text x="620" y="552" font-size="17" font-weight="600" fill="#6e6e73" text-anchor="start" >지원 안 하는 것만 제거 — 예외 대신 조용히 빠짐</text><g filter="url(#soft)"><rect x="882" y="190" width="264" height="300" rx="24" fill="#e9f6ec" stroke="#1a7f37"  stroke-width="2.5"/></g><text x="1014" y="240" font-size="22" font-weight="800" fill="#1a7f37" text-anchor="middle" >모델</text><rect x="918" y="272" width="192" height="52" rx="14" fill="#e9f6ec" stroke="#1a7f37" stroke-width="2.5" /><text x="1014.0" y="304.48" font-size="18" font-weight="700" fill="#1a7f37" text-anchor="middle" >temperature</text><path d="M1078 290 L1083 296 L1094 284" fill="none" stroke="#1a7f37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="918" y="338" width="192" height="52" rx="14" fill="#e9f6ec" stroke="#1a7f37" stroke-width="2.5" /><text x="1014.0" y="370.48" font-size="18" font-weight="700" fill="#1a7f37" text-anchor="middle" >tools</text><path d="M1078 356 L1083 362 L1094 350" fill="none" stroke="#1a7f37" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="1014" y="452" font-size="16" font-weight="600" fill="#6e6e73" text-anchor="middle" >그대로 전달</text><text x="600" y="626" font-size="17" font-weight="600" fill="#6e6e73" text-anchor="middle" >끄면 기본 동작은 예외 — 파라미터 하나 때문에 요청 전체가 죽습니다</text>
 </svg>

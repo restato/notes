@@ -1,21 +1,28 @@
-<svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" role="img">
-  <rect width="1200" height="560" rx="24" fill="#f5f5f7"/>
-  <rect x="80" y="60" width="520" height="440" rx="20" fill="#ffffff" stroke="#0e6e63" stroke-width="3"/>
-  <text x="120" y="125" font-family="ui-monospace,Menlo,monospace" font-size="30" font-weight="700" fill="#1d1d1f">class SupportAgent(Agent)</text>
-  <rect x="120" y="155" width="440" height="64" rx="12" fill="#e6f4f1"/>
-  <text x="145" y="196" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#0e6e63">order_db: OrderDB  ← 상태(필드)</text>
-  <rect x="120" y="240" width="440" height="64" rx="12" fill="#e8f0fe"/>
-  <text x="145" y="281" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#1c6dd9">is_refund_eligible()  ← 규칙(파이썬)</text>
-  <rect x="120" y="325" width="440" height="64" rx="12" fill="#eef7e0"/>
-  <text x="145" y="366" font-family="ui-monospace,Menlo,monospace" font-size="24" fill="#4c7a00">async triage() -&gt; Ticket: ...</text>
-  <text x="120" y="450" font-family="sans-serif" font-size="22" fill="#6e6e73">독스트링 = 프롬프트 · 타입 힌트 = 계약</text>
-  <path d="M610 357 L720 357" stroke="#4c7a00" stroke-width="5" marker-end="url(#a)"/>
-  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#4c7a00"/></marker></defs>
-  <rect x="740" y="150" width="380" height="180" rx="20" fill="#1d1d1f"/>
-  <text x="780" y="215" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffffff">LLM이 REPL에서</text>
-  <text x="780" y="258" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffffff">파이썬 코드를 써서 실행</text>
-  <text x="780" y="300" font-family="ui-monospace,Menlo,monospace" font-size="22" fill="#a7e08b">self.is_refund_eligible(...)</text>
-  <rect x="740" y="370" width="380" height="90" rx="16" fill="#fff4e5" stroke="#e08a00" stroke-width="2"/>
-  <text x="780" y="408" font-family="sans-serif" font-size="24" font-weight="700" fill="#9a5b00">실행은 샌드박스 안에서만</text>
-  <text x="780" y="442" font-family="sans-serif" font-size="21" fill="#9a5b00">컨테이너 · VM · OpenShell</text>
+<svg viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="t">에이전트를 클래스로 정의한다</title><desc id="d">NOOA — 필드 · 규칙 · 메서드가 곧 에이전트의 계약이다</desc>
+<style>
+.flow{animation:flow 5.2s linear infinite}
+.flow.d2{animation-delay:-1.3s}.flow.d3{animation-delay:-2.6s}.flow.d4{animation-delay:-3.9s}
+@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:.9}82%{opacity:.9}100%{transform:translateX(var(--dx,600px));opacity:0}}
+.ring{animation:ring 5.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes ring{0%,12%{transform:translateX(0);opacity:0}20%{opacity:1}72%,86%{transform:translateX(var(--dx,600px));opacity:1}96%,100%{transform:translateX(var(--dx,600px));opacity:0}}
+.pulse{animation:pulse 5.2s ease-in-out infinite}
+@keyframes pulse{0%,68%{transform:scale(1)}78%{transform:scale(1.04)}92%,100%{transform:scale(1)}}
+.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hl{animation:hl 6s ease-in-out infinite}
+@keyframes hl{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flow,.ring,.pulse,.grow,.hl{animation:none}.flow{opacity:.9}.ring{opacity:1}}
+
+</style>
+<defs>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" rx="28" fill="#ffffff"/>
+<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">에이전트를 클래스로 정의한다</text>
+<text x="54" y="112" font-size="19" fill="#6e6e73">NOOA — 필드 · 규칙 · 메서드가 곧 에이전트의 계약이다</text>
+
+<circle class="flow" style="--dx:130px" cx="560" cy="275" r="7" fill="#1a7f37"/><circle class="flow d2" style="--dx:130px" cx="560" cy="275" r="7" fill="#1a7f37"/><circle class="flow d3" style="--dx:130px" cx="560" cy="275" r="7" fill="#1a7f37"/><circle class="flow d4" style="--dx:130px" cx="560" cy="275" r="7" fill="#1a7f37"/><g filter="url(#soft)"><rect x="54" y="170" width="520" height="400" rx="24" fill="#fff" stroke="#e5e5ea" /></g><circle cx="88" cy="202" r="7" fill="#d2d2d7"/><circle cx="114" cy="202" r="7" fill="#d2d2d7"/><circle cx="140" cy="202" r="7" fill="#d2d2d7"/><text x="178" y="209" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve">support_agent.py</text><line x1="54" y1="228" x2="574" y2="228" stroke="#e5e5ea" stroke-width="1.5"/><text x="86" y="272" font-size="19" font-weight="700" fill="#1d1d1f" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve">class SupportAgent(Agent):</text><text x="110" y="312" font-size="19" font-weight="400" fill="#1d1d1f" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve">order_db: OrderDB</text><text x="110" y="352" font-size="19" font-weight="400" fill="#6e6e73" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve"># 상태 = 필드</text><text x="110" y="392" font-size="19" font-weight="400" fill="#1d1d1f" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve">def is_refund_eligible(self):</text><text x="134" y="432" font-size="19" font-weight="400" fill="#6e6e73" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve"># 규칙 = 파이썬 코드</text><rect x="70" y="462" width="488" height="88" rx="14" fill="#e9f6ec"/><rect x="70" y="462" width="6" height="88" rx="3" fill="#1a7f37"/><text x="116" y="500" font-size="19" font-weight="700" fill="#1a7f37" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve">async def triage(self) -&gt; Ticket:</text><text x="140" y="536" font-size="19" font-weight="400" fill="#1d1d1f" text-anchor="start" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve">"""독스트링 = 프롬프트"""</text><text x="314" y="606" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >타입 힌트 = 계약 · 메서드 = 할 일</text><line x1="582" y1="275" x2="632" y2="275" stroke="#1a7f37" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><g filter="url(#soft)"><rect x="640" y="215" width="506" height="120" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="893.0" y="271.0" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle" >LLM</text><text x="893.0" y="305.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >REPL에서 파이썬 코드를 써서 실행</text><line x1="893" y1="343" x2="893" y2="412" stroke="#1a7f37" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><g filter="url(#soft)"><rect x="640" y="420" width="506" height="150" rx="24" fill="#fff" stroke="#1a7f37"  stroke-width="2" stroke-dasharray="8 7"/></g><text x="893" y="472" font-size="24" font-weight="700" fill="#1d1d1f" text-anchor="middle" >샌드박스 컨테이너</text><text x="893" y="510" font-size="17" font-weight="400" fill="#1a7f37" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace" xml:space="preserve">self.is_refund_eligible(...)</text><text x="893" y="542" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >실행은 이 안에서만 · 컨테이너 / VM / OpenShell</text>
 </svg>

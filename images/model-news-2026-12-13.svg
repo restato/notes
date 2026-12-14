@@ -1,80 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-labelledby="title desc">
-  <title id="title">ZAYA1.5 자기 추측 디코딩 한 패스의 구조</title>
-  <desc id="desc">확정된 토큰 뒤에 초안 토큰 일곱 개가 붙어 있고, 한 번의 패스에서 그 초안을 인과 방식으로 검수하는 동시에 마스크 토큰 16개 캔버스로 다음 초안을 만듭니다. 검수를 통과한 토큰만 확정됩니다.</desc>
-  <defs>
-    <style>
-      .bg { fill: #fbfaf7; }
-      .box { fill: #ffffff; stroke: #ddd8cc; stroke-width: 1.5; }
-      .box-accent { fill: #e3f0ed; stroke: #0e6e63; stroke-width: 1.8; }
-      .tok { fill: #0e6e63; }
-      .tok-draft { fill: #ffffff; stroke: #0e6e63; stroke-width: 1.8; }
-      .tok-mask { fill: #f6f2e9; stroke: #c9c2b2; stroke-width: 1.5; stroke-dasharray: 5 4; }
-      .tok-text { fill: #ffffff; font-size: 14px; font-weight: 700; text-anchor: middle; }
-      .tok-draft-text { fill: #0a554c; font-size: 14px; font-weight: 700; text-anchor: middle; }
-      .tok-mask-text { fill: #8a8271; font-size: 14px; font-weight: 700; text-anchor: middle; }
-      .head { fill: #1c1f23; font-size: 20px; font-weight: 700; }
-      .name { fill: #1c1f23; font-size: 17px; font-weight: 700; }
-      .sub { fill: #5d646c; font-size: 14.5px; }
-      .point { fill: #0a554c; font-size: 14.5px; font-weight: 700; }
-      .arrow { stroke: #0e6e63; stroke-width: 2.4; fill: none; }
-      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
-    </style>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#0e6e63"/>
-    </marker>
-  </defs>
+<svg viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="t">한 번의 패스에서 일어나는 일</title><desc id="d">지난 패스의 초안 토큰 7개를 검수해 통과한 만큼만 확정하고, 마스크 토큰 16개 캔버스를 한 번에 채워 다음 초안을 만듭니다. 패스당 평균 2.6토큰이 확정됩니다.</desc>
+<style>
+.flow{animation:flow 5.2s linear infinite}
+.flow.d2{animation-delay:-1.3s}.flow.d3{animation-delay:-2.6s}.flow.d4{animation-delay:-3.9s}
+@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:.9}82%{opacity:.9}100%{transform:translateX(var(--dx,600px));opacity:0}}
+.ring{animation:ring 5.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes ring{0%,12%{transform:translateX(0);opacity:0}20%{opacity:1}72%,86%{transform:translateX(var(--dx,600px));opacity:1}96%,100%{transform:translateX(var(--dx,600px));opacity:0}}
+.pulse{animation:pulse 5.2s ease-in-out infinite}
+@keyframes pulse{0%,68%{transform:scale(1)}78%{transform:scale(1.04)}92%,100%{transform:scale(1)}}
+.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hl{animation:hl 6s ease-in-out infinite}
+@keyframes hl{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flow,.ring,.pulse,.grow,.hl{animation:none}.flow{opacity:.9}.ring{opacity:1}}
 
-  <rect class="bg" x="0" y="0" width="720" height="560" rx="16"/>
-  <text class="head" x="36" y="52">한 번의 패스에서 일어나는 일</text>
-  <text class="sub" x="36" y="80">초안 모델을 따로 두지 않고, 같은 가중치가 초안과 검수를 모두 맡습니다</text>
-
-  <!-- 토큰 줄 -->
-  <rect class="tok" x="36" y="116" width="64" height="52" rx="10"/>
-  <text class="tok-text" x="68" y="148">확정</text>
-  <g>
-    <rect class="tok-draft" x="112" y="116" width="64" height="52" rx="10"/>
-    <rect class="tok-draft" x="184" y="116" width="64" height="52" rx="10"/>
-    <rect class="tok-draft" x="256" y="116" width="64" height="52" rx="10"/>
-    <rect class="tok-draft" x="328" y="116" width="64" height="52" rx="10"/>
-    <rect class="tok-draft" x="400" y="116" width="64" height="52" rx="10"/>
-    <rect class="tok-draft" x="472" y="116" width="64" height="52" rx="10"/>
-    <rect class="tok-draft" x="544" y="116" width="64" height="52" rx="10"/>
-  </g>
-  <text class="tok-draft-text" x="360" y="148">지난 패스의 초안 7개</text>
-
-  <!-- 화살표 -->
-  <path class="arrow" d="M200 184 L200 224" marker-end="url(#ah)"/>
-  <path class="arrow" d="M520 184 L520 224" marker-end="url(#ah)"/>
-
-  <!-- 두 작업 -->
-  <rect class="box-accent" x="36" y="236" width="316" height="128" rx="14"/>
-  <text class="name" x="60" y="272">① 인과 검수</text>
-  <text class="sub" x="60" y="302">초안 토큰을 왼쪽부터 하나씩</text>
-  <text class="sub" x="60" y="326">자기 분포와 대조합니다.</text>
-  <text class="point" x="60" y="350">통과한 만큼만 확정</text>
-
-  <rect class="box" x="368" y="236" width="316" height="128" rx="14"/>
-  <text class="name" x="392" y="272">② 다음 초안 작성</text>
-  <text class="sub" x="392" y="302">마스크 토큰 16개 캔버스를</text>
-  <text class="sub" x="392" y="326">디퓨전 방식으로 한 번에 채웁니다.</text>
-  <text class="point" x="392" y="350">다음 패스의 초안 7개 준비</text>
-
-  <!-- 마스크 캔버스 -->
-  <g>
-    <rect class="tok-mask" x="392" y="388" width="34" height="34" rx="7"/>
-    <rect class="tok-mask" x="432" y="388" width="34" height="34" rx="7"/>
-    <rect class="tok-mask" x="472" y="388" width="34" height="34" rx="7"/>
-    <rect class="tok-mask" x="512" y="388" width="34" height="34" rx="7"/>
-    <rect class="tok-mask" x="552" y="388" width="34" height="34" rx="7"/>
-    <rect class="tok-mask" x="592" y="388" width="34" height="34" rx="7"/>
-    <rect class="tok-mask" x="632" y="388" width="34" height="34" rx="7"/>
-  </g>
-  <text class="tok-mask-text" x="529" y="410">? ? ? ? ? ? ?</text>
-  <text class="sub" x="36" y="410">캔버스 16개 중 앞부분이</text>
-  <text class="sub" x="36" y="434">다음 초안이 됩니다</text>
-
-  <!-- 하단 정리 -->
-  <rect class="box" x="36" y="452" width="648" height="72" rx="14"/>
-  <text class="name" x="60" y="484">결과: 패스당 평균 2.6토큰 확정 (제작사 측정)</text>
-  <text class="sub" x="60" y="510">반복이 많은 구간에서는 7개 가까이. 출력 분포는 한 토큰씩 뽑는 방식과 같게 유지된다고 합니다.</text>
+</style>
+<defs>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#7d3fc4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" rx="28" fill="#ffffff"/>
+<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">한 번의 패스에서 일어나는 일</text>
+<text x="54" y="112" font-size="19" fill="#6e6e73">초안 모델을 따로 두지 않고, 같은 가중치가 초안과 검수를 모두 맡습니다</text>
+<g font-size="15" font-weight="600"><rect x="1054" y="42" width="92" height="42" rx="21" fill="#f3edfb"/><circle cx="1084" cy="63" r="7" fill="none" stroke="#7d3fc4" stroke-width="3"/><text x="1102" y="69" fill="#7d3fc4">모델 뉴스</text></g>
+<text x="54" y="186" font-size="20" font-weight="700" fill="#1d1d1f" text-anchor="start" >① 검수 — 지난 패스의 초안 7개</text><text x="1146" y="186" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="end" >같은 가중치가 초안과 검수를 모두</text><rect x="54" y="204" width="142" height="66" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="125.0" y="243.48" font-size="18" font-weight="700" fill="#7d3fc4" text-anchor="middle" >토큰 1</text><path d="M164 224 L169 230 L180 218" fill="none" stroke="#7d3fc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="208" y="204" width="142" height="66" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="279.0" y="243.48" font-size="18" font-weight="700" fill="#7d3fc4" text-anchor="middle" >토큰 2</text><path d="M318 224 L323 230 L334 218" fill="none" stroke="#7d3fc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="362" y="204" width="142" height="66" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="433.0" y="243.48" font-size="18" font-weight="700" fill="#7d3fc4" text-anchor="middle" >토큰 3</text><path d="M472 224 L477 230 L488 218" fill="none" stroke="#7d3fc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="516" y="204" width="142" height="66" rx="14" fill="#fff" stroke="#86868b" stroke-width="1.5"  stroke-dasharray="6 5"/><text x="587.0" y="243.48" font-size="18" font-weight="700" fill="#6e6e73" text-anchor="middle" >토큰 4</text><path d="M627 217 L641 231 M641 217 L627 231" stroke="#86868b" stroke-width="3.5" stroke-linecap="round"/><rect x="670" y="204" width="142" height="66" rx="14" fill="#f5f5f7" stroke="#e5e5ea" stroke-width="1.5" /><text x="741.0" y="243.48" font-size="18" font-weight="700" fill="#86868b" text-anchor="middle" >토큰 5</text><rect x="824" y="204" width="142" height="66" rx="14" fill="#f5f5f7" stroke="#e5e5ea" stroke-width="1.5" /><text x="895.0" y="243.48" font-size="18" font-weight="700" fill="#86868b" text-anchor="middle" >토큰 6</text><rect x="978" y="204" width="142" height="66" rx="14" fill="#f5f5f7" stroke="#e5e5ea" stroke-width="1.5" /><text x="1049.0" y="243.48" font-size="18" font-weight="700" fill="#86868b" text-anchor="middle" >토큰 7</text><circle class="ring" style="--dx:880px" cx="80" cy="237" r="12" fill="#fff" stroke="#7d3fc4" stroke-width="5"/><path d="M54 288 V300 H504 V288" fill="none" stroke="#7d3fc4" stroke-width="2.5"/><text x="279.0" y="328" font-size="18" font-weight="700" fill="#7d3fc4" text-anchor="middle" >통과한 만큼만 확정</text><text x="670" y="328" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="start" >여기서 멈춤 — 나머지는 버림</text><text x="54" y="382" font-size="20" font-weight="700" fill="#1d1d1f" text-anchor="start" >② 다음 초안 — 마스크 16개 캔버스를 한 번에 채우기</text><rect x="54.0" y="400" width="58" height="62" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="83.0" y="438.92" font-size="22" font-weight="700" fill="#7d3fc4" text-anchor="middle" >?</text><rect x="120.4" y="400" width="58" height="62" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="149.4" y="438.92" font-size="22" font-weight="700" fill="#7d3fc4" text-anchor="middle" >?</text><rect x="186.8" y="400" width="58" height="62" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="215.8" y="438.92" font-size="22" font-weight="700" fill="#7d3fc4" text-anchor="middle" >?</text><rect x="253.20000000000002" y="400" width="58" height="62" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="282.20000000000005" y="438.92" font-size="22" font-weight="700" fill="#7d3fc4" text-anchor="middle" >?</text><rect x="319.6" y="400" width="58" height="62" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="348.6" y="438.92" font-size="22" font-weight="700" fill="#7d3fc4" text-anchor="middle" >?</text><rect x="386.0" y="400" width="58" height="62" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="415.0" y="438.92" font-size="22" font-weight="700" fill="#7d3fc4" text-anchor="middle" >?</text><rect x="452.40000000000003" y="400" width="58" height="62" rx="14" fill="#f3edfb" stroke="#7d3fc4" stroke-width="2.5" /><text x="481.40000000000003" y="438.92" font-size="22" font-weight="700" fill="#7d3fc4" text-anchor="middle" >?</text><rect x="518.8000000000001" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="547.8000000000001" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><rect x="585.2" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="614.2" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><rect x="651.6" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="680.6" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><rect x="718.0" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="747.0" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><rect x="784.4000000000001" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="813.4000000000001" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><rect x="850.8000000000001" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="879.8000000000001" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><rect x="917.2" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="946.2" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><rect x="983.6000000000001" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="1012.6000000000001" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><rect x="1050.0" y="400" width="58" height="62" rx="14" fill="#ececf0" stroke="none" stroke-width="1.5" /><text x="1079.0" y="438.92" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle" >·</text><path d="M54 476 V488 H510 V476" fill="none" stroke="#7d3fc4" stroke-width="2.5"/><text x="282.2" y="516" font-size="18" font-weight="700" fill="#7d3fc4" text-anchor="middle" >앞부분 7개가 다음 초안</text><path d="M1118 462 C1170 462 1170 237 1132 237" fill="none" stroke="#a1a1a6" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#arrow)"/><text x="1146" y="516" font-size="16" font-weight="600" fill="#6e6e73" text-anchor="end" >다음 패스로 돌아감</text><g filter="url(#soft)"><rect x="54" y="540" width="1092" height="80" rx="24" fill="#f3edfb" stroke="#7d3fc4"  stroke-width="2.5"/></g><text x="90" y="592" font-size="18" font-weight="700" fill="#6e6e73" text-anchor="start" >결과</text><text x="160" y="596" font-size="30" font-weight="800" fill="#7d3fc4" text-anchor="start" >패스당 평균 2.6토큰 확정</text><text x="1110" y="590" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="end" >반복이 많은 구간에서는 7개 가까이 · 출력 분포는 그대로</text>
 </svg>

@@ -1,64 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="title desc">
-  <title id="title">Nemotron-Cascade의 Cascade RL 단계</title>
-  <desc id="desc">도메인을 섞어 한 번에 학습하지 않고 RLHF, 지시 따르기, 수학, 코딩, 소프트웨어 수리 순서로 차례차례 강화학습합니다. 앞 단계 능력이 뒤 단계에서 무너지지 않는지가 핵심입니다.</desc>
-  <defs>
-    <style>
-      .bg { fill: #fbfaf7; }
-      .head { fill: #1c1f23; font-size: 20px; font-weight: 700; }
-      .sub { fill: #5d646c; font-size: 14.5px; }
-      .stage { fill: #ffffff; stroke: #ddd8cc; stroke-width: 1.5; }
-      .glow { fill: #76b900; opacity: 0; }
-      .t { fill: #1c1f23; font-size: 16px; font-weight: 700; text-anchor: middle; }
-      .ts { fill: #5d646c; font-size: 13px; text-anchor: middle; }
-      .arrow { fill: #0e6e63; font-size: 22px; font-weight: 700; text-anchor: middle; }
-      .point { fill: #0a554c; font-size: 15px; font-weight: 700; }
-      .warn { fill: #92400e; font-size: 15px; font-weight: 700; }
-      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
-      @keyframes stageOn { 0%, 100% { opacity: 0; } 8%, 22% { opacity: .28; } 34% { opacity: 0; } }
-      .glow { animation: stageOn 7.5s ease-in-out infinite; }
-      .s2 { animation-delay: 1.5s; } .s3 { animation-delay: 3s; }
-      .s4 { animation-delay: 4.5s; } .s5 { animation-delay: 6s; }
-      @media (prefers-reduced-motion: reduce) {
-        .glow { animation: none; opacity: 0; }
-      }
-    </style>
-  </defs>
-  <rect class="bg" width="720" height="360" rx="16"/>
-  <text class="head" x="36" y="50">섞어서 한 번에가 아니라, 차례차례</text>
-  <text class="sub" x="36" y="78">일반적인 것부터 전문적인 것으로, 겹치지 않는 프롬프트로 단계를 나눕니다.</text>
-
-  <g>
-    <rect class="stage" x="36" y="116" width="116" height="96" rx="14"/>
-    <rect class="glow" x="36" y="116" width="116" height="96" rx="14"/>
-    <text class="t" x="94" y="158">RLHF</text>
-    <text class="ts" x="94" y="184">선호 정렬</text>
-    <text class="arrow" x="162" y="172">→</text>
-
-    <rect class="stage" x="172" y="116" width="116" height="96" rx="14"/>
-    <rect class="glow s2" x="172" y="116" width="116" height="96" rx="14"/>
-    <text class="t" x="230" y="158">IF-RL</text>
-    <text class="ts" x="230" y="184">지시 따르기</text>
-    <text class="arrow" x="298" y="172">→</text>
-
-    <rect class="stage" x="308" y="116" width="116" height="96" rx="14"/>
-    <rect class="glow s3" x="308" y="116" width="116" height="96" rx="14"/>
-    <text class="t" x="366" y="158">Math RL</text>
-    <text class="ts" x="366" y="184">수학</text>
-    <text class="arrow" x="434" y="172">→</text>
-
-    <rect class="stage" x="444" y="116" width="116" height="96" rx="14"/>
-    <rect class="glow s4" x="444" y="116" width="116" height="96" rx="14"/>
-    <text class="t" x="502" y="158">Code RL</text>
-    <text class="ts" x="502" y="184">경쟁 프로그래밍</text>
-    <text class="arrow" x="570" y="172">→</text>
-
-    <rect class="stage" x="580" y="116" width="116" height="96" rx="14"/>
-    <rect class="glow s5" x="580" y="116" width="116" height="96" rx="14"/>
-    <text class="t" x="638" y="158">SWE RL</text>
-    <text class="ts" x="638" y="184">소프트웨어 수리</text>
-  </g>
-
-  <text class="point" x="36" y="268">핵심 질문: 뒤 단계가 앞 단계의 능력을 무너뜨리지 않는가</text>
-  <text class="sub" x="36" y="298">보상 단계가 없는 능력(도구 호출)은 이 파이프라인 밖이라 밀릴 수 있습니다.</text>
-  <text class="warn" x="36" y="330">그래서 순위는 조건과 함께 읽어야 합니다 — 본문 표 참고.</text>
+<svg viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="t">섞어서 한 번에가 아니라, 차례차례</title><desc id="d">RLHF, IF-RL, Math RL, Code RL, SWE RL 다섯 단계를 차례로 밟는 Cascade RL. 핵심 질문은 뒤 단계가 앞 단계의 능력을 무너뜨리지 않는가입니다.</desc>
+<style>
+.flow{animation:flow 5.2s linear infinite}
+.flow.d2{animation-delay:-1.3s}.flow.d3{animation-delay:-2.6s}.flow.d4{animation-delay:-3.9s}
+@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:.9}82%{opacity:.9}100%{transform:translateX(var(--dx,600px));opacity:0}}
+.ring{animation:ring 5.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes ring{0%,12%{transform:translateX(0);opacity:0}20%{opacity:1}72%,86%{transform:translateX(var(--dx,600px));opacity:1}96%,100%{transform:translateX(var(--dx,600px));opacity:0}}
+.pulse{animation:pulse 5.2s ease-in-out infinite}
+@keyframes pulse{0%,68%{transform:scale(1)}78%{transform:scale(1.04)}92%,100%{transform:scale(1)}}
+.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hl{animation:hl 6s ease-in-out infinite}
+@keyframes hl{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flow,.ring,.pulse,.grow,.hl{animation:none}.flow{opacity:.9}.ring{opacity:1}}
+.climb{animation:climb 5.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes climb{0%,10%{transform:translate(0,0);opacity:0}18%{opacity:1}30%{transform:translate(224px,-46px)}48%{transform:translate(448px,-92px)}66%{transform:translate(672px,-138px)}84%,92%{transform:translate(896px,-184px);opacity:1}100%{transform:translate(896px,-184px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.climb{animation:none;opacity:1}}
+</style>
+<defs>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#7d3fc4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" rx="28" fill="#ffffff"/>
+<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">섞어서 한 번에가 아니라, 차례차례</text>
+<text x="54" y="112" font-size="19" fill="#6e6e73">Cascade RL — 보상 단계가 없는 능력(도구 호출)은 파이프라인 밖이라 밀릴 수 있습니다</text>
+<g font-size="15" font-weight="600"><rect x="1054" y="42" width="92" height="42" rx="21" fill="#f3edfb"/><circle cx="1084" cy="63" r="7" fill="none" stroke="#7d3fc4" stroke-width="3"/><text x="1102" y="69" fill="#7d3fc4">모델 뉴스</text></g>
+<rect x="54" y="498" width="196" height="0" rx="10" fill="#f0f0f3" stroke="none" stroke-width="1.5" /><g filter="url(#soft)"><rect x="54" y="406" width="196" height="92" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="152.0" y="448.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >RLHF</text><text x="152.0" y="482.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >선호 정렬</text><text x="152.0" y="532" font-size="15" font-weight="600" fill="#86868b" text-anchor="middle" >1단계</text><line x1="254" y1="446" x2="272" y2="394" stroke="#a1a1a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="278" y="452" width="196" height="46" rx="10" fill="#f0f0f3" stroke="none" stroke-width="1.5" /><g filter="url(#soft)"><rect x="278" y="360" width="196" height="92" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="376.0" y="402.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >IF-RL</text><text x="376.0" y="436.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >지시 따르기</text><text x="376.0" y="532" font-size="15" font-weight="600" fill="#86868b" text-anchor="middle" >2단계</text><line x1="478" y1="400" x2="496" y2="348" stroke="#a1a1a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="502" y="406" width="196" height="92" rx="10" fill="#f0f0f3" stroke="none" stroke-width="1.5" /><g filter="url(#soft)"><rect x="502" y="314" width="196" height="92" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="600.0" y="356.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >Math RL</text><text x="600.0" y="390.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >수학</text><text x="600.0" y="532" font-size="15" font-weight="600" fill="#86868b" text-anchor="middle" >3단계</text><line x1="702" y1="354" x2="720" y2="302" stroke="#a1a1a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/><rect x="726" y="360" width="196" height="138" rx="10" fill="#f0f0f3" stroke="none" stroke-width="1.5" /><g filter="url(#soft)"><rect x="726" y="268" width="196" height="92" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="824.0" y="310.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >Code RL</text><text x="824.0" y="344.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >경쟁 프로그래밍</text><text x="824.0" y="532" font-size="15" font-weight="600" fill="#86868b" text-anchor="middle" >4단계</text><line x1="926" y1="308" x2="944" y2="256" stroke="#7d3fc4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><rect x="950" y="314" width="196" height="184" rx="10" fill="#f3edfb" stroke="none" stroke-width="1.5" /><g filter="url(#soft)"><rect x="950" y="222" width="196" height="92" rx="24" fill="#f3edfb" stroke="#7d3fc4"  stroke-width="2.5"/></g><text x="1048.0" y="264.0" font-size="22" font-weight="700" fill="#7d3fc4" text-anchor="middle" >SWE RL</text><text x="1048.0" y="298.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >소프트웨어 수리</text><text x="1048.0" y="532" font-size="15" font-weight="600" fill="#86868b" text-anchor="middle" >5단계</text><circle class="climb" cx="152.0" cy="388" r="11" fill="#7d3fc4" stroke="#fff" stroke-width="4"/><g filter="url(#soft)"><rect x="54" y="562" width="1092" height="62" rx="24" fill="#f3edfb" stroke="#7d3fc4"  stroke-width="2"/></g><text x="600" y="601" font-size="21" font-weight="800" fill="#7d3fc4" text-anchor="middle" >핵심 질문: 뒤 단계가 앞 단계의 능력을 무너뜨리지 않는가</text>
 </svg>

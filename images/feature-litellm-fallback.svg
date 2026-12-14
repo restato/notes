@@ -1,106 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 668" width="720" height="668" role="img" aria-labelledby="title desc">
-  <title id="title">LiteLLM 재시도, 폴백, 쿨다운 흐름</title>
-  <desc id="desc">앱이 smart 그룹을 호출하고, 실패하면 같은 그룹에서 최대 두 번 재시도한 뒤 smart-backup 그룹으로 폴백해 응답을 받습니다. 반복 실패하는 디플로이먼트는 30초간 후보에서 제외됐다가 자동으로 복귀합니다.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#0e6e63"/>
-    </marker>
-    <marker id="arrow-warm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#b45309"/>
-    </marker>
-    <style>
-      .bg { fill: #fbfaf7; }
-      .box { fill: #ffffff; stroke: #ddd8cc; stroke-width: 1.5; }
-      .box-accent { fill: #e3f0ed; stroke: #0e6e63; stroke-width: 1.8; }
-      .box-fail { fill: #fdf3ec; stroke: #d9a06b; stroke-width: 1.8; }
-      .box-cool { fill: #f6f2e9; stroke: #b45309; stroke-width: 1.6; stroke-dasharray: 7 5; }
-      .num { fill: #0e6e63; }
-      .num-warm { fill: #b45309; }
-      .num-text { fill: #ffffff; font-size: 15px; font-weight: 700; text-anchor: middle; }
-      .head { fill: #1c1f23; font-size: 19px; font-weight: 700; }
-      .sub { fill: #5d646c; font-size: 15px; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-      .flow { stroke: #0e6e63; stroke-width: 2.4; fill: none; }
-      .flow-warm { stroke: #b45309; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; }
-      .label { fill: #0a554c; font-size: 14.5px; font-weight: 700; }
-      .label-warm { fill: #92400e; font-size: 14.5px; font-weight: 700; }
-      .request-dot { fill: #0e6e63; stroke: #ffffff; stroke-width: 2.5; animation: requestFlow 6s ease-in-out infinite; }
-      @keyframes requestFlow {
-        0%, 8% { transform: translateY(0); opacity: 0; }
-        14% { opacity: 1; }
-        30%, 40% { transform: translateY(121px); }
-        56%, 66% { transform: translateY(249px); }
-        80%, 88% { transform: translateY(377px); }
-        96%, 100% { transform: translateY(505px); opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .request-dot { animation: none; opacity: 0; }
-      }
-      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
-    </style>
-  </defs>
+<svg viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="t">실패하면 옆길로</title><desc id="d">재시도로 버티고, 안 되면 다른 그룹으로 폴백한다</desc>
+<style>
+.flow{animation:flow 5.2s linear infinite}
+.flow.d2{animation-delay:-1.3s}.flow.d3{animation-delay:-2.6s}.flow.d4{animation-delay:-3.9s}
+@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:.9}82%{opacity:.9}100%{transform:translateX(var(--dx,600px));opacity:0}}
+.ring{animation:ring 5.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes ring{0%,12%{transform:translateX(0);opacity:0}20%{opacity:1}72%,86%{transform:translateX(var(--dx,600px));opacity:1}96%,100%{transform:translateX(var(--dx,600px));opacity:0}}
+.pulse{animation:pulse 5.2s ease-in-out infinite}
+@keyframes pulse{0%,68%{transform:scale(1)}78%{transform:scale(1.04)}92%,100%{transform:scale(1)}}
+.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hl{animation:hl 6s ease-in-out infinite}
+@keyframes hl{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flow,.ring,.pulse,.grow,.hl{animation:none}.flow{opacity:.9}.ring{opacity:1}}
 
-  <rect class="bg" x="0" y="0" width="720" height="668" rx="16"/>
+</style>
+<defs>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#c2185b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" rx="28" fill="#ffffff"/>
+<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">실패하면 옆길로</text>
+<text x="54" y="112" font-size="19" fill="#6e6e73">재시도로 버티고, 안 되면 다른 그룹으로 폴백한다</text>
 
-  <!-- 1. 요청 -->
-  <rect class="box" x="52" y="34" width="372" height="78" rx="14"/>
-  <circle class="num" cx="88" cy="73" r="15"/>
-  <text class="num-text" x="88" y="78.5">1</text>
-  <text class="head" x="118" y="68">앱이 요청을 보낸다</text>
-  <text class="sub" x="118" y="94">별칭 <tspan class="mono">smart</tspan> 하나만 호출</text>
-
-  <path class="flow" d="M238 112 L238 142" marker-end="url(#arrow)"/>
-
-  <!-- 2. 주력 그룹 시도와 실패 -->
-  <rect class="box-fail" x="52" y="148" width="372" height="92" rx="14"/>
-  <circle class="num-warm" cx="88" cy="194" r="15"/>
-  <text class="num-text" x="88" y="199.5">2</text>
-  <text class="head" x="118" y="186">주력 그룹 <tspan class="mono">smart</tspan> 시도</text>
-  <text class="sub" x="118" y="214">429 · 500 · 타임아웃으로 실패</text>
-
-  <path class="flow" d="M238 240 L238 270" marker-end="url(#arrow)"/>
-  <text class="label" x="254" y="261">재시도</text>
-
-  <!-- 3. 같은 그룹 재시도 -->
-  <rect class="box-fail" x="52" y="276" width="372" height="92" rx="14"/>
-  <circle class="num-warm" cx="88" cy="322" r="15"/>
-  <text class="num-text" x="88" y="327.5">3</text>
-  <text class="head" x="118" y="314">같은 그룹에서 다시 시도</text>
-  <text class="sub" x="118" y="342">최대 2회(<tspan class="mono">num_retries</tspan>) · 그래도 실패</text>
-
-  <path class="flow" d="M238 368 L238 398" marker-end="url(#arrow)"/>
-  <text class="label" x="254" y="389">폴백</text>
-
-  <!-- 4. 다른 그룹으로 폴백 -->
-  <rect class="box-accent" x="52" y="404" width="372" height="92" rx="14"/>
-  <circle class="num" cx="88" cy="450" r="15"/>
-  <text class="num-text" x="88" y="455.5">4</text>
-  <text class="head" x="118" y="442">다른 그룹으로 갈아탄다</text>
-  <text class="sub" x="118" y="470">백업 그룹 <tspan class="mono">smart-backup</tspan> 호출</text>
-
-  <path class="flow" d="M238 496 L238 526" marker-end="url(#arrow)"/>
-
-  <!-- 5. 응답 -->
-  <rect class="box-accent" x="52" y="532" width="372" height="92" rx="14"/>
-  <circle class="num" cx="88" cy="578" r="15"/>
-  <text class="num-text" x="88" y="583.5">5</text>
-  <text class="head" x="118" y="570">앱은 응답을 받는다</text>
-  <text class="sub" x="118" y="598">앱 코드는 그대로, 설정이 흡수</text>
-
-  <!-- 쿨다운: 옆에서 따로 동작하는 층 -->
-  <path class="flow-warm" d="M424 322 C 462 322, 462 300, 492 300" marker-end="url(#arrow-warm)"/>
-  <text class="label-warm" x="430" y="288">반복 실패하면</text>
-
-  <rect class="box-cool" x="496" y="214" width="184" height="252" rx="14"/>
-  <text class="head" x="520" y="254">쿨다운</text>
-  <text class="sub" x="520" y="286">실패가 기준을 넘은</text>
-  <text class="sub" x="520" y="310">디플로이먼트 하나를</text>
-  <text class="sub" x="520" y="334">후보에서 제외</text>
-  <text class="sub" x="520" y="372"><tspan class="mono">allowed_fails</tspan> 3 초과</text>
-  <text class="sub" x="520" y="396">→ 30초간 제외</text>
-  <text class="sub" x="520" y="420">(<tspan class="mono">cooldown_time</tspan>)</text>
-  <text class="sub" x="520" y="448">지나면 자동 복귀</text>
-
-  <path class="flow-warm" d="M496 440 C 462 440, 462 450, 430 450" marker-end="url(#arrow-warm)"/>
-  <circle class="request-dot" cx="238" cy="73" r="9"/>
+<path d="M150 192 H1050" stroke="#f0f0f3" stroke-width="10" stroke-linecap="round"/><path d="M150 192 H1050" stroke="#d2d2d7" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/><circle class="ring" style="--dx:900px" cx="150" cy="192" r="13" fill="#fff" stroke="#c2185b" stroke-width="5"/><g filter="url(#soft)"><rect x="54" y="225" width="196" height="125" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="152.0" y="283.5" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >앱 요청</text><text x="152.0" y="317.5" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >모델 그룹으로 호출</text><g filter="url(#soft)"><rect x="278" y="225" width="196" height="125" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="376.0" y="283.5" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >실패</text><text x="376.0" y="317.5" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >429 · 500</text><g filter="url(#soft)"><rect x="502" y="225" width="196" height="125" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="600.0" y="283.5" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >재시도</text><text x="600.0" y="317.5" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >같은 그룹에서 다시</text><g filter="url(#soft)"><rect x="726" y="225" width="196" height="125" rx="24" fill="#fdf0f5" stroke="#c2185b"  stroke-width="2.5"/></g><text x="824.0" y="283.5" font-size="22" font-weight="700" fill="#c2185b" text-anchor="middle" >폴백</text><text x="824.0" y="317.5" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >다른 그룹으로 전환</text><g filter="url(#soft)"><rect x="950" y="225" width="196" height="125" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="1048.0" y="283.5" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >응답</text><text x="1048.0" y="317.5" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >사용자는 모른다</text><line x1="254" y1="287" x2="274" y2="287" stroke="#c2185b" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowA)"/><line x1="478" y1="287" x2="498" y2="287" stroke="#c2185b" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowA)"/><line x1="702" y1="287" x2="722" y2="287" stroke="#c2185b" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowA)"/><line x1="926" y1="287" x2="946" y2="287" stroke="#c2185b" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowA)"/><path d="M600 225 C 600 205, 376 205, 376 218" fill="none" stroke="#a1a1a6" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round" marker-end="url(#arrow)"/><g filter="url(#soft)"><rect x="278" y="420" width="644" height="160" rx="24" fill="#fafafa" stroke="#e5e5ea" /></g><text x="600" y="468" font-size="23" font-weight="700" fill="#1d1d1f" text-anchor="middle" >쿨다운</text><text x="600" y="500" font-size="17" font-weight="400" fill="#6e6e73" text-anchor="middle" >반복 실패한 배포는 30초 제외하고, 시간이 지나면 자동 복귀</text><rect x="360" y="522" width="480" height="18" rx="9" fill="#f0f0f3"/><rect class="grow" style="animation-delay:0.2s" x="360" y="522" width="330" height="18" rx="9.0" fill="#c2185b"/><text x="525" y="565" font-size="15" font-weight="600" fill="#c2185b" text-anchor="middle" >제외 30초</text><text x="765" y="565" font-size="15" font-weight="600" fill="#6e6e73" text-anchor="middle" >자동 복귀</text><path d="M376 420 C 376 385, 376 370, 376 358" fill="none" stroke="#a1a1a6" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round" marker-end="url(#arrow)"/>
 </svg>

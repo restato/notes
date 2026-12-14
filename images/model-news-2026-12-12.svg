@@ -1,66 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 624" width="720" height="624" role="img" aria-labelledby="title desc">
-  <title id="title">오늘의 주목 모델 한눈에 보기</title>
-  <desc id="desc">헤드라인인 Qwen4-35B-A3B 멀티모달 MoE와, 음성 인식 Cohere Transcribe 2, 3B 에이전트 실험 Nanbeige4.3-3B, 영상 생성 LTX-2.5를 종류와 특징으로 정리했습니다. 아래에는 짧은 소식 다섯 건이 있습니다.</desc>
-  <defs>
-    <style>
-      .bg { fill: #fbfaf7; }
-      .box { fill: #ffffff; stroke: #ddd8cc; stroke-width: 1.5; }
-      .box-accent { fill: #e3f0ed; stroke: #0e6e63; stroke-width: 1.8; }
-      .box-soft { fill: #f6f2e9; stroke: #ddd8cc; stroke-width: 1.5; }
-      .chip { fill: #0e6e63; }
-      .chip-soft { fill: #e3f0ed; }
-      .chip-text { fill: #ffffff; font-size: 13.5px; font-weight: 700; text-anchor: middle; }
-      .chip-soft-text { fill: #0a554c; font-size: 13.5px; font-weight: 700; text-anchor: middle; }
-      .head { fill: #1c1f23; font-size: 20px; font-weight: 700; }
-      .name { fill: #1c1f23; font-size: 18.5px; font-weight: 700; }
-      .sub { fill: #5d646c; font-size: 15px; }
-      .point { fill: #0a554c; font-size: 15px; font-weight: 700; }
-      text { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
-    </style>
-  </defs>
+<svg viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="t">오늘의 주목 모델, 한눈에</title><desc id="d">Qwen4-35B-A3B 멀티모달 MoE는 전체 35B 중 토큰마다 3B만 활성화되고 1M 컨텍스트를 지원합니다. 함께 Cohere Transcribe 2, Nanbeige4.3-3B, LTX-2.5를 소개합니다.</desc>
+<style>
+.flow{animation:flow 5.2s linear infinite}
+.flow.d2{animation-delay:-1.3s}.flow.d3{animation-delay:-2.6s}.flow.d4{animation-delay:-3.9s}
+@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:.9}82%{opacity:.9}100%{transform:translateX(var(--dx,600px));opacity:0}}
+.ring{animation:ring 5.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes ring{0%,12%{transform:translateX(0);opacity:0}20%{opacity:1}72%,86%{transform:translateX(var(--dx,600px));opacity:1}96%,100%{transform:translateX(var(--dx,600px));opacity:0}}
+.pulse{animation:pulse 5.2s ease-in-out infinite}
+@keyframes pulse{0%,68%{transform:scale(1)}78%{transform:scale(1.04)}92%,100%{transform:scale(1)}}
+.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hl{animation:hl 6s ease-in-out infinite}
+@keyframes hl{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flow,.ring,.pulse,.grow,.hl{animation:none}.flow{opacity:.9}.ring{opacity:1}}
 
-  <rect class="bg" x="0" y="0" width="720" height="624" rx="16"/>
-  <text class="head" x="36" y="52">오늘의 주목 모델, 한눈에</text>
-  <text class="sub" x="36" y="80">큰 모델 하나와 파생 생태계, 그리고 좁고 빠른 실무 모델들</text>
-
-  <!-- 헤드라인 -->
-  <rect class="box-accent" x="36" y="104" width="648" height="132" rx="14"/>
-  <rect class="chip" x="60" y="126" width="86" height="28" rx="14"/>
-  <text class="chip-text" x="103" y="145">헤드라인</text>
-  <text class="name" x="160" y="147">Qwen4-35B-A3B</text>
-  <text class="sub" x="60" y="184">멀티모달 MoE · 전체 35B 중 토큰마다 3B만 활성화 · 1M 컨텍스트</text>
-  <text class="point" x="60" y="214">공개 며칠 만에 GGUF·FP8·언센서드 파생이 줄줄이 — 허브의 중심</text>
-
-  <!-- 주목할 새 모델 3종 -->
-  <rect class="box" x="36" y="256" width="210" height="196" rx="14"/>
-  <rect class="chip-soft" x="56" y="276" width="76" height="28" rx="14"/>
-  <text class="chip-soft-text" x="94" y="295">음성 인식</text>
-  <text class="name" x="56" y="336">Cohere</text>
-  <text class="name" x="56" y="362">Transcribe 2</text>
-  <text class="sub" x="56" y="392">2B · Nano 450M</text>
-  <text class="sub" x="56" y="416">14개 언어, 단어 단위</text>
-  <text class="sub" x="56" y="440">타임스탬프 추가</text>
-
-  <rect class="box" x="255" y="256" width="210" height="196" rx="14"/>
-  <rect class="chip-soft" x="275" y="276" width="104" height="28" rx="14"/>
-  <text class="chip-soft-text" x="327" y="295">텍스트 · 에이전트</text>
-  <text class="name" x="275" y="336">Nanbeige</text>
-  <text class="name" x="275" y="362">4.3-3B</text>
-  <text class="sub" x="275" y="392">3B 루프드 트랜스포머</text>
-  <text class="sub" x="275" y="416">작은 모델로 에이전트</text>
-  <text class="sub" x="275" y="440">작업 어디까지 가나</text>
-
-  <rect class="box" x="474" y="256" width="210" height="196" rx="14"/>
-  <rect class="chip-soft" x="494" y="276" width="76" height="28" rx="14"/>
-  <text class="chip-soft-text" x="532" y="295">영상 생성</text>
-  <text class="name" x="494" y="336">LTX-2.5</text>
-  <text class="sub" x="494" y="392">이미지→영상,</text>
-  <text class="sub" x="494" y="416">텍스트→영상 모두 지원</text>
-  <text class="sub" x="494" y="440">다운로드 약 310만</text>
-
-  <!-- 짧은 소식 -->
-  <rect class="box-soft" x="36" y="472" width="648" height="116" rx="14"/>
-  <text class="point" x="60" y="506">짧게 보는 소식</text>
-  <text class="sub" x="60" y="538">MedGemma 2 (의료 멀티모달) · Magenta RealTime 3 (실시간 음악)</text>
-  <text class="sub" x="60" y="564">Ideogram 4.6-dev (이미지 편집) · Clef 2 (초저지연 판단) · Inkling-2-Mini-Base</text>
+</style>
+<defs>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#7d3fc4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" rx="28" fill="#ffffff"/>
+<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">오늘의 주목 모델, 한눈에</text>
+<text x="54" y="112" font-size="19" fill="#6e6e73">큰 모델 하나, 그리고 좁고 빠른 실무 모델 셋</text>
+<g font-size="15" font-weight="600"><rect x="1054" y="42" width="92" height="42" rx="21" fill="#f3edfb"/><circle cx="1084" cy="63" r="7" fill="none" stroke="#7d3fc4" stroke-width="3"/><text x="1102" y="69" fill="#7d3fc4">모델 뉴스</text></g>
+<g filter="url(#soft)"><rect x="54" y="150" width="656" height="460" rx="24" fill="#f3edfb" stroke="#7d3fc4"  stroke-width="2.5"/></g><rect x="90" y="180" width="140" height="38" rx="19" fill="#fff" stroke="none" stroke-width="1.5" /><text x="160" y="206" font-size="16" font-weight="700" fill="#7d3fc4" text-anchor="middle" >헤드라인</text><text x="90" y="278" font-size="44" font-weight="800" fill="#1d1d1f" text-anchor="start" >Qwen4-35B-A3B</text><text x="90" y="316" font-size="20" font-weight="600" fill="#6e6e73" text-anchor="start" >멀티모달 MoE · 1M 컨텍스트</text><rect x="90" y="348" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="132" y="348" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="174" y="348" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="216" y="348" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="258" y="348" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="300" y="348" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="342" y="348" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="90" y="390" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect class="hl" style="animation-delay:2.8s" x="132" y="390" width="34" height="34" rx="9" fill="#7d3fc4"/><rect x="174" y="390" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="216" y="390" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="258" y="390" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="300" y="390" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="342" y="390" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="90" y="432" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="132" y="432" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect class="hl" style="animation-delay:1.4s" x="174" y="432" width="34" height="34" rx="9" fill="#7d3fc4"/><rect x="216" y="432" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="258" y="432" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="300" y="432" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="342" y="432" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="90" y="474" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="132" y="474" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="174" y="474" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect class="hl" style="animation-delay:0.0s" x="216" y="474" width="34" height="34" rx="9" fill="#7d3fc4"/><rect x="258" y="474" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="300" y="474" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="342" y="474" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="90" y="516" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="132" y="516" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="174" y="516" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="216" y="516" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="258" y="516" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="300" y="516" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><rect x="342" y="516" width="34" height="34" rx="9" fill="#fff" stroke="#ddd3f2" stroke-width="1.5" /><text x="90" y="582" font-size="16" font-weight="600" fill="#6e6e73" text-anchor="start" >전체 35B</text><text x="430" y="392" font-size="20" font-weight="600" fill="#6e6e73" text-anchor="start" >토큰마다</text><text x="430" y="448" font-size="52" font-weight="800" fill="#7d3fc4" text-anchor="start" >3B만</text><text x="430" y="486" font-size="20" font-weight="600" fill="#6e6e73" text-anchor="start" >활성화</text><line x1="392" y1="420" x2="418" y2="420" stroke="#7d3fc4" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><g filter="url(#soft)"><rect x="734" y="150" width="412" height="140" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="766" y="192" font-size="15" font-weight="700" fill="#86868b" text-anchor="start" >음성 인식</text><text x="766" y="232" font-size="27" font-weight="800" fill="#1d1d1f" text-anchor="start" >Cohere Transcribe 2</text><text x="766" y="266" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="start" >2B · 14개 언어 · 단어 타임스탬프</text><rect x="1064" y="211.0" width="7" height="18" rx="3.5" fill="#c9b8ec" stroke="none" stroke-width="1.5" /><rect x="1077" y="201.0" width="7" height="38" rx="3.5" fill="#c9b8ec" stroke="none" stroke-width="1.5" /><rect x="1090" y="192.0" width="7" height="56" rx="3.5" fill="#c9b8ec" stroke="none" stroke-width="1.5" /><rect x="1103" y="205.0" width="7" height="30" rx="3.5" fill="#c9b8ec" stroke="none" stroke-width="1.5" /><rect x="1116" y="197.0" width="7" height="46" rx="3.5" fill="#c9b8ec" stroke="none" stroke-width="1.5" /><rect x="1129" y="209.0" width="7" height="22" rx="3.5" fill="#c9b8ec" stroke="none" stroke-width="1.5" /><g filter="url(#soft)"><rect x="734" y="310" width="412" height="140" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="766" y="352" font-size="15" font-weight="700" fill="#86868b" text-anchor="start" >텍스트 · 에이전트</text><text x="766" y="392" font-size="27" font-weight="800" fill="#1d1d1f" text-anchor="start" >Nanbeige4.3-3B</text><text x="766" y="426" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="start" >3B 루프드 트랜스포머</text><circle cx="1098" cy="380" r="30" fill="none" stroke="#c9b8ec" stroke-width="7" stroke-dasharray="150 40" stroke-linecap="round"/><path d="M1126 362 l4 18 l-18 -4" fill="none" stroke="#c9b8ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g filter="url(#soft)"><rect x="734" y="470" width="412" height="140" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="766" y="512" font-size="15" font-weight="700" fill="#86868b" text-anchor="start" >영상 생성</text><text x="766" y="552" font-size="27" font-weight="800" fill="#1d1d1f" text-anchor="start" >LTX-2.5</text><text x="766" y="586" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="start" >이미지·텍스트→영상 · 다운로드 310만</text><rect x="1064" y="508" width="72" height="52" rx="10" fill="#f3edfb" stroke="#c9b8ec" stroke-width="1.5" /><path d="M1092 520 L1114 534 L1092 548 Z" fill="#7d3fc4"/>
 </svg>
