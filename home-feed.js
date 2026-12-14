@@ -138,7 +138,7 @@
         url: safeUrl(post.url, false),
         external: false,
         date: post.date,
-        time: timeFromUrl(post.url),
+        time: (String(post.datetime || "").match(/T(\d{2}:\d{2})/) || [])[1] || timeFromUrl(post.url),
         difficulty: post.difficulty || "",
         thumb: safeThumb(post.thumb),
         thumbAlt: post.thumbAlt || "",
@@ -339,7 +339,7 @@
   }
 
   function fetchJson(url) {
-    return fetch(url).then(function (response) {
+    return fetch(url, { cache: "no-cache" }).then(function (response) {
       if (!response.ok) throw new Error(response.status);
       return response.json();
     });

@@ -87,7 +87,7 @@ class PostParser(HTMLParser):
         elif tag == "article" and "post" in (a.get("class") or ""):
             self._in_article += 1
         elif tag == "time" and a.get("datetime") and not self.datetime:
-            self.datetime = a["datetime"][:10]
+            self.datetime = a["datetime"]
         elif tag == "h1":
             self._in_h1 = True
         elif tag == "img" and self._in_article and not self.thumb:
@@ -151,7 +151,8 @@ def load_posts(root):
         parser = PostParser()
         parser.feed(path.read_text(encoding="utf-8"))
         m = re.search(r"(\d{4}-\d{2}-\d{2})", path.name)
-        date_str = parser.datetime or (m.group(1) if m else "")
+        date_str = (parser.datetime[:10] if parser.datetime else (m.group(1) if m else ""))
+        datetime_str = parser.datetime if "T" in parser.datetime else (date_str + "T00:00:00+09:00" if date_str else "")
         title = parser.meta.get("og:title") or parser.h1.strip()
         desc = parser.meta.get("description") or parser.meta.get("og:description", "")
         text = re.sub(r"\s+", " ", " ".join(parser.text_parts)).strip()
@@ -163,6 +164,7 @@ def load_posts(root):
             "url": path.name,
             "series": series,
             "date": date_str,
+            "datetime": datetime_str,
             "tags": tags or [series],
             "summary": desc,
             "difficulty": parser.meta.get("difficulty", ""),
@@ -176,7 +178,7 @@ def load_posts(root):
 
 
 def sort_key(post):
-    return (post["date"], SERIES_ORDER.get(post["series"], 9))
+    return (post.get("datetime") or post["date"], SERIES_ORDER.get(post["series"], 9))
 
 
 def esc(s):
@@ -238,7 +240,7 @@ def build_sitemap(root, posts):
 
 
 def build_search_index(posts):
-    items = [{k: p[k] for k in ("title", "url", "series", "date", "tags", "summary", "difficulty", "thumb", "thumbAlt", "text")}
+    items = [{k: p[k] for k in ("title", "url", "series", "date", "datetime", "tags", "summary", "difficulty", "thumb", "thumbAlt", "text")}
              for p in sorted(posts, key=sort_key)]
     return json.dumps(items, ensure_ascii=False, indent=2) + "\n"
 
