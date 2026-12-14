@@ -44,6 +44,7 @@ PAGES = {
     "og-gpus": ("GPU", "GPU 한눈에", "VRAM · 대역폭 · 클라우드 비용과 모델 탑재 가능 여부.", "orange"),
     "og-stt": ("비교 · 음성 인식", "STT 모델 비교", "Cohere Transcribe 2 · Qwen3-ASR · Whisper, 한국어 기준.", "blue"),
     "og-decision": ("비교 · 판단 모델", "디시전 모델 비교", "Jev · pplx-decider · Solar Decide, 단가와 한국어 근거.", "teal"),
+    "og-small-model": ("실험 · 온디바이스", "작은 모델로 어디까지?", "Qwen3 0.6B vs 1.7B, 브라우저에서 한국어 과제 직접 실행.", "violet"),
     "og-tools": ("도구 모아보기", "챙겨보는 도구들", "LiteLLM · Langfuse · vLLM · Hermes · LangGraph · Claude Code", "teal"),
     "og-tool-litellm": ("도구 모아보기", "LiteLLM", "여러 LLM API를 하나의 인터페이스로 묶는 게이트웨이.", "teal"),
     "og-tool-langfuse": ("도구 모아보기", "Langfuse", "LLM 앱 트레이싱 · 평가 · 프롬프트 관리 플랫폼.", "teal"),
