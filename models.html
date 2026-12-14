@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="모델 뉴스에서 다룬 허깅페이스 모델들을 다운로드, 좋아요, 최근 업데이트 기준으로 한눈에 비교합니다. 수치는 허깅페이스에서 실시간으로 가져옵니다.">
   <meta name="twitter:image:alt" content="모델 한눈에 — 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
-  <link rel="stylesheet" href="style.css?v=202612141220">
+  <link rel="stylesheet" href="style.css?v=202612141230">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -40,15 +40,12 @@
     }
     .model-controls input { flex:1; min-width:180px; }
     .model-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
-    .model-card { background:var(--surface); border-radius:var(--radius); padding:28px; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+    .model-card { background:var(--surface); border-radius:var(--radius); padding:20px; scroll-margin-top:96px; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
     .model-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
     .model-card .org { color:var(--accent); font-size:.85rem; font-weight:600; margin:0 0 4px; }
-    .model-card h3 { margin:0 0 6px; font-size:1.35rem; letter-spacing:-.02em; word-break:break-all; }
+    .model-card h3 { margin:0 0 4px; font-size:1.15rem; letter-spacing:-.02em; word-break:break-all; }
     .model-card h3 a { color:var(--text); }
-    .model-card .note { color:var(--muted); margin:0 0 18px; font-size:1rem; line-height:1.6; }
-    .model-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 18px; }
-    .model-stats div b { display:block; font-size:1.25rem; letter-spacing:-.02em; }
-    .model-stats div span { color:var(--faint); font-size:.82rem; }
+    .model-card .note { color:var(--muted); margin:0 0 12px; font-size:.95rem; line-height:1.55; }
     .model-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--faint); font-size:.88rem; }
     .compare-check { display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--muted); }
     .compare-wrap { margin-top:56px; overflow-x:auto; }
@@ -56,7 +53,7 @@
     .compare-wrap th, .compare-wrap td { padding:12px 16px; text-align:left; border-bottom:1px solid color-mix(in srgb, var(--border) 70%, transparent); white-space:nowrap; }
     .compare-wrap th { color:var(--muted); font-weight:600; font-size:.9rem; }
     .updated-at { color:var(--faint); font-size:.92rem; margin:-8px 0 28px; }
-    @media (max-width:720px){ .model-grid{grid-template-columns:1fr;} .model-card{padding:24px;} }
+    @media (max-width:720px){ .model-grid{grid-template-columns:1fr;} .model-card{padding:18px;} }
   
     .tabs { display:flex; gap:8px; margin:0 0 24px; }
     .tabs button { appearance:none; border:none; cursor:pointer; background:var(--surface); color:var(--muted);
@@ -70,17 +67,19 @@
     .bar-track { height:14px; border-radius:7px; background:color-mix(in srgb, var(--border) 40%, transparent); overflow:hidden; }
     .bar-fill { height:100%; border-radius:7px; background:linear-gradient(90deg,#5e5ce6,#64d2ff); }
     .bar-row .val { text-align:right; font-weight:600; }
-    .legend { list-style:none; margin:16px 0 0; padding:0; font-size:.92rem; color:var(--muted); }
-    .legend li { display:flex; align-items:center; gap:8px; margin:6px 0; }
-    .legend i { width:12px; height:12px; border-radius:4px; display:inline-block; }
+    button.bar-row { width:100%; appearance:none; border:none; background:none; color:inherit; font:inherit; text-align:left; padding:4px 6px; margin:0 0 8px; border-radius:10px; cursor:pointer; }
+    button.bar-row:hover, button.bar-row:focus-visible { background:color-mix(in srgb, var(--accent) 10%, transparent); outline:none; }
+    button.bar-row:hover .name, button.bar-row:focus-visible .name { color:var(--text); }
     @media (max-width:720px){ .charts{grid-template-columns:1fr;} .bar-row{grid-template-columns:110px 1fr 48px;} }
   
-    .support-badges { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px; }
+    .support-badges { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
     .support-badge { display:inline-flex; align-items:center; border-radius:999px; padding:4px 10px;
       font-size:.78rem; font-weight:600; line-height:1.4; color:var(--accent);
       background:color-mix(in srgb, var(--accent) 12%, transparent); }
     .support-badge.litellm { color:#248a3d; background:color-mix(in srgb, #30d158 16%, transparent); }
-    .gpu-box { background:color-mix(in srgb, var(--border) 22%, transparent); border-radius:14px; padding:16px 18px; margin:0 0 18px; font-size:.92rem; line-height:1.7; }
+    .gpu-box { color:var(--muted); margin:0 0 12px; font-size:.9rem; line-height:1.6; }
+    .model-meta { color:var(--faint); font-size:.88rem; margin:0 0 12px; }
+    .model-card.highlight { outline:2px solid var(--accent); outline-offset:3px; }
     .gpu-box b { letter-spacing:-.01em; }
     .gpu-box .cost { color:var(--muted); }
     .cost-note { color:var(--faint); font-size:.88rem; margin:32px 0 0; line-height:1.7; }
@@ -88,23 +87,15 @@
     .hero h1 { font-size:clamp(1.9rem,5vw,2.6rem); margin:0 0 8px; }
     .lead { margin:0; font-size:1.05rem; }
     .updated-at { margin:10px 0 18px; }
-    .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 20px; }
-    .summary-card { background:var(--surface); border-radius:var(--radius); padding:16px 18px; min-width:0; }
-    .summary-card span { color:var(--faint); font-size:.8rem; font-weight:600; }
-    .summary-card b { display:block; margin:4px 0 2px; font-size:1.05rem; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .summary-card small { color:var(--muted); font-size:.88rem; }
-    .perf { color:var(--muted); font-size:.9rem; margin:0 0 14px; }
     .charts { grid-template-columns:1fr 1fr; margin:40px 0 0; }
     .chart-card { padding:22px; min-width:0; }
     .bar-row { grid-template-columns:104px minmax(0,1fr) 48px; gap:10px; }
-    @media (max-width:720px){ .summary{grid-template-columns:1fr;} .charts{grid-template-columns:1fr;} }
 
-    /* 레이아웃: 탭 → 요약 → 차트 → 검색/필터 → 모델 그리드 */
+    /* 레이아웃: 탭 → 차트 → 검색/필터 → 모델 그리드 */
     .tabs { margin:0 0 16px; flex-wrap:wrap; }
-    .summary { margin:0 0 16px; }
     .charts { grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 0 28px; }
     .chart-card { padding:20px; min-width:0; overflow:hidden; }
-    .bar-row { grid-template-columns:88px minmax(0,1fr) 44px; gap:8px; font-size:.82rem; }
+    .bar-row { grid-template-columns:80px minmax(0,1fr) 56px; gap:8px; font-size:.82rem; }
     .model-controls { margin:0 0 24px; }
     .model-controls input { flex:1 1 220px; min-width:0; }
     .model-controls select { max-width:100%; min-width:0; }
@@ -113,10 +104,9 @@
       .charts .chart-card:last-child { grid-column:1 / -1; }
     }
     @media (max-width:640px){
-      .summary { grid-template-columns:1fr; }
       .charts { grid-template-columns:minmax(0,1fr); }
       .charts .chart-card:last-child { grid-column:auto; }
-      .bar-row { grid-template-columns:96px minmax(0,1fr) 48px; }
+      .bar-row { grid-template-columns:96px minmax(0,1fr) 60px; }
       .model-controls input { flex-basis:100%; }
       .tabs button { padding:9px 16px; }
     }
@@ -160,7 +150,7 @@
     <section class="hero">
       <p class="eyebrow">모델 뉴스에서 다룬 모델들</p>
       <h1>모델, 한눈에.</h1>
-      <p class="lead">다운로드와 좋아요, 마지막 업데이트를 허깅페이스에서 실시간으로 가져옵니다. 체크하면 아래에서 나란히 비교할 수 있어요.</p>
+      <p class="lead">많이 쓰는 모델, 최근 업데이트, 새로 나온 모델을 차트로 먼저 봅니다. 항목을 누르면 아래 상세 카드로 이동해요.</p>
     </section>
     <p class="updated-at" id="updated-at">수치를 불러오는 중…</p>
     <div class="tabs" role="tablist">
@@ -168,11 +158,10 @@
       <button id="tab-featured">다룬 모델</button>
       <button id="tab-trending">지금 트렌딩</button>
     </div>
-    <div class="summary" id="summary" aria-label="요약"></div>
     <div class="charts">
-      <section class="chart-card"><h3>다운로드 상위</h3><div id="chart-downloads"></div></section>
-      <section class="chart-card"><h3>시간당 비용 (AWS, 로그)</h3><div id="chart-cost"></div></section>
-      <section class="chart-card"><h3>종류별 분포</h3><div id="chart-types"></div><ul class="legend" id="chart-legend"></ul></section>
+      <section class="chart-card"><h3>많이 쓰는 모델</h3><div id="chart-downloads"></div></section>
+      <section class="chart-card"><h3>최근 업데이트</h3><div id="chart-updated"></div></section>
+      <section class="chart-card"><h3>새로 나온 모델</h3><div id="chart-created"></div></section>
     </div>
     <div class="model-controls">
       <input id="q" type="search" placeholder="모델 검색" aria-label="모델 검색">
@@ -332,9 +321,8 @@
     var pr = GPU_PRICE[gpu];
     function cost(v) { return v == null ? "—" : "$" + (v * count).toFixed(2); }
     var monthly = pr.aws ? " · AWS 월 약 $" + Math.round(pr.aws * count * 730).toLocaleString() : "";
-    return '<div class="gpu-box"><b>' + p + 'B 파라미터</b> · VRAM BF16 약 ' + bf16 + 'GB / FP8 약 ' + fp8 + 'GB / INT4 약 ' + int4 + 'GB<br>' +
-      '추천 <b>' + gpu + ' × ' + count + '</b> (' + q.toUpperCase() + ' 기준)<br>' +
-      '<span class="cost">시간당 AWS ' + cost(pr.aws) + ' · GCP ' + cost(pr.gcp) + ' · Azure ' + cost(pr.azure) + monthly + '</span></div>';
+    return '<p class="gpu-box"><b>' + p + 'B</b> · ' + q.toUpperCase() + ' VRAM 약 ' + need + 'GB · ' + gpu + ' × ' + count +
+      ' · AWS ' + cost(pr.aws) + '/시간' + monthly + '</p>';
   }
   function fmt(n) {
     if (n == null) return "—";
@@ -370,14 +358,12 @@
     });
     document.getElementById("grid").innerHTML = rows.map(function (m) {
       var parts = m.id.split("/");
-      return '<article class="model-card">' +
+      return '<article class="model-card" data-model-id="' + m.id + '" tabindex="-1">' +
         '<p class="org">' + parts[0] + ' · ' + (TYPE_KO[m.pipeline] || m.pipeline || "기타") + '</p>' +
         '<h3><a href="https://huggingface.co/' + m.id + '" target="_blank" rel="noopener">' + parts.slice(1).join("/") + '</a></h3>' +
         '<p class="note">' + (m.rank ? m.rank + '위' + (m.delta ? ' · ' + m.delta : '') + (m.note ? ' · ' : '') : '') + m.note + '</p>' +
-        supportBadges(m) + '<p class="perf">성능 벤치마크는 측정 조건이 모델마다 달라 비교 수치로 싣지 않아요. 체급은 아래 파라미터로 가늠하세요.</p>' + gpuInfo(m) + '<div class="model-stats">' +
-        '<div><b>' + fmt(m.downloads) + '</b><span>다운로드</span></div>' +
-        '<div><b>' + fmt(m.likes) + '</b><span>좋아요</span></div>' +
-        '<div><b>' + ago(m.updated) + '</b><span>최근 업데이트</span></div></div>' +
+        supportBadges(m) + gpuInfo(m) +
+        '<p class="model-meta">다운로드 ' + fmt(m.downloads) + ' · 좋아요 ' + fmt(m.likes) + ' · 업데이트 ' + ago(m.updated) + '</p>' +
         '<div class="model-foot"><span>' + (m.created ? '출시 ' + ago(m.created) + ' · ' : '') + (m.post ? m.featured + ' 글에서 다룸 · <a href="' + m.post + '">글 보기</a>' : '주요 모델') + '</span>' +
         '<label class="compare-check"><input type="checkbox" data-id="' + m.id + '"' + (compareSet.has(m.id) ? " checked" : "") + '> 비교</label></div>' +
         '</article>';
@@ -416,61 +402,52 @@
     }).join("");
   }
 
-  function renderSummary() {
-    if (!data.length) { document.getElementById("summary").innerHTML = ""; return; }
-    function top(key) { return data.slice().sort(function(a,b){ return (b[key]||0) > (a[key]||0) ? 1 : -1; })[0]; }
-    function name(m) { return m ? m.id.split("/").slice(1).join("/") : "—"; }
-    var dl = top("downloads");
-    var up = data.slice().sort(function(a,b){ return new Date(b.updated||0)-new Date(a.updated||0); })[0];
-    var nw = data.slice().sort(function(a,b){ return new Date(b.created||0)-new Date(a.created||0); })[0];
-    document.getElementById("summary").innerHTML =
-      '<div class="summary-card"><span>가장 많이 쓰는 모델</span><b>' + name(dl) + '</b><small>다운로드 ' + fmt(dl && dl.downloads) + '</small></div>' +
-      '<div class="summary-card"><span>최근 업데이트</span><b>' + name(up) + '</b><small>' + ago(up && up.updated) + ' 업데이트</small></div>' +
-      '<div class="summary-card"><span>가장 새로 나온 모델</span><b>' + name(nw) + '</b><small>' + ago(nw && nw.created) + ' 출시</small></div>';
+  function chartRow(m, width, value, color) {
+    return '<button type="button" class="bar-row chart-link" data-model-id="' + m.id + '" aria-label="' + m.id + ' 상세 보기">' +
+      '<span class="name">' + m.id.split("/").slice(1).join("/") + '</span>' +
+      '<span class="bar-track"><span class="bar-fill" style="display:block;width:' + width + '%;background:' + color + '"></span></span>' +
+      '<span class="val">' + value + '</span></button>';
+  }
+  function dateChart(el, key, color) {
+    var rows = data.filter(function(m){ return m[key]; })
+      .sort(function(a,b){ return new Date(b[key]) - new Date(a[key]); }).slice(0,8);
+    var times = rows.map(function(m){ return new Date(m[key]).getTime(); });
+    var newest = Math.max.apply(null, times), oldest = Math.min.apply(null, times);
+    document.getElementById(el).innerHTML = rows.map(function(m){
+      var t = new Date(m[key]).getTime();
+      var w = newest === oldest ? 100 : 35 + (t - oldest) / (newest - oldest) * 65;
+      return chartRow(m, w, ago(m[key]), color);
+    }).join("");
   }
   function drawCharts() {
-    renderSummary();
     var top = data.slice().sort(function(a,b){return (b.downloads||0)-(a.downloads||0);}).slice(0,8);
     var max = Math.log10((top[0] && top[0].downloads) || 10);
     document.getElementById("chart-downloads").innerHTML = top.map(function(m){
       var w = Math.max(4, Math.log10(m.downloads||1) / max * 100);
-      return '<div class="bar-row"><span class="name">' + m.id.split("/").slice(1).join("/") +
-        '</span><div class="bar-track"><div class="bar-fill" style="width:' + w + '%"></div></div>' +
-        '<span class="val">' + fmt(m.downloads) + '</span></div>';
+      return chartRow(m, w, fmt(m.downloads), "linear-gradient(90deg,#5e5ce6,#64d2ff)");
     }).join("");
-    
-    var costRows = data.map(function(m){
-      var p = paramsOf(m); if (!p) return null;
-      var q = (document.getElementById("quant")||{}).value || "fp8";
-      var need = Math.ceil(p * (q==="bf16"?2.4:q==="int4"?0.6:1.2));
-      var gpu = need<=22?"L4 24GB":need<=44?"L40S 48GB":"H100 80GB";
-      var count = need<=76?1:Math.ceil(need/76);
-      return { name:m.id.split("/").slice(1).join("/"), cost:GPU_PRICE[gpu].aws*count };
-    }).filter(Boolean).sort(function(a,b){return b.cost-a.cost;}).slice(0,8);
-    var cmax = Math.log10(((costRows[0]||{}).cost||10)+1);
-    document.getElementById("chart-cost").innerHTML = costRows.map(function(r){
-      var w = Math.max(4, Math.log10(r.cost+1)/cmax*100);
-      return '<div class="bar-row"><span class="name">' + r.name + '</span><div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:linear-gradient(90deg,#ff9f0a,#ff6482)"></div></div><span class="val">$' + r.cost.toFixed(2) + '</span></div>';
-    }).join("");
-    var counts = {};
-    data.forEach(function(m){ var k = TYPE_KO[m.pipeline] || m.pipeline || "기타"; counts[k] = (counts[k]||0)+1; });
-    var entries = Object.entries(counts).sort(function(a,b){return b[1]-a[1];});
-    var colors = ["#5e5ce6","#64d2ff","#30d158","#ff9f0a","#ff6482","#bf5af2","#ffd60a","#86868b"];
-    var total = data.length || 1, acc = 0, r = 70, c = 2 * Math.PI * r;
-    var circles = entries.map(function(e,i){
-      var frac = e[1]/total, dash = frac*c;
-      var s = '<circle r="'+r+'" cx="90" cy="90" fill="none" stroke="'+colors[i%colors.length]+
-        '" stroke-width="26" stroke-dasharray="'+dash+' '+(c-dash)+'" stroke-dashoffset="'+(-acc*c)+
-        '" transform="rotate(-90 90 90)"/>';
-      acc += frac; return s;
-    }).join("");
-    document.getElementById("chart-types").innerHTML =
-      '<svg viewBox="0 0 180 180" width="180" height="180" style="width:180px;height:180px;display:block;margin:0 auto">' + circles +
-      '<text x="90" y="86" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">' + total + '</text>' +
-      '<text x="90" y="108" text-anchor="middle" font-size="13" fill="currentColor" opacity=".55">개 모델</text></svg>';
-    document.getElementById("chart-legend").innerHTML = entries.map(function(e,i){
-      return '<li><i style="background:'+colors[i%colors.length]+'"></i>' + e[0] + ' · ' + e[1] + '개</li>';
-    }).join("");
+    dateChart("chart-updated", "updated", "linear-gradient(90deg,#30d158,#64d2ff)");
+    dateChart("chart-created", "created", "linear-gradient(90deg,#ff9f0a,#ff6482)");
+    document.querySelectorAll(".chart-link").forEach(function(btn){
+      btn.addEventListener("click", function(){ goToModel(btn.dataset.modelId); });
+    });
+  }
+  function goToModel(id) {
+    var card = document.querySelector('.model-card[data-model-id="' + CSS.escape(id) + '"]');
+    if (!card) {
+      document.getElementById("q").value = "";
+      document.getElementById("type").value = "";
+      document.getElementById("mygpu").value = "0";
+      render();
+      card = document.querySelector('.model-card[data-model-id="' + CSS.escape(id) + '"]');
+    }
+    if (!card) return;
+    card.scrollIntoView({ behavior:"smooth", block:"center" });
+    card.classList.remove("highlight");
+    void card.offsetWidth;
+    card.classList.add("highlight");
+    card.focus({ preventScroll:true });
+    setTimeout(function(){ card.classList.remove("highlight"); }, 2400);
   }
   function setMode(m) {
     mode = m;
@@ -554,7 +531,7 @@
     document.getElementById(id).addEventListener("input", function(){ drawCharts(); render(); });
   });
   </script>
-  <script src="blog.js?v=202612141220" defer></script>
+  <script src="blog.js?v=202612141230" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
