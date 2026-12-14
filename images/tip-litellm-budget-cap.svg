@@ -1,0 +1,27 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="tip-budget-title tip-budget-desc" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="tip-budget-title">팀과 키 예산 상한 중 먼저 닿는 쪽이 요청을 막는다</title>
+<desc id="tip-budget-desc">LiteLLM 프록시가 요청 전에 팀 예산 500달러와 키 예산 100달러를 각각 확인합니다. 어느 한쪽이라도 상한에 닿으면 프로바이더를 부르기 전에 요청을 거부합니다.</desc>
+<style>
+.fill{transform-origin:120px 0;animation:grow 2.4s ease-out both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.fill{animation:none}}
+</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="80" y="96" font-size="40" font-weight="700" fill="#1d1d1f">상한은 겹겹이, 먼저 닿는 쪽이 막는다</text>
+<text x="80" y="140" font-size="24" fill="#6e6e73">요청 전에 확인하니, 폭주는 청구서가 아니라 거절로 끝납니다</text>
+
+<text x="80" y="232" font-size="26" font-weight="700" fill="#1d1d1f">팀 예산</text>
+<text x="1080" y="232" font-size="24" fill="#6e6e73" text-anchor="end">월 $500</text>
+<rect x="80" y="252" width="1040" height="52" rx="14" fill="#f2f2f4"/>
+<rect class="fill" x="80" y="252" width="640" height="52" rx="14" fill="#a8d8b2"/>
+<text x="104" y="288" font-size="24" font-weight="600" fill="#1d1d1f">이번 달 지출 $308</text>
+
+<text x="80" y="388" font-size="26" font-weight="700" fill="#1d1d1f">키 예산</text>
+<text x="1080" y="388" font-size="24" fill="#6e6e73" text-anchor="end">월 $100</text>
+<rect x="80" y="408" width="1040" height="52" rx="14" fill="#f2f2f4"/>
+<rect class="fill" x="80" y="408" width="1000" height="52" rx="14" fill="#248a3d"/>
+<text x="104" y="444" font-size="24" font-weight="600" fill="#ffffff">이번 달 지출 $96 — 거의 다 찼다</text>
+
+<rect x="80" y="520" width="1040" height="84" rx="16" fill="#fff4e5"/>
+<text x="120" y="572" font-size="27" font-weight="700" fill="#1d1d1f">상한 도달 → 프로바이더 호출 전 거부 (기본 422 budget_exceeded)</text>
+</svg>
