@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" font-family="sans-serif">
+  <style>.box{fill:none;stroke:#8a8a8a;stroke-width:1.5}.lbl{fill:#767676;font-size:15px}.ttl{fill:#767676;font-size:16px;font-weight:700}.arr{stroke:#8a8a8a;stroke-width:1.5;fill:none;marker-end:url(#a)}.on{stroke:#0066cc;stroke-width:2.5}.ont{fill:#0066cc;font-size:15px;font-weight:700}</style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs>
+  <text x="20" y="30" class="ttl">이전: 파드마다 각자 전달</text>
+  <rect x="20" y="50" width="110" height="36" rx="8" class="box"/><text x="42" y="73" class="lbl">파드 A</text>
+  <rect x="20" y="98" width="110" height="36" rx="8" class="box"/><text x="42" y="121" class="lbl">파드 B</text>
+  <rect x="20" y="146" width="110" height="36" rx="8" class="box"/><text x="42" y="169" class="lbl">파드 C</text>
+  <path d="M130,68 L235,105" class="arr"/><path d="M130,116 L235,116" class="arr"/><path d="M130,164 L235,127" class="arr"/>
+  <rect x="240" y="92" width="120" height="48" rx="8" class="box"/><text x="262" y="121" class="lbl">비용 원장</text>
+  <text x="395" y="30" class="ttl">v1.113.4: 한 번에 한 파드만</text>
+  <rect x="395" y="50" width="110" height="36" rx="8" class="box on"/><text x="417" y="73" class="ont">파드 A</text>
+  <rect x="395" y="98" width="110" height="36" rx="8" class="box"/><text x="417" y="121" class="lbl">파드 B</text>
+  <rect x="395" y="146" width="110" height="36" rx="8" class="box"/><text x="417" y="169" class="lbl">파드 C</text>
+  <path d="M505,68 L595,105" class="arr"/>
+  <rect x="600" y="92" width="110" height="48" rx="8" class="box"/><text x="618" y="121" class="lbl">비용 원장</text>
+  <text x="395" y="208" class="lbl">빼고 싶은 파드는 LITELLM_ACCOUNTING_DELIVERY_ENABLED=false</text>
+</svg>

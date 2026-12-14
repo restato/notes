@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>스택 노트 · 2026년 12월 14일 · 노트</title>
+  <meta name="description" content="LangGraph의 Python 3.10 지원 종료, LiteLLM 비용 원장의 단일 파드 전환, Langfuse 게이트웨이 폴백까지, 이번 주 업그레이드 전에 확인할 변경만 골랐습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/stack-news-2026-12-14.html">
+  <meta property="og:title" content="스택 노트: 패치 릴리스가 패치가 아닐 때">
+  <meta property="og:description" content="LangGraph의 Python 3.10 지원 종료, LiteLLM 비용 원장의 단일 파드 전환, Langfuse 게이트웨이 폴백까지, 이번 주 업그레이드 전에 확인할 변경만 골랐습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/stack-news-2026-12-14.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-stack-news-2026-12-14.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-stack-news-2026-12-14.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="스택 노트: 패치 릴리스가 패치가 아닐 때 — 노트">
+  <meta name="twitter:title" content="스택 노트: 패치 릴리스가 패치가 아닐 때">
+  <meta name="twitter:description" content="LangGraph의 Python 3.10 지원 종료, LiteLLM 비용 원장의 단일 파드 전환, Langfuse 게이트웨이 폴백까지, 이번 주 업그레이드 전에 확인할 변경만 골랐습니다.">
+  <meta name="twitter:image:alt" content="스택 노트: 패치 릴리스가 패치가 아닐 때 — 노트">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "스택 노트: 패치 릴리스가 패치가 아닐 때",
+    "description": "LangGraph의 Python 3.10 지원 종료, LiteLLM 비용 원장의 단일 파드 전환, Langfuse 게이트웨이 폴백까지, 이번 주 업그레이드 전에 확인할 변경만 골랐습니다.",
+    "datePublished": "2026-12-14",
+    "url": "https://notes.restatolabs.com/stack-news-2026-12-14.html",
+    "image": "https://notes.restatolabs.com/images/og-stack-news-2026-12-14.png",
+    "author": {"@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/"},
+    "publisher": {"@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/"},
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://notes.restatolabs.com/stack-news-2026-12-14.html"},
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">스택 노트 · LLM 도구 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
+      <h1>스택 노트: 패치 릴리스가 패치가 아닐 때</h1>
+      <p class="lead">지난 스택 노트 이후 이틀, 새 안정 릴리스는 LiteLLM과 Hermes Agent뿐이었습니다. 그런데 그 짧은 사이에 버전 숫자만 보고 넘기면 안 되는 변경이 몇 개 섞여 있어요. 이번 주는 지난 글에서 얕게 지나간 것까지 포함해, 업그레이드 전에 확인할 것만 다시 골랐습니다.</p>
+
+      <h2>이번 주 결론</h2>
+      <ul>
+        <li><strong>LangGraph 1.3</strong>은 Python 3.10 지원을 끊었습니다. 코어만이 아니라 prebuilt·CLI·SDK까지 같이요. 3.10 환경이면 업그레이드 전에 파이썬부터 올려야 합니다.</li>
+        <li><strong>LiteLLM v1.113.4</strong>는 비용 원장(spend ledger) 전달을 한 번에 한 파드에서만 돌게 바꿨습니다. 여러 파드로 프록시를 굴린다면 비용 숫자가 반영되는 방식이 달라집니다.</li>
+        <li><strong>Hermes Agent v1.0.3</strong>은 이름만 패치입니다. v1.0.2 이후 머지된 PR이 약 372개예요. Windows 앱 사용자는 업데이트 절차에 함정이 하나 있습니다.</li>
+      </ul>
+
+      <table>
+        <thead><tr><th>도구</th><th>바뀐 것</th><th>해야 할 일</th></tr></thead>
+        <tbody>
+          <tr><td>LangGraph 1.3.0~1.3.3</td><td>Python 3.10 지원 종료, 스트리밍 경로 최적화, v3 이벤트 스트리밍 deprecated</td><td>런타임이 3.10이면 파이썬 업그레이드 먼저, 새 스트리밍 코드는 v3를 피해서</td></tr>
+          <tr><td>LiteLLM v1.113.4</td><td>비용 원장 전달이 단일 파드 실행으로, FIPS 모드는 빌드를 따르고 설정은 무시됨</td><td>다중 파드면 원장 반영 지연 여부 확인, FIPS 이미지면 <code>fips_mode</code> 설정에 기대지 말 것</td></tr>
+          <tr><td>Langfuse v4.95~v4.98</td><td>AI 게이트웨이에 가상 모델 폴백·세션 기반 가중 라우팅, 베타 표시 제거</td><td>게이트웨이를 LiteLLM과 겹쳐 쓰고 있다면 역할 분담을 다시 정할 시점</td></tr>
+          <tr><td>Hermes Agent v1.0.3</td><td>PR 약 372개가 들어간 패치 릴리스, Windows 인앱 업데이트 실패 경로 안내</td><td>Windows Store형 앱이면 게이트웨이를 끄고 업데이트, 나머지는 평소보다 천천히</td></tr>
+        </tbody>
+      </table>
+
+      <h2>도구별로 보기</h2>
+
+      <h3>LangGraph 1.3 — 조용히 끊긴 Python 3.10</h3>
+      <p>지난 글에서 v3 이벤트 스트리밍 deprecation만 짚었는데, 정작 먼저 확인할 건 그 아래에 있었습니다. 1.3.0에서 코어, prebuilt, CLI, SDK가 한꺼번에 Python 3.10 지원을 버렸어요. 메이저 버전이 아니라 마이너에서 끊긴 거라, 의존성 업데이트 봇이 올려주는 대로 받았다가 설치 단계에서 막힐 수 있습니다.</p>
+      <p>왜 지금 끊었는지는 릴리스 목록이 말해 줍니다. 3.10 호환용 우회 코드를 걷어내는 커밋이 같이 들어갔고, 스트리밍 경로 최적화(<code>stream_mode="messages"</code>에서 새 입력 메시지만 스캔하는 식)가 이번 릴리스의 실질적인 내용이에요. 긴 대화에서 스트리밍이 느려지던 사람에게는 반가운 변경이고, 그 대가로 구버전 파이썬을 놓은 겁니다.</p>
+      <p>할 일은 단순합니다. 배포 환경 파이썬 버전을 확인하고, 3.10이면 LangGraph를 1.2.x에 고정해 둔 채 파이썬 업그레이드를 따로 계획하세요. 두 업그레이드를 한 번에 하면 문제가 생겼을 때 어느 쪽인지 가르기 어렵습니다.</p>
+
+      <h3>LiteLLM v1.113.4 — 비용 원장은 이제 한 파드만</h3>
+      <p>프록시를 여러 파드로 띄워 두면, 각 파드가 비용 원장을 각자 전달하려 들 수 있습니다. v1.113.4(그리고 1.112.6 백포트)는 이 전달을 한 번에 한 파드에서만 실행되게 바꿨어요. 특정 파드를 이 작업에서 빼고 싶으면 <code>LITELLM_ACCOUNTING_DELIVERY_ENABLED=false</code>로 끌 수 있습니다.</p>
+      <figure>
+        <img src="images/stack-ledger-2026-12-14.svg" alt="여러 파드가 동시에 비용 원장을 전달하던 방식에서, 한 번에 한 파드만 전달하는 방식으로 바뀐 그림">
+        <figcaption>중복 전달을 막는 대신, 원장 반영은 한 파드의 속도를 따라갑니다.</figcaption>
+      </figure>
+      <p>왜 바꿨는지는 짐작이 갑니다. 같은 지출이 두 번 반영되는 사고는 비용 숫자에 대한 신뢰를 한 번에 무너뜨리니까요. 대신 이제 원장 반영 속도는 담당 파드 하나에 묶입니다. 업그레이드 후 비용 대시보드 반영이 느려 보인다면, 고장이 아니라 이 변경 때문일 수 있어요. 지난 글에서 다룬 "ledger를 끄면 큐에 쌓인 지출이 합계에 안 들어간다"는 변경과 이어지는 흐름이라, 비용 추적을 쓰는 팀은 두 변경을 같이 놓고 숫자를 대조해 보는 게 좋습니다.</p>
+      <p>하나 더. FIPS 이미지에서는 <code>fips_mode</code>가 이제 빌드를 따르고, 설정값은 무시됩니다. FIPS 이미지를 쓰면서 설정을 꺼 두었다고 생각했다면 그 생각이 틀린 겁니다. 반대로 일반 이미지에서 설정을 켜는 방식도 더 이상 통하지 않아요. 보안 관련 설정이 "설정"에서 "어떤 이미지를 골랐는가"로 옮겨 간 셈입니다.</p>
+
+      <h3>Langfuse v4.95~v4.98 — 게이트웨이가 베타를 벗었다</h3>
+      <p>Langfuse의 AI 게이트웨이에 가상 모델(virtual model) 폴백 단계와 세션 기반 가중 라우팅이 들어갔고(v4.96), 다음 릴리스에서 베타 표시가 떨어졌습니다(v4.97). 가상 모델은 실제 모델 여러 개를 하나의 이름 뒤에 묶어, 하나가 죽으면 다음으로 넘어가게 하는 장치예요. LiteLLM이 하던 일과 정확히 겹칩니다.</p>
+      <p>그래서 이번 변경의 의미는 기능 자체보다 선택지에 있습니다. 트레이싱은 Langfuse, 라우팅과 폴백은 LiteLLM으로 나눠 쓰던 구성이라면, 이제 "게이트웨이를 하나로 합칠 수 있나"를 검토할 재료가 생긴 거예요. 물론 폴백 정책, 비용 계산, 키 관리까지 같은 수준인지는 직접 확인해야 합니다. 합치는 결정은 기능 목록이 아니라 장애 시나리오로 검증하세요. 프로바이더 하나를 죽여 놓고 요청이 어떻게 흘러가는지 보는 게 가장 빠른 방법입니다.</p>
+      <p>자잘한 것 중에서는 OpenAI의 <code>cache_write_tokens_details</code>를 파싱해 가격에 반영하기 시작한 수정이 눈에 띕니다. 캐시 쓰기 비용이 트레이스에서 빠져 있었다면, 업그레이드 후 비용 숫자가 오르는 게 정상입니다. 숫자가 올랐다고 놀라기 전에 이걸 먼저 의심하세요.</p>
+
+      <h3>Hermes Agent v1.0.3 — 패치라는 이름의 대규모 릴리스</h3>
+      <p>v1.0.3은 패치 릴리스라고 적혀 있지만, v1.0.2 이후 머지된 PR 약 372개, 커밋 1,660개가 들어 있습니다. 음성 입력·출력 쪽 기능이 대거 추가됐고, 정식 큐레이션 노트는 v1.1.0에서 나온다고 해요. 즉 지금은 변경 목록을 온전히 읽을 수 없는 상태로 업데이트하게 되는 겁니다.</p>
+      <p>Windows Store형 앱(v1.0.0~v1.0.2) 사용자는 특히 조심하세요. 백그라운드 게이트웨이가 도는 동안 인앱 업데이트가 실패합니다(오류 0x80073D02). 업데이트 창을 열어 둔 채 작업 관리자에서 게이트웨이 프로세스를 종료하고 다시 눌러야 해요. 이번 릴리스부터는 업데이트가 게이트웨이를 스스로 정리한다고 하니, 이 수고는 이번 한 번뿐입니다.</p>
+      <p>교훈은 버전 숫자를 믿지 말라는 겁니다. 패치 릴리스라도 들어간 PR 수와 "노트는 다음 버전에"라는 문구가 보이면, 사실상 마이너 릴리스처럼 취급하고 백업부터 챙기는 게 맞습니다.</p>
+
+      <h3>이번 주 조용한 도구들</h3>
+      <p>vLLM과 Claude Code는 지난 스택 노트 이후 새 안정 릴리스가 없었고, RisingWave는 최근 7일 안에 릴리스 자체가 없습니다(최신은 11월 23일 v3.1.2). 챙길 게 없으면 없다고 적는 게 이 시리즈의 규칙이라, 셋은 이번 주 쉬어 갑니다.</p>
+
+      <h2>이번 주 허깅페이스 모델</h2>
+      <p>트렌딩 상위는 여전히 Qwen4-35B-A3B와 그 파생 GGUF가 차지하고 있어, 원본 위주로 세 개만 골랐습니다. 수치는 2026년 12월 14일 오전 확인 기준입니다.</p>
+      <ul>
+        <li><strong>thinkingmachines/Inkling-2-Mini</strong> — 이미지+텍스트를 받는 MoE 모델로 Apache-2.0입니다. 라이선스가 깨끗해서 사내 실험에 바로 올려 보기 좋습니다. 좋아요 약 4,400개.</li>
+        <li><strong>baidu/Unlimited-SVG</strong> — 이미지를 보고 SVG를 내놓는 비전-언어 모델, MIT 라이선스. 아이콘·다이어그램을 벡터로 되돌리는 작업이 있다면 실험해 볼 만합니다. 좋아요 약 3,200개.</li>
+        <li><strong>ideogram-ai/Ideogram-4.6-dev</strong> — 이미지 편집·생성용 flow-matching 모델입니다. 다만 라이선스가 "other"로 표시돼 있어, 상업적 사용 전에 조건을 반드시 확인하세요. 좋아요 약 1,000개.</li>
+      </ul>
+
+      <h2>지식 한 스푼: 버전 숫자보다 변경의 무게를 보라</h2>
+      <p>이번 주 네 도구의 공통점은, 위험도가 버전 숫자와 반비례했다는 겁니다. 마이너 릴리스(LangGraph 1.3)가 런타임 지원을 끊었고, 패치 릴리스(Hermes v1.0.3)에 PR 372개가 들어갔고, 패치(LiteLLM v1.113.4)가 비용 반영 방식을 바꿨습니다. 반대로 Langfuse는 마이너를 네 번 올리는 동안 베타 표시를 떼는 쪽으로 움직였어요.</p>
+      <p>그래서 업그레이드 판단은 "패치니까 그냥 올리자"가 아니라 세 가지를 보는 습관이 낫습니다. 들어간 PR 수, 지원 종료·deprecation 같은 단어, 그리고 기본 동작이 바뀌었다는 문장. 이 셋 중 하나라도 걸리면 패치라도 스테이징을 거치세요. 버전 숫자는 제작사의 의도일 뿐, 내 시스템에 닿는 무게는 따로 재야 합니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 14일 확인한 각 프로젝트의 GitHub 릴리스 노트 — <a href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.0">LangGraph 1.3.0</a>, <a href="https://github.com/BerriAI/litellm/releases/tag/v1.113.4">LiteLLM v1.113.4</a>, <a href="https://github.com/langfuse/langfuse/releases/tag/v4.96.0">Langfuse v4.96.0</a>, <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3">Hermes Agent v1.0.3</a>, 그리고 허깅페이스 트렌딩 목록. 기본값과 동작은 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
