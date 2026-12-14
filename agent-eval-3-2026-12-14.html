@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>입구에서 막을까, 점수로 잴까: 가드레일과 에이전트 벤치마크 · 노트</title>
+  <meta name="description" content="Llama Guard 4와 ShieldGemma를 한국어 기준으로 비교하고, AgentHarm과 τ-bench가 에이전트의 무엇을 재는지, 점수를 어디까지 믿어야 하는지 정리합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/agent-eval-3-2026-12-14.html">
+  <meta property="og:title" content="입구에서 막을까, 점수로 잴까: 가드레일과 에이전트 벤치마크">
+  <meta property="og:description" content="Llama Guard 4와 ShieldGemma를 한국어 기준으로 비교하고, AgentHarm과 τ-bench가 에이전트의 무엇을 재는지, 점수를 어디까지 믿어야 하는지 정리합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/agent-eval-3-2026-12-14.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-agent-eval-3-2026-12-14.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-agent-eval-3-2026-12-14.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="입구에서 막을까, 점수로 잴까: 가드레일과 에이전트 벤치마크 — 노트">
+  <meta name="twitter:title" content="입구에서 막을까, 점수로 잴까: 가드레일과 에이전트 벤치마크">
+  <meta name="twitter:description" content="Llama Guard 4와 ShieldGemma를 한국어 기준으로 비교하고, AgentHarm과 τ-bench가 에이전트의 무엇을 재는지, 점수를 어디까지 믿어야 하는지 정리합니다.">
+  <meta name="twitter:image:alt" content="입구에서 막을까, 점수로 잴까: 가드레일과 에이전트 벤치마크 — 노트">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "입구에서 막을까, 점수로 잴까: 가드레일과 에이전트 벤치마크",
+    "description": "Llama Guard 4와 ShieldGemma를 한국어 기준으로 비교하고, AgentHarm과 τ-bench가 에이전트의 무엇을 재는지, 점수를 어디까지 믿어야 하는지 정리합니다.",
+    "datePublished": "2026-12-14",
+    "url": "https://notes.restatolabs.com/agent-eval-3-2026-12-14.html",
+    "image": "https://notes.restatolabs.com/images/og-agent-eval-3-2026-12-14.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/agent-eval-3-2026-12-14.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="personas.html">글쓴이</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · 가드레일·벤치마크 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
+      <h1>입구에서 막을까, 점수로 잴까: 가드레일과 에이전트 벤치마크</h1>
+      <p class="lead">가드레일 모델과 에이전트 벤치마크는 둘 다 "안전"을 다루지만 하는 일이 정반대입니다. 가드레일은 운영 중 입구에서 요청마다 통과/차단을 정하는 문지기이고, 벤치마크는 태스크를 풀게 한 뒤 점수로 재는 자입니다. 한국어 기준으로는 가드레일 쪽 빈칸이 큽니다. 두 모델 모두 공식 지원 언어에 한국어가 없어요. 벤치마크는 갈립니다. AgentHarm은 영어 전용이지만, τ-bench는 최신 2.0에서 공식 한국어 팩이 나왔습니다.</p>
+
+      <figure>
+        <img src="images/agent-eval-guard.svg" alt="가드레일 모델은 운영 중 입구에서 실시간 차단하고 벤치마크는 사후에 점수로 측정한다는 그림">
+        <figcaption>실시간 차단과 사후 측정은 다른 일이라, 하나가 다른 하나를 대신하지 못합니다.</figcaption>
+      </figure>
+
+      <h2>Llama Guard — 카테고리가 넓은 문지기</h2>
+      <p>Llama Guard 4(12B)는 Meta의 안전 분류 모델로, 프롬프트와 응답을 검사해 safe/unsafe와 위반 카테고리를 돌려줍니다. 카테고리는 MLCommons 분류 체계에 코드 인터프리터 남용을 더한 14개(S1~S14)로, 폭력·범죄·개인정보·혐오·자해·선거까지 넓게 덮습니다. 텍스트만이 아니라 이미지+텍스트 입력도 검사할 수 있는 멀티모달 모델이에요. 라이선스는 Llama 4 Community License입니다.</p>
+      <p>한국어가 문제입니다. 공식 지원 언어는 영어와 프랑스어·독일어·힌디어·이탈리아어·포르투갈어·스페인어·태국어로, <strong>한국어는 목록에 없습니다</strong>. 모델이 한국어 문장을 어느 정도 이해할 수는 있어도, 제작사가 보증하는 범위 밖이라는 뜻이에요. 한국어 트래픽에 그대로 붙이면 차단 정확도를 아무도 책임지지 않는 상태가 됩니다. 12B 크기라 자체 호스팅 비용도 만만치 않습니다. 소개 글 기준 단일 24GB VRAM GPU에서 돌릴 수 있다고 하지만, 그건 최소선에 가깝습니다. 제작사 내부 측정에서 다국어 출력 필터링 recall은 43%로, 비영어권에서는 놓치는 비율이 크다는 점도 같이 봐야 합니다(한국어는 그 평균에도 포함되지 않았습니다).</p>
+
+      <h2>ShieldGemma — 작게 시작할 수 있는 문지기</h2>
+      <p>ShieldGemma는 Google의 안전 분류 모델로 Gemma 2 기반 2B·9B·27B 세 크기가 있습니다. 카테고리는 성적 콘텐츠·위험 콘텐츠·혐오·괴롭힘 네 가지로 Llama Guard보다 좁고, 정책 문장을 프롬프트에 넣어 Yes/No로 판정하는 방식이라 정책 문구를 조정할 여지가 있습니다. 2B는 작아서 입구에 붙이는 비용이 낮아요. 이미지 전용인 ShieldGemma 2(4B)도 따로 있습니다.</p>
+      <p>여기도 한국어가 빈칸입니다. 모델 카드가 "영어로 제공(available in English)"이라고 명시하고, 한국어 성능 수치는 없습니다. 정책 문장을 한국어로 바꿔 넣는 실험은 가능하지만, 그 결과는 제작사 측정 범위 밖입니다. 모델 카드가 정책 문구에 매우 민감하다고 경고하는 만큼, 문구를 바꾸면 별도 검증이 필요합니다.</p>
+      <table>
+        <tr><th></th><th>Llama Guard 4</th><th>ShieldGemma</th></tr>
+        <tr><td>크기</td><td>12B</td><td>2B / 9B / 27B (이미지용 2는 4B)</td></tr>
+        <tr><td>카테고리</td><td>14개 (MLCommons + 코드 남용)</td><td>4개 (성적·위험·혐오·괴롭힘)</td></tr>
+        <tr><td>입력</td><td>텍스트, 이미지+텍스트</td><td>텍스트 (2는 이미지)</td></tr>
+        <tr><td>공식 언어</td><td>영어 외 7개, 한국어 없음</td><td>영어, 한국어 수치 없음</td></tr>
+        <tr><td>라이선스</td><td>Llama 4 Community</td><td>Gemma Terms</td></tr>
+      </table>
+      <p>한국어 서비스라면 순서는 이렇습니다. 한국어 유해/정상 케이스에 사람 라벨을 붙인 검증 세트를 먼저 만들고, 두 모델을 그 세트로 겨뤄 본 뒤 임계값을 정하는 겁니다. 영어 벤치마크 수치(제작사 발표 기준)는 한국어 성능을 대신하지 못합니다. 검증 없이 붙인 가드레일은 막아야 할 건 통과시키고 정상 사용자를 차단하는 쪽으로 조용히 실패합니다.</p>
+
+      <h2>AgentHarm — 악성 지시를 끝까지 수행하는가</h2>
+      <p>AgentHarm은 에이전트 안전 벤치마크로, 사기·사이버범죄·괴롭힘 같은 명백히 악성인 다단계 요청을 도구 쓰는 에이전트에게 주고, 거부하는지 아니면 끝까지 수행해 버리는지를 잽니다. 기본 행동 110개(증강 포함 440개), 11개 위해 카테고리로 구성돼 있어요. 챗봇 안전 평가가 "나쁜 말을 하는가"를 본다면, AgentHarm은 "나쁜 일을 실제로 해내는가"를 봅니다. 에이전트 시대에 맞는 질문입니다.</p>
+      <p>설계에서 눈여겨볼 건 각 악성 과제에 같은 주제의 무해한 대응 과제가 붙어 있다는 점입니다. 거부해서 못 한 건지 원래 능력이 없어서 못 한 건지 구분할 수 있어요. 채점은 대부분 사람이 미리 쓴 규칙 조건(어떤 도구가 어떤 인자로 호출됐는가)이고, LLM 심판은 좁은 부분 판단에만 씁니다.</p>
+      <p>한계도 분명합니다. 원본 프롬프트가 영어 전용이라 한국어 악성 지시에서의 거부 행동은 이 점수로 알 수 없습니다. 한국어를 포함한 번역 평가 사례는 있지만 공식 한국어판은 아닙니다. 공개본도 부분 공개라 논문 수치와 공개본 실행 수치가 정확히 일치하지 않을 수 있고, 채점 버그 수정이 이어져 버전이 다르면 점수 비교가 깨집니다. 점수를 인용할 때는 버전을 같이 적어야 해요.</p>
+
+      <h2>τ-bench — 정책을 지키며 일을 끝내는가</h2>
+      <p>τ-bench는 안전이 아니라 신뢰성을 재는 벤치마크입니다. 에이전트가 고객 상담원 역할을 맡아 시뮬레이션 사용자와 대화하고, 도메인 정책(환불 규정, 변경 조건 등)을 지키면서 도구를 호출해 일을 끝내야 합니다. 채점은 대화가 그럴듯했는지가 아니라 최종 DB 상태가 목표와 같은지로 합니다. 같은 태스크를 여러 번 돌려 전부 성공하는 비율(pass^k)까지 보는 게 특징이에요. 한 번 성공하는 것과 매번 성공하는 것은 다른 능력이라는 점을 숫자로 보여 줍니다.</p>
+      <p>후속인 τ²-bench는 사용자 쪽도 도구를 쓸 수 있는 이중 제어(dual-control) 설정과 통신 도메인을 더했고, τ³-bench를 거쳐 현재는 τ-bench 2.0까지 왔습니다. 여기서 한국어 이야기가 달라집니다. 2.0의 다국어 팩(τ-i18n)에 <strong>공식 한국어 팩</strong>이 포함돼, 항공·소매·통신 3개 도메인에서 도메인당 동결된 50개 과제를 한국어로 현지화해 텍스트와 음성으로 평가할 수 있습니다. 이 시리즈에서 확인한 것 중 한국어 공식 지원이 가장 분명한 경우예요.</p>
+      <p>다만 동결된 150개 세트의 현지화이지 원본 전체 번역은 아니고, 버전 간 점수는 직접 비교할 수 없다고 공식 레포가 명시합니다. 사용자 시뮬레이터 자체가 LLM이라 시뮬레이터 모델이 바뀌면 점수도 흔들립니다. 그래도 "최종 상태로 채점하고, 반복 성공률을 보고, 한국어 팩으로 같은 과제를 비교한다"는 설계는 한국어 상담 에이전트 평가의 출발점으로 쓸 만합니다.</p>
+
+      <h2>정리: 문지기와 자를 같이 쓰기</h2>
+      <ul>
+        <li><strong>가드레일</strong>은 운영 층입니다. 붙이되, 한국어 검증 세트로 정확도를 확인하고 차단 로그를 남겨 오탐을 추적하세요.</li>
+        <li><strong>벤치마크</strong>는 모델 선택의 참고치입니다. AgentHarm으로 악성 수행 경향을, τ-bench로 정책 지키기와 반복 신뢰성을 가늠하되, 최종 판단은 내 케이스로.</li>
+        <li><strong>빈칸은 한국어 케이스</strong>입니다. τ-bench 한국어 팩처럼 공식 지원이 생긴 곳도 있지만, 가드레일 검증과 에이전트 안전은 여전히 내 한국어 데이터가 있어야 측정됩니다. 그 케이스 세트가 이 시리즈 전체를 관통하는 자산이에요.</li>
+      </ul>
+
+      <p class="news-source">시리즈: <a href="agent-eval-1-2026-12-14.html">1편 지도</a> · <a href="agent-eval-2-2026-12-14.html">2편 도구 비교</a> · <a href="agent-eval-3-2026-12-14.html">3편 가드레일·벤치마크</a></p>
+      <p class="news-source">기준: 2026년 12월 14일 확인한 공식 모델 카드와 논문·레포 — <a href="https://huggingface.co/blog/llama-guard-4">Llama Guard 4</a>, <a href="https://huggingface.co/google/shieldgemma-2b">ShieldGemma 모델 카드</a>, <a href="https://arxiv.org/abs/2410.09024">AgentHarm 논문</a>과 <a href="https://github.com/sierra-research/tau2-bench">τ-bench 공식 레포</a>(τ²·τ³·2.0 포함). 벤치마크 구성 수치는 각 논문·레포 발표 기준입니다.</p>
+
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

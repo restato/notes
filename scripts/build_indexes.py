@@ -54,6 +54,7 @@ SERIES = [
     ("openbot-", "도구 탐구"),
     ("risingwave-params-", "기능 하나씩"),
     ("risingwave-deep-", "기능 하나씩"),
+    ("agent-eval-", "도구 탐구"),
 ]
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
@@ -138,7 +139,8 @@ def load_posts(root):
         + sorted(root.glob("self-improvement-memory-*.html")) \
         + sorted(root.glob("openbot-*.html")) \
         + sorted(root.glob("risingwave-params-*.html")) \
-        + sorted(root.glob("risingwave-deep-*.html"))
+        + sorted(root.glob("risingwave-deep-*.html")) \
+        + sorted(root.glob("agent-eval-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 

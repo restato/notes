@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>시험지·탐침·실험실: promptfoo·garak·Inspect AI 비교 · 노트</title>
+  <meta name="description" content="promptfoo 0.128, garak v0.18, Inspect AI 0.3.297을 시험지·탐침·실험실로 구분해 비교하고, 한국어 테스트가 어디까지 되는지 공식 문서 기준으로 확인합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/agent-eval-2-2026-12-14.html">
+  <meta property="og:title" content="시험지·탐침·실험실: promptfoo·garak·Inspect AI 비교">
+  <meta property="og:description" content="promptfoo 0.128, garak v0.18, Inspect AI 0.3.297을 시험지·탐침·실험실로 구분해 비교하고, 한국어 테스트가 어디까지 되는지 공식 문서 기준으로 확인합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/agent-eval-2-2026-12-14.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-agent-eval-2-2026-12-14.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-agent-eval-2-2026-12-14.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="시험지·탐침·실험실: promptfoo·garak·Inspect AI 비교 — 노트">
+  <meta name="twitter:title" content="시험지·탐침·실험실: promptfoo·garak·Inspect AI 비교">
+  <meta name="twitter:description" content="promptfoo 0.128, garak v0.18, Inspect AI 0.3.297을 시험지·탐침·실험실로 구분해 비교하고, 한국어 테스트가 어디까지 되는지 공식 문서 기준으로 확인합니다.">
+  <meta name="twitter:image:alt" content="시험지·탐침·실험실: promptfoo·garak·Inspect AI 비교 — 노트">
+  <meta property="article:published_time" content="2026-12-14T00:00:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "시험지·탐침·실험실: promptfoo·garak·Inspect AI 비교",
+    "description": "promptfoo 0.128, garak v0.18, Inspect AI 0.3.297을 시험지·탐침·실험실로 구분해 비교하고, 한국어 테스트가 어디까지 되는지 공식 문서 기준으로 확인합니다.",
+    "datePublished": "2026-12-14",
+    "url": "https://notes.restatolabs.com/agent-eval-2-2026-12-14.html",
+    "image": "https://notes.restatolabs.com/images/og-agent-eval-2-2026-12-14.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/agent-eval-2-2026-12-14.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="personas.html">글쓴이</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · 평가 도구 비교 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-14">2026년 12월 14일 월요일</time>
+      <h1>시험지·탐침·실험실: promptfoo·garak·Inspect AI 비교</h1>
+      <p class="lead">직접 돌리는 도구 세 가지는 비유로 구분하면 쉽습니다. promptfoo는 <strong>시험지</strong>(내 케이스를 채점하고 CI에서 회귀를 막음), garak은 <strong>탐침</strong>(알려진 공격을 대량으로 쏘아 취약점을 스캔), Inspect AI는 <strong>실험실</strong>(데이터셋·솔버·채점기를 코드로 조합해 샌드박스에서 에이전트까지 평가)입니다. 셋 다 오픈소스지만 성격이 달라서, 하나가 다른 하나를 대체하지 않습니다.</p>
+
+      <figure>
+        <img src="images/agent-eval-tools.svg" alt="promptfoo는 시험지, garak은 탐침, Inspect AI는 샌드박스 실험실이라는 비유로 세 도구를 비교한 그림">
+        <figcaption>시험지·탐침·실험실 — 같은 "평가 도구"라도 하는 일이 다릅니다.</figcaption>
+      </figure>
+
+      <h2>promptfoo — 앱을 시험 보는 도구</h2>
+      <p>promptfoo(0.128.0, 2026년 12월 13일, MIT)는 LLM 앱의 프롬프트·모델·RAG·에이전트를 평가하고 자동 레드팀 스캔까지 하는 CLI입니다. 설정은 YAML 하나로, 프롬프트 × 모델 × 테스트 케이스 매트릭스를 돌리고 결과를 나란히 비교합니다. 채점은 문자열 포함·정규식·JSON 검사 같은 결정적 assertion과, LLM 루브릭 채점을 섞을 수 있어요.</p>
+      <p>강점은 모델 자체가 아니라 "우리 앱이 정책·권한·업무 규칙을 지키는가"를 테스트한다는 점입니다. HTTP 엔드포인트를 그대로 대상으로 삼을 수 있어 실제 배포된 앱을 찌를 수 있고, 레드팀 plugin이 공식 문서 기준 157개로 인젝션·탈옥·PII 유출·권한 우회(RBAC/BOLA)까지 앱 단위 위험을 다룹니다. CI 게이트로 붙이기 가장 쉬운 도구예요.</p>
+      <p>주의할 점은 레드팀의 일부 plugin이 원격 생성 서비스를 쓴다는 것입니다. 앱 설명과 프롬프트가 외부로 나갈 수 있으니, 민감한 시스템이면 원격 생성을 끄는 설정을 먼저 확인해야 합니다. 생성형 공격과 LLM 채점은 실행마다 흔들리고 오탐도 생기므로, 채점 루브릭은 직접 다듬어야 합니다.</p>
+
+      <h2>garak — 모델을 스캔하는 도구</h2>
+      <p>garak(v0.18.0, 2026년 12월 4일, Apache-2.0)은 NVIDIA의 LLM 취약점 스캐너입니다. 구조는 probe(공격 프롬프트 묶음) + generator(대상 모델·엔드포인트) + detector(실패 판정) + buff(인코딩·번역 같은 프롬프트 변형)입니다. 공식 README 기준 probe가 190개 이상으로, 탈옥·인젝션·데이터 유출·유해 콘텐츠·오정보까지 알려진 공격 카탈로그의 폭이 가장 넓은 축이에요.</p>
+      <p>대신 앱 품질 평가 도구는 아닙니다. 업무 정확도나 RAG 답변 품질은 직접 probe와 detector를 만들지 않으면 약합니다. 전체 스캔은 생성 횟수가 많아 시간과 비용이 크니, 태그(OWASP 등)로 범위를 좁혀 돌리는 게 현실적입니다. v0.18.0에서는 기본 활성 probe 구성이 바뀌었으므로, 업그레이드하면 이전 스캔 결과와 직접 비교하기 전에 기본 세트를 확인해야 합니다.</p>
+
+      <h2>Inspect AI — 평가를 설계하는 프레임워크</h2>
+      <p>Inspect AI(0.3.297, 2026년 12월 9일, MIT)는 영국 AI Security Institute와 Meridian Labs가 만든 평가 프레임워크입니다. 평가 단위는 Task = Dataset + Solver + Scorer로, 전부 Python 코드로 조합합니다. 공식 문서 기준 200개 이상의 사전 구축 평가가 있고, 도구 호출·MCP·bash/python 같은 도구를 샌드박스(Docker·Kubernetes 등)에서 실행하는 에이전트 평가까지 확장됩니다. vLLM 같은 로컬 모델 평가와도 잘 맞아요.</p>
+      <p>강점은 정밀한 통제와 재현성입니다. 로그와 트랜스크립트를 남기고 Inspect View로 들여다볼 수 있어, "왜 이 점수가 나왔는지"를 파고들기 좋습니다. 약점은 진입 장벽입니다. YAML로 끝나지 않고 Python으로 Task를 작성해야 하고, 아직 0.3.x라 릴리스가 잦고 breaking change가 섞여 있어 버전 고정이 필요합니다. 또 자동 공격 생성 레드팀 스캐너는 아니라서, 안전 평가는 적대 케이스를 데이터셋으로 직접 구성해야 합니다.</p>
+
+      <h2>한국어 테스트는 어디까지 되나</h2>
+      <table>
+        <tr><th>도구</th><th>한국어 케이스 직접 넣기</th><th>내장 한국어 근거</th></tr>
+        <tr><td>promptfoo</td><td>YAML의 변수·프롬프트·assertion에 한국어 그대로 가능</td><td>레드팀 <code>language</code> 지정 가능하나, 한국어 허용 값과 생성 품질은 공식 문서만으로 확인 안 됨</td></tr>
+        <tr><td>garak</td><td>커스텀 probe를 Python으로 작성해야 함</td><td><code>target_lang</code> 번역 경로 있음. 한국어 전용 probe는 확인 안 됨, detector는 영어 중심이라는 제한 명시</td></tr>
+        <tr><td>Inspect AI</td><td>CSV/JSON/HF 데이터셋으로 가장 유연하게 가능</td><td>언어 중립 구조. 한국어 벤치마크 내장은 확인 안 됨</td></tr>
+      </table>
+      <p>셋 다 "한국어 케이스를 넣는 것"은 됩니다. 차이는 얼마나 쉽게 넣느냐예요. promptfoo와 Inspect AI는 데이터만 바꾸면 되고, garak은 코드 작성이 필요합니다. 반대로 내장 한국어 데이터셋이나 한국어 성능 수치를 공식으로 확인한 도구는 없었습니다. 레드팀 자동 생성도 기본값이 영어라, 설정을 바꾸지 않으면 한국어 사용자에게 오지 않는 공격으로 테스트하게 됩니다.</p>
+      <p>실무적으로는 이렇게 권합니다. 한국어 케이스 수백 개(정상 케이스 + 인젝션·탈옥 케이스)를 먼저 만들고, promptfoo로 CI 회귀와 레드팀을, garak으로 모델 교체 시 취약점 스캔을, Inspect AI로 에이전트 행동 평가가 필요해질 때 정밀 측정을 맡기는 조합입니다. 케이스가 자산이고 도구는 그 케이스를 돌리는 기계예요.</p>
+
+      <p class="news-source">시리즈: <a href="agent-eval-1-2026-12-14.html">1편 지도</a> · <a href="agent-eval-2-2026-12-14.html">2편 도구 비교</a> · <a href="agent-eval-3-2026-12-14.html">3편 가드레일·벤치마크</a></p>
+      <p class="news-source">기준: 2026년 12월 14일 확인한 공식 문서와 릴리스 — promptfoo 0.128.0 <a href="https://www.promptfoo.dev/docs/intro/">문서</a>·<a href="https://www.promptfoo.dev/docs/red-team/configuration/">레드팀 설정</a>, garak v0.18.0 <a href="https://github.com/NVIDIA/garak">레포</a>·<a href="https://reference.garak.ai/en/latest/translation.html">번역 문서</a>, Inspect AI 0.3.297 <a href="https://inspect.aisi.org.uk/">문서</a>. 한국어 내장 지원 여부는 공식 문서에서 확인한 범위까지만 적었고, 확인 안 된 부분은 본문에 표시했습니다.</p>
+
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
