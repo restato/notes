@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://notes.restatolabs.com/tools.html">
   <meta property="og:locale" content="ko_KR">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
-  <link rel="stylesheet" href="style.css?v=202612141210">
+  <link rel="stylesheet" href="style.css?v=202612141245">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -48,6 +48,8 @@
   }
   </script>
   <style>
+    .series-section{margin-top:24px}
+    .section-title{font-size:1.35rem;margin-bottom:16px}
     .timeline-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
     .timeline-card{background:var(--surface);border-radius:20px;padding:26px 28px}
     .timeline-card h3{margin:0 0 14px;font-size:1.05rem}
@@ -79,11 +81,10 @@
       <a href="recipes.html">레시피</a>
       <a href="calculator.html">계산기</a>
     </nav>
-    <section class="hero">
-      <p class="eyebrow">도구 모아보기</p>
-      <h1>도구 모아보기</h1>
-      <p class="lead">실제로 쓰고 있는 LLM 도구들을 모아둔 페이지입니다. 도구 이름을 누르면 그 도구와 관련된 글만 골라 볼 수 있어요.</p>
-      <p>릴리스에서 챙길 변경은 스택 노트에서, 기능 하나하나의 동작 방식은 기능 하나씩에서 다룹니다.</p>
+    <section class="hero compact">
+      <p class="eyebrow">쓰고 있는 도구</p>
+      <h1>도구</h1>
+      <p class="lead">최신 버전과 도구별 관련 글을 한곳에서 봅니다.</p>
     </section>
 
     <section class="series-section">
@@ -137,7 +138,7 @@
     <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
   </footer>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
-  <script src="blog.js?v=202612141157" defer></script>
+  <script src="blog.js?v=202612141245" defer></script>
 <script>
   document.querySelectorAll(".tool-version").forEach(function(el){
     fetch("https://api.github.com/repos/" + el.dataset.repo + "/releases/latest")

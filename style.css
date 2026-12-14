@@ -137,6 +137,11 @@ main { max-width: var(--content); margin: 0 auto; padding: 0 22px 96px; }
   color: var(--muted); font-size: 1.3rem; line-height: 1.55;
   margin: 0 auto; max-width: 680px; letter-spacing: -.015em;
 }
+/* 탐색 페이지 상단 — 제목과 핵심 설명만 짧게 */
+.hero.compact { padding: 28px 0 18px; text-align: left; }
+.hero.compact .eyebrow { font-size: .88rem; margin-bottom: 6px; }
+.hero.compact h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin-bottom: 8px; }
+.hero.compact .lead { margin: 0; max-width: 760px; font-size: 1.02rem; line-height: 1.55; }
 
 /* 섹션 */
 .section-title {
@@ -301,6 +306,8 @@ article.post > img { border-radius: var(--radius); margin: 1.5em 0; }
   .site-header nav { gap: 16px; font-size: .8rem; }
   main { padding: 0 20px 72px; }
   .hero { padding: 64px 0 44px; }
+  .hero.compact { padding: 22px 0 14px; }
+  .hero.compact .lead { font-size: .98rem; }
   .lead { font-size: 1.15rem; }
   .series-grid { grid-template-columns: 1fr; }
   .series-section, .recent-section { margin-top: 52px; }

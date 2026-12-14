@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 기준으로 비교합니다. 한국어 CER 벤치마크, 라이선스, VRAM, 실행 방법과 브라우저 데모까지.">
   <meta name="twitter:image:alt" content="STT 모델 비교 — 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
-  <link rel="stylesheet" href="style.css?v=202612141210">
+  <link rel="stylesheet" href="style.css?v=202612141245">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <style>
-    .stt-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 28px; }
+    .stt-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 18px; }
     .stt-controls select { appearance:none; background:var(--surface); color:var(--text); border:none;
       border-radius:999px; padding:10px 18px; font:inherit; font-size:.95rem; }
     .stt-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
@@ -108,10 +108,10 @@
       <a href="recipes.html">레시피</a>
       <a href="calculator.html">계산기</a>
     </nav>
-    <section class="hero">
+    <section class="hero compact">
       <p class="eyebrow">비교 · 음성 인식</p>
-      <h1>STT 모델 비교</h1>
-      <p class="lead">한국어 전사가 목적이라면 영어 WER 순위는 별 도움이 안 됩니다. Cohere Transcribe 2, Qwen3-ASR, Whisper를 한국어 CER(글자 오류율) 기준으로 놓고 봤습니다. 측정 조건이 다른 숫자는 같은 차트에 섞지 않았고, 공개 측정이 없는 칸은 없다고 적었습니다.</p>
+      <h1>STT</h1>
+      <p class="lead">한국어 CER 기준으로 비교합니다. 측정 조건이 다른 숫자는 섞지 않고, 공개 측정이 없으면 없다고 적었습니다.</p>
     </section>
 
     <div class="stt-controls">
@@ -351,7 +351,7 @@
       });
     })();
   </script>
-  <script src="blog.js?v=202612141157" defer></script>
+  <script src="blog.js?v=202612141245" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
