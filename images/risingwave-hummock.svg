@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img"><rect width="880" height="420" rx="24" fill="#f5f5f7"/>
+<rect x="70" y="70" width="300" height="90" rx="16" fill="#c2185b"/><text x="220" y="110" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">MemTable</text><text x="220" y="140" text-anchor="middle" font-size="17" fill="#ffd7e6">메모리 · 최근 쓰기</text>
+<path d="M220 165 v55" stroke="#86868b" stroke-width="6"/>
+<rect x="70" y="225" width="300" height="90" rx="16" fill="#fff" stroke="#d2d2d7"/><text x="220" y="265" text-anchor="middle" font-size="24" font-weight="700" fill="#1d1d1f">SST 파일들</text><text x="220" y="295" text-anchor="middle" font-size="17" fill="#6e6e73">오브젝트 스토리지</text>
+<path d="M380 270 h110" stroke="#86868b" stroke-width="6"/>
+<circle cx="590" cy="270" r="72" fill="#7d3fc4"/><text x="590" y="262" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">compaction</text><text x="590" y="290" text-anchor="middle" font-size="16" fill="#e3d4ff">합치고 버리기</text>
+<path d="M590 195 v-60 h-220" stroke="#7d3fc4" stroke-width="5" fill="none" stroke-dasharray="8 7"/>
+<rect x="700" y="70" width="130" height="90" rx="16" fill="#1a7f37"/><text x="765" y="110" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">블록 캐시</text><text x="765" y="138" text-anchor="middle" font-size="16" fill="#c8f0d4">읽기 가속</text>
+<text x="70" y="385" font-size="19" fill="#6e6e73">조인 상태 = 유입률 × 보관 기간 — 워터마크가 만료를 정한다</text></svg>
