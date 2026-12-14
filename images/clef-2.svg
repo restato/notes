@@ -1,0 +1,46 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="clef2-title clef2-desc" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="clef2-title">Clef-2: 한 번 읽고, 전부 판단한다</title><desc id="clef2-desc">텍스트·JSON·이미지 상태와 타입 질문이 Qwen4 백본과 joint schema head를 한 번 통과해 질문별 확률로 나오는 그림. 아래에는 호스팅과 자체 호스팅 두 갈래가 있다</desc>
+<style>
+.flow{animation:flow 5.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes flow{0%{transform:translateX(0);opacity:0}15%{opacity:.95}85%{opacity:.95}100%{transform:translateX(120px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none;opacity:.95}}
+</style>
+<defs>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" rx="28" fill="#ffffff"/>
+<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">한 번 읽고, 전부 판단한다</text>
+<text x="54" y="112" font-size="19" fill="#6e6e73">생성 없이 확률만 — 호스팅은 비싸고, 가중치는 공짜다</text>
+
+<g filter="url(#soft)"><rect x="54" y="170" width="250" height="200" rx="24" fill="#fff" stroke="#e5e5ea"/></g>
+<text x="179" y="222" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle">상태 + 질문</text>
+<rect x="82" y="244" width="194" height="34" rx="17" fill="#f0f0f3"/><text x="179" y="267" font-size="16" fill="#1d1d1f" text-anchor="middle">텍스트 · JSON · 이미지</text>
+<rect x="82" y="292" width="194" height="34" rx="17" fill="#f0f0f3"/><text x="179" y="315" font-size="16" fill="#1d1d1f" text-anchor="middle">noul · choice · score</text>
+
+<circle class="flow" cx="318" cy="270" r="7" fill="#1a7f37"/>
+<line x1="310" y1="270" x2="420" y2="270" stroke="#a1a1a6" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+<g filter="url(#soft)"><rect x="430" y="170" width="380" height="200" rx="24" fill="#eef7f0" stroke="#1a7f37" stroke-width="2.5"/></g>
+<text x="620" y="232" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">Clef-2</text>
+<text x="620" y="272" font-size="17" fill="#6e6e73" text-anchor="middle">Qwen4-35B-A3B 백본</text>
+<text x="620" y="302" font-size="17" fill="#6e6e73" text-anchor="middle">+ joint schema head</text>
+<text x="620" y="340" font-size="16" font-weight="600" fill="#1a7f37" text-anchor="middle">포워드 패스 1회</text>
+
+<line x1="816" y1="270" x2="926" y2="270" stroke="#a1a1a6" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+<g filter="url(#soft)"><rect x="936" y="170" width="210" height="200" rx="24" fill="#fff" stroke="#e5e5ea"/></g>
+<text x="1041" y="240" font-size="34" font-weight="700" fill="#1a7f37" text-anchor="middle">P = 0.87</text>
+<text x="1041" y="282" font-size="17" fill="#6e6e73" text-anchor="middle">선택지별 확률</text>
+<text x="1041" y="312" font-size="17" fill="#6e6e73" text-anchor="middle">파싱할 문장 없음</text>
+
+<g filter="url(#soft)"><rect x="54" y="440" width="530" height="130" rx="24" fill="#fff" stroke="#e5e5ea"/></g>
+<text x="90" y="494" font-size="23" font-weight="700" fill="#1d1d1f">호스팅 (Workers AI)</text>
+<text x="90" y="530" font-size="17" fill="#6e6e73">65,536토큰 · 이미지 32장 · $0.24/100만 토큰</text>
+
+<g filter="url(#soft)"><rect x="616" y="440" width="530" height="130" rx="24" fill="#fff" stroke="#1a7f37" stroke-width="2"/></g>
+<text x="652" y="494" font-size="23" font-weight="700" fill="#1d1d1f">자체 호스팅 (Apache-2.0)</text>
+<text x="652" y="530" font-size="17" fill="#6e6e73">가중치 무료 · 커스텀 코드와 GPU는 내 몫</text>
+
+<text x="600" y="632" font-size="16" fill="#6e6e73" text-anchor="middle">한국어 판단 수치는 아직 없다 — 임계값은 자기 라벨로 검증</text>
+</svg>
