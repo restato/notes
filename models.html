@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="모델 뉴스에서 다룬 허깅페이스 모델들을 다운로드, 좋아요, 최근 업데이트 기준으로 한눈에 비교합니다. 수치는 허깅페이스에서 실시간으로 가져옵니다.">
   <meta name="twitter:image:alt" content="모델 한눈에 — 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
-  <link rel="stylesheet" href="style.css?v=202612141215">
+  <link rel="stylesheet" href="style.css?v=202612141220">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -98,6 +98,28 @@
     .chart-card { padding:22px; min-width:0; }
     .bar-row { grid-template-columns:104px minmax(0,1fr) 48px; gap:10px; }
     @media (max-width:720px){ .summary{grid-template-columns:1fr;} .charts{grid-template-columns:1fr;} }
+
+    /* 레이아웃: 탭 → 요약 → 차트 → 검색/필터 → 모델 그리드 */
+    .tabs { margin:0 0 16px; flex-wrap:wrap; }
+    .summary { margin:0 0 16px; }
+    .charts { grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 0 28px; }
+    .chart-card { padding:20px; min-width:0; overflow:hidden; }
+    .bar-row { grid-template-columns:88px minmax(0,1fr) 44px; gap:8px; font-size:.82rem; }
+    .model-controls { margin:0 0 24px; }
+    .model-controls input { flex:1 1 220px; min-width:0; }
+    .model-controls select { max-width:100%; min-width:0; }
+    @media (max-width:900px){
+      .charts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .charts .chart-card:last-child { grid-column:1 / -1; }
+    }
+    @media (max-width:640px){
+      .summary { grid-template-columns:1fr; }
+      .charts { grid-template-columns:minmax(0,1fr); }
+      .charts .chart-card:last-child { grid-column:auto; }
+      .bar-row { grid-template-columns:96px minmax(0,1fr) 48px; }
+      .model-controls input { flex-basis:100%; }
+      .tabs button { padding:9px 16px; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -141,12 +163,16 @@
       <p class="lead">다운로드와 좋아요, 마지막 업데이트를 허깅페이스에서 실시간으로 가져옵니다. 체크하면 아래에서 나란히 비교할 수 있어요.</p>
     </section>
     <p class="updated-at" id="updated-at">수치를 불러오는 중…</p>
-    <div class="summary" id="summary" aria-label="요약"></div>
-    
     <div class="tabs" role="tablist">
       <button id="tab-major" class="active">주요 모델</button>
       <button id="tab-featured">다룬 모델</button>
       <button id="tab-trending">지금 트렌딩</button>
+    </div>
+    <div class="summary" id="summary" aria-label="요약"></div>
+    <div class="charts">
+      <section class="chart-card"><h3>다운로드 상위</h3><div id="chart-downloads"></div></section>
+      <section class="chart-card"><h3>시간당 비용 (AWS, 로그)</h3><div id="chart-cost"></div></section>
+      <section class="chart-card"><h3>종류별 분포</h3><div id="chart-types"></div><ul class="legend" id="chart-legend"></ul></section>
     </div>
     <div class="model-controls">
       <input id="q" type="search" placeholder="모델 검색" aria-label="모델 검색">
@@ -171,11 +197,6 @@
       </select>
     </div>
     <div class="model-grid" id="grid"></div>
-    <div class="charts">
-      <section class="chart-card"><h3>다운로드 상위</h3><div id="chart-downloads"></div></section>
-      <section class="chart-card"><h3>시간당 비용 (AWS, 로그)</h3><div id="chart-cost"></div></section>
-      <section class="chart-card"><h3>종류별 분포</h3><div id="chart-types"></div><ul class="legend" id="chart-legend"></ul></section>
-    </div>
     <section class="compare-wrap" id="compare" hidden>
       <h2 class="section-title">비교</h2>
       <table><thead><tr><th>모델</th><th>종류</th><th>다운로드</th><th>좋아요</th><th>라이선스</th><th>마지막 업데이트</th><th>파라미터</th><th>추천 GPU</th><th>AWS $/시간</th><th>GCP $/시간</th><th>Azure $/시간</th><th>다룬 글</th></tr></thead>
@@ -533,7 +554,7 @@
     document.getElementById(id).addEventListener("input", function(){ drawCharts(); render(); });
   });
   </script>
-  <script src="blog.js?v=202612141215" defer></script>
+  <script src="blog.js?v=202612141220" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
