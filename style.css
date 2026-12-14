@@ -268,6 +268,7 @@ article.post th { color: var(--muted); font-weight: 600; font-size: .9rem; white
 /* 그림 */
 article.post figure { margin: 2em 0; text-align: center; }
 article.post figure img, article.post figure svg, article.post figure video {
+  display: block; width: 100%; height: auto; margin: 0 auto;
   border-radius: var(--radius); background: var(--surface);
 }
 article.post figcaption, .caption {

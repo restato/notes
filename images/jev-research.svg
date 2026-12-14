@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1200 675" role="img" aria-labelledby="jev-research-title jev-research-desc" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="jev-research-title jev-research-desc" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
 <title id="jev-research-title">한국어 판단, 세 갈래 길</title><desc id="jev-research-desc">한국어 상태와 질문이 Jev 호스팅 API, 한국어 강점의 호스팅 대안, 자체 호스팅 오픈 모델 세 갈래로 갈라져 확률로 돌아오는 그림</desc>
 <style>
 .flow{animation:flow 5.2s cubic-bezier(.45,0,.2,1) infinite}

@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-14-1130.html">
   <meta property="og:site_name" content="노트">
-  <link rel="stylesheet" href="style.css?v=202612141157">
+  <link rel="stylesheet" href="style.css?v=202612141205">
   <style>
     article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
     article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
@@ -71,7 +71,7 @@
       <h1>429 한 번에 앱이 죽지 않게: LiteLLM 재시도와 쿨다운</h1>
       <p class="lead"><strong>문제:</strong> 같은 모델을 여러 키·리전으로 묶어 뒀는데도, 한 배포가 잠깐 429(요청 한도 초과)나 5xx를 던지면 그 요청이 그대로 사용자에게 에러로 돌아가는 경우가 있습니다. 옆 배포는 멀쩡한데 말이죠.</p>
       <figure>
-        <img src="images/tip-litellm-retry-cooldown.svg" alt="배포 A가 429로 실패하면 num_retries만큼 같은 모델 그룹에서 다시 시도해 배포 B에서 성공하고, 실패가 allowed_fails를 넘긴 배포 A는 쿨다운 동안 제외되는 흐름" width="1200" height="675">
+        <img src="images/tip-litellm-retry-cooldown.svg?v=2" alt="배포 A가 429로 실패하면 num_retries만큼 같은 모델 그룹에서 다시 시도해 배포 B에서 성공하고, 실패가 allowed_fails를 넘긴 배포 A는 쿨다운 동안 제외되는 흐름" width="1200" height="675">
         <figcaption>재시도는 이 요청을 살리고, 쿨다운은 다음 요청들을 아픈 배포에서 떼어 놓습니다.</figcaption>
       </figure>
 

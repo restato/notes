@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
 <title id="t">파라미터 지도</title><desc id="d">RisingWave 튜닝은 네 구역의 균형이다</desc>
 <style>
 .flow{animation:flow 5.2s linear infinite}

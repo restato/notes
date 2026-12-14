@@ -110,7 +110,10 @@
   (`~/workspace/custom-skills/diagram-design/`, 블로그 프로필은 그
   `references/style-guide.md`의 "Blog profile" 절)을 따라 SVG로 그립니다.
   1200×675 캔버스, 흰 배경, 시리즈 강조색 1개(focal 1–2곳), 큰 형태와
-  짧은 라벨. 단계 진행, 흐름, 캐시 재사용처럼 움직임이 이해를 돕는
+  짧은 라벨. SVG 루트에는 `width="1200" height="675"`를 반드시 함께
+  적습니다 — viewBox만 있으면 iOS Safari에서 `<img>` 크기가 무너져
+  그림이 깨져 보일 수 있습니다. 단계 진행, 흐름, 캐시 재사용처럼
+  움직임이 이해를 돕는
   경우에만 애니메이션 SVG를 씁니다 — 흐름 토큰 하나가 5초 안팎 주기로
   부드럽게 이동하는 loop 방식, 막대는 한 번만 자라는 reveal 방식.
   과하지 않게, 한 글에 하나까지. `prefers-reduced-motion`에서는

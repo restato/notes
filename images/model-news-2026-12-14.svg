@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
 <title id="t">토큰을 하나씩 vs 한 번의 패스</title><desc id="d">일반 LLM은 토큰을 하나씩 생성해 문장 파싱이 필요하지만, clef-2는 한 번의 포워드 패스로 확률 0.87, 선택 B, 점수 4.2 같은 타입 있는 값을 냅니다.</desc>
 <style>
 .flow{animation:flow 5.2s linear infinite}
