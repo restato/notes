@@ -386,52 +386,14 @@
     }
   });
 
-  // 대시보드: 트렌딩 1위 모델
+  // 메뉴 카드: 모델 카드에 트렌딩 1위 녹이기
   fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=1")
     .then(function (response) { return response.ok ? response.json() : null; })
     .then(function (data) {
       if (!data || !data.length) return;
-      var model = data[0];
-      var link = document.getElementById("dash-trending-link");
-      if (!link) return;
-      link.textContent = model.id;
-      link.href = "https://huggingface.co/" + model.id;
-      var parts = [];
-      if (model.pipeline_tag) parts.push(model.pipeline_tag);
-      if (typeof model.downloads === "number") parts.push("다운로드 " + model.downloads.toLocaleString("ko-KR"));
-      if (typeof model.likes === "number") parts.push("좋아요 " + model.likes.toLocaleString("ko-KR"));
-      document.getElementById("dash-trending-sub").textContent = parts.join(" · ");
-      document.getElementById("dash-trending").hidden = false;
+      var el = document.getElementById("menu-trending");
+      if (!el) return;
+      el.textContent = "트렌딩 1위 " + data[0].id;
+      el.title = data[0].id;
     }).catch(function () {});
-
-  // 대시보드: 도구 최신 릴리스
-  var tools = [
-    ["LiteLLM", "BerriAI/litellm", "tool-litellm.html"],
-    ["Langfuse", "langfuse/langfuse", "tool-langfuse.html"],
-    ["vLLM", "vllm-project/vllm", "tool-vllm.html"],
-    ["Hermes Agent", "NousResearch/hermes-agent", "tool-hermes-agent.html"],
-    ["LangGraph", "langchain-ai/langgraph", "tool-langgraph.html"],
-    ["Claude Code", "anthropics/claude-code", "tool-claude-code.html"],
-    ["RisingWave", "risingwavelabs/risingwave", "tool-risingwave.html"]
-  ];
-  var toolList = document.getElementById("dash-tool-list");
-  if (toolList) {
-    tools.forEach(function (tool) {
-      fetch("https://api.github.com/repos/" + tool[1] + "/releases/latest")
-        .then(function (response) { return response.ok ? response.json() : null; })
-        .then(function (data) {
-          if (!data || !data.tag_name) return;
-          var li = document.createElement("li");
-          var a = document.createElement("a");
-          var span = document.createElement("span");
-          a.href = tool[2];
-          a.textContent = tool[0];
-          span.textContent = data.tag_name;
-          li.appendChild(a);
-          li.appendChild(span);
-          toolList.appendChild(li);
-          document.getElementById("dash-tools").hidden = false;
-        }).catch(function () {});
-    });
-  }
 })();
