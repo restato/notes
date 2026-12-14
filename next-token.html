@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<title>다음 토큰 게임 — 노트</title><meta name="description" content="확률 후보 중 다음 토큰을 골라 문장을 완성하며 언어 모델의 작동 방식을 체험하는 게임입니다."><link rel="canonical" href="https://notes.restatolabs.com/next-token.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="노트"><meta property="og:title" content="다음 토큰 게임 — 노트"><meta property="og:description" content="확률 후보 중 다음 토큰을 골라 문장을 완성하며 언어 모델의 작동 방식을 체험하는 게임입니다."><meta property="og:url" content="https://notes.restatolabs.com/next-token.html"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://notes.restatolabs.com/images/og-next-token.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://notes.restatolabs.com/images/og-next-token.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="다음 토큰 게임 — 노트">
+<meta name="twitter:title" content="다음 토큰 게임 — 노트"><meta name="twitter:description" content="확률 후보 중 다음 토큰을 골라 문장을 완성하며 언어 모델의 작동 방식을 체험하는 게임입니다."><meta name="twitter:image:alt" content="다음 토큰 게임 — 노트">
+<link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml"><link rel="stylesheet" href="style.css?v=202612141250">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><style>
+.game-panel{background:var(--surface);border-radius:var(--radius);padding:28px;margin:0 0 16px}
+.game-panel h2{margin:0 0 10px;letter-spacing:-.02em}.game-panel p{line-height:1.7;color:var(--muted)}
+.game-meta{display:flex;justify-content:space-between;gap:12px;color:var(--faint);font-size:.92rem;margin:0 0 14px}
+.game-bar{height:9px;border-radius:5px;background:color-mix(in srgb,var(--border) 45%,transparent);overflow:hidden;margin:0 0 22px}.game-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.choices{display:grid;gap:10px}.choice{appearance:none;text-align:left;cursor:pointer;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px 17px;line-height:1.55}
+.choice:hover{border-color:var(--accent)}.choice.correct{border-color:#1a7f37;background:color-mix(in srgb,#1a7f37 12%,var(--bg))}.choice.wrong{border-color:#d64545;background:color-mix(in srgb,#d64545 10%,var(--bg))}
+.choice:disabled{cursor:default;opacity:.92}.explain{display:none;margin-top:18px;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--accent) 9%,transparent);line-height:1.7}
+.next{appearance:none;border:none;cursor:pointer;font:inherit;border-radius:999px;padding:12px 22px;background:var(--accent);color:#fff;font-weight:700;margin-top:16px}
+.score{font-size:3.4rem;font-weight:800;letter-spacing:-.05em;margin:8px 0}.grade{font-size:1.35rem;font-weight:750}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{display:block;background:var(--surface);border-radius:var(--radius);padding:24px;color:var(--text);text-decoration:none}.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.65;margin:0}.card .tag{color:var(--accent);font-weight:700;font-size:.86rem}
+.sentence{font-size:1.35rem;line-height:1.75;background:var(--bg);border-radius:14px;padding:18px;min-height:76px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.game-panel{padding:21px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"다음 토큰 게임","url":"https://notes.restatolabs.com/next-token.html","inLanguage":"ko-KR","applicationCategory":"GameApplication","description":"확률 후보 중 다음 토큰을 골라 문장을 완성하며 언어 모델의 작동 방식을 체험하는 게임입니다."}</script></head>
+<body><header class="site-header"><a class="logo" href="./">노트</a><nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav></header>
+<main><nav class="explore-tabs" aria-label="탐색"><a href="models.html">모델</a><a href="gpus.html">GPU</a><a href="stt.html">STT</a><a href="decision.html">디시전</a><a href="small-model.html">작은 모델</a><a href="games.html" class="active" aria-current="page">게임</a><a href="tools.html">도구</a><a href="recipes.html">레시피</a><a href="calculator.html">계산기</a></nav>
+<section class="hero compact"><p class="eyebrow">게임 · 확률 체험</p><h1>다음 토큰 게임</h1><p class="lead">정답을 아는 게 아니라 확률을 고르는 것, 직접 해 봅니다.</p></section>
+<section class="game-panel"><div class="game-meta"><span id="step"></span><span id="points"></span></div><div class="sentence" id="sentence"></div><p>다음 토큰 후보입니다. 확률이 높은 쪽은 자연스럽고, 낮은 쪽은 모험입니다. 문장을 끝까지 이어 보세요.</p><div class="choices" id="choices"></div><div class="explain" id="done"></div></section></main>
+<footer><span>© 2026 노트</span><span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span></footer>
+<script>
+const STEPS=[
+[["작은",42],["좋은",25],["새로운",18],["이상한",9],["보라색",6]],
+[["모델은",48],["모델이",27],["모델도",15],["모델과",7],["모델의",3]],
+[["생각보다",35],["빠르게",28],["조용히",19],["엉뚱하게",11],["영원히",7]],
+[["많은",40],["중요한",26],["사소한",18],["위험한",10],["맛있는",6]],
+[["일을",44],["질문을",24],["문장을",18],["꿈을",9],["냉장고를",5]],
+[["해낸다.",52],["처리한다.",25],["시작한다.",13],["흉내 낸다.",7],["잊어버린다.",3]]];
+let i=0,score=0,surprise=0;const sent=['오늘의'];
+function render(){document.getElementById('step').textContent=(i+1)+' / '+STEPS.length;document.getElementById('points').textContent='자연스러움 '+score+' · 모험 '+surprise;
+document.getElementById('sentence').textContent=sent.join(' ')+(i<STEPS.length?' ___':'');
+const wrap=document.getElementById('choices');wrap.innerHTML='';
+if(i>=STEPS.length){const d=document.getElementById('done');d.style.display='block';d.innerHTML=`<strong>문장 완성.</strong> 자연스러움 ${score}점, 모험 ${surprise}점. 언어 모델은 정답을 아는 게 아니라 다음 토큰의 확률을 고릅니다. temperature는 이 선택을 얼마나 흔들지 정합니다.<br><button class="next" onclick="location.reload()">다시 하기</button>`;return;}
+STEPS[i].forEach(([w,p])=>{const b=document.createElement('button');b.className='choice';b.textContent=`${w} · ${p}%`;b.onclick=()=>{sent.push(w);score+=p;surprise+=Math.max(0,30-p);i++;render()};wrap.appendChild(b)});}
+render();
+</script><script src="blog.js?v=202612141250" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

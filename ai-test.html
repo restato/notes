@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<title>AI력 테스트 — 노트</title><meta name="description" content="LLM과 에이전트 실무 감각을 12문제로 재고 등급을 받는 퀴즈 게임입니다."><link rel="canonical" href="https://notes.restatolabs.com/ai-test.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="노트"><meta property="og:title" content="AI력 테스트 — 노트"><meta property="og:description" content="LLM과 에이전트 실무 감각을 12문제로 재고 등급을 받는 퀴즈 게임입니다."><meta property="og:url" content="https://notes.restatolabs.com/ai-test.html"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://notes.restatolabs.com/images/og-ai-test.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://notes.restatolabs.com/images/og-ai-test.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="AI력 테스트 — 노트">
+<meta name="twitter:title" content="AI력 테스트 — 노트"><meta name="twitter:description" content="LLM과 에이전트 실무 감각을 12문제로 재고 등급을 받는 퀴즈 게임입니다."><meta name="twitter:image:alt" content="AI력 테스트 — 노트">
+<link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml"><link rel="stylesheet" href="style.css?v=202612141250">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><style>
+.game-panel{background:var(--surface);border-radius:var(--radius);padding:28px;margin:0 0 16px}
+.game-panel h2{margin:0 0 10px;letter-spacing:-.02em}.game-panel p{line-height:1.7;color:var(--muted)}
+.game-meta{display:flex;justify-content:space-between;gap:12px;color:var(--faint);font-size:.92rem;margin:0 0 14px}
+.game-bar{height:9px;border-radius:5px;background:color-mix(in srgb,var(--border) 45%,transparent);overflow:hidden;margin:0 0 22px}.game-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.choices{display:grid;gap:10px}.choice{appearance:none;text-align:left;cursor:pointer;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px 17px;line-height:1.55}
+.choice:hover{border-color:var(--accent)}.choice.correct{border-color:#1a7f37;background:color-mix(in srgb,#1a7f37 12%,var(--bg))}.choice.wrong{border-color:#d64545;background:color-mix(in srgb,#d64545 10%,var(--bg))}
+.choice:disabled{cursor:default;opacity:.92}.explain{display:none;margin-top:18px;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--accent) 9%,transparent);line-height:1.7}
+.next{appearance:none;border:none;cursor:pointer;font:inherit;border-radius:999px;padding:12px 22px;background:var(--accent);color:#fff;font-weight:700;margin-top:16px}
+.score{font-size:3.4rem;font-weight:800;letter-spacing:-.05em;margin:8px 0}.grade{font-size:1.35rem;font-weight:750}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{display:block;background:var(--surface);border-radius:var(--radius);padding:24px;color:var(--text);text-decoration:none}.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.65;margin:0}.card .tag{color:var(--accent);font-weight:700;font-size:.86rem}
+.sentence{font-size:1.35rem;line-height:1.75;background:var(--bg);border-radius:14px;padding:18px;min-height:76px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.game-panel{padding:21px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI력 테스트","url":"https://notes.restatolabs.com/ai-test.html","inLanguage":"ko-KR","applicationCategory":"GameApplication","description":"LLM과 에이전트 실무 감각을 12문제로 재고 등급을 받는 퀴즈 게임입니다."}</script></head>
+<body><header class="site-header"><a class="logo" href="./">노트</a><nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav></header>
+<main><nav class="explore-tabs" aria-label="탐색"><a href="models.html">모델</a><a href="gpus.html">GPU</a><a href="stt.html">STT</a><a href="decision.html">디시전</a><a href="small-model.html">작은 모델</a><a href="games.html" class="active" aria-current="page">게임</a><a href="tools.html">도구</a><a href="recipes.html">레시피</a><a href="calculator.html">계산기</a></nav>
+<section class="hero compact"><p class="eyebrow">게임 · 퀴즈</p><h1>AI력 테스트</h1><p class="lead">모델 이름 외우기가 아니라, 실무에서 어디서 틀리는지 아는지를 봅니다.</p></section>
+<section class="game-panel" id="game"></section></main>
+<footer><span>© 2026 노트</span><span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span></footer>
+<script>
+const Q=[
+["컨텍스트 창이 길어지면 무조건 좋아질까?",["항상 좋다","넣은 정보가 많을수록 핵심을 놓치고 비용도 늘 수 있다","속도만 빨라진다"],1,"긴 컨텍스트는 재료 창고지 이해력이 아닙니다. 관련 없는 내용이 많으면 오히려 답이 흐려집니다."],
+["temperature를 올리면?",["항상 더 정확해진다","후보 선택의 무작위성이 커진다","토큰 수가 줄어든다"],1,"낮은 확률 후보도 더 자주 뽑힙니다. 창의성 과제와 추출 과제의 설정이 달라야 하는 이유입니다."],
+["RAG에서 가장 먼저 의심할 곳은?",["모델 크기","검색이 맞는 문서를 가져왔는지","폰트"],1,"근거 문서를 못 가져오면 큰 모델도 지어낼 수밖에 없습니다."],
+["작은 모델에게 맡기기 좋은 일은?",["법률 최종 판단","닫힌 후보 중 분류","긴 전문 보고서"],1,"답의 후보와 형식이 좁을수록 작은 모델이 버팁니다."],
+["JSON 출력이 가끔 깨진다. 실무 해법은?",["프롬프트에 제발 추가","스키마 검증과 재시도","temperature 최대"],1,"모델 출력은 계약이 아닙니다. 검증기가 있어야 부품이 됩니다."],
+["프롬프트 캐싱이 잘 먹히는 구조는?",["날짜를 맨 앞에","변하지 않는 지시를 앞에, 바뀌는 입력을 뒤에","매번 순서를 섞기"],1,"앞부분이 같아야 캐시를 재사용합니다."],
+["에이전트 평가에서 벤치마크 점수만 보면 위험한 이유는?",["점수가 늘 거짓이라서","측정 조건과 실제 작업이 다를 수 있어서","숫자는 의미 없어서"],1,"도구, 시간 제한, 데이터 분포가 다르면 점수도 다른 얘기가 됩니다."],
+["디시전 모델이 일반 LLM과 다른 점은?",["글을 더 길게 쓴다","텍스트 대신 확률·선택·점수를 낸다","이미지만 본다"],1,"생성이 아니라 판단 부품으로 설계된 모델들입니다."],
+["양자화를 하면 보통?",["모델 파일과 메모리가 줄고 품질은 조금 흔들릴 수 있다","파라미터가 늘어난다","컨텍스트가 무한해진다"],0,"브라우저에서 작은 모델을 돌릴 수 있는 이유이기도 합니다."],
+["환각을 줄이는 가장 현실적인 조합은?",["큰 모델 하나","근거 제시 + 인용 강제 + 모르면 모른다고 하기","자신감 있게 말하게 하기"],1,"모델 교체보다 입력과 출력 계약이 먼저입니다."],
+["토큰 비용을 줄이는 첫 수는?",["무조건 큰 모델","호출 자체가 필요한지, 캐시·작은 모델로 되는지 보기","프롬프트를 길게"],1,"가장 싼 호출은 하지 않는 호출입니다."],
+["한국어 성능을 판단할 때 필요한 것은?",["영어 벤치마크 순위","한국어 데이터로 직접 잰 결과와 조건","모델 이름"],1,"언어별 성능은 따로 재야 합니다. 근거 없으면 없다고 해야 합니다."]];
+let i=0,score=0;const box=document.getElementById('game');
+function render(){if(i>=Q.length){const g=score>=11?'S · 모델을 부리는 사람':score>=9?'A · 실무 감각 좋음':score>=7?'B · 프롬프트는 아는 사람':score>=5?'C · 이제 경계선이 보임':'D · 작은 모델부터 눌러보기';
+box.innerHTML=`<p>AI력 테스트 결과</p><div class="score">${score} / ${Q.length}</div><p class="grade">${g}</p><p>점수보다 중요한 건 틀린 문제의 이유입니다. 작은 모델 실험실에서 직접 확인해 보세요.</p><button class="next" onclick="location.reload()">다시 하기</button> <a class="next" style="display:inline-block;text-decoration:none" href="small-model.html">작은 모델 실험실</a>`;return;}
+const q=Q[i];box.innerHTML=`<div class="game-meta"><span>${i+1} / ${Q.length}</span><span>점수 ${score}</span></div><div class="game-bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${q[0]}</h2><div class="choices">${q[1].map((c,j)=>`<button class="choice" data-j="${j}">${c}</button>`).join('')}</div><div class="explain" id="ex"></div>`;
+box.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===q[2];if(ok)score++;box.querySelectorAll('.choice').forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add('correct');else if(k===j)x.classList.add('wrong')});
+const ex=document.getElementById('ex');ex.style.display='block';ex.innerHTML=`<strong>${ok?'맞혔습니다.':'아쉽습니다.'}</strong> ${q[3]}<br><button class="next" id="next">${i+1===Q.length?'결과 보기':'다음 문제'}</button>`;document.getElementById('next').onclick=()=>{i++;render()};});}
+render();
+</script><script src="blog.js?v=202612141250" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
