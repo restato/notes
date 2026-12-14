@@ -188,7 +188,7 @@
       <table><thead><tr><th>모델</th><th>종류</th><th>다운로드</th><th>좋아요</th><th>라이선스</th><th>마지막 업데이트</th><th>파라미터</th><th>추천 GPU</th><th>AWS $/시간</th><th>GCP $/시간</th><th>Azure $/시간</th><th>다룬 글</th></tr></thead>
       <tbody id="compare-body"></tbody></table>
     </section>
-  <p class="cost-note">비용은 2026년 12월 미국 리전 온디맨드 단가 기준 추정치예요. L4 24GB AWS $0.80·GCP $0.71, L40S 48GB AWS $1.86, A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 80GB AWS $6.88·GCP $11.06·Azure $6.98 (GPU·시간당). VRAM은 가중치 + 20% 여유로 계산했고, 실제 필요량은 컨텍스트 길이·배치·프레임워크에 따라 달라져요. 스팟/약정 할인은 보통 50~80% 저렴합니다. 카드의 vLLM·LiteLLM 배지는 공식 문서로 확인된 지원만 표시했어요. LiteLLM 경유는 텍스트·임베딩·음성 모델은 vLLM 서버를 hosted_vllm으로 연결하는 기준이고, Stable Diffusion 3.5 Large는 Xinference 경유 기준이에요. FLUX.1-dev는 코어 vLLM이 아닌 vLLM-Omni 지원입니다.</p>
+  <p class="cost-note">비용은 2026년 12월 14일 확인한 미국 리전 온디맨드 단가 기준 추정치예요. L4 24GB AWS $0.80·GCP $0.71 (Azure는 L4 VM이 없어요), L40S 48GB AWS $1.86, A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 80GB AWS $6.88·GCP $11.06·Azure $12.29 (GPU·시간당). Azure의 $6.98은 94GB H100 NVL 단일 카드 기준이라 80GB SXM과 다른 카드예요. VRAM은 가중치 + 20% 여유로 계산했고, 실제 필요량은 컨텍스트 길이·배치·프레임워크에 따라 달라져요. 스팟/약정 할인은 보통 50~80% 저렴합니다. 카드의 vLLM·LiteLLM 배지는 공식 문서로 확인된 지원만 표시했어요. LiteLLM 경유는 텍스트·임베딩·음성 모델은 vLLM 서버를 hosted_vllm으로 연결하는 기준이고, Stable Diffusion 3.5 Large는 Xinference 경유 기준이에요. FLUX.1-dev는 코어 vLLM이 아닌 vLLM-Omni 지원입니다.</p>
   </main>
   <footer>
     <span>© 2026 노트</span>
@@ -222,6 +222,7 @@
     ["openai/gpt-oss-20b","OpenAI 오픈 웨이트 20B."],
     ["zai-org/GLM-5.3-Flash","GLM 5.3 Flash 멀티모달."],
     ["moonshotai/Kimi-K3","Moonshot Kimi K3."],
+    ["Amazon-FMR/Ergo","Amazon Ergo 1.1T MoE (활성 55B), 코딩·에이전트 특화 오픈 웨이트."],
     ["Qwen/Qwen4-35B-A3B","Qwen4 35B-A3B MoE."],
     ["Qwen/Qwen3-235B-A22B","Qwen3 대형 MoE 235B."],
     ["mistralai/Mistral-7B-Instruct-v0.3","Mistral 7B 지시 모델."],
@@ -248,7 +249,7 @@
     "google/gemma-4-31B-it":31, "google/gemma-4-E4B-it":4, "google/gemma-3-27b-it":27,
     "deepseek-ai/DeepSeek-V3.2":671, "deepseek-ai/DeepSeek-V4.1-Flash":284, "deepseek-ai/DeepSeek-R1":671,
     "openai/gpt-oss-120b":117, "openai/gpt-oss-20b":21, "zai-org/GLM-5.3-Flash":106,
-    "moonshotai/Kimi-K3":1040, "Qwen/Qwen4-35B-A3B":35, "Qwen/Qwen3-235B-A22B":235,
+    "moonshotai/Kimi-K3":1040, "Amazon-FMR/Ergo":1100, "Qwen/Qwen4-35B-A3B":35, "Qwen/Qwen3-235B-A22B":235,
     "mistralai/Mistral-7B-Instruct-v0.3":7, "meta-llama/Llama-3.1-405B-FP8":405,
     "microsoft/Phi-3-mini-4k-instruct":3.8, "openai/whisper-large-v3":1.5,
     "black-forest-labs/FLUX.1-dev":12, "stabilityai/stable-diffusion-3.5-large":8,
@@ -258,7 +259,7 @@
     "ACE-Music/ACE-Music-V1-Flash":3.5, "Aleph-Alpha/Bienenelfe-Mini":3, "baidu/Unlimited-SVG":8,
     "Cloudflare/clef-2":57, "facebook/grog3d":5.3, "weightspacelabs/theta-3B":3, "facebook/universal-brain-base":0.085
   };
-  // 스택 지원 여부 (2026-12-13 공식 문서 기준, 확인된 것만 표시)
+  // 스택 지원 여부 (2026-12-14 공식 문서 기준, 확인된 것만 표시)
   // vllm: vLLM 네이티브/공식 레시피 지원, omni: vLLM-Omni 지원,
   // litellm: LiteLLM 경유 가능 (텍스트·임베딩·음성은 hosted_vllm, SD 3.5 Large는 Xinference 경유)
   var SUPPORT = {
@@ -272,6 +273,7 @@
     "openai/gpt-oss-20b": { vllm:true, litellm:true },
     "zai-org/GLM-5.3-Flash": { vllm:true, litellm:true },
     "moonshotai/Kimi-K3": { vllm:true, litellm:true },
+    "Amazon-FMR/Ergo": { vllm:true, litellm:true },
     "Qwen/Qwen4-35B-A3B": { vllm:true, litellm:true },
     "Qwen/Qwen3-235B-A22B": { vllm:true, litellm:true },
     "mistralai/Mistral-7B-Instruct-v0.3": { vllm:true, litellm:true },
@@ -292,12 +294,12 @@
     if (s.litellm) badges += '<span class="support-badge litellm" title="LiteLLM 경유 호출 가능">LiteLLM 경유</span>';
     return badges ? '<div class="support-badges">' + badges + '</div>' : "";
   }
-  // 시간당 온디맨드 단가 (USD/GPU, 2026-12 미국 리전 기준 대략)
+  // 시간당 온디맨드 단가 (USD/GPU, 2026-12-14 미국 리전 기준 대략)
   var GPU_PRICE = {
-    "L4 24GB":   { aws:0.80, gcp:0.71, azure:0.80 },
+    "L4 24GB":   { aws:0.80, gcp:0.71, azure:null },
     "L40S 48GB": { aws:1.86, gcp:null, azure:null },
     "A100 80GB": { aws:3.43, gcp:5.07, azure:3.67 },
-    "H100 80GB": { aws:6.88, gcp:11.06, azure:6.98 }
+    "H100 80GB": { aws:6.88, gcp:11.06, azure:12.29 }
   };
   function paramsOf(m) {
     if (PARAMS[m.id]) return PARAMS[m.id];

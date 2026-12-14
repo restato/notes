@@ -111,7 +111,7 @@
       <section class="chart-card"><h3>메모리 대역폭 (GB/s)</h3><div id="chart-bw"></div></section>
     </div>
     <div class="gpu-grid" id="grid"></div>
-    <p class="cost-note">스펙은 제조사 공개 수치 기준 대략값이고, 클라우드 단가는 2026년 12월 미국 리전 온디맨드 기준 추정치예요 (L4 AWS $0.80·GCP $0.71, L40S AWS $1.86, A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 AWS $6.88·GCP $11.06·Azure $6.98 /GPU·시간). 모델 탑재 여부는 가중치 + 20% 여유로 계산했어요. 실제 토큰 속도는 대역폭과 양자화, 배치 크기에 크게 좌우됩니다.</p>
+    <p class="cost-note">스펙은 제조사 공개 수치 기준 대략값이고, 클라우드 단가는 2026년 12월 14일 확인한 미국 리전 온디맨드 기준 추정치예요 (L4 AWS $0.80·GCP $0.71, L40S AWS $1.86, A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 80GB AWS $6.88·GCP $11.06·Azure $12.29 /GPU·시간). 모델 탑재 여부는 가중치 + 20% 여유로 계산했어요. 실제 토큰 속도는 대역폭과 양자화, 배치 크기에 크게 좌우됩니다.</p>
   </main>
   <footer>
     <span>© 2026 노트</span>
@@ -124,15 +124,18 @@
     { name:"RTX 4070", cat:"consumer", vram:12, bw:504, note:"게임용으론 좋지만 12GB가 발목.", buy:"약 $550", cloud:null },
     { name:"RTX 4090", cat:"consumer", vram:24, bw:1008, note:"로컬 LLM의 사실상 표준. 32B INT4, 14B FP8.", buy:"약 $1,800", cloud:{aws:null,gcp:null,azure:null,rent:"렌탈 약 $0.4~0.7/시간"} },
     { name:"RTX 5090", cat:"consumer", vram:32, bw:1792, note:"32GB + GDDR7 대역폭. 소비자용 끝판왕.", buy:"약 $2,000+", cloud:{rent:"렌탈 약 $0.7~1.2/시간"} },
-    { name:"L4", cat:"datacenter", vram:24, bw:300, note:"클라우드 추론 가성비. 전력 효율이 좋다.", cloud:{aws:0.80,gcp:0.71,azure:0.80} },
+    { name:"L4", cat:"datacenter", vram:24, bw:300, note:"클라우드 추론 가성비. 전력 효율이 좋다. Azure에는 L4 VM이 없다.", cloud:{aws:0.80,gcp:0.71,azure:null} },
     { name:"L40S", cat:"datacenter", vram:48, bw:864, note:"48GB로 32B FP8이 한 장에. 서빙 sweet spot.", cloud:{aws:1.86,gcp:null,azure:null} },
     { name:"A100 80GB", cat:"datacenter", vram:80, bw:1935, note:"여전히 현역. H100보다 싸게 80GB를 쓴다.", cloud:{aws:3.43,gcp:5.07,azure:3.67} },
-    { name:"H100 80GB", cat:"datacenter", vram:80, bw:3350, note:"데이터센터 표준. FP8 연산이 강하다.", cloud:{aws:6.88,gcp:11.06,azure:6.98} },
-    { name:"H200 141GB", cat:"datacenter", vram:141, bw:4800, note:"141GB라 70B FP8도 여유, 긴 컨텍스트에 강하다.", cloud:{aws:7.91,gcp:null,azure:null} },
+    { name:"RTX PRO 6000 96GB", cat:"datacenter", vram:96, bw:1597, note:"Blackwell GDDR7 96GB (서버 에디션 대역폭). H100보다 싸게 큰 모델을 한 장에.", cloud:{aws:4.14,gcp:null,azure:null} },
+    { name:"H100 80GB", cat:"datacenter", vram:80, bw:3350, note:"데이터센터 표준. FP8 연산이 강하다. Azure $6.98은 94GB NVL 카드 기준이라 여기선 80GB SXM 단가를 적었다.", cloud:{aws:6.88,gcp:11.06,azure:12.29} },
+    { name:"H200 141GB", cat:"datacenter", vram:141, bw:4800, note:"141GB라 70B FP8도 여유, 긴 컨텍스트에 강하다.", cloud:{aws:7.91,gcp:10.60,azure:10.60} },
     { name:"B200 192GB", cat:"datacenter", vram:192, bw:8000, note:"Blackwell. 대형 MoE 서빙용.", cloud:{aws:14.24,gcp:null,azure:null} },
+    { name:"B300 288GB", cat:"datacenter", vram:288, bw:8000, note:"Blackwell Ultra. B200보다 메모리가 1.5배라 235B급 FP8도 한 장에.", cloud:{aws:17.80,gcp:null,azure:null} },
     { name:"MI300X 192GB", cat:"datacenter", vram:192, bw:5300, note:"AMD의 대용량 카드. ROCm 생태계가 관건.", cloud:{rent:"렌탈 약 $2~4/시간"} },
-    { name:"M4 Pro 64GB", cat:"apple", vram:64, bw:273, note:"통합 메모리 64GB. 큰 모델을 느리게, 조용히.", buy:"Mac mini 약 $2,000~", cloud:null },
-    { name:"M4 Max 128GB", cat:"apple", vram:128, bw:546, note:"128GB 통합 메모리. 70B INT4가 로컬에서 돈다.", buy:"Mac Studio 약 $3,500~", cloud:null }
+    { name:"M5 Pro 64GB", cat:"apple", vram:64, bw:307, note:"통합 메모리 64GB. 큰 모델을 느리게, 조용히.", buy:"Mac mini 약 $1,600~", cloud:null },
+    { name:"M5 Max 128GB", cat:"apple", vram:128, bw:614, note:"128GB 통합 메모리. 70B INT4와 gpt-oss 120B가 로컬에서 돈다.", buy:"Mac Studio 약 $5,100", cloud:null },
+    { name:"M5 Ultra 512GB", cat:"apple", vram:512, bw:1200, note:"최대 512GB 통합 메모리. 대형 MoE도 INT4로 한 대에서.", buy:"Mac Studio $5,499~", cloud:null }
   ];
   var MODELS = [
     ["Gemma 4 E4B",4],["Mistral 7B",7],["gpt-oss 20B",21],["Gemma 3 27B",27],
