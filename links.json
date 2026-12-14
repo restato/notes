@@ -241,5 +241,77 @@
     "tag": "모델",
     "summary": "Qwen4 생태계와 LTX-2.5 등 한 주 동안 허브에서 주목받은 모델 흐름을 한 번에 볼 수 있습니다.",
     "importance": 1
+  },
+  {
+    "date": "2026-12-15",
+    "title": "DeepSeek V4.1 Flash 1214 — 두 달 만에 다시 학습한 갱신판",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "1017판 대비 에이전트 벤치마크와 병렬 도구 호출 변화를 카드에서 확인할 수 있습니다. 수치는 제작사 발표 기준이에요.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-15",
+    "title": "deepseek-recipe — DeepSeek 프롬프트 변환 라이브러리",
+    "url": "https://github.com/deepseek-ai/deepseek-recipe",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "Messages·Chat Completions·Responses API 요청을 DeepSeek V4·V4.1 프롬프트로 바꾸는 Rust 라이브러리입니다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Magenta RealTime 3 — 연주를 듣고 반주하는 모델",
+    "url": "https://huggingface.co/google/magenta-realtime-3",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "2.3B 스트리밍 인코더-디코더로 실시간 반주를 만드는 Google의 온디바이스 음악 모델입니다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Magenta RealTime 3 소개 글",
+    "url": "https://magenta.withgoogle.com/magenta-realtime-3",
+    "source": "Google Magenta",
+    "tag": "기타",
+    "summary": "실시간 반주라는 방향과 이전 버전과의 차이를 공식 블로그에서 설명합니다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Dexter-1 0.8B — 계획과 손발을 나눈 컴퓨터 사용 모델",
+    "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "큰 LLM이 계획하고 0.8B VLA가 커서를 움직이는 분업 구조와 그 성적표의 조건을 볼 수 있습니다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Dexter-1 공개 글",
+    "url": "https://steelmanlabs.com/blog/dexter-1-08b",
+    "source": "Steelman Labs",
+    "tag": "기타",
+    "summary": "왜 조작 모델을 분리했는지, 하네스 구성은 어떤지를 제작사가 직접 설명합니다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Ideogram 4.6 dev — 접근 제한 중인 이미지 편집 모델",
+    "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "gated 저장소라 스펙 확인은 안 되지만, 트렌딩 상위 유지 자체가 기대치를 보여 줍니다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-15",
+    "title": "ACE Music V1 Flash — 로컬에서 곡을 쓰는 음악 모델",
+    "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "가중치가 아닌 실행 코드 저장소입니다. 루프형 트랜스포머 구조와 로컬 실행 방법이 정리돼 있어요.",
+    "importance": 2
   }
 ]

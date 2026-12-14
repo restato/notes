@@ -1,0 +1,30 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="t">DeepSeek V4.1 Flash, 두 달 사이 점수 변화</title>
+<desc id="d">제작사 발표 기준 1017판과 1214판 비교. Terminal-Bench 4.1은 39.2에서 61.1로, Terminal-Bench Science는 11.3에서 46.5로, THU-ResearchMath는 42.7에서 65.7로 올랐습니다.</desc>
+<style>
+.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.grow{animation:none}}
+text{fill:#1d1d1f}
+.small{font-size:26px;fill:#6e6e73}
+.label{font-size:30px;font-weight:600}
+.val{font-size:28px;font-weight:700}
+</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="70" y="82" font-size="42" font-weight="800">같은 Flash, 두 달 사이</text>
+<text x="70" y="128" class="small">DeepSeek-V4.1-Flash 1017판 → 1214판 · 제작사 발표 기준</text>
+<rect x="70" y="152" width="34" height="18" rx="4" fill="#d8d8de"/><text x="116" y="168" class="small">1017</text>
+<rect x="200" y="152" width="34" height="18" rx="4" fill="#7c3aed"/><text x="246" y="168" class="small">1214</text>
+
+<text x="70" y="238" class="label">Terminal-Bench 4.1</text>
+<rect x="70" y="254" width="392" height="30" rx="8" fill="#d8d8de"/><text x="478" y="280" class="val" fill="#6e6e73">39.2</text>
+<rect class="grow" x="70" y="294" width="611" height="30" rx="8" fill="#7c3aed"/><text x="697" y="320" class="val">61.1</text>
+
+<text x="70" y="384" class="label">Terminal-Bench Science</text>
+<rect x="70" y="400" width="113" height="30" rx="8" fill="#d8d8de"/><text x="199" y="426" class="val" fill="#6e6e73">11.3</text>
+<rect class="grow" x="70" y="440" width="465" height="30" rx="8" fill="#7c3aed"/><text x="551" y="466" class="val">46.5</text>
+
+<text x="70" y="530" class="label">THU-ResearchMath</text>
+<rect x="70" y="546" width="427" height="30" rx="8" fill="#d8d8de"/><text x="470" y="572" class="val" fill="#6e6e73">42.7</text>
+<rect class="grow" x="70" y="586" width="657" height="30" rx="8" fill="#7c3aed"/><text x="743" y="612" class="val">65.7</text>
+</svg>

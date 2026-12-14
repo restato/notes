@@ -68,5 +68,40 @@
       "Cloudflare/clef-2",
       "LumineResearch/Lumine2"
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "models": [
+      "Qwen/Qwen4-35B-A3B",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "unsloth/Qwen4-35B-A3B-GGUF",
+      "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "ideogram-ai/Ideogram-4.6-dev",
+      "ACE-Music/ACE-Music-V1-Flash",
+      "Nanbeige/Nanbeige4.3-3B",
+      "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "CohereLabs/cohere-transcribe-2.0",
+      "ukisai/Swift-Qwen4-35B-A3B",
+      "google/magenta-realtime-3",
+      "baidu/Unlimited-SVG",
+      "thinkingmachines/Inkling-2-Mini-Base",
+      "Lightricks/LTX-2.5",
+      "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "GensPI/Vidu-S3",
+      "Cloudflare/clef-2",
+      "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "SteelmanLabs/Dexter-1-0.8B",
+      "BILGEM-AI/Bilge-9B-base",
+      "facebook/universal-brain-base",
+      "weightspacelabs/theta-3B",
+      "Amazon-FMR/Ergo",
+      "strata-engine/Qwen4-35B-A3B-Strata",
+      "jesdga/Qwen4-35B-A3B-Basalt",
+      "facebook/grog3d",
+      "thinkingmachines/Inkling-2-Mini",
+      "CohereLabs/cohere-transcribe-2.0-nano",
+      "orcarouter/Qwen4-35B-A3B-abliterated-GGUF"
+    ]
   }
 ]
