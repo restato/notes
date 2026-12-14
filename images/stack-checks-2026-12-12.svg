@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">업그레이드 전에 확인할 세 가지</title>
+  <desc id="desc">LiteLLM은 proxy extra가 빠지면 프록시가 뜨지 않고, LangGraph v3 스트리밍 길은 deprecated로 막혀 새 길로 돌아가야 하며, vLLM 도커 latest 태그는 고정하지 않으면 Python과 CUDA 기본값이 저절로 올라갑니다.</desc>
+  <defs>
+    <style>
+      .bg{fill:#fbfaf7}.panel{fill:#fff;stroke:#e3ded2;stroke-width:1.5}
+      .name{fill:#1c1f23;font-size:17px;font-weight:750;text-anchor:middle}
+      .small{fill:#5d646c;font-size:13px;text-anchor:middle}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+      text{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+      @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+      .warn{animation:blink 2.2s ease-in-out infinite}
+      @media (prefers-reduced-motion:reduce){.warn{animation:none}}
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#0066cc"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="720" height="400" rx="16"/>
+
+  <!-- 1. LiteLLM: 빠진 조각 -->
+  <rect class="panel" x="28" y="36" width="204" height="328" rx="18"/>
+  <text class="name" x="130" y="74">LiteLLM</text>
+  <!-- 프록시 상자: 오른쪽 위 조각이 비어 있음 -->
+  <g>
+    <path d="M70 130 h84 v-22 h36 v96 h-120 z" fill="#eaf2fb" stroke="#0066cc" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="154" y="108" width="36" height="22" fill="#fbfaf7" stroke="#d64541" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="95" cy="160" r="7" fill="#d64541" class="warn"/>
+    <rect x="88" y="182" width="84" height="9" rx="4.5" fill="#b9d2ee"/>
+    <rect x="88" y="200" width="58" height="9" rx="4.5" fill="#b9d2ee"/>
+  </g>
+  <path d="M130 224 v26" stroke="#0066cc" stroke-width="3" marker-end="url(#arr)"/>
+  <!-- 조각을 끼우면 켜짐 -->
+  <g>
+    <rect x="70" y="262" width="120" height="72" rx="10" fill="#e9f6ee" stroke="#1a7f37" stroke-width="2.5"/>
+    <rect x="154" y="262" width="36" height="24" rx="6" fill="#1a7f37"/>
+    <circle cx="95" cy="292" r="7" fill="#1a7f37"/>
+    <rect x="88" y="310" width="84" height="9" rx="4.5" fill="#a9d8b8"/>
+    <path d="M112 292 l7 7 l13 -14" fill="none" stroke="#1a7f37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text class="small mono" x="130" y="356">litellm[proxy]</text>
+
+  <!-- 2. LangGraph: 막힌 옛 길, 새 길로 우회 -->
+  <rect class="panel" x="258" y="36" width="204" height="328" rx="18"/>
+  <text class="name" x="360" y="74">LangGraph</text>
+  <!-- 옛 길 -->
+  <path d="M360 332 V196" stroke="#c9cdd4" stroke-width="34" stroke-linecap="round"/>
+  <path d="M360 332 V210" stroke="#fff" stroke-width="3" stroke-dasharray="12 12"/>
+  <!-- 차단 바리케이드 -->
+  <g class="warn">
+    <rect x="316" y="168" width="88" height="20" rx="5" fill="#f2b705"/>
+    <path d="M326 188 l12-20 M350 188 l12-20 M374 188 l12-20 M398 188 l6-10" stroke="#1c1f23" stroke-width="6"/>
+    <rect x="330" y="188" width="7" height="26" fill="#8a8f98"/>
+    <rect x="383" y="188" width="7" height="26" fill="#8a8f98"/>
+  </g>
+  <rect x="322" y="118" width="76" height="34" rx="8" fill="#fff" stroke="#d64541" stroke-width="2"/>
+  <text x="360" y="141" text-anchor="middle" font-size="16" font-weight="750" fill="#d64541">v3</text>
+  <!-- 새 길로 휘는 화살표 -->
+  <path d="M360 318 C 300 300, 292 236, 306 176 C 314 140, 330 116, 356 104" fill="none" stroke="#c2185b" stroke-width="5" stroke-linecap="round" marker-end="url(#arr)"/>
+  <circle cx="360" cy="332" r="9" fill="#1c1f23"/>
+  <text class="small" x="360" y="356">deprecated</text>
+
+  <!-- 3. vLLM: latest 태그가 계단을 오름 -->
+  <rect class="panel" x="488" y="36" width="204" height="328" rx="18"/>
+  <text class="name" x="590" y="74">vLLM</text>
+  <!-- 계단 -->
+  <path d="M516 322 h48 v-44 h48 v-44 h52" fill="none" stroke="#ddd8cc" stroke-width="10" stroke-linejoin="round"/>
+  <!-- 컨테이너 상자 두 개: 아래 옛 기본값, 위 새 기본값 -->
+  <g opacity=".55">
+    <rect x="520" y="278" width="52" height="40" rx="7" fill="#eef0f3" stroke="#8a8f98" stroke-width="2"/>
+    <path d="M520 292 h52 M520 305 h52" stroke="#c9cdd4" stroke-width="2"/>
+  </g>
+  <g>
+    <rect x="612" y="190" width="58" height="46" rx="7" fill="#eaf2fb" stroke="#0066cc" stroke-width="2.5"/>
+    <path d="M612 206 h58 M612 221 h58" stroke="#b9d2ee" stroke-width="2"/>
+  </g>
+  <path d="M578 292 C 606 278, 610 256, 626 240" fill="none" stroke="#0066cc" stroke-width="4" stroke-linecap="round" marker-end="url(#arr)"/>
+  <!-- latest 태그 -->
+  <g transform="rotate(-14 641 168)">
+    <path d="M606 150 h58 l16 18 l-16 18 h-58 z" fill="#f2b705"/>
+    <circle cx="618" cy="168" r="5" fill="#fbfaf7"/>
+    <text x="644" y="174" text-anchor="middle" font-size="14" font-weight="750" fill="#1c1f23" class="mono">latest</text>
+  </g>
+  <text class="small mono" x="590" y="112">Python 3.14 · CUDA 13.2</text>
+  <!-- 핀으로 고정 -->
+  <g>
+    <path d="M548 356 l18-18" stroke="#1a7f37" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="572" cy="332" r="11" fill="#1a7f37"/>
+    <circle cx="572" cy="332" r="4.5" fill="#fff"/>
+  </g>
+  <text class="small" x="622" y="356">태그 고정</text>
+</svg>

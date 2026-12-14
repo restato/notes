@@ -76,6 +76,11 @@
       <h1>스택 노트: 업그레이드 전에 확인할 것 세 가지</h1>
       <p class="lead">릴리스 노트를 그대로 옮기는 건 의미가 없죠. 이번 주 변경 중 실제로 손이 갈 만한 것만 골라, 뭐가 바뀌었고 그래서 뭘 해야 하는지까지 정리했습니다.</p>
 
+      <figure>
+        <img src="images/stack-checks-2026-12-12.svg" alt="업그레이드 전에 확인할 세 가지. LiteLLM은 proxy extra 조각이 빠지면 프록시가 뜨지 않고, LangGraph v3 스트리밍 길은 deprecated 바리케이드로 막혀 새 길로 돌아가야 하며, vLLM 도커 latest 태그는 고정하지 않으면 Python 3.14와 CUDA 13.2로 저절로 올라간다" width="720" height="400">
+        <figcaption>이번 주의 세 갈래 — 빠진 설치 조각, 막힌 옛 길, 저절로 오르는 기본값입니다.</figcaption>
+      </figure>
+
       <h2>이번 주 결론</h2>
       <ul>
         <li><strong>LiteLLM</strong>은 업그레이드 방식이 바뀌었습니다. pip으로 프록시를 설치해 쓴다면 설치 명령부터 확인하세요. 안 그러면 프록시가 안 뜹니다.</li>

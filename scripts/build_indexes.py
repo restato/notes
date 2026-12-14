@@ -67,6 +67,8 @@ class PostParser(HTMLParser):
         self.meta = {}
         self.h1 = ""
         self.datetime = ""
+        self.thumb = ""
+        self.thumb_alt = ""
         self.text_parts = []
         self._in_article = 0
         self._in_h1 = False
@@ -84,6 +86,13 @@ class PostParser(HTMLParser):
             self.datetime = a["datetime"][:10]
         elif tag == "h1":
             self._in_h1 = True
+        elif tag == "img" and self._in_article and not self.thumb:
+            # 피드 썸네일: 본문 첫 그림(핵심 다이어그램/차트). OG 이미지는 제외.
+            src = (a.get("src") or "").strip()
+            if re.fullmatch(r"images/[A-Za-z0-9][A-Za-z0-9._-]*\.(svg|png|gif|webp)", src) \
+                    and not src.rsplit("/", 1)[-1].startswith("og-"):
+                self.thumb = src
+                self.thumb_alt = (a.get("alt") or "").strip()
         if self._in_article and tag in ("script", "style"):
             self._skip += 1
 
@@ -149,6 +158,8 @@ def load_posts(root):
             "tags": tags or [series],
             "summary": desc,
             "difficulty": parser.meta.get("difficulty", ""),
+            "thumb": parser.thumb,
+            "thumbAlt": parser.thumb_alt,
             # 관련 글·검색 스니펫용 경량 인덱스: 본문 앞부분만 담는다.
             # (search.html 스니펫은 이 범위 안에서 찾고, 못 찾으면 summary로 폴백)
             "text": text[:500],
@@ -219,7 +230,7 @@ def build_sitemap(root, posts):
 
 
 def build_search_index(posts):
-    items = [{k: p[k] for k in ("title", "url", "series", "date", "tags", "summary", "difficulty", "text")}
+    items = [{k: p[k] for k in ("title", "url", "series", "date", "tags", "summary", "difficulty", "thumb", "thumbAlt", "text")}
              for p in sorted(posts, key=sort_key)]
     return json.dumps(items, ensure_ascii=False, indent=2) + "\n"
 

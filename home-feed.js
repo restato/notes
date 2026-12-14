@@ -20,6 +20,12 @@
     return /^[a-z0-9][a-z0-9._-]*\.html(?:#[a-z0-9_-]+)?$/i.test(url) ? url : "#";
   }
 
+  function safeThumb(value) {
+    var url = String(value || "").trim();
+    return /^images\/[a-z0-9][a-z0-9._-]*\.(svg|png|gif|webp)$/i.test(url) &&
+      !/^images\/og-/i.test(url) ? url : "";
+  }
+
   function dateParts(date) {
     var parts = String(date || "").split("-").map(Number);
     return parts.length === 3 && parts.every(Boolean) ? parts : null;
@@ -112,6 +118,8 @@
         date: post.date,
         time: timeFromUrl(post.url),
         difficulty: post.difficulty || "",
+        thumb: safeThumb(post.thumb),
+        thumbAlt: post.thumbAlt || "",
         persona: personaForSeries(personas, post.series),
         source: "",
         importance: 2,
@@ -230,7 +238,13 @@
         '</span><span>' + esc(item.persona.name) + "</span></a>"
       : "";
 
-    return '<article class="feed-item ' + item.chipClass + '">' +
+    var thumb = item.thumb
+      ? '<a class="feed-thumb" href="' + esc(item.url) + '"' + linkAttrs +
+        ' tabindex="-1" aria-hidden="true"><img src="' + esc(item.thumb) +
+        '" alt="" loading="lazy"></a>'
+      : "";
+
+    return '<article class="feed-item ' + item.chipClass + (thumb ? " has-thumb" : "") + '">' +
       '<div class="feed-item-body">' +
         '<div class="feed-item-top">' +
           '<span class="feed-chip">' + esc(item.chip) + "</span>" +
@@ -241,6 +255,7 @@
         '<h3><a href="' + esc(item.url) + '"' + linkAttrs + ">" + esc(item.title) + "</a></h3>" +
         (item.summary ? "<p>" + esc(item.summary) + "</p>" : "") +
       "</div>" +
+      thumb +
     "</article>";
   }
 
