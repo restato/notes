@@ -43,6 +43,27 @@
     return parts[0] + "년 " + parts[1] + "월 " + parts[2] + "일";
   }
 
+  function relativeLabel(date, time) {
+    var parts = dateParts(date);
+    if (!parts) return String(date || "");
+    var hm = String(time || "").match(/^(\d{2}):(\d{2})$/);
+    // 발행 시각은 한국 시간 기준이므로 보는 사람의 시간대와 무관하게 계산한다.
+    var target = new Date(date + "T" + (hm ? time : "00:00") + ":00+09:00");
+    var diffMin = Math.floor((Date.now() - target.getTime()) / 60000);
+    if (hm && diffMin >= 0 && diffMin < 60) return diffMin <= 1 ? "방금 전" : diffMin + "분 전";
+    if (hm && diffMin >= 60 && diffMin < 1440) return Math.floor(diffMin / 60) + "시간 전";
+    var kstToday = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(new Date()).split("-").map(Number);
+    var days = Math.round((Date.UTC(kstToday[0], kstToday[1] - 1, kstToday[2]) -
+      Date.UTC(parts[0], parts[1] - 1, parts[2])) / 86400000);
+    if (days <= 0) return "오늘";
+    if (days === 1) return "어제";
+    if (days < 7) return days + "일 전";
+    if (days < 35) return Math.floor(days / 7) + "주 전";
+    return parts[0] + "년 " + parts[1] + "월 " + parts[2] + "일";
+  }
+
   function timeFromUrl(url) {
     var match = String(url || "").match(/-(\d{2})(\d{2})\.html$/);
     return match ? match[1] + ":" + match[2] : "";
@@ -80,6 +101,7 @@
       var normalized = {
         id: String(persona.id),
         name: String(persona.name),
+        role: String(persona.role || ""),
         icon: typeof persona.icon === "string" ? persona.icon : "",
         color: color,
         profileUrl: safeUrl("personas.html#" + persona.id, false)
@@ -221,22 +243,32 @@
   }
 
   function itemHtml(item) {
-    var meta = [];
-    if (item.difficulty) {
-      meta.push('<span class="difficulty ' + difficultyClass(item.difficulty) + '">' + esc(item.difficulty) + "</span>");
-    }
-    if (item.read) meta.push('<span class="feed-read">읽음</span>');
-    if (item.source) meta.push('<span class="feed-source">' + esc(item.source) + "</span>");
-    if (item.external) meta.push('<span class="feed-external">외부 링크 ↗</span>');
-
-    var dateText = dateLabel(item.date) + (item.time ? " " + item.time : "");
     var linkAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    var absoluteDate = dateLabel(item.date) + (item.time ? " " + item.time : "");
+    var relative = relativeLabel(item.date, item.time);
+
     var persona = item.persona
       ? '<a class="persona-link" href="' + esc(item.persona.profileUrl) + '" aria-label="' +
-        esc(item.persona.name) + ' 글쓴이 소개 보기"><span class="persona-avatar" style="--persona:' +
-        esc(item.persona.color) + '" aria-hidden="true">' + item.persona.icon +
-        '</span><span>' + esc(item.persona.name) + "</span></a>"
-      : "";
+        esc(item.persona.name) + ' 글쓴이 소개 보기">' +
+        '<span class="persona-avatar" style="--persona:' + esc(item.persona.color) +
+        '" aria-hidden="true">' + item.persona.icon + "</span>" +
+        '<span class="feed-author-text">' +
+          '<span class="feed-author-name">' + esc(item.persona.name) + "</span>" +
+          (item.persona.role ? '<span class="feed-author-role">' + esc(item.persona.role) + "</span>" : "") +
+          '<span class="feed-author-sub"><time datetime="' +
+            esc(item.date + (item.time ? "T" + item.time : "")) + '" title="' + esc(absoluteDate) + '">' +
+            esc(relative) + "</time> · " + esc(item.chip) + "</span>" +
+        "</span></a>"
+      : '<span class="feed-author-text"><span class="feed-author-name">노트</span>' +
+        '<span class="feed-author-sub"><time datetime="' + esc(item.date) + '" title="' +
+        esc(absoluteDate) + '">' + esc(relative) + "</time> · " + esc(item.chip) + "</span></span>";
+
+    var side = [];
+    if (item.difficulty) {
+      side.push('<span class="difficulty ' + difficultyClass(item.difficulty) + '">' + esc(item.difficulty) + "</span>");
+    }
+    if (item.read) side.push('<span class="feed-read">읽음</span>');
+    if (item.external) side.push('<span class="feed-chip">외부 링크</span>');
 
     var thumb = item.thumb
       ? '<a class="feed-thumb" href="' + esc(item.url) + '"' + linkAttrs +
@@ -244,34 +276,36 @@
         '" alt="" loading="lazy"></a>'
       : "";
 
-    return '<article class="feed-item ' + item.chipClass + (thumb ? " has-thumb" : "") + '">' +
-      '<div class="feed-item-body">' +
-        '<div class="feed-item-top">' +
-          '<span class="feed-chip">' + esc(item.chip) + "</span>" +
-          persona +
-          meta.join("") +
-          '<time datetime="' + esc(item.date + (item.time ? "T" + item.time : "")) + '">' + esc(dateText) + "</time>" +
-        "</div>" +
+    var footerMeta = [];
+    if (item.type === "tip") footerMeta.push("2~3분 읽기");
+    else if (item.type === "link") footerMeta.push("오늘의 링크");
+    else if (item.type === "model") footerMeta.push("새 모델");
+    if (item.source) footerMeta.push(item.source);
+    if (item.difficulty && item.type === "post") footerMeta.push(item.difficulty + " 난이도");
+    if (item.read) footerMeta.push("읽은 글");
+
+    var cta = item.external ? "열기 ↗" : (item.type === "model" ? "글 보기 ›" : "읽기 ›");
+
+    return '<article class="feed-item ' + item.chipClass + '">' +
+      '<header class="feed-author">' + persona +
+        (side.length ? '<span class="feed-author-side">' + side.join("") + "</span>" : "") +
+      "</header>" +
+      '<div class="feed-body">' +
         '<h3><a href="' + esc(item.url) + '"' + linkAttrs + ">" + esc(item.title) + "</a></h3>" +
         (item.summary ? "<p>" + esc(item.summary) + "</p>" : "") +
       "</div>" +
       thumb +
+      '<footer class="feed-actions">' +
+        '<span class="feed-actions-meta">' + esc(footerMeta.join(" · ")) + "</span>" +
+        '<a class="feed-cta" href="' + esc(item.url) + '"' + linkAttrs + ">" + cta + "</a>" +
+      "</footer>" +
     "</article>";
   }
 
   function render() {
     var items = filteredItems();
     var visible = items.slice(0, state.limit);
-    var lastDate = "";
-    var html = "";
-
-    visible.forEach(function (item) {
-      if (item.date !== lastDate) {
-        lastDate = item.date;
-        html += '<h3 class="feed-date">' + esc(dateLabel(item.date)) + "</h3>";
-      }
-      html += itemHtml(item);
-    });
+    var html = visible.map(itemHtml).join("");
 
     listEl.innerHTML = html || '<p class="feed-empty">이 분류에는 아직 항목이 없습니다.</p>';
     statusEl.textContent = items.length ? items.length + "개 중 " + visible.length + "개를 보여주고 있어요." : "";
