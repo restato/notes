@@ -1,0 +1,47 @@
+<svg viewBox="0 0 1200 675" role="img" aria-labelledby="tip-retry-title tip-retry-desc" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="tip-retry-title">재시도는 요청을 살리고, 쿨다운은 아픈 배포를 뺀다</title>
+<desc id="tip-retry-desc">요청이 배포 A에서 429를 받으면 num_retries만큼 같은 모델 그룹에서 다시 시도해 배포 B에서 성공하고, 실패가 allowed_fails를 넘긴 배포 A는 cooldown_time 동안 선택에서 제외됩니다.</desc>
+<style>
+.flow{animation:flow 5s linear infinite}
+@keyframes flow{0%{transform:translateX(0);opacity:0}10%{opacity:.95}88%{opacity:.95}100%{transform:translateX(760px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none;opacity:.95}}
+</style>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#248a3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="80" y="96" font-size="40" font-weight="700" fill="#1d1d1f">한 번의 429로 끝나지 않게</text>
+<text x="80" y="140" font-size="24" fill="#6e6e73">재시도는 이 요청을, 쿨다운은 다음 요청들을 지킵니다</text>
+
+<!-- arrows first -->
+<line x1="300" y1="300" x2="452" y2="300" stroke="#a1a1a6" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 620 360 L 620 452 L 900 452" fill="none" stroke="#248a3d" stroke-width="3" marker-end="url(#arrowG)"/>
+<line x1="760" y1="300" x2="892" y2="300" stroke="#a1a1a6" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+
+<!-- request -->
+<rect x="80" y="236" width="220" height="128" rx="16" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="2"/>
+<text x="190" y="292" text-anchor="middle" font-size="30" font-weight="700" fill="#1d1d1f">요청</text>
+<text x="190" y="330" text-anchor="middle" font-size="20" fill="#6e6e73">같은 모델 그룹</text>
+
+<!-- deployment A -->
+<rect x="460" y="236" width="300" height="128" rx="16" fill="#fff4f4" stroke="#d70015" stroke-width="3"/>
+<text x="610" y="288" text-anchor="middle" font-size="30" font-weight="700" fill="#1d1d1f">배포 A</text>
+<text x="610" y="330" text-anchor="middle" font-size="24" font-weight="700" fill="#d70015">429 · 실패</text>
+
+<!-- cooldown -->
+<rect x="900" y="236" width="220" height="128" rx="16" fill="#ffffff" stroke="#a1a1a6" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1010" y="288" text-anchor="middle" font-size="28" font-weight="700" fill="#6e6e73">쿨다운</text>
+<text x="1010" y="330" text-anchor="middle" font-size="20" fill="#6e6e73">30초 제외</text>
+<text x="826" y="282" text-anchor="middle" font-size="19" fill="#6e6e73">실패 &gt; allowed_fails</text>
+
+<!-- deployment B -->
+<rect x="900" y="400" width="220" height="104" rx="16" fill="#eaf7ee" stroke="#248a3d" stroke-width="3"/>
+<text x="1010" y="446" text-anchor="middle" font-size="28" font-weight="700" fill="#1d1d1f">배포 B</text>
+<text x="1010" y="482" text-anchor="middle" font-size="22" font-weight="700" fill="#248a3d">성공</text>
+<text x="760" y="430" text-anchor="middle" font-size="21" font-weight="700" fill="#248a3d">num_retries 재시도</text>
+
+<circle class="flow" cx="190" cy="300" r="11" fill="#248a3d"/>
+
+<text x="80" y="600" font-size="23" fill="#6e6e73">num_retries=2 · allowed_fails=3 · cooldown_time=30</text>
+</svg>
