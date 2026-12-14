@@ -377,19 +377,20 @@ pre { position: relative; }
 .code-copy:hover { color: var(--text); }
 
 /* 이메일 구독 */
-.subscribe { background:var(--surface); border-radius:24px; padding:48px 40px; margin-top:72px; text-align:center; }
-.subscribe h2 { font-size:1.75rem; letter-spacing:-.025em; margin:0 0 10px; }
-.subscribe p { color:var(--muted); margin:0 auto 26px; max-width:480px; line-height:1.65; }
-.subscribe form { display:flex; gap:10px; max-width:480px; margin:0 auto; }
+.subscribe { background:var(--surface); border-radius:16px; padding:16px 20px; margin-top:44px;
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px; }
+.subscribe-text { flex:1 1 230px; min-width:0; }
+.subscribe h2 { font-size:1rem; letter-spacing:-.02em; margin:0 0 2px; }
+.subscribe p { color:var(--muted); font-size:.85rem; margin:0; line-height:1.45; }
+.subscribe form { display:flex; gap:8px; flex:1 1 300px; max-width:430px; margin:0 0 0 auto; }
 .subscribe input { flex:1; appearance:none; border:none; background:var(--bg); color:var(--text);
-  border-radius:999px; padding:14px 22px; font:inherit; font-size:1rem; min-width:0; }
+  border-radius:999px; padding:10px 16px; font:inherit; font-size:.95rem; min-width:0; }
 .subscribe input:focus { outline:2px solid var(--accent); outline-offset:2px; }
 .subscribe button { appearance:none; border:none; cursor:pointer; background:var(--accent); color:#fff;
-  border-radius:999px; padding:14px 28px; font:inherit; font-weight:600; }
-.subscribe .powered { color:var(--faint); font-size:.82rem; margin:18px 0 0; }
-@media (max-width:720px){ .subscribe{padding:36px 24px;} .subscribe form{flex-direction:column;} }
-.post .subscribe { margin-top:3rem; padding:40px 32px; }
-@media (max-width:720px){ .post .subscribe{padding:32px 20px;} }
+  border-radius:999px; padding:10px 20px; font:inherit; font-size:.95rem; font-weight:600; white-space:nowrap; }
+.subscribe .powered { color:var(--faint); font-size:.75rem; white-space:nowrap; }
+.post .subscribe { margin-top:2rem; }
+@media (max-width:720px){ .subscribe{padding:14px 16px;} .subscribe form{max-width:none;} }
 
 
 /* 홈 대시보드 스트립 */

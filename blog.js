@@ -480,13 +480,12 @@
     sub.className = "subscribe";
     sub.setAttribute("aria-label", "이메일 구독");
     sub.innerHTML =
-      "<h2>새 글을 이메일로 받아보세요</h2>" +
-      "<p>모델 뉴스와 스택 노트, 기능 탐구를 하루 한 번 묶어서 보내드립니다.</p>" +
+      '<div class="subscribe-text"><h2>새 글을 이메일로 받아보세요</h2>' +
+      '<p>모델 뉴스와 스택 노트, 기능 탐구를 하루 한 번 묶어서 보내드립니다. <span class="powered">Powered by follow.it</span></p></div>' +
       '<form action="https://api.follow.it/subscription-form/YlJGRm5URUZVUHRaL3h0cWRmcnFEUlMxUGJTMjJTdXo2WXdEWU5qS2JzSnJFRG9nbGpxaWNDNXVac2JxbnRlRFc4NWRDQkIvVFhlZkMvMkg2WGpiRjZpblptMi9DSDRjd3g1N2hGWUZjV2JIUTRKV3NOcTNKZEk4RmdRbkY0NFl8aHByTC9XcFhPbFlyUnRSaFcrV1pTN3lnbTRHdnRyZGkza0ptcUdPdFhjYz0=/8" method="post">' +
       '<input type="email" name="email" required placeholder="이메일 주소" aria-label="이메일 주소">' +
       '<button type="submit">구독하기</button>' +
-      "</form>" +
-      '<p class="powered">Powered by follow.it</p>';
+      "</form>";
     article.appendChild(sub);
   }
 
