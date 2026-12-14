@@ -74,7 +74,7 @@
       var normalized = {
         id: String(persona.id),
         name: String(persona.name),
-        initials: String(persona.initials || persona.name).slice(0, 2),
+        icon: typeof persona.icon === "string" ? persona.icon : "",
         color: color,
         profileUrl: safeUrl("personas.html#" + persona.id, false)
       };
@@ -121,7 +121,7 @@
     });
   }
 
-  function linkItems(links) {
+  function linkItems(links, personas) {
     return (Array.isArray(links) ? links : []).filter(function (link) {
       return link && link.title && link.url && link.date;
     }).map(function (link, index) {
@@ -139,6 +139,7 @@
         date: link.date,
         time: "",
         difficulty: "",
+        persona: personaForSeries(personas, "링크"),
         source: link.source || "",
         importance: Number(link.importance) || 1,
         order: 1000 - index,
@@ -225,7 +226,7 @@
     var persona = item.persona
       ? '<a class="persona-link" href="' + esc(item.persona.profileUrl) + '" aria-label="' +
         esc(item.persona.name) + ' 글쓴이 소개 보기"><span class="persona-avatar" style="--persona:' +
-        esc(item.persona.color) + '" aria-hidden="true">' + esc(item.persona.initials) +
+        esc(item.persona.color) + '" aria-hidden="true">' + item.persona.icon +
         '</span><span>' + esc(item.persona.name) + "</span></a>"
       : "";
 
@@ -326,7 +327,7 @@
     var personas = personaBySeries(results[3] && results[3].status === "fulfilled" ? results[3].value : null);
     var models = results[2].status === "fulfilled" ? modelItems(results[2].value, personas) : [];
 
-    state.items = sortItems(postItems(posts, personas).concat(linkItems(links), models));
+    state.items = sortItems(postItems(posts, personas).concat(linkItems(links, personas), models));
     render();
     renderPopular(posts);
 

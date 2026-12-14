@@ -465,12 +465,12 @@ pre { position: relative; }
 .persona-avatar {
   display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
   width:30px; height:30px; border-radius:50%; background:var(--persona,#0066cc); color:#fff;
-  font-size:.72rem; font-weight:800; letter-spacing:.01em; line-height:1;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 2px 8px color-mix(in srgb,var(--persona,#0066cc) 28%,transparent);
 }
+.persona-avatar svg { width:62%; height:62%; display:block; }
 .post-byline { display:flex; align-items:center; gap:9px; margin:12px 0 0; }
 .post-byline .persona-link { font-size:.94rem; color:var(--text); }
-.post-byline .persona-avatar { width:32px; height:32px; font-size:.76rem; }
+.post-byline .persona-avatar { width:34px; height:34px; }
 .post-byline-series { color:var(--faint); font-size:.88rem; }
 .feed-item time { color:var(--faint); font-size:.86rem; margin-left:auto; white-space:nowrap; }
 .feed-item h3 { font-size:1.22rem; line-height:1.4; letter-spacing:-.022em; margin:0 0 5px; }

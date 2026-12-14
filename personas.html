@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>글쓴이 · 노트</title>
-  <meta name="description" content="노트의 글을 시리즈별로 맡는 가상 페르소나를 소개합니다. 모델 뉴스, 스택 노트, 기능 탐구, 팁, 논문 읽기, 실무 기록 담당을 한눈에 볼 수 있어요.">
+  <meta name="description" content="노트의 글을 역할별로 맡는 가상 페르소나 다섯 명을 소개합니다. 수집가, 실험가, 시니어, 주니어, 검증자가 각자 맡은 글을 씁니다.">
   <link rel="canonical" href="https://notes.restatolabs.com/personas.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
   <meta property="og:title" content="글쓴이 · 노트">
-  <meta property="og:description" content="노트의 글을 시리즈별로 맡는 가상 페르소나를 소개합니다. 모델 뉴스, 스택 노트, 기능 탐구, 팁, 논문 읽기, 실무 기록 담당을 한눈에 볼 수 있어요.">
+  <meta property="og:description" content="노트의 글을 역할별로 맡는 가상 페르소나 다섯 명을 소개합니다. 수집가, 실험가, 시니어, 주니어, 검증자가 각자 맡은 글을 씁니다.">
   <meta property="og:url" content="https://notes.restatolabs.com/personas.html">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-personas.png">
@@ -21,7 +21,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="글쓴이 · 노트">
   <meta name="twitter:title" content="글쓴이 · 노트">
-  <meta name="twitter:description" content="노트의 글을 시리즈별로 맡는 가상 페르소나를 소개합니다. 모델 뉴스, 스택 노트, 기능 탐구, 팁, 논문 읽기, 실무 기록 담당을 한눈에 볼 수 있어요.">
+  <meta name="twitter:description" content="노트의 글을 역할별로 맡는 가상 페르소나 다섯 명을 소개합니다. 수집가, 실험가, 시니어, 주니어, 검증자가 각자 맡은 글을 씁니다.">
   <meta name="twitter:image:alt" content="글쓴이 · 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css">
@@ -39,8 +39,8 @@
     .persona-card{background:var(--surface);border-radius:20px;padding:20px;scroll-margin-top:90px}
     .persona-card:target{outline:2px solid var(--persona);outline-offset:2px}
     .persona-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-    .persona-avatar-large{width:44px;height:44px;font-size:.92rem}
-    .persona-head h2{font-size:1.22rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 5px}
+    .persona-avatar-large{width:52px;height:52px}
+    .persona-head h2{font-size:1.22rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 3px}.persona-role{color:var(--muted);font-size:.9rem;margin:0 0 7px}
     .persona-series{display:flex;flex-wrap:wrap;gap:6px}
     .persona-series span{color:var(--persona);background:color-mix(in srgb,var(--persona) 11%,transparent);border-radius:999px;padding:2px 8px;font-size:.76rem;font-weight:750;line-height:1.45}
     .persona-intro{color:var(--muted);line-height:1.62;margin:0}
@@ -63,6 +63,7 @@
     <nav>
       <a href="index.html#feed">피드</a>
       <a href="explore.html">탐색</a>
+      <a href="personas.html">글쓴이</a>
       <a href="links.html">링크</a>
       <a href="search.html">검색</a>
     </nav>
@@ -70,8 +71,8 @@
   <main>
     <section class="hero personas-hero">
       <p class="eyebrow">글쓴이</p>
-      <h1>시리즈마다<br>맡은 얼굴이 다릅니다.</h1>
-      <p class="lead">여기 있는 이름은 실제 사람이 아니라, 글의 성격에 맞춰 나눈 가상 페르소나입니다. 새 글에는 시리즈에 맞는 글쓴이가 자동으로 붙습니다.</p>
+      <h1>역할마다<br>맡은 얼굴이 다릅니다.</h1>
+      <p class="lead">여기 있는 이름은 실제 사람이 아니라, 일하는 방식에 맞춰 나눈 가상 페르소나입니다. 수집가·실험가·시니어·주니어·검증자가 각자 맡은 글을 씁니다.</p>
     </section>
     <p class="personas-status" id="personas-status" aria-live="polite">글쓴이 목록을 불러오는 중입니다.</p>
     <div class="persona-grid" id="persona-grid"></div>
@@ -99,14 +100,14 @@
         var recent=posts.filter(function(post){return series.indexOf(post.series)!==-1;})
           .sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,3);
         return '<article class="persona-card" id="'+esc(persona.id)+'" style="--persona:'+esc(color)+'">'+
-          '<div class="persona-head"><span class="persona-avatar persona-avatar-large" style="--persona:'+esc(color)+'" aria-hidden="true">'+esc(persona.initials||String(persona.name||"?").slice(0,2))+'</span>'+
-          '<div><h2>'+esc(persona.name)+'</h2><div class="persona-series">'+series.map(function(name){return '<span>'+esc(name)+'</span>';}).join("")+'</div></div></div>'+
+          '<div class="persona-head"><span class="persona-avatar persona-avatar-large" style="--persona:'+esc(color)+'" aria-hidden="true">'+(typeof persona.icon==='string'?persona.icon:'')+'</span>'+
+          '<div><h2>'+esc(persona.name)+'</h2>'+(persona.role?'<p class="persona-role">'+esc(persona.role)+'</p>':'')+'<div class="persona-series">'+series.map(function(name){return '<span>'+esc(name)+'</span>';}).join("")+'</div></div></div>'+
           '<p class="persona-intro">'+esc(persona.intro)+'</p>'+
           '<div class="persona-posts"><h3>최근 글</h3>'+(recent.length?'<ul>'+recent.map(function(post){
             return '<li><a href="'+esc(safePostUrl(post.url))+'">'+esc(post.title)+'</a><time datetime="'+esc(post.date)+'">'+esc(dateLabel(post.date))+'</time></li>';
           }).join("")+'</ul>':'<p class="persona-empty">아직 이 페르소나의 글이 없습니다.</p>')+'</div></article>';
       }).join("");
-      document.getElementById("personas-status").textContent=personas.length+"명의 가상 페르소나가 시리즈를 나눠 맡고 있어요.";
+      document.getElementById("personas-status").textContent=personas.length+"명의 가상 페르소나가 역할을 나눠 맡고 있어요.";
       var target=location.hash&&document.getElementById(location.hash.slice(1));
       if(target)target.scrollIntoView({block:"start"});
     }).catch(function(){

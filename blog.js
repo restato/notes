@@ -324,7 +324,7 @@
         avatar.setAttribute("aria-hidden", "true");
         avatar.style.setProperty("--persona",
           /^#[0-9a-f]{6}$/i.test(String(persona.color || "")) ? persona.color : "#0066cc");
-        avatar.textContent = String(persona.initials || persona.name).slice(0, 2);
+        avatar.innerHTML = typeof persona.icon === "string" ? persona.icon : "";
         var name = document.createElement("span");
         name.textContent = persona.name;
         link.appendChild(avatar);
@@ -333,7 +333,7 @@
         if (seriesName) {
           var role = document.createElement("span");
           role.className = "post-byline-series";
-          role.textContent = seriesName + " 담당";
+          role.textContent = persona.role || (seriesName + " 담당");
           byline.appendChild(role);
         }
         var anchorEl = article.querySelector("time") || eyebrow;
