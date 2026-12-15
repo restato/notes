@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="deepseek-v41-flash-1214-title deepseek-v41-flash-1214-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="deepseek-v41-flash-1214-title">한 번에 여러 도구를 동시에 부른다</title>
+<desc id="deepseek-v41-flash-1214-desc">DeepSeek V4.1 Flash 1214가 한 턴에 여러 도구 호출을 병렬로 내보내 왕복 대기를 줄이는 구조. Terminal-Bench 4.1은 제작사 발표 기준 39.2에서 61.1로 올랐다.</desc>
+<style>
+.tok{animation:flow 5s ease-in-out infinite}
+.tok2{animation:flow 5s ease-in-out infinite;animation-delay:.25s}
+.tok3{animation:flow 5s ease-in-out infinite;animation-delay:.5s}
+@keyframes flow{0%,10%{transform:translateX(0);opacity:0}18%{opacity:1}55%,72%{transform:translateX(60px);opacity:1}88%,100%{transform:translateX(118px);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}[data-motion-decorative]{display:none!important}}
+@media print{[data-motion-decorative]{display:none!important}}
+</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#0066cc">DEEPSEEK V4.1 FLASH 1214</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">한 번에 여러 도구를</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#0066cc">동시에</tspan> 부른다</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">출력 길이는 비슷하게, 도구 왕복은 줄여서</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">작업 완료까지의 시간을 당기는 갱신입니다</text>
+<line x1="72" y1="384" x2="520" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#0066cc" letter-spacing="-2">61.1</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">Terminal-Bench 4.1</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">1017판 39.2 → 1214판 61.1</text>
+<text x="72" y="620" font-size="20" fill="#86868b">제작사 발표 기준 · Claude Code 하네스</text>
+
+<!-- right: parallel tool calls -->
+<rect x="612" y="272" width="150" height="132" rx="14" fill="#1d1d1f"/>
+<text x="687" y="330" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">모델</text>
+<text x="687" y="362" text-anchor="middle" font-size="18" fill="#ffffff" fill-opacity="0.75">한 턴</text>
+
+<path d="M762 306 C 820 306, 830 168, 892 168" fill="none" stroke="#d2d2d7" stroke-width="3"/>
+<path d="M762 338 L892 338" fill="none" stroke="#d2d2d7" stroke-width="3"/>
+<path d="M762 370 C 820 370, 830 508, 892 508" fill="none" stroke="#d2d2d7" stroke-width="3"/>
+
+<rect x="892" y="116" width="236" height="104" rx="12" fill="#0066cc"/>
+<text x="922" y="160" font-size="25" font-weight="700" fill="#ffffff">파일 읽기</text>
+<text x="922" y="192" font-size="19" fill="#ffffff" fill-opacity="0.85">도구 호출 1</text>
+<rect x="892" y="286" width="236" height="104" rx="12" fill="#0066cc"/>
+<text x="922" y="330" font-size="25" font-weight="700" fill="#ffffff">검색</text>
+<text x="922" y="362" font-size="19" fill="#ffffff" fill-opacity="0.85">도구 호출 2</text>
+<rect x="892" y="456" width="236" height="104" rx="12" fill="#0066cc"/>
+<text x="922" y="500" font-size="25" font-weight="700" fill="#ffffff">명령 실행</text>
+<text x="922" y="532" font-size="19" fill="#ffffff" fill-opacity="0.85">도구 호출 3</text>
+
+<g data-motion-decorative="true">
+<circle class="tok" cx="772" cy="306" r="10" fill="#0066cc"/>
+<circle class="tok2" cx="772" cy="338" r="10" fill="#0066cc"/>
+<circle class="tok3" cx="772" cy="370" r="10" fill="#0066cc"/>
+</g>
+<text x="870" y="640" text-anchor="middle" font-size="20" fill="#6e6e73">기다림이 겹치면 전체 시간은 가장 느린 하나에 가까워집니다</text>
+</svg>
