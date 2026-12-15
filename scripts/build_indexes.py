@@ -188,7 +188,17 @@ def esc(s):
 def build_feed(posts):
     items = []
     for p in sorted(posts, key=sort_key, reverse=True):
-        d = datetime.strptime(p["date"], "%Y-%m-%d").replace(hour=9, tzinfo=KST)
+        # 실제 발행 시각을 pubDate로 쓴다. 날짜만 있으면(과거 글) 오전 9시로 폴백.
+        # 날짜만으로 9시를 찍으면 오후·저녁 글의 pubDate가 발행보다 과거가 돼
+        # Slack RSS 같은 리더가 새 글로 인식하지 못할 수 있다.
+        try:
+            d = datetime.fromisoformat(p["datetime"])
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=KST)
+            if (d.hour, d.minute, d.second) == (0, 0, 0):
+                d = d.replace(hour=9)
+        except (KeyError, ValueError):
+            d = datetime.strptime(p["date"], "%Y-%m-%d").replace(hour=9, tzinfo=KST)
         url = f"{BASE_URL}/{p['url']}"
         items.append(f"""    <item>
       <title>{esc(p['title'])}</title>
