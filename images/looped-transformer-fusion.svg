@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="70" y="82" font-size="43" font-weight="700" fill="#1d1d1f">저장한 층은 60개, 실행하는 층은 108개</text>
+<text x="70" y="126" font-size="25" fill="#6e6e73">가운데 24개 층을 세 번 돌리고, 원본 가중치는 동결한 채 작은 모듈만 학습</text>
+
+<rect x="70" y="205" width="190" height="190" rx="22" fill="#e8f2fb"/>
+<text x="165" y="272" text-anchor="middle" font-size="30" font-weight="700" fill="#1d1d1f">Prelude</text>
+<text x="165" y="318" text-anchor="middle" font-size="44" font-weight="700" fill="#0066cc">18층</text>
+<text x="165" y="356" text-anchor="middle" font-size="22" fill="#424245">입력 읽기 · 1회</text>
+
+<path d="M272 300h52" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/><path d="m312 286 18 14-18 14" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+<rect x="340" y="175" width="430" height="250" rx="26" fill="#0066cc"/>
+<text x="555" y="232" text-anchor="middle" font-size="31" font-weight="700" fill="#ffffff">Core 24층 × 3회</text>
+<rect x="382" y="262" width="346" height="48" rx="14" fill="#ffffff" opacity="0.92"/>
+<text x="555" y="295" text-anchor="middle" font-size="23" font-weight="700" fill="#1d1d1f">1회차: 원본 그대로</text>
+<rect x="382" y="324" width="346" height="48" rx="14" fill="#ffffff"/>
+<text x="555" y="357" text-anchor="middle" font-size="23" font-weight="700" fill="#0066cc">2·3회차: fusion + mixer + LoRA</text>
+<text x="555" y="404" text-anchor="middle" font-size="21" fill="#ffffff">처음 입력과 직전 결과를 섞어 다시 계산</text>
+<path d="M735 205c58-52 58-92-18-92H405c-62 0-76 28-76 62" fill="none" stroke="#0066cc" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+<path d="m316 158 13 22 20-16" fill="none" stroke="#0066cc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+<path d="M782 300h52" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/><path d="m822 286 18 14-18 14" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+<rect x="850" y="205" width="190" height="190" rx="22" fill="#e8f2fb"/>
+<text x="945" y="272" text-anchor="middle" font-size="30" font-weight="700" fill="#1d1d1f">Coda</text>
+<text x="945" y="318" text-anchor="middle" font-size="44" font-weight="700" fill="#0066cc">18층</text>
+<text x="945" y="356" text-anchor="middle" font-size="22" fill="#424245">다음 토큰 · 1회</text>
+
+<rect x="70" y="485" width="500" height="118" rx="20" fill="#f5f5f7"/>
+<text x="105" y="535" font-size="27" font-weight="700" fill="#1d1d1f">학습한 가중치 78M · 약 0.25%</text>
+<text x="105" y="573" font-size="23" fill="#424245">Gemma 원본은 동결, 추가 모듈만 업데이트</text>
+<rect x="630" y="485" width="410" height="118" rx="20" fill="#e8f2fb"/>
+<text x="665" y="535" font-size="27" font-weight="700" fill="#1d1d1f">정확도 83.1% → 85.9%</text>
+<text x="665" y="573" font-size="23" fill="#424245">미학습 입찰 9건 · 요구사항 335개</text>
+</svg>
