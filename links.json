@@ -358,5 +358,14 @@
     "tag": "모델",
     "summary": "약 1.53B 파라미터로 한국어·영어 대화, 문서 이해, 다화자 음성 전사와 음성 도구 호출을 처리한다. vLLM 배포용 플러그인과 양자화 체크포인트도 함께 있다.",
     "importance": 3
+  },
+  {
+    "date": "2026-12-15",
+    "title": "OpenAI 파인튜닝 종료 — 모델보다 작업 이력을 먼저 저장해야 한다",
+    "url": "https://zemna.net/blog/openai-fine-tuning-job-history-ends-dec-15-save-records/",
+    "source": "zemna.net",
+    "tag": "도구",
+    "summary": "12월 15일부터 셀프서비스 파인튜닝 API와 대시보드 탭이 사라져 작업 상태·이력을 조회할 수 없다. 기존 모델은 베이스 모델 종료 전까지 추론할 수 있으니, 작업·파일 ID 기록을 먼저 백업해야 한다.",
+    "importance": 2
   }
 ]
