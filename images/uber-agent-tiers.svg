@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="1200" height="675" fill="#ffffff"/>
+
+<text x="80" y="90" font-size="44" font-weight="700" fill="#1d1d1f">스킬 5,000개 · 월 100만 호출</text>
+<text x="80" y="135" font-size="26" fill="#6e6e73">입구는 넓게, 기본값은 좁게 — 단계가 오를수록 기준이 높아진다</text>
+<rect x="80" y="190" width="1040" height="110" rx="20" fill="#e8f2fb"/>
+<text x="120" y="240" font-size="34" font-weight="700" fill="#1d1d1f">Domain</text>
+<text x="120" y="278" font-size="24" fill="#424245">어느 팀이든 시작 · 동료 승인 1명 + CI</text>
+<rect x="180" y="330" width="840" height="110" rx="20" fill="#bcd9f5"/>
+<text x="220" y="380" font-size="34" font-weight="700" fill="#1d1d1f">Core</text>
+<text x="220" y="418" font-size="24" fill="#1d1d1f">널리 쓰이는 스킬 · 테스트·유지보수 · 플랫폼 팀 리뷰</text>
+<rect x="300" y="470" width="600" height="110" rx="20" fill="#0066cc"/>
+<text x="340" y="520" font-size="34" font-weight="700" fill="#ffffff">Always-on 약 100개</text>
+<text x="340" y="558" font-size="24" fill="#ffffff">전원 기본값 · 평가와 지표로 승격</text>
+<path d="M600 302v20M600 442v20" stroke="#0066cc" stroke-width="6" stroke-linecap="round"/>
+
+</svg>

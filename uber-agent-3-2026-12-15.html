@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>청구서는 여섯 개 숫자의 곱이다: Uber Software Factory 비용 방정식과 결과 기준 비용 · 노트</title>
+  <meta name="description" content="Uber는 총비용을 사용자×세션×턴×요청×토큰×가격 여섯 항의 곱으로 분해하고, 드라이버 분해와 머지된 PR당 비용 같은 결과 기준 지표로 최적화합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/uber-agent-3-2026-12-15.html">
+  <meta property="og:title" content="청구서는 여섯 개 숫자의 곱이다: Uber Software Factory 비용 방정식과 결과 기준 비용">
+  <meta property="og:description" content="Uber는 총비용을 사용자×세션×턴×요청×토큰×가격 여섯 항의 곱으로 분해하고, 드라이버 분해와 머지된 PR당 비용 같은 결과 기준 지표로 최적화합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/uber-agent-3-2026-12-15.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-uber-agent-3-2026-12-15.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-uber-agent-3-2026-12-15.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="청구서는 여섯 개 숫자의 곱이다: Uber Software Factory 비용 방정식과 결과 기준 비용 — 노트">
+  <meta name="twitter:title" content="청구서는 여섯 개 숫자의 곱이다: Uber Software Factory 비용 방정식과 결과 기준 비용">
+  <meta name="twitter:description" content="Uber는 총비용을 사용자×세션×턴×요청×토큰×가격 여섯 항의 곱으로 분해하고, 드라이버 분해와 머지된 PR당 비용 같은 결과 기준 지표로 최적화합니다.">
+  <meta name="twitter:image:alt" content="청구서는 여섯 개 숫자의 곱이다: Uber Software Factory 비용 방정식과 결과 기준 비용 — 노트">
+  <meta property="article:published_time" content="2026-12-15T17:15:00+09:00">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"청구서는 여섯 개 숫자의 곱이다: Uber Software Factory 비용 방정식과 결과 기준 비용","description":"Uber는 총비용을 사용자×세션×턴×요청×토큰×가격 여섯 항의 곱으로 분해하고, 드라이버 분해와 머지된 PR당 비용 같은 결과 기준 지표로 최적화합니다.","datePublished":"2026-12-15T17:15:00+09:00","url":"https://notes.restatolabs.com/uber-agent-3-2026-12-15.html","image":"https://notes.restatolabs.com/images/og-uber-agent-3-2026-12-15.png","author":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"publisher":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://notes.restatolabs.com/uber-agent-3-2026-12-15.html"},"inLanguage":"ko-KR"}
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">실무 노트 · Uber 에이전트 지표 3편 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-15T17:15:00+09:00">2026년 12월 15일 화요일</time>
+      <h1>청구서는 여섯 개 숫자의 곱이다: Uber Software Factory 비용 방정식과 결과 기준 비용</h1>
+
+<p class="lead">에이전트 비용이 늘었다는 말은 그 자체로는 아무 정보가 없습니다. 사용자가 늘어서인지, 턴이 길어져서인지, 컨텍스트가 부풀어서인지에 따라 할 일이 완전히 다르니까요. Uber의 Software Factory 글은 총비용을 여섯 항의 곱으로 쪼개고, 각 항을 따로 재고 따로 최적화하는 체계를 공개했습니다.</p>
+<figure><img src="images/uber-agent-cost.svg" alt="총비용을 사용자 세션 턴 요청 토큰 가격 여섯 항의 곱으로 분해한 비용 방정식"><figcaption>어느 항이 청구서를 키웠는지 분리할 수 있어야, 줄일 곳도 정할 수 있습니다.</figcaption></figure>
+<h2>배경: 사용은 7배, 단가는 절반</h2>
+<p>2026년 2월부터 8월까지 Uber의 주간 활성 사용자는 7배, 주간 에이전트 요청은 9.4배 늘었습니다. 그런데 총 AI 지출은 4월 이후 비교적 안정됐어요. 모델을 하나로 고정해 재면 요청 1,000건당 비용은 정점 대비 약 34%, 세션당 비용은 6월 정점 대비 52% 줄었습니다. 사용 증가와 단가 하락을 분리해서 보여 주는 게 이 글의 측정 방식입니다. 참고로 PR의 70% 이상이 로컬·클라우드 에이전트에 귀속되고, 스킬 실행은 하루 3만 번을 넘습니다.</p>
+<h2>비용 방정식: 여섯 항의 곱</h2>
+<p><strong>총비용 = 사용자 × 사용자당 세션 × 세션당 턴 × 턴당 요청 × 요청당 토큰 × 토큰당 가격</strong></p>
+<p>앞의 두 항(사용자, 세션)은 도입과 참여라 계속 키우고 싶은 쪽입니다. 최적화 대상은 가운데 세 항, 즉 사람이 실제로 요청한 것 위에 에이전트가 스스로 얹는 작업입니다. 계획을 빨리 세우게 하고, 불필요한 턴과 오류를 줄이고, 입력 토큰을 다이어트하는 일이 여기 해당해요. 마지막 항인 토큰 가격은 벤더가 정하지만, 어떤 작업에 어떤 모델을 쓸지는 우리가 정합니다.</p>
+<h2>재는 법: 다섯 층의 지표</h2>
+<table><tr><th>층</th><th>지표</th><th>답하는 질문</th></tr>
+<tr><td>포트폴리오</td><td>총 귀속 비용, 사용자 수, 도구별 비용·사용자·점유율</td><td>돈이 어디로 가고, 어느 도구가 움직였나</td></tr>
+<tr><td>도구별 단위 경제</td><td>사용자당 비용, 요청 1,000건당 비용, 요청당 토큰, 토큰 100만 개당 비용, 캐시 히트율</td><td>도구가 싸지는 건가, 사용이 옮겨 간 건가</td></tr>
+<tr><td>모델 경제</td><td>모델별 비용·요청 점유율, 요청 1,000건당·토큰 100만 개당 비용</td><td>어느 모델 출시가 청구서를 바꿨나</td></tr>
+<tr><td>드라이버 분해</td><td>비용 변화를 도입(사용자)→참여(사용자당 요청)→입력 작업량→출력 작업량 순으로 분해</td><td>숫자가 왜 움직였는지, 설명 안 되는 잔여 없이</td></tr>
+<tr><td>관리형 에이전트 결과</td><td>머지된 PR당·리뷰당·알람당·정리당 비용, 되돌림 비율·F1·MTTR, 처리량</td><td>가치 단위당 싸지고 있나, 품질은 유지되나</td></tr></table>
+<p>드라이버 분해가 특히 실무적입니다. 지난달보다 비용이 20% 늘었을 때, 사용자 증가분이 몇 %, 요청당 입력 토큰 증가분이 몇 %인지를 순서대로 떼어 내면 "사용이 늘어서"와 "컨텍스트가 부풀어서"를 구분할 수 있어요. 관리형 에이전트(코드 리뷰, CI 자가 수리, 온콜 분류처럼 자동으로 도는 에이전트)는 토큰이 아니라 결과로 잽니다. 리뷰 한 건당 비용과 F1을 같이 봐야, 싸졌는데 놓치는 리뷰가 늘어난 상황을 잡을 수 있습니다.</p>
+<h2>항마다 붙은 최적화</h2>
+<ul>
+<li><strong>토큰당 가격</strong> — 실제 업무로 벤치마크를 만들고, 비용·품질·신뢰성의 파레토 경계에 있는 모델을 고릅니다. 서브에이전트 기본값을 약한 모델로 둔 것이 가장 큰 지렛대였다고 해요. 분해와 평가는 메인 모델이, 실행은 싼 모델이 맡는 구조입니다.</li>
+<li><strong>요청당 토큰</strong> — 컨텍스트 상한 400K에서 자동 압축, 추론 강도 기본값 Medium, 프롬프트 캐시 TTL 조정(메인은 1시간, 서브에이전트는 5분). MCP 도구 스키마가 세션 시작부터 5만~7만 토큰을 먹는 문제는 도구 검색과 CLI 경유 호출로 풀었습니다.</li>
+<li><strong>턴당 요청</strong> — 2,400만 노드짜리 컨텍스트 그래프로 근거를 먼저 쥐여 주니, 같은 질문이 20분 걸려 틀리던 것에서 38초에 맞는 답으로 바뀌었습니다. 근거 없는 에이전트는 싸게 실패하지 않고 느리게 실패합니다.</li>
+<li><strong>가시성</strong> — 상태줄에 실시간 비용 카운터, 지출 구간 알림, 세션 분석 대시보드가 안티패턴 16종을 금액과 함께 짚어 줍니다. 상한으로 막기 전에 보이게 하는 쪽을 택했어요.</li>
+</ul>
+<h2>결론은 관리형 에이전트 쪽으로</h2>
+<p>Uber의 방향은 대화형 세션을 개인별로 최적화하는 것에서, 작업 종류마다 평가 벤치마크와 파레토 최적 모델을 붙인 관리형 에이전트 함대를 운영하는 쪽으로 옮겨 가고 있습니다. 라우팅·하네스·지출을 통제할 수 있는 층이 위로 올라갈수록 비용과 품질을 같이 잡기 쉽기 때문이에요.</p>
+<p>규모가 작아도 옮길 수 있는 건 측정 틀입니다. 총비용을 항으로 쪼개고, 변화는 드라이버로 분해하고, 자동화는 결과 단위 비용과 품질 신호를 쌍으로 보세요. 청구서 총액만 보는 조직은 사용을 줄이는 것 말고는 할 수 있는 게 없습니다.</p>
+
+      <p class="news-source">시리즈: <a href="uber-agent-1-2026-12-15.html">1편 거버넌스와 지표</a> · <a href="uber-agent-2-2026-12-15.html">2편 평가와 블라인드 비교</a> · <a href="uber-agent-3-2026-12-15.html">3편 비용 방정식</a></p>
+      <p class="news-source">기준: 2026년 12월 15일 확인한 Uber Engineering 원문 — <a href="https://x.com/UberEng/status/2125008806249930999">How Uber Evals 1 Million Agent Skill Invocations a Month</a>(2026-11-23), <a href="https://www.uber.com/np/en/blog/efficient-software-factory">Running a Software Factory Efficiently at Uber Scale</a>, <a href="https://www.uber.com/gf/en/blog/securing-ai-agents/">Securing AI Agents</a>. 수치는 Uber 자체 측정·발표 기준이며, 내부 환경 수치라 다른 조직에 그대로 옮겨지지는 않습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js" data-repo="restato/notes" data-repo-id="R_kgDOWQg_wg" data-category="Announcements" data-category-id="DIC_kwDOWQg_w84C2M7d" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="ko" data-loading="lazy" crossorigin="anonymous" async></script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

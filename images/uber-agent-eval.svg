@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="1200" height="675" fill="#ffffff"/>
+
+<text x="80" y="90" font-size="44" font-weight="700" fill="#1d1d1f">평가 세트 5 · 80 · 15</text>
+<text x="80" y="135" font-size="26" fill="#6e6e73">중심은 정답이 아니라 trajectory — 올바른 도구를 올바른 순서로 썼는가</text>
+<rect x="80" y="200" width="52" height="120" rx="12" fill="#d2d2d7"/>
+<rect x="142" y="200" width="832" height="120" rx="12" fill="#0b7285"/>
+<rect x="984" y="200" width="136" height="120" rx="12" fill="#99d5dd"/>
+<text x="80" y="375" font-size="26" font-weight="700" fill="#1d1d1f">5% 골든</text>
+<text x="420" y="375" font-size="30" font-weight="700" fill="#0b7285">80% 실제 프롬프트 · trajectory 채점</text>
+<text x="930" y="375" font-size="26" font-weight="700" fill="#1d1d1f">15% 작성자</text>
+<rect x="80" y="440" width="1040" height="150" rx="20" fill="#e6f4f6"/>
+<text x="120" y="500" font-size="32" font-weight="700" fill="#1d1d1f">블라인드 A/B (웨어하우스 스킬): 승률 87%</text>
+<text x="120" y="548" font-size="26" fill="#424245">스킬 없으면 도구 호출 +13% · 도구 오류 6배 · 시간 +31%</text>
+
+</svg>
