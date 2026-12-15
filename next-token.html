@@ -40,9 +40,13 @@ let i=0,score=0,surprise=0;const sent=['오늘의'];
 function render(){document.getElementById('step').textContent=(i+1)+' / '+STEPS.length;document.getElementById('points').textContent='자연스러움 '+score+' · 모험 '+surprise;
 document.getElementById('sentence').textContent=sent.join(' ')+(i<STEPS.length?' ___':'');
 const wrap=document.getElementById('choices');wrap.innerHTML='';
-if(i>=STEPS.length){const d=document.getElementById('done');d.style.display='block';d.innerHTML=`<strong>문장 완성.</strong> 자연스러움 ${score}점, 모험 ${surprise}점. 언어 모델은 정답을 아는 게 아니라 다음 토큰의 확률을 고릅니다. temperature는 이 선택을 얼마나 흔들지 정합니다.<br><button class="next" onclick="location.reload()">다시 하기</button>`;return;}
+if(i>=STEPS.length){const d=document.getElementById('done');d.style.display='block';d.innerHTML=`<strong>문장 완성.</strong> 자연스러움 ${score}점, 모험 ${surprise}점. 언어 모델은 정답을 아는 게 아니라 다음 토큰의 확률을 고릅니다. temperature는 이 선택을 얼마나 흔들지 정합니다.<br><button class="next" id="share-btn" onclick="shareResult('다음 토큰 게임 자연스러움 ${score}점 · 모험 ${surprise}점 — '+sent.join(' '))">결과 공유</button> <button class="next" onclick="location.reload()">다시 하기</button><p>내 최고 자연스러움 ${bestScore('best-next-token',score)}점</p>`;return;}
 STEPS[i].forEach(([w,p])=>{const b=document.createElement('button');b.className='choice';b.textContent=`${w} · ${p}%`;b.onclick=()=>{sent.push(w);score+=p;surprise+=Math.max(0,30-p);i++;render()};wrap.appendChild(b)});}
 render();
 </script><script src="blog.js?v=202612141250" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+function shareResult(text){const data={title:document.title,text:text,url:location.href};if(navigator.share){navigator.share(data).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+location.href).then(()=>{const b=document.getElementById('share-btn');if(b)b.textContent='복사됨'})}}
+function bestScore(key,val,higher=true){try{const prev=localStorage.getItem(key);const best=prev===null?val:(higher?Math.max(+prev,val):Math.min(+prev,val));localStorage.setItem(key,best);return best}catch(e){return val}}
+</script>
 </body></html>

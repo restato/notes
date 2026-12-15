@@ -44,11 +44,15 @@ const Q=[
 ["한국어 성능을 판단할 때 필요한 것은?",["영어 벤치마크 순위","한국어 데이터로 직접 잰 결과와 조건","모델 이름"],1,"언어별 성능은 따로 재야 합니다. 근거 없으면 없다고 해야 합니다."]];
 let i=0,score=0;const box=document.getElementById('game');
 function render(){if(i>=Q.length){const g=score>=11?'S · 모델을 부리는 사람':score>=9?'A · 실무 감각 좋음':score>=7?'B · 프롬프트는 아는 사람':score>=5?'C · 이제 경계선이 보임':'D · 작은 모델부터 눌러보기';
-box.innerHTML=`<p>AI력 테스트 결과</p><div class="score">${score} / ${Q.length}</div><p class="grade">${g}</p><p>점수보다 중요한 건 틀린 문제의 이유입니다. 작은 모델 실험실에서 직접 확인해 보세요.</p><button class="next" onclick="location.reload()">다시 하기</button> <a class="next" style="display:inline-block;text-decoration:none" href="small-model.html">작은 모델 실험실</a>`;return;}
+box.innerHTML=`<p>AI력 테스트 결과</p><div class="score">${score} / ${Q.length}</div><p class="grade">${g}</p><p>점수보다 중요한 건 틀린 문제의 이유입니다. 작은 모델 실험실에서 직접 확인해 보세요.</p><button class="next" id="share-btn" onclick="shareResult('AI력 테스트 ${score}/${Q.length} · ${g}')">결과 공유</button> <button class="next" onclick="location.reload()">다시 하기</button><p>내 최고 기록 ${bestScore('best-ai-test',score)} / ${Q.length}</p> <a class="next" style="display:inline-block;text-decoration:none" href="small-model.html">작은 모델 실험실</a>`;return;}
 const q=Q[i];box.innerHTML=`<div class="game-meta"><span>${i+1} / ${Q.length}</span><span>점수 ${score}</span></div><div class="game-bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${q[0]}</h2><div class="choices">${q[1].map((c,j)=>`<button class="choice" data-j="${j}">${c}</button>`).join('')}</div><div class="explain" id="ex"></div>`;
 box.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===q[2];if(ok)score++;box.querySelectorAll('.choice').forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add('correct');else if(k===j)x.classList.add('wrong')});
 const ex=document.getElementById('ex');ex.style.display='block';ex.innerHTML=`<strong>${ok?'맞혔습니다.':'아쉽습니다.'}</strong> ${q[3]}<br><button class="next" id="next">${i+1===Q.length?'결과 보기':'다음 문제'}</button>`;document.getElementById('next').onclick=()=>{i++;render()};});}
 render();
 </script><script src="blog.js?v=202612141250" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+function shareResult(text){const data={title:document.title,text:text,url:location.href};if(navigator.share){navigator.share(data).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+location.href).then(()=>{const b=document.getElementById('share-btn');if(b)b.textContent='복사됨'})}}
+function bestScore(key,val,higher=true){try{const prev=localStorage.getItem(key);const best=prev===null?val:(higher?Math.max(+prev,val):Math.min(+prev,val));localStorage.setItem(key,best);return best}catch(e){return val}}
+</script>
 </body></html>
