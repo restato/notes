@@ -313,5 +313,50 @@
     "tag": "도구",
     "summary": "가중치가 아닌 실행 코드 저장소입니다. 루프형 트랜스포머 구조와 로컬 실행 방법이 정리돼 있어요.",
     "importance": 2
+  },
+  {
+    "date": "2026-12-15",
+    "title": "LiteLLM v1.113.5 — 지출 큐 복귀와 PgBouncer 인증 수정",
+    "url": "https://docs.litellm.ai/release_notes/v1.113.5/v1-113-5",
+    "source": "LiteLLM Docs",
+    "tag": "도구",
+    "summary": "일반 요청의 지출 추적이 기본적으로 큐 방식으로 돌아가고, PgBouncer 뒤에서 새 가상 키가 401을 받던 문제가 고쳐졌다. DB 연결 실패 시 시작 동작도 바뀐다.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Claude Code 2.1.347 — rm 안전장치와 권한 규칙 변경",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "홈·시스템 폴더를 지우는 rm을 막는 검사가 추가됐다. Bash 허용 규칙과 TLS 인증서 검증에 호환성 변경이 있어 업그레이드 전 확인이 필요하다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-15",
+    "title": "CVE-2026-151508 — vLLM 구조화 출력 요청으로 워커를 멈추는 DoS",
+    "url": "https://casco.com/cve/CVE-2026-151508",
+    "source": "Casco",
+    "tag": "인프라",
+    "summary": "vLLM 0.17.1부터 0.34.0 미만에서 문법 검사를 통과하지 못한 추측 토큰 패딩이 공유 GPU 워커를 충돌시킬 수 있다. 0.34.0은 영향 없음으로 표시됐다.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Hana-0.1-500M-Base — RTX 5090 한 장으로 바닥부터 학습한 한국어 모델",
+    "url": "https://huggingface.co/dokdo2013/Hana-0.1-500M-Base",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "499M 파라미터 베이스 모델을 한국어 중심 토크나이저와 공개 코퍼스 10B 토큰으로 처음부터 학습했다. Apache-2.0이며 쿨다운 전 체크포인트도 공개됐다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Kanana-2-o-1.3b — 텍스트·이미지·음성을 함께 받는 카카오 옴니모달",
+    "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "약 1.53B 파라미터로 한국어·영어 대화, 문서 이해, 다화자 음성 전사와 음성 도구 호출을 처리한다. vLLM 배포용 플러그인과 양자화 체크포인트도 함께 있다.",
+    "importance": 3
   }
 ]
