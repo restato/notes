@@ -103,5 +103,40 @@
       "CohereLabs/cohere-transcribe-2.0-nano",
       "orcarouter/Qwen4-35B-A3B-abliterated-GGUF"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "models": [
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "Qwen/Qwen4-35B-A3B",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "ideogram-ai/Ideogram-4.6-dev",
+      "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "unsloth/Qwen4-35B-A3B-GGUF",
+      "ACE-Music/ACE-Music-V1-Flash",
+      "Nanbeige/Nanbeige4.3-3B",
+      "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "ukisai/Swift-Qwen4-35B-A3B",
+      "SteelmanLabs/Dexter-1-0.8B",
+      "thinkingmachines/Inkling-2-Mini-Base",
+      "CohereLabs/cohere-transcribe-2.0",
+      "google/magenta-realtime-3",
+      "Lightricks/LTX-2.5",
+      "Cloudflare/clef-2",
+      "BILGEM-AI/Bilge-9B-base",
+      "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "facebook/universal-brain-base",
+      "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "baidu/Unlimited-SVG",
+      "facebook/grog3d",
+      "strata-engine/Qwen4-35B-A3B-Strata",
+      "thinkingmachines/Inkling-2-Mini",
+      "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "jesdga/Qwen4-35B-A3B-Basalt",
+      "Amazon-FMR/Ergo",
+      "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF"
+    ]
   }
 ]
