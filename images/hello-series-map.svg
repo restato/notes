@@ -1,28 +1,61 @@
-<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
-<title id="t">쏟아지는 소식을 골라, 다섯 리듬으로</title><desc id="d">쏟아지는 소식을 체로 걸러 모델 뉴스는 매일, 스택 노트는 매주 월요일, 기능 하나씩은 매주 수요일, 팁은 하루 세 번, 월간 회고는 매월 1일에 냅니다.</desc>
-<style>
-.flow{animation:flow 5.2s linear infinite}
-.flow.d2{animation-delay:-1.3s}.flow.d3{animation-delay:-2.6s}.flow.d4{animation-delay:-3.9s}
-@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:.9}82%{opacity:.9}100%{transform:translateX(var(--dx,600px));opacity:0}}
-.ring{animation:ring 5.2s cubic-bezier(.45,0,.2,1) infinite}
-@keyframes ring{0%,12%{transform:translateX(0);opacity:0}20%{opacity:1}72%,86%{transform:translateX(var(--dx,600px));opacity:1}96%,100%{transform:translateX(var(--dx,600px));opacity:0}}
-.pulse{animation:pulse 5.2s ease-in-out infinite}
-@keyframes pulse{0%,68%{transform:scale(1)}78%{transform:scale(1.04)}92%,100%{transform:scale(1)}}
-.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hl{animation:hl 6s ease-in-out infinite}
-@keyframes hl{0%,100%{opacity:.25}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.flow,.ring,.pulse,.grow,.hl{animation:none}.flow{opacity:.9}.ring{opacity:1}}
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="hello-series-map-title hello-series-map-desc" data-motion-mode="none" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="hello-series-map-title">소식은 골라서, 다섯 리듬으로</title>
+<desc id="hello-series-map-desc">모델 뉴스 매일, 스택 노트 매주 월요일, 기능 하나씩 매주 수요일, 팁 하루 세 번, 월간 회고 매월 1일의 다섯 시리즈 지도다.</desc>
 
-</style>
-<defs>
-<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-</defs>
-<rect width="1200" height="675" rx="28" fill="#ffffff"/>
-<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">쏟아지는 소식을 골라, 다섯 리듬으로</text>
-<text x="54" y="112" font-size="19" fill="#6e6e73">체로 걸러 시리즈마다 제 주기로 풀어냅니다</text>
-<g font-size="15" font-weight="600"><rect x="1045" y="42" width="101" height="42" rx="21" fill="#e8f0fe"/><circle cx="1075" cy="63" r="7" fill="none" stroke="#0066cc" stroke-width="3"/><text x="1093" y="69" fill="#0066cc">시리즈 지도</text></g>
-<circle cx="158" cy="201" r="7" fill="#0066cc"/><circle cx="105" cy="223" r="6" fill="#c7c7cc"/><circle cx="102" cy="221" r="4" fill="#c7c7cc"/><circle cx="181" cy="196" r="4" fill="#c7c7cc"/><circle cx="179" cy="240" r="5" fill="#c7c7cc"/><circle cx="137" cy="228" r="9" fill="#c7c7cc"/><circle cx="211" cy="215" r="9" fill="#0066cc"/><circle cx="100" cy="242" r="5" fill="#c7c7cc"/><circle cx="120" cy="199" r="6" fill="#c7c7cc"/><circle cx="261" cy="202" r="7" fill="#c7c7cc"/><circle cx="224" cy="214" r="7" fill="#c7c7cc"/><circle cx="103" cy="195" r="5" fill="#c7c7cc"/><circle cx="233" cy="217" r="6" fill="#0066cc"/><circle cx="213" cy="218" r="5" fill="#c7c7cc"/><circle cx="257" cy="233" r="5" fill="#c7c7cc"/><circle cx="211" cy="222" r="8" fill="#c7c7cc"/><circle cx="243" cy="209" r="9" fill="#c7c7cc"/><circle cx="115" cy="216" r="8" fill="#c7c7cc"/><circle cx="122" cy="220" r="4" fill="#0066cc"/><circle cx="230" cy="236" r="7" fill="#c7c7cc"/><circle cx="274" cy="210" r="7" fill="#c7c7cc"/><circle cx="215" cy="226" r="6" fill="#c7c7cc"/><circle cx="266" cy="247" r="6" fill="#c7c7cc"/><circle cx="229" cy="196" r="8" fill="#c7c7cc"/><circle cx="226" cy="250" r="8" fill="#0066cc"/><circle cx="150" cy="214" r="7" fill="#c7c7cc"/><text x="195" y="174" font-size="17" font-weight="700" fill="#6e6e73" text-anchor="middle" >쏟아지는 소식</text><path d="M84 268 H306 L228 392 H162 Z" fill="#e8f0fe" stroke="#0066cc" stroke-width="2.5" stroke-linejoin="round"/><line x1="128" y1="272" x2="175" y2="388" stroke="#bcd6f5" stroke-width="2.5"/><line x1="173" y1="272" x2="188" y2="388" stroke="#bcd6f5" stroke-width="2.5"/><line x1="217" y1="272" x2="202" y2="388" stroke="#bcd6f5" stroke-width="2.5"/><line x1="262" y1="272" x2="215" y2="388" stroke="#bcd6f5" stroke-width="2.5"/><line x1="104" y1="300" x2="286" y2="300" stroke="#bcd6f5" stroke-width="2.5"/><line x1="124" y1="332" x2="266" y2="332" stroke="#bcd6f5" stroke-width="2.5"/><line x1="143" y1="362" x2="247" y2="362" stroke="#bcd6f5" stroke-width="2.5"/><text x="195" y="436" font-size="19" font-weight="800" fill="#0066cc" text-anchor="middle" >골라서, 풀어서</text><text x="195" y="466" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >다섯 리듬으로</text><path d="M240 392 C300 392 300 192 342 192" fill="none" stroke="#e5e5ea" stroke-width="2.5"/><g filter="url(#soft)"><rect x="356" y="152" width="790" height="80" rx="24" fill="#e8f0fe" stroke="#0066cc"  stroke-width="2.5"/></g><text x="386" y="200.0" font-size="22" font-weight="800" fill="#0066cc" text-anchor="start" >모델 뉴스</text><circle cx="656" cy="192.0" r="10" fill="#0066cc"/><circle cx="690" cy="192.0" r="10" fill="#0066cc"/><circle cx="724" cy="192.0" r="10" fill="#0066cc"/><circle cx="758" cy="192.0" r="10" fill="#0066cc"/><circle cx="792" cy="192.0" r="10" fill="#0066cc"/><circle cx="826" cy="192.0" r="10" fill="#0066cc"/><circle cx="860" cy="192.0" r="10" fill="#0066cc"/><text x="656" y="226.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >월</text><text x="690" y="226.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >화</text><text x="724" y="226.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >수</text><text x="758" y="226.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >목</text><text x="792" y="226.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >금</text><text x="826" y="226.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >토</text><text x="860" y="226.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >일</text><rect x="970" y="173" width="146" height="38" rx="19" fill="#e8f0fe" stroke="none" stroke-width="1.5" /><text x="1043.0" y="199" font-size="16" font-weight="700" fill="#0066cc" text-anchor="middle" >매일</text><path d="M240 392 C300 392 300 286 342 286" fill="none" stroke="#e5e5ea" stroke-width="2.5"/><g filter="url(#soft)"><rect x="356" y="246" width="790" height="80" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="386" y="294.0" font-size="22" font-weight="800" fill="#1d1d1f" text-anchor="start" >스택 노트</text><circle cx="656" cy="286.0" r="10" fill="#0066cc"/><circle cx="690" cy="286.0" r="10" fill="#e5e5ea"/><circle cx="724" cy="286.0" r="10" fill="#e5e5ea"/><circle cx="758" cy="286.0" r="10" fill="#e5e5ea"/><circle cx="792" cy="286.0" r="10" fill="#e5e5ea"/><circle cx="826" cy="286.0" r="10" fill="#e5e5ea"/><circle cx="860" cy="286.0" r="10" fill="#e5e5ea"/><text x="656" y="320.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >월</text><text x="690" y="320.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >화</text><text x="724" y="320.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >수</text><text x="758" y="320.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >목</text><text x="792" y="320.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >금</text><text x="826" y="320.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >토</text><text x="860" y="320.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >일</text><rect x="970" y="267" width="146" height="38" rx="19" fill="#f0f0f3" stroke="none" stroke-width="1.5" /><text x="1043.0" y="293" font-size="16" font-weight="700" fill="#6e6e73" text-anchor="middle" >매주 월요일</text><path d="M240 392 C300 392 300 380 342 380" fill="none" stroke="#e5e5ea" stroke-width="2.5"/><g filter="url(#soft)"><rect x="356" y="340" width="790" height="80" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="386" y="388.0" font-size="22" font-weight="800" fill="#1d1d1f" text-anchor="start" >기능 하나씩</text><circle cx="656" cy="380.0" r="10" fill="#e5e5ea"/><circle cx="690" cy="380.0" r="10" fill="#e5e5ea"/><circle cx="724" cy="380.0" r="10" fill="#0066cc"/><circle cx="758" cy="380.0" r="10" fill="#e5e5ea"/><circle cx="792" cy="380.0" r="10" fill="#e5e5ea"/><circle cx="826" cy="380.0" r="10" fill="#e5e5ea"/><circle cx="860" cy="380.0" r="10" fill="#e5e5ea"/><text x="656" y="414.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >월</text><text x="690" y="414.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >화</text><text x="724" y="414.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >수</text><text x="758" y="414.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >목</text><text x="792" y="414.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >금</text><text x="826" y="414.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >토</text><text x="860" y="414.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >일</text><rect x="970" y="361" width="146" height="38" rx="19" fill="#f0f0f3" stroke="none" stroke-width="1.5" /><text x="1043.0" y="387" font-size="16" font-weight="700" fill="#6e6e73" text-anchor="middle" >매주 수요일</text><path d="M240 392 C300 392 300 474 342 474" fill="none" stroke="#e5e5ea" stroke-width="2.5"/><g filter="url(#soft)"><rect x="356" y="434" width="790" height="80" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="386" y="482.0" font-size="22" font-weight="800" fill="#1d1d1f" text-anchor="start" >팁</text><circle cx="690" cy="474.0" r="13" fill="#0066cc"/><circle cx="758" cy="474.0" r="13" fill="#0066cc"/><circle cx="826" cy="474.0" r="13" fill="#0066cc"/><text x="690" y="510.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >아침</text><text x="758" y="510.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >오후</text><text x="826" y="510.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >저녁</text><rect x="970" y="455" width="146" height="38" rx="19" fill="#f0f0f3" stroke="none" stroke-width="1.5" /><text x="1043.0" y="481" font-size="16" font-weight="700" fill="#6e6e73" text-anchor="middle" >하루 세 번</text><path d="M240 392 C300 392 300 568 342 568" fill="none" stroke="#e5e5ea" stroke-width="2.5"/><g filter="url(#soft)"><rect x="356" y="528" width="790" height="80" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="386" y="576.0" font-size="22" font-weight="800" fill="#1d1d1f" text-anchor="start" >월간 회고</text><circle cx="656" cy="568.0" r="13" fill="#0066cc"/><circle cx="690" cy="568.0" r="7" fill="#e5e5ea"/><circle cx="724" cy="568.0" r="7" fill="#e5e5ea"/><circle cx="758" cy="568.0" r="7" fill="#e5e5ea"/><circle cx="792" cy="568.0" r="7" fill="#e5e5ea"/><circle cx="826" cy="568.0" r="7" fill="#e5e5ea"/><circle cx="860" cy="568.0" r="7" fill="#e5e5ea"/><text x="758" y="602.0" font-size="15" font-weight="400" fill="#86868b" text-anchor="middle" >한 달에 한 번, 1일</text><rect x="970" y="549" width="146" height="38" rx="19" fill="#f0f0f3" stroke="none" stroke-width="1.5" /><text x="1043.0" y="575" font-size="16" font-weight="700" fill="#6e6e73" text-anchor="middle" >매월 1일</text>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#0066cc">SERIES MAP</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">소식은 골라서,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#0066cc">다섯</tspan> 리듬으로</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">쏟아지는 소식을 체로 걸러</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">시리즈마다 제 주기로 풀어냅니다</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#0066cc" letter-spacing="-2">5개</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">모델 뉴스부터 월간 회고까지</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">뭐가 바뀌었고, 뭘 해야 하는지까지</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">짧게 읽히되, 얕지 않게</text>
+<text x="660" y="140" font-size="26" font-weight="700" fill="#1d1d1f">모델 뉴스</text>
+<text x="1128" y="140" text-anchor="end" font-size="20" fill="#6e6e73">매일</text>
+<circle cx="672" cy="170" r="8" fill="#0066cc"/>
+<circle cx="706" cy="170" r="8" fill="#0066cc"/>
+<circle cx="740" cy="170" r="8" fill="#0066cc"/>
+<circle cx="774" cy="170" r="8" fill="#0066cc"/>
+<circle cx="808" cy="170" r="8" fill="#0066cc"/>
+<circle cx="842" cy="170" r="8" fill="#0066cc"/>
+<circle cx="876" cy="170" r="8" fill="#0066cc"/>
+<text x="660" y="236" font-size="26" font-weight="700" fill="#1d1d1f">스택 노트</text>
+<text x="1128" y="236" text-anchor="end" font-size="20" fill="#6e6e73">매주 월요일</text>
+<circle cx="672" cy="266" r="8" fill="#0066cc"/>
+<circle cx="706" cy="266" r="8" fill="#e5e5ea"/>
+<circle cx="740" cy="266" r="8" fill="#e5e5ea"/>
+<circle cx="774" cy="266" r="8" fill="#e5e5ea"/>
+<circle cx="808" cy="266" r="8" fill="#e5e5ea"/>
+<circle cx="842" cy="266" r="8" fill="#e5e5ea"/>
+<circle cx="876" cy="266" r="8" fill="#e5e5ea"/>
+<text x="660" y="332" font-size="26" font-weight="700" fill="#1d1d1f">기능 하나씩</text>
+<text x="1128" y="332" text-anchor="end" font-size="20" fill="#6e6e73">매주 수요일</text>
+<circle cx="672" cy="362" r="8" fill="#0066cc"/>
+<circle cx="706" cy="362" r="8" fill="#e5e5ea"/>
+<circle cx="740" cy="362" r="8" fill="#e5e5ea"/>
+<circle cx="774" cy="362" r="8" fill="#e5e5ea"/>
+<circle cx="808" cy="362" r="8" fill="#e5e5ea"/>
+<circle cx="842" cy="362" r="8" fill="#e5e5ea"/>
+<circle cx="876" cy="362" r="8" fill="#e5e5ea"/>
+<text x="660" y="428" font-size="26" font-weight="700" fill="#1d1d1f">팁</text>
+<text x="1128" y="428" text-anchor="end" font-size="20" fill="#6e6e73">하루 세 번</text>
+<circle cx="672" cy="458" r="8" fill="#0066cc"/>
+<circle cx="706" cy="458" r="8" fill="#0066cc"/>
+<circle cx="740" cy="458" r="8" fill="#0066cc"/>
+<circle cx="774" cy="458" r="8" fill="#e5e5ea"/>
+<circle cx="808" cy="458" r="8" fill="#e5e5ea"/>
+<circle cx="842" cy="458" r="8" fill="#e5e5ea"/>
+<circle cx="876" cy="458" r="8" fill="#e5e5ea"/>
+<text x="660" y="524" font-size="26" font-weight="700" fill="#1d1d1f">월간 회고</text>
+<text x="1128" y="524" text-anchor="end" font-size="20" fill="#6e6e73">매월 1일</text>
+<circle cx="672" cy="554" r="8" fill="#0066cc"/>
+<circle cx="706" cy="554" r="8" fill="#e5e5ea"/>
+<circle cx="740" cy="554" r="8" fill="#e5e5ea"/>
+<circle cx="774" cy="554" r="8" fill="#e5e5ea"/>
+<circle cx="808" cy="554" r="8" fill="#e5e5ea"/>
+<circle cx="842" cy="554" r="8" fill="#e5e5ea"/>
+<circle cx="876" cy="554" r="8" fill="#e5e5ea"/>
 </svg>

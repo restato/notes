@@ -1,36 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="looped-transformer-fusion-title looped-transformer-fusion-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="looped-transformer-fusion-title">저장한 층은 60개, 실행하는 층은 108개</title>
+<desc id="looped-transformer-fusion-desc">Gemma 4 31B의 가운데 24개 층을 세 번 실행하는 루프 구조. 원본 가중치는 동결하고 전체의 0.25%인 추가 모듈만 학습한다.</desc>
+<style>.tok{animation:rise 6s ease-in-out infinite}
+@keyframes rise{0%,8%{transform:translateY(0)}22%,30%{transform:translateY(-104px)}44%,52%{transform:translateY(-208px)}66%,74%{transform:translateY(-312px)}88%,100%{transform:translateY(-396px);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}[data-motion-decorative]{display:none!important}}
+@media print{[data-motion-decorative]{display:none!important}}</style>
 <rect width="1200" height="675" fill="#ffffff"/>
-<text x="70" y="82" font-size="43" font-weight="700" fill="#1d1d1f">저장한 층은 60개, 실행하는 층은 108개</text>
-<text x="70" y="126" font-size="25" fill="#6e6e73">가운데 24개 층을 세 번 돌리고, 원본 가중치는 동결한 채 작은 모듈만 학습</text>
 
-<rect x="70" y="205" width="190" height="190" rx="22" fill="#e8f2fb"/>
-<text x="165" y="272" text-anchor="middle" font-size="30" font-weight="700" fill="#1d1d1f">Prelude</text>
-<text x="165" y="318" text-anchor="middle" font-size="44" font-weight="700" fill="#0066cc">18층</text>
-<text x="165" y="356" text-anchor="middle" font-size="22" fill="#424245">입력 읽기 · 1회</text>
-
-<path d="M272 300h52" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/><path d="m312 286 18 14-18 14" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-
-<rect x="340" y="175" width="430" height="250" rx="26" fill="#0066cc"/>
-<text x="555" y="232" text-anchor="middle" font-size="31" font-weight="700" fill="#ffffff">Core 24층 × 3회</text>
-<rect x="382" y="262" width="346" height="48" rx="14" fill="#ffffff" opacity="0.92"/>
-<text x="555" y="295" text-anchor="middle" font-size="23" font-weight="700" fill="#1d1d1f">1회차: 원본 그대로</text>
-<rect x="382" y="324" width="346" height="48" rx="14" fill="#ffffff"/>
-<text x="555" y="357" text-anchor="middle" font-size="23" font-weight="700" fill="#0066cc">2·3회차: fusion + mixer + LoRA</text>
-<text x="555" y="404" text-anchor="middle" font-size="21" fill="#ffffff">처음 입력과 직전 결과를 섞어 다시 계산</text>
-<path d="M735 205c58-52 58-92-18-92H405c-62 0-76 28-76 62" fill="none" stroke="#0066cc" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
-<path d="m316 158 13 22 20-16" fill="none" stroke="#0066cc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-
-<path d="M782 300h52" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round"/><path d="m822 286 18 14-18 14" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-
-<rect x="850" y="205" width="190" height="190" rx="22" fill="#e8f2fb"/>
-<text x="945" y="272" text-anchor="middle" font-size="30" font-weight="700" fill="#1d1d1f">Coda</text>
-<text x="945" y="318" text-anchor="middle" font-size="44" font-weight="700" fill="#0066cc">18층</text>
-<text x="945" y="356" text-anchor="middle" font-size="22" fill="#424245">다음 토큰 · 1회</text>
-
-<rect x="70" y="485" width="500" height="118" rx="20" fill="#f5f5f7"/>
-<text x="105" y="535" font-size="27" font-weight="700" fill="#1d1d1f">학습한 가중치 78M · 약 0.25%</text>
-<text x="105" y="573" font-size="23" fill="#424245">Gemma 원본은 동결, 추가 모듈만 업데이트</text>
-<rect x="630" y="485" width="410" height="118" rx="20" fill="#e8f2fb"/>
-<text x="665" y="535" font-size="27" font-weight="700" fill="#1d1d1f">정확도 83.1% → 85.9%</text>
-<text x="665" y="573" font-size="23" fill="#424245">미학습 입찰 9건 · 요구사항 335개</text>
-</svg>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#0066cc">LOOPED TRANSFORMER FUSION · GEMMA 4 31B</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">저장한 층은 60개,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">실행하는 층은 <tspan fill="#0066cc">108개</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">가운데 24개 층을 세 번 돌리고,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">원본은 동결한 채 작은 모듈만 학습합니다</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#0066cc" letter-spacing="-2">0.25%</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">학습한 가중치 78M</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">fusion + mixer + LoRA만 업데이트</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">정확도 83.1% → 85.9%</text>
+<text x="72" y="650" font-size="18" fill="#86868b">미학습 입찰 9건 · 요구사항 335개 기준</text>
+<line x1="684" y1="588" x2="684" y2="132" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/>
+<path d="m672 146 12-18 12 18" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="716" y="116" width="412" height="76" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/><text x="744" y="152" font-size="27" font-weight="700" fill="#1d1d1f">Coda 18층</text><text x="744" y="180" font-size="19" fill="#6e6e73" fill-opacity="0.85">다음 토큰 · 1회 실행</text><rect x="716" y="200" width="412" height="96" rx="10" fill="#0066cc"/><text x="744" y="236" font-size="27" font-weight="700" fill="#ffffff">Core 24층</text><text x="744" y="264" font-size="19" fill="#ffffff" fill-opacity="0.85">fusion + mixer + LoRA</text><rect x="1036" y="224" width="68" height="36" rx="18" fill="#ffffff"/><text x="1070" y="249" text-anchor="middle" font-size="19" font-weight="700" fill="#0066cc">3회차</text><rect x="716" y="304" width="412" height="96" rx="10" fill="#0066cc"/><text x="744" y="340" font-size="27" font-weight="700" fill="#ffffff">Core 24층</text><text x="744" y="368" font-size="19" fill="#ffffff" fill-opacity="0.85">fusion + mixer + LoRA</text><rect x="1036" y="328" width="68" height="36" rx="18" fill="#ffffff"/><text x="1070" y="353" text-anchor="middle" font-size="19" font-weight="700" fill="#0066cc">2회차</text><rect x="716" y="408" width="412" height="96" rx="10" fill="#1d1d1f"/><text x="744" y="444" font-size="27" font-weight="700" fill="#ffffff">Core 24층</text><text x="744" y="472" font-size="19" fill="#ffffff" fill-opacity="0.85">원본 가중치 그대로 · 동결</text><rect x="1036" y="432" width="68" height="36" rx="18" fill="#ffffff"/><text x="1070" y="457" text-anchor="middle" font-size="19" font-weight="700" fill="#1d1d1f">1회차</text><rect x="716" y="512" width="412" height="76" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/><text x="744" y="548" font-size="27" font-weight="700" fill="#1d1d1f">Prelude 18층</text><text x="744" y="576" font-size="19" fill="#6e6e73" fill-opacity="0.85">입력 읽기 · 1회 실행</text><circle class="tok" data-motion-decorative="true" aria-hidden="true" cx="684" cy="550" r="11" fill="#0066cc" stroke="#ffffff" stroke-width="3"/><text x="922" y="640" text-anchor="middle" font-size="23" fill="#6e6e73">18 + 24×3 + 18 = <tspan font-weight="700" fill="#0066cc">108층 실행</tspan></text></svg>

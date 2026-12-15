@@ -1,49 +1,38 @@
-<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="jev-research-title jev-research-desc" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
-<title id="jev-research-title">한국어 판단, 세 갈래 길</title><desc id="jev-research-desc">한국어 상태와 질문이 Jev 호스팅 API, 한국어 강점의 호스팅 대안, 자체 호스팅 오픈 모델 세 갈래로 갈라져 확률로 돌아오는 그림</desc>
-<style>
-.flow{animation:flow 5.2s cubic-bezier(.45,0,.2,1) infinite}
-@keyframes flow{0%{transform:translateX(0);opacity:0}15%{opacity:.95}85%{opacity:.95}100%{transform:translateX(150px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none;opacity:.95}}
-</style>
-<defs>
-<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-</defs>
-<rect width="1200" height="675" rx="28" fill="#ffffff"/>
-<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">한국어 판단, 세 갈래 길</text>
-<text x="54" y="112" font-size="19" fill="#6e6e73">같은 질문 스키마, 다른 운영 방식 — 확률은 어디서 계산할 것인가</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="jev-research-title jev-research-desc" data-motion-mode="none" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="jev-research-title">한국어 판단, 세 갈래 길</title>
+<desc id="jev-research-desc">같은 질문 스키마를 쓰는 Jev API, Solar Decide, 자체 호스팅 세 갈래를 한국어 기준으로 비교한다.</desc>
 
-<g filter="url(#soft)"><rect x="54" y="262" width="250" height="170" rx="24" fill="#fff" stroke="#e5e5ea"/></g>
-<text x="179" y="312" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle">한국어 상태 + 질문</text>
-<rect x="82" y="332" width="194" height="30" rx="15" fill="#f0f0f3"/><text x="179" y="353" font-size="16" fill="#1d1d1f" text-anchor="middle">환불 문의인가?</text>
-<rect x="82" y="372" width="194" height="30" rx="15" fill="#f0f0f3"/><text x="179" y="393" font-size="16" fill="#1d1d1f" text-anchor="middle">긴급도는 몇 단계?</text>
-
-<circle class="flow" cx="318" cy="347" r="7" fill="#1a7f37"/>
-<path d="M310 330 C 360 330, 370 215, 420 215" fill="none" stroke="#a1a1a6" stroke-width="2.5" marker-end="url(#arrow)"/>
-<line x1="310" y1="347" x2="420" y2="347" stroke="#a1a1a6" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M310 364 C 360 364, 370 479, 420 479" fill="none" stroke="#a1a1a6" stroke-width="2.5" marker-end="url(#arrow)"/>
-
-<g filter="url(#soft)"><rect x="430" y="160" width="430" height="110" rx="24" fill="#eef7f0" stroke="#1a7f37" stroke-width="2.5"/></g>
-<text x="462" y="206" font-size="24" font-weight="700" fill="#1d1d1f">Jev API</text>
-<text x="462" y="238" font-size="17" fill="#6e6e73">닫힌 가중치 · 한국어 수치 미공개</text>
-<rect x="724" y="196" width="104" height="16" rx="8" fill="#d8e8dc"/><rect x="724" y="196" width="78" height="16" rx="8" fill="#1a7f37"/>
-
-<g filter="url(#soft)"><rect x="430" y="292" width="430" height="110" rx="24" fill="#fff" stroke="#e5e5ea"/></g>
-<text x="462" y="338" font-size="24" font-weight="700" fill="#1d1d1f">Solar Decide</text>
-<text x="462" y="370" font-size="17" fill="#6e6e73">한국어 강점 주장 · 역시 호스팅</text>
-<rect x="724" y="328" width="104" height="16" rx="8" fill="#f0f0f3"/><rect x="724" y="328" width="66" height="16" rx="8" fill="#86868b"/>
-
-<g filter="url(#soft)"><rect x="430" y="424" width="430" height="110" rx="24" fill="#fff" stroke="#e5e5ea"/></g>
-<text x="462" y="470" font-size="24" font-weight="700" fill="#1d1d1f">자체 호스팅</text>
-<text x="462" y="502" font-size="17" fill="#6e6e73">clef-2 · Laya · 인코더 — 데이터는 안에</text>
-<rect x="724" y="460" width="104" height="16" rx="8" fill="#f0f0f3"/><rect x="724" y="460" width="48" height="16" rx="8" fill="#86868b"/>
-
-<path d="M866 215 C 920 215, 920 347, 958 347" fill="none" stroke="#a1a1a6" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M866 347 L 958 347" fill="none" stroke="#a1a1a6" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M866 479 C 920 479, 920 347, 958 347" fill="none" stroke="#a1a1a6" stroke-width="2.5" marker-end="url(#arrow)"/>
-<g filter="url(#soft)"><rect x="966" y="262" width="180" height="170" rx="24" fill="#fff" stroke="#e5e5ea"/></g>
-<text x="1056" y="322" font-size="34" font-weight="700" fill="#1a7f37" text-anchor="middle">P = 0.87</text>
-<text x="1056" y="360" font-size="17" fill="#6e6e73" text-anchor="middle">확률로 분기</text>
-<text x="1056" y="390" font-size="17" fill="#6e6e73" text-anchor="middle">임계값은 코드가</text>
-<text x="600" y="606" font-size="16" fill="#6e6e73" text-anchor="middle">스키마는 같아졌다. 남는 선택은 품질 근거와 데이터 위치다</text>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">JEV · DECISION MODELS</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">한국어 판단,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">세 갈래</tspan> 길</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">같은 질문 스키마, 다른 운영 방식 —</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">확률은 어디서 계산할 것인가</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">83.3%</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">Jev 한국어 판단 (90건 측정)</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">Solar Decide는 57.8%였습니다</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">스키마는 같아졌습니다</text>
+<text x="72" y="650" font-size="18" fill="#86868b">남는 선택은 품질 근거와 데이터 위치</text>
+<rect x="660" y="104" width="468" height="84" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="688" y="142" font-size="27" font-weight="700" fill="#1d1d1f">한국어 상태 + 질문</text>
+<text x="688" y="176" font-size="19" fill="#6e6e73">환불 문의인가? · 긴급도는 몇 단계?</text>
+<line x1="894" y1="196" x2="894" y2="218" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path d="m884 206 10 14 10-14" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660" y="226" width="468" height="84" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="688" y="264" font-size="27" font-weight="700" fill="#1d1d1f">Jev API</text>
+<text x="688" y="298" font-size="19" fill="#6e6e73">닫힌 가중치 · 한국어 수치 미공개</text>
+<rect x="1024" y="250" width="84" height="36" rx="18" fill="#ffffff"/>
+<text x="1066" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#1a7f37">호스팅</text>
+<rect x="660" y="326" width="468" height="84" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="688" y="364" font-size="27" font-weight="700" fill="#1d1d1f">Solar Decide</text>
+<text x="688" y="398" font-size="19" fill="#6e6e73">한국어 강점 주장 · 역시 호스팅</text>
+<rect x="1024" y="350" width="84" height="36" rx="18" fill="#ffffff"/>
+<text x="1066" y="375" text-anchor="middle" font-size="18" font-weight="700" fill="#1a7f37">호스팅</text>
+<rect x="660" y="426" width="468" height="84" rx="10" fill="#1a7f37"/>
+<text x="688" y="464" font-size="27" font-weight="700" fill="#fff">자체 호스팅</text>
+<text x="688" y="498" font-size="19" fill="rgba(255,255,255,.85)">clef-2 · Laya · 인코더</text>
+<rect x="984" y="450" width="124" height="36" rx="18" fill="#ffffff"/>
+<text x="1046" y="475" text-anchor="middle" font-size="18" font-weight="700" fill="#1a7f37">내 GPU</text>
+<text x="894" y="566" text-anchor="middle" font-size="23" fill="#6e6e73">어느 길이든 확률로 분기합니다 · P = 0.87</text>
+<text x="894" y="600" text-anchor="middle" font-size="19" fill="#86868b">임계값은 코드가 정합니다</text>
 </svg>

@@ -1,28 +1,35 @@
-<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
-<title id="t">지도를 먼저 만들고, 그 안에서 답한다</title><desc id="d">Auto Ontology — 인증된 개념 지도 위에서만 질문에 답한다</desc>
-<style>
-.flow{animation:flow 5.2s linear infinite}
-.flow.d2{animation-delay:-1.3s}.flow.d3{animation-delay:-2.6s}.flow.d4{animation-delay:-3.9s}
-@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:.9}82%{opacity:.9}100%{transform:translateX(var(--dx,600px));opacity:0}}
-.ring{animation:ring 5.2s cubic-bezier(.45,0,.2,1) infinite}
-@keyframes ring{0%,12%{transform:translateX(0);opacity:0}20%{opacity:1}72%,86%{transform:translateX(var(--dx,600px));opacity:1}96%,100%{transform:translateX(var(--dx,600px));opacity:0}}
-.pulse{animation:pulse 5.2s ease-in-out infinite}
-@keyframes pulse{0%,68%{transform:scale(1)}78%{transform:scale(1.04)}92%,100%{transform:scale(1)}}
-.grow{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hl{animation:hl 6s ease-in-out infinite}
-@keyframes hl{0%,100%{opacity:.25}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.flow,.ring,.pulse,.grow,.hl{animation:none}.flow{opacity:.9}.ring{opacity:1}}
-
-</style>
-<defs>
-<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.06"/></filter>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-</defs>
-<rect width="1200" height="675" rx="28" fill="#ffffff"/>
-<text x="54" y="74" font-size="36" font-weight="700" letter-spacing="-1" fill="#1d1d1f">지도를 먼저 만들고, 그 안에서 답한다</text>
-<text x="54" y="112" font-size="19" fill="#6e6e73">Auto Ontology — 인증된 개념 지도 위에서만 질문에 답한다</text>
-
-<text x="54" y="188" font-size="17" font-weight="700" fill="#1a7f37" text-anchor="start" >1 · 지도 만들기</text><text x="54" y="426" font-size="17" font-weight="700" fill="#1a7f37" text-anchor="start" >2 · 지도 안에서 답하기</text><path d="M174 262 H1026" stroke="#f0f0f3" stroke-width="54" stroke-linecap="round"/><path d="M174 262 H1026" stroke="#d2d2d7" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/><circle class="flow" style="--dx:840px" cx="180" cy="262" r="7" fill="#1a7f37"/><circle class="flow d2" style="--dx:840px" cx="180" cy="262" r="7" fill="#1a7f37"/><circle class="flow d3" style="--dx:840px" cx="180" cy="262" r="7" fill="#1a7f37"/><circle class="flow d4" style="--dx:840px" cx="180" cy="262" r="7" fill="#1a7f37"/><path d="M214 500 H986" stroke="#f0f0f3" stroke-width="54" stroke-linecap="round"/><path d="M214 500 H986" stroke="#d2d2d7" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/><circle class="flow" style="--dx:-760px" cx="980" cy="500" r="7" fill="#1a7f37"/><circle class="flow d2" style="--dx:-760px" cx="980" cy="500" r="7" fill="#1a7f37"/><circle class="flow d3" style="--dx:-760px" cx="980" cy="500" r="7" fill="#1a7f37"/><circle class="flow d4" style="--dx:-760px" cx="980" cy="500" r="7" fill="#1a7f37"/><g filter="url(#soft)"><rect x="54" y="210" width="240" height="104" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="174.0" y="258.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >원본 데이터</text><text x="174.0" y="292.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >스키마 · 쿼리 이력</text><line x1="300" y1="262" x2="332" y2="262" stroke="#a1a1a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/><g filter="url(#soft)"><rect x="338" y="210" width="240" height="104" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="458.0" y="258.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >온톨로지 초안</text><text x="458.0" y="292.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >개념 · 매핑 · 관계</text><line x1="584" y1="262" x2="616" y2="262" stroke="#a1a1a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/><g filter="url(#soft)"><rect x="622" y="210" width="240" height="104" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="742.0" y="258.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >전문가 인증</text><text x="742.0" y="292.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >정의 수정 · 질문 시험</text><line x1="868" y1="262" x2="900" y2="262" stroke="#1a7f37" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><g filter="url(#soft)"><rect x="906" y="210" width="240" height="104" rx="24" fill="#e9f6ec" stroke="#1a7f37"  stroke-width="2.5"/></g><text x="1026.0" y="258.0" font-size="22" font-weight="700" fill="#1a7f37" text-anchor="middle" >믿을 수 있는 지도</text><text x="1026.0" y="292.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >인증된 개념 · 지표 SQL</text><line x1="986" y1="322" x2="986" y2="440" stroke="#1a7f37" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowA)"/><g filter="url(#soft)"><rect x="826" y="448" width="320" height="104" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="986.0" y="496.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >답할 수 있나?</text><text x="986.0" y="530.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >개념 범위 확인 · 없으면 되묻기</text><g filter="url(#soft)"><rect x="440" y="448" width="320" height="104" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="600.0" y="496.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >검색 · SQL 검증</text><text x="600.0" y="530.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >retrieve → run_sql</text><g filter="url(#soft)"><rect x="54" y="448" width="320" height="104" rx="24" fill="#fff" stroke="#e5e5ea" /></g><text x="214.0" y="496.0" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" >답변 + 근거</text><text x="214.0" y="530.0" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >숫자 · 실행한 SQL</text><line x1="820" y1="500" x2="768" y2="500" stroke="#a1a1a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/><line x1="434" y1="500" x2="382" y2="500" stroke="#a1a1a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/><text x="600" y="606" font-size="16" font-weight="400" fill="#6e6e73" text-anchor="middle" >지도에 없는 개념은 추측하지 않고 되묻는다</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="auto-ontology-flow-title auto-ontology-flow-desc" data-motion-mode="loop" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="auto-ontology-flow-title">지도를 먼저 만들고, 그 안에서 답한다</title>
+<desc id="auto-ontology-flow-desc">원본 데이터로 온톨로지 초안을 만들고 전문가가 인증한 지도 안에서만 검색과 SQL 검증으로 답한다.</desc>
+<style>:root{--motion-fast:160ms;--motion-step:480ms;--motion-hold:720ms;--motion-total:5000ms;--motion-ease:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important}[data-motion-item]{opacity:1 !important;transform:none !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}[data-motion-item]{opacity:1 !important;transform:none !important}}.dot{animation:down 5s var(--motion-ease) infinite}@keyframes down{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{transform:translateY(372px);opacity:1}92%,100%{transform:translateY(372px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">AUTO ONTOLOGY · NVIDIA</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">지도를 먼저 만들고,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">그 안에서 <tspan fill="#1a7f37">답한다</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">인증된 개념 지도 위에서만</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">질문에 답하는 text-to-SQL 구조입니다</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">0회</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">지도에 없는 개념은 추측하지 않음</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">없으면 되묻습니다</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">Auto는 초안, 인증은 사람</text>
+<text x="72" y="650" font-size="18" fill="#86868b">전문가가 정의를 고치고 시험합니다</text>
+<rect x="660" y="104" width="468" height="96" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="688" y="148" font-size="27" font-weight="700" fill="#1d1d1f">원본 데이터</text>
+<text x="688" y="182" font-size="19" fill="#6e6e73">스키마 · 쿼리 이력</text>
+<line x1="894" y1="206" x2="894" y2="224" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path d="m884 212 10 14 10-14" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660" y="228" width="468" height="96" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="688" y="272" font-size="27" font-weight="700" fill="#1d1d1f">온톨로지 초안</text>
+<text x="688" y="306" font-size="19" fill="#6e6e73">개념 · 매핑 · 관계</text>
+<line x1="894" y1="330" x2="894" y2="348" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path d="m884 336 10 14 10-14" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660" y="352" width="468" height="96" rx="10" fill="#1a7f37"/>
+<text x="688" y="396" font-size="27" font-weight="700" fill="#fff">전문가 인증</text>
+<text x="688" y="430" font-size="19" fill="rgba(255,255,255,.85)">정의 수정 · 질문 시험</text>
+<rect x="1044" y="382" width="64" height="36" rx="18" fill="#ffffff"/>
+<text x="1076" y="407" text-anchor="middle" font-size="18" font-weight="700" fill="#1a7f37">사람</text>
+<line x1="894" y1="454" x2="894" y2="472" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path d="m884 460 10 14 10-14" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660" y="476" width="468" height="96" rx="10" fill="#1d1d1f"/>
+<text x="688" y="520" font-size="27" font-weight="700" fill="#fff">답변 + 근거</text>
+<text x="688" y="554" font-size="19" fill="rgba(255,255,255,.75)">숫자 · 실행한 SQL</text>
+<circle class="dot" aria-hidden="true" data-motion-decorative="true" opacity="0" cx="894" cy="104" r="9" fill="#1a7f37" stroke="#fff" stroke-width="3"/>
 </svg>

@@ -1,27 +1,45 @@
-<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="tip-budget-title tip-budget-desc" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="reveal" aria-labelledby="tip-budget-title tip-budget-desc" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
 <title id="tip-budget-title">팀과 키 예산 상한 중 먼저 닿는 쪽이 요청을 막는다</title>
 <desc id="tip-budget-desc">LiteLLM 프록시가 요청 전에 팀 예산 500달러와 키 예산 100달러를 각각 확인합니다. 어느 한쪽이라도 상한에 닿으면 프로바이더를 부르기 전에 요청을 거부합니다.</desc>
 <style>
-.fill{transform-origin:120px 0;animation:grow 2.4s ease-out both}
+.bar{animation:grow 2.2s cubic-bezier(.2,.8,.2,1) both}
+.bar2{animation-delay:.35s}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.fill{animation:none}}
+@media (prefers-reduced-motion: reduce){.bar{animation:none}}@media print{.bar{animation:none}}
 </style>
 <rect width="1200" height="675" fill="#ffffff"/>
-<text x="80" y="96" font-size="40" font-weight="700" fill="#1d1d1f">상한은 겹겹이, 먼저 닿는 쪽이 막는다</text>
-<text x="80" y="140" font-size="24" fill="#6e6e73">요청 전에 확인하니, 폭주는 청구서가 아니라 거절로 끝납니다</text>
 
-<text x="80" y="232" font-size="26" font-weight="700" fill="#1d1d1f">팀 예산</text>
-<text x="1080" y="232" font-size="24" fill="#6e6e73" text-anchor="end">월 $500</text>
-<rect x="80" y="252" width="1040" height="52" rx="14" fill="#f2f2f4"/>
-<rect class="fill" x="80" y="252" width="640" height="52" rx="14" fill="#a8d8b2"/>
-<text x="104" y="288" font-size="24" font-weight="600" fill="#1d1d1f">이번 달 지출 $308</text>
-
-<text x="80" y="388" font-size="26" font-weight="700" fill="#1d1d1f">키 예산</text>
-<text x="1080" y="388" font-size="24" fill="#6e6e73" text-anchor="end">월 $100</text>
-<rect x="80" y="408" width="1040" height="52" rx="14" fill="#f2f2f4"/>
-<rect class="fill" x="80" y="408" width="1000" height="52" rx="14" fill="#248a3d"/>
-<text x="104" y="444" font-size="24" font-weight="600" fill="#ffffff">이번 달 지출 $96 — 거의 다 찼다</text>
-
-<rect x="80" y="520" width="1040" height="84" rx="16" fill="#fff4e5"/>
-<text x="120" y="572" font-size="27" font-weight="700" fill="#1d1d1f">상한 도달 → 프로바이더 호출 전 거부 (기본 422 budget_exceeded)</text>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#248a3d">LITELLM · BUDGET CAPS</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">먼저 닿는</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#248a3d">상한</tspan>이 막는다</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">팀·키 예산을 요청 전에 검사해</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">폭주를 청구서 전에 끊습니다</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#248a3d" letter-spacing="-2">$100</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">키 예산이 먼저 찬다</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">팀 $500 중 $308 · 키는 $96 — 거의 다 찼다</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">422 budget_exceeded</text>
+<text x="72" y="650" font-size="18" fill="#86868b">상한 도달 시 프로바이더 호출 전 거부</text>
+<text x="640" y="140" font-size="26" font-weight="700" fill="#1d1d1f">팀 예산</text>
+<text x="1128" y="140" font-size="22" fill="#6e6e73" text-anchor="end">월 $500</text>
+<rect x="640" y="160" width="488" height="60" rx="10" fill="#f5f5f7"/>
+<rect class="bar" style="transform-origin:640px 0" x="640" y="160" width="301" height="60" rx="10" fill="#c7c7cc"/>
+<text x="664" y="198" font-size="23" font-weight="700" fill="#1d1d1f">지출 $308</text>
+<text x="640" y="292" font-size="26" font-weight="700" fill="#1d1d1f">키 예산</text>
+<text x="1128" y="292" font-size="22" fill="#6e6e73" text-anchor="end">월 $100</text>
+<rect x="640" y="312" width="488" height="60" rx="10" fill="#f5f5f7"/>
+<rect class="bar bar2" style="transform-origin:640px 0" x="640" y="312" width="468" height="60" rx="10" fill="#248a3d"/>
+<text x="664" y="350" font-size="23" font-weight="700" fill="#ffffff">지출 $96 — 거의 다 찼다</text>
+<line x1="1128" y1="300" x2="1128" y2="384" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<text x="1128" y="410" font-size="19" font-weight="700" fill="#1d1d1f" text-anchor="end">상한</text>
+<rect x="640" y="452" width="200" height="84" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="740" y="503" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">다음 요청</text>
+<line x1="852" y1="494" x2="924" y2="494" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/>
+<path d="m912 482 14 12-14 12" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="972" cy="494" r="30" fill="#1d1d1f"/>
+<path d="m960 482 24 24M984 482l-24 24" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<text x="972" y="562" font-size="21" font-weight="700" fill="#1d1d1f" text-anchor="middle">거부</text>
+<text x="1128" y="503" font-size="22" fill="#86868b" text-anchor="end">프로바이더</text>
+<text x="1128" y="533" font-size="22" fill="#86868b" text-anchor="end">호출 없음</text>
+<text x="884" y="640" font-size="23" fill="#6e6e73" text-anchor="middle">범위마다 따로 검사 · 먼저 닿는 쪽이 차단</text>
 </svg>
