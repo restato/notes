@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>여유를 남기면 OOM이 줄어든다 · 팁 · 노트</title>
+  <meta name="description" content="vLLM의 gpu-memory-utilization은 KV 캐시 크기가 아니라 가중치까지 포함한 전체 예산입니다. 공유 GPU에서 OOM을 피하려고 값을 낮출 때 무엇을 맞바꾸는지 짚습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-15-1929.html">
+  <meta property="og:title" content="여유를 남기면 OOM이 줄어든다: vLLM gpu-memory-utilization">
+  <meta property="og:description" content="vLLM의 gpu-memory-utilization은 KV 캐시 크기가 아니라 가중치까지 포함한 전체 예산입니다. 공유 GPU에서 OOM을 피하려고 값을 낮출 때 무엇을 맞바꾸는지 짚습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-15-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-15-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-15-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="여유를 남기면 OOM이 줄어든다: vLLM gpu-memory-utilization — 노트">
+  <meta name="twitter:title" content="여유를 남기면 OOM이 줄어든다: vLLM gpu-memory-utilization">
+  <meta name="twitter:description" content="vLLM의 gpu-memory-utilization은 KV 캐시 크기가 아니라 가중치까지 포함한 전체 예산입니다. 공유 GPU에서 OOM을 피하려고 값을 낮출 때 무엇을 맞바꾸는지 짚습니다.">
+  <meta name="twitter:image:alt" content="여유를 남기면 OOM이 줄어든다: vLLM gpu-memory-utilization — 노트">
+  <meta property="article:published_time" content="2026-12-15T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "여유를 남기면 OOM이 줄어든다: vLLM gpu-memory-utilization",
+    "description": "vLLM의 gpu-memory-utilization은 KV 캐시 크기가 아니라 가중치까지 포함한 전체 예산입니다. 공유 GPU에서 OOM을 피하려고 값을 낮출 때 무엇을 맞바꾸는지 짚습니다.",
+    "datePublished": "2026-12-15",
+    "url": "https://notes.restatolabs.com/tip-2026-12-15-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-15-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-15-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · vLLM <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-15T19:29:00+09:00">2026년 12월 15일 화요일</time>
+      <h1>여유를 남기면 OOM이 줄어든다: vLLM gpu-memory-utilization</h1>
+      <p class="lead"><strong>문제:</strong> 혼자 쓸 때는 잘 뜨던 vLLM이, 같은 GPU에 다른 프로세스가 붙자 시작부터 메모리 부족으로 죽습니다.</p>
+      <figure>
+        <img src="images/tip-vllm-gpu-memory.svg" alt="GPU 메모리 중 허용한 85% 안에서 모델 가중치와 작업 메모리를 먼저 쓰고 남은 만큼이 KV 캐시가 되며, 나머지 15%는 여유로 남는 그림" width="1200" height="675">
+        <figcaption>이 값은 KV 캐시 크기가 아니라, 가중치까지 포함한 인스턴스 전체 예산입니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 남의 몫만큼 값을 낮추기</h2>
+      <p>다른 프로세스와 GPU를 나눠 쓴다면, 그 프로세스가 쓸 몫을 빼고 시작하세요. 예를 들어 15%쯤 비워 두려면 이렇게 적습니다.</p>
+      <pre><code>vllm serve &lt;모델&gt; --gpu-memory-utilization 0.85</code></pre>
+      <p>vLLM 인스턴스 두 개를 한 GPU에 올린다면 각자 0.45씩처럼 나눠 적는 식입니다. 이 제한은 인스턴스마다 따로 적용되고, vLLM이 서로의 몫을 알아서 맞춰 주지는 않거든요. 합이 1을 넘지 않게 하는 건 쓰는 사람 몫입니다.</p>
+
+      <h2>왜 되는지</h2>
+      <p><code>--gpu-memory-utilization</code>은 "이 인스턴스가 GPU 메모리 전체 중 몇 비율까지 써도 되는가"입니다. KV 캐시만의 크기가 아니에요. 허용한 예산 안에서 모델 가중치와 실행 중 작업 메모리를 먼저 쓰고, <strong>남은 만큼</strong>이 KV 캐시가 됩니다. 그래서 값을 낮추면 다른 프로세스가 쓸 자리가 생기는 대신 KV 캐시가 줄고, 그만큼 동시에 붙잡을 수 있는 요청도 줄어듭니다.</p>
+      <p>반대로 GPU를 혼자 쓰는 서버라면 굳이 낮출 이유가 없습니다. 최신 문서(v0.34 기준)는 CUDA·ROCm에서 기본으로 켜지는 확장형 KV 캐시를 쓰면 이 값을 비워 두라고 안내합니다. 실측한 빈 메모리를 기준으로 캐시를 잡기 때문이에요. 값을 적는 건 다른 프로세스처럼 vLLM이 재지 못하는 메모리를 비워 둬야 할 때입니다. 예전 버전은 기본값이 0.9였으니, 옛 설정 예제를 복사했다면 지금 버전의 기본값부터 확인하세요.</p>
+
+      <h2>주의할 점</h2>
+      <p>값을 너무 낮추면 가중치를 올리고 남는 게 없어 KV 캐시가 거의 사라지거나, 아예 시작에 실패합니다. 낮춘 뒤에는 시작 로그에서 KV 캐시 크기와 동시 처리 가능 요청 수가 감당할 수준인지 꼭 확인하세요.</p>
+
+      <p class="news-source">기준: 2026년 12월 15일 확인한 vLLM 공식 문서(v0.34) — <a href="https://docs.vllm.ai/en/v0.34.0/api/vllm/config/cache/">CacheConfig</a>. 기본값과 확장형 KV 캐시 동작은 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
