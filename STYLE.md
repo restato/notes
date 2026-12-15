@@ -134,6 +134,18 @@
   하나까지. `prefers-reduced-motion`과 인쇄에서는 움직임이 멈추고,
   정지 상태(첫 프레임)만으로도 완전히 읽혀야 합니다. OG 썸네일은
   정지 프레임으로 뽑습니다.
+- 애니메이션 다이어그램(loop/reveal)은 GIF 파일도 함께 만듭니다.
+  `python3 scripts/make_gif.py images/<다이어그램>.svg` 한 번이면 같은
+  이름의 `.gif`(800×450, ffmpeg 팔레트 최적화로 수십 KB)가 나옵니다.
+  전체 재생성은 `--all`. GIF는 SVG와 함께 커밋해 둡니다 — 링크드인 등
+  GIF를 받는 곳에 공유할 때 붙입니다.
+- Threads 공유에는 움직이는 다이어그램을 붙입니다. 단, threads-cli는
+  GIF 첨부를 받지 않습니다(JPEG/PNG/WebP/MP4/MOV만). 그래서
+  `python3 scripts/make_gif.py images/<다이어그램>.svg --mp4 ~/workspace/<이름>.mp4`로
+  MP4를 만들고, 글 OG PNG를 cover로 붙여
+  `publish-post --media-item '{"file":"/home/hatch/workspace/<이름>.mp4","cover":"/home/hatch/workspace/notes/images/og-<글파일명>.png","alt_text":"<다이어그램 설명>"}'`
+  로 첨부합니다(미디어 파일은 워크스페이스 안에 있어야 합니다).
+  정적 다이어그램 글은 기존처럼 텍스트+링크만 공유합니다.
 - 이미지는 `images/` 폴더에 넣고 `figure` + `figcaption`으로 캡션을
   답니다. 캡션은 그림을 다시 설명하는 게 아니라 핵심 한 줄을 짚습니다.
 - `alt` 텍스트를 채웁니다. 라이트/다크 배경 모두에서 읽히는지 확인합니다.
@@ -226,6 +238,10 @@
 - [ ] `python3 scripts/indexnow.py https://notes.restatolabs.com/<글파일명>`
       으로 검색엔진에 알림
 - [ ] 본문 링크가 깨지지 않았는지, 내부 링크가 맞는 페이지를 가리키는지 확인
+- [ ] 핵심 다이어그램이 애니메이션(loop/reveal)이면
+      `python3 scripts/make_gif.py images/<다이어그램>.svg`로 GIF를 만들어
+      함께 커밋하고, Threads 공유 시 MP4로 변환해 OG PNG cover와 함께
+      --media-item으로 첨부했는가 (threads-cli는 GIF 첨부 불가)
 
 ## 홈 피드와 글쓴이 페르소나
 - 홈은 글·팁·오늘의 링크·새 모델을 최신순으로 섞은 피드다.
