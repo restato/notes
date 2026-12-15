@@ -1,0 +1,36 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="tip-lf-title tip-lf-desc" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Pretendard', sans-serif">
+<title id="tip-lf-title">user_id와 session_id를 붙이면 트레이스가 사람과 대화 단위로 묶인다</title>
+<desc id="tip-lf-desc">왼쪽은 누가 만든 것인지 모르는 트레이스들이 흩어져 있고, 오른쪽은 user_id 아래 session_id로 대화 턴들이 순서대로 묶인 모습입니다.</desc>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#248a3d"/></marker>
+</defs>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="80" y="96" font-size="40" font-weight="700" fill="#1d1d1f">트레이스에 이름표를 붙이면 묶인다</text>
+<text x="80" y="140" font-size="24" fill="#6e6e73">user_id는 사람 단위, session_id는 대화 단위로 같은 트레이스를 다시 찾게 합니다</text>
+
+<text x="80" y="218" font-size="25" font-weight="700" fill="#6e6e73">이름표 없을 때</text>
+<g font-size="24" font-weight="600" fill="#1d1d1f" text-anchor="middle">
+<rect x="80" y="244" width="170" height="72" rx="14" fill="#f2f2f4"/><text x="165" y="289">트레이스</text>
+<rect x="280" y="244" width="170" height="72" rx="14" fill="#f2f2f4"/><text x="365" y="289">트레이스</text>
+<rect x="180" y="348" width="170" height="72" rx="14" fill="#f2f2f4"/><text x="265" y="393">트레이스</text>
+<rect x="80" y="452" width="170" height="72" rx="14" fill="#f2f2f4"/><text x="165" y="497">트레이스</text>
+<rect x="280" y="452" width="170" height="72" rx="14" fill="#f2f2f4"/><text x="365" y="497">트레이스</text>
+</g>
+<text x="265" y="580" font-size="23" fill="#6e6e73" text-anchor="middle">누가, 어느 대화에서 만들었는지 모름</text>
+
+<path d="M492 384 H572" stroke="#248a3d" stroke-width="5" marker-end="url(#arr)"/>
+<text x="532" y="352" font-size="21" font-weight="700" fill="#248a3d" text-anchor="middle">붙이기</text>
+
+<text x="620" y="218" font-size="25" font-weight="700" fill="#248a3d">이름표 붙인 뒤</text>
+<rect x="620" y="244" width="500" height="196" rx="18" fill="#e6f4ea"/>
+<text x="652" y="292" font-size="27" font-weight="700" fill="#1d1d1f">user_id = u-42</text>
+<text x="652" y="330" font-size="23" fill="#248a3d" font-weight="700">session_id = s-7 (한 대화)</text>
+<g font-size="22" font-weight="600" fill="#1d1d1f" text-anchor="middle">
+<rect x="652" y="352" width="128" height="58" rx="12" fill="#ffffff"/><text x="716" y="389">턴 1</text>
+<rect x="806" y="352" width="128" height="58" rx="12" fill="#ffffff"/><text x="870" y="389">턴 2</text>
+<rect x="960" y="352" width="128" height="58" rx="12" fill="#ffffff"/><text x="1024" y="389">턴 3</text>
+</g>
+<rect x="620" y="468" width="500" height="92" rx="18" fill="#f2f2f4"/>
+<text x="652" y="510" font-size="25" font-weight="700" fill="#1d1d1f">user_id = u-17</text>
+<text x="652" y="542" font-size="22" fill="#6e6e73">session_id = s-9 · 다른 사람, 다른 대화</text>
+</svg>
