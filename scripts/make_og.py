@@ -3,15 +3,34 @@
 
 사용법:
   python3 scripts/make_og.py --all
+  python3 scripts/make_og.py --html 글파일명.html
   python3 scripts/make_og.py --title "글 제목" --chip "모델 뉴스" \
       --subtitle "한 줄 부제" --color violet --out images/og-글파일명.png
+  python3 scripts/make_og.py --diagram images/핵심다이어그램.svg \
+      --title "글 제목" --chip "모델 뉴스" --out images/og-글파일명.png
 
-모든 카드는 1200x630, 같은 레이아웃(시리즈 칩 · 큰 제목 · 부제 ·
-하단 브랜드/도메인)을 쓰고 시리즈 색상만 바꿉니다. 메시지 앱에서
-작게 보여도 제목이 읽히도록 제목 글자를 크게 잡습니다.
+OG 이미지는 1200x630입니다. 글에 핵심 다이어그램(본문 첫 그림)이
+있으면 그 다이어그램이 주인공인 카드로 만듭니다 — 공유 썸네일만 봐도
+글 내용을 알 수 있게, 다이어그램을 크게 넣고 하단 어두운 띠에
+로고·시리즈·제목·도메인을 작게 얹습니다. 다이어그램이 없는 글과
+정적 페이지는 기존 텍스트 카드(시리즈 칩 · 큰 제목 · 부제 · 하단
+브랜드/도메인)로 폴백합니다.
+
+--title/--out 방식도 --out 파일명(og-<글파일명>.png)에 해당하는
+글 HTML이 있으면 본문 첫 그림을 자동으로 찾아 다이어그램 카드로
+만듭니다. SVG 렌더링에는 cairosvg가 필요합니다
+(pip3 install --user --break-system-packages cairosvg).
+없으면 경고 후 텍스트 카드로 폴백합니다.
 """
 import argparse
+import colorsys
+import glob
+import html as html_lib
+import io
 import os
+import re
+import site
+import sys
 import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
@@ -33,7 +52,8 @@ COLORS = {
     "slate": ((62, 72, 88), (232, 236, 241)),
 }
 
-# 파일명 -> (칩, 제목, 부제, 색상). --all 이 이 표로 전부 다시 만듭니다.
+# 파일명 -> (칩, 제목, 부제, 색상). 다이어그램이 없는 정적 페이지와
+# 공용 카드의 텍스트 폴백 표입니다.
 PAGES = {
     "og-default": ("LLM 도구 · 모델 · 실무 기록", "노트", "도구와 모델을 쓰면서 배운 것들을 기록합니다.", "teal"),
     "og-index": ("LLM 도구 · 모델 · 실무 기록", "노트", "도구와 모델을 쓰면서 배운 것들을 기록합니다.", "teal"),
@@ -109,7 +129,8 @@ def wrap(draw, text, fnt, max_width):
     return lines
 
 
-def render(chip, title, subtitle, color, out):
+def render_text(chip, title, subtitle, color, out):
+    """다이어그램이 없을 때의 텍스트 카드 (기존 레이아웃)."""
     dark, light = COLORS[color]
     img = Image.new("RGB", (W, H), (251, 251, 253))
     d = ImageDraw.Draw(img, "RGBA")
@@ -169,25 +190,261 @@ def render(chip, title, subtitle, color, out):
     return out
 
 
+render = render_text  # 옛 이름 호환
+
+
+def _load_cairosvg():
+    try:
+        import cairosvg
+        return cairosvg
+    except ImportError:
+        # PYTHONNOUSERSITE 환경에서도 --user 설치본을 찾습니다.
+        user_site = site.getusersitepackages()
+        if user_site not in sys.path:
+            sys.path.insert(0, user_site)
+        try:
+            import cairosvg
+            return cairosvg
+        except ImportError:
+            return None
+
+
+def _render_svg(path, width=1600):
+    """SVG를 흰 배경 PNG 이미지로 렌더링합니다. 한글 폰트 치환 포함.
+
+    다이어그램 SVG의 font-family는 애플 시스템 폰트 기준이라 그대로
+    렌더링하면 한글이 두부(□)가 됩니다. 렌더링용 사본에서만
+    Noto Sans CJK KR로 바꿉니다(원본 SVG는 건드리지 않음).
+    애니메이션은 정지 상태(기본값)로 그려집니다.
+    """
+    cairosvg = _load_cairosvg()
+    if cairosvg is None:
+        raise RuntimeError(
+            "cairosvg가 없습니다: pip3 install --user --break-system-packages cairosvg")
+    with open(path, encoding="utf-8") as f:
+        svg = f.read()
+
+    def _family(name):
+        if "mono" in name:
+            return "'Noto Sans Mono CJK KR', monospace"
+        return "'Noto Sans CJK KR', sans-serif"
+
+    svg = re.sub(r'(font-family\s*[:=]\s*")([^"]*)(")',
+                 lambda m: m.group(1) + _family(m.group(2)) + m.group(3), svg)
+    svg = re.sub(r"(font-family\s*:\s*)([^;}\"]+)([;}])",
+                 lambda m: m.group(1) + _family(m.group(2)) + m.group(3), svg)
+    png = cairosvg.svg2png(bytestring=svg.encode("utf-8"),
+                           output_width=width, background_color="white")
+    return Image.open(io.BytesIO(png)).convert("RGB")
+
+
+def _load_diagram(path):
+    if path.lower().endswith(".svg"):
+        return _render_svg(path)
+    img = Image.open(path)
+    if getattr(img, "is_animated", False):
+        img.seek(0)
+    return img.convert("RGB")
+
+
+def _accent_color(img):
+    """다이어그램에서 가장 많이 쓰인 선명한 색을 강조색으로 뽑습니다."""
+    buckets = {}
+    for r, g, b in img.resize((200, 113)).getdata():
+        h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        if s > 0.45 and 0.25 < v < 0.95:
+            buckets.setdefault(round(h * 24), []).append((r, g, b))
+    if not buckets:
+        return COLORS["teal"][0]
+    best = max(buckets.values(), key=len)
+    return tuple(sum(c[i] for c in best) // len(best) for i in range(3))
+
+
+def render_diagram(diagram_path, chip, title, out):
+    """핵심 다이어그램이 주인공인 OG 카드.
+
+    다이어그램을 흰 여백만 잘라 크게 넣고, 하단 어두운 띠에
+    로고·시리즈·제목·도메인을 얹습니다. 띠 위쪽 가는 선과 로고
+    배경은 다이어그램의 강조색을 따라갑니다.
+    """
+    band = 88
+    if chip == "노트":
+        chip = ""
+    dia = _load_diagram(diagram_path)
+    accent = _accent_color(dia)
+
+    # 흰 여백 트리밍 (내용이 있는 범위 + 약간의 패딩만 남김)
+    mask = dia.convert("L").point(lambda p: 0 if p > 248 else 255)
+    bbox = mask.getbbox()
+    if bbox:
+        pad = 24
+        bbox = (max(0, bbox[0] - pad), max(0, bbox[1] - pad),
+                min(dia.width, bbox[2] + pad), min(dia.height, bbox[3] + pad))
+        dia = dia.crop(bbox)
+
+    img = Image.new("RGB", (W, H), (255, 255, 255))
+    box_w, box_h = W - 32, H - band - 20
+    scale = min(box_w / dia.width, box_h / dia.height)
+    nw, nh = int(dia.width * scale), int(dia.height * scale)
+    dia = dia.resize((nw, nh), Image.LANCZOS)
+    img.paste(dia, ((W - nw) // 2, 10 + (box_h - nh) // 2))
+
+    d = ImageDraw.Draw(img)
+    y0 = H - band
+    cy = y0 + band // 2
+    d.rectangle([0, y0, W, H], fill=(29, 29, 31))
+    d.rectangle([0, y0, W, y0 + 5], fill=accent)
+
+    x = 40
+    d.rounded_rectangle([x, cy - 22, x + 44, cy + 22], radius=11, fill=accent)
+    for i, wline in enumerate((24, 24, 15)):
+        ly = cy - 9 + i * 9
+        d.line([x + 10, ly, x + 10 + wline, ly], fill=(255, 255, 255), width=4)
+    d.text((x + 58, cy - 26), "노트", font=font(FONT_BOLD, 30),
+           fill=(255, 255, 255))
+    if chip:
+        d.text((x + 58, cy + 10), chip, font=font(FONT_REG, 19),
+               fill=(174, 174, 178))
+
+    domain = "notes.restatolabs.com"
+    dom_font = font(FONT_REG, 21)
+    dom_w = d.textlength(domain, font=dom_font)
+    d.text((W - 40 - dom_w, cy - 12), domain, font=dom_font,
+           fill=(174, 174, 178))
+
+    brand_w = max(d.textlength("노트", font=font(FONT_BOLD, 30)),
+                  d.textlength(chip or "", font=font(FONT_REG, 19)))
+    tx = x + 58 + brand_w + 36
+    max_w = W - 40 - dom_w - 28 - tx
+    title_font = font(FONT_BOLD, 22)
+    for size in (34, 31, 28, 25, 22):
+        title_font = font(FONT_BOLD, size)
+        if d.textlength(title, font=title_font) <= max_w:
+            break
+    text = title
+    while d.textlength(text, font=title_font) > max_w and len(text) > 4:
+        text = text[:-2].rstrip() + "…"
+    d.text((tx, cy - title_font.size * 0.62), text, font=title_font,
+           fill=(255, 255, 255))
+
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    img.save(out, optimize=True)
+    return out
+
+
+def extract_post(html_path):
+    """글 HTML에서 제목·시리즈(eyebrow)·본문 첫 그림·OG 경로를 뽑습니다."""
+    with open(html_path, encoding="utf-8") as f:
+        src = f.read()
+
+    def meta(prop):
+        m = re.search(rf'property="{prop}" content="([^"]*)"', src)
+        return html_lib.unescape(m.group(1)).strip() if m else ""
+
+    title = meta("og:title")
+    title = re.sub(r"\s*[·—-]\s*노트$", "", title)
+    if not title:
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", src, re.S)
+        title = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+
+    chip = ""
+    m = re.search(r'class="eyebrow">([^<]+)', src)
+    if m:
+        chip = html_lib.unescape(m.group(1)).strip()
+
+    # 본문(article) 첫 그림 = 핵심 다이어그램 (피드 썸네일과 같은 기준)
+    diagram = ""
+    article = re.search(r"<article\b.*?</article>", src, re.S)
+    body = article.group(0) if article else src
+    for m in re.finditer(r'<img[^>]+src="(images/[^"?]+\.(?:svg|png|gif|webp))'
+                         r'(?:\?[^"]*)?"', body):
+        if not os.path.basename(m.group(1)).startswith("og-"):
+            diagram = os.path.join(ROOT, m.group(1))
+            break
+
+    og = meta("og:image")
+    out = os.path.join(ROOT, "images", os.path.basename(og)) if og else ""
+    return {"title": title, "chip": chip, "diagram": diagram,
+            "subtitle": meta("og:description"), "out": out}
+
+
+def make_for_html(html_path, out=None):
+    """글 HTML 하나에 맞는 OG 카드를 만듭니다. (방식, 출력 경로) 반환."""
+    info = extract_post(html_path)
+    out = out or info["out"]
+    name = os.path.splitext(os.path.basename(out))[0]
+    if info["diagram"] and os.path.exists(info["diagram"]):
+        try:
+            render_diagram(info["diagram"], info["chip"], info["title"], out)
+            return "diagram", out
+        except Exception as e:  # 렌더링 실패 시 텍스트 카드로 폴백
+            print(f"경고: {name} 다이어그램 렌더링 실패({e}), 텍스트 카드로 대체")
+    if name in PAGES:
+        chip, title, subtitle, color = PAGES[name]
+        render_text(chip, title, subtitle, color, out)
+    else:
+        render_text(info["chip"] or "노트", info["title"],
+                    info["subtitle"], "teal", out)
+    return "text", out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--all", action="store_true", help="PAGES 표의 모든 카드 재생성")
+    ap.add_argument("--all", action="store_true",
+                    help="모든 글·페이지의 OG 카드 재생성 (다이어그램 우선)")
+    ap.add_argument("--html", help="글 HTML 파일 하나에서 제목·다이어그램을 뽑아 생성")
+    ap.add_argument("--diagram", help="핵심 다이어그램 SVG/PNG 경로 (직접 지정)")
     ap.add_argument("--title")
     ap.add_argument("--chip", default="노트")
     ap.add_argument("--subtitle", default="")
     ap.add_argument("--color", default="teal", choices=sorted(COLORS))
     ap.add_argument("--out")
     args = ap.parse_args()
+
     if args.all:
+        counts = {"diagram": 0, "text": 0}
+        done = set()
+        for html_path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
+            info = extract_post(html_path)
+            if not info["out"]:
+                continue
+            mode, out = make_for_html(html_path)
+            counts[mode] += 1
+            done.add(os.path.basename(out))
+            print(f"wrote [{mode}]", out)
+        # 글 HTML이 없는 공용 카드(og-default 등)는 PAGES 표로 생성
         for name, (chip, title, subtitle, color) in PAGES.items():
+            if f"{name}.png" in done:
+                continue
             out = os.path.join(ROOT, "images", f"{name}.png")
-            render(chip, title, subtitle, color, out)
-            print("wrote", out)
+            render_text(chip, title, subtitle, color, out)
+            counts["text"] += 1
+            print("wrote [text]", out)
+        print(f"완료: 다이어그램 {counts['diagram']}장, "
+              f"텍스트 폴백 {counts['text']}장")
+    elif args.html:
+        mode, out = make_for_html(args.html, args.out)
+        print(f"wrote [{mode}]", out)
     elif args.title and args.out:
-        render(args.chip, args.title, args.subtitle, args.color, args.out)
-        print("wrote", args.out)
+        # --out이 og-<글파일명>.png이고 글 HTML이 있으면 다이어그램 자동 탐색
+        diagram = args.diagram
+        if not diagram:
+            base = os.path.splitext(os.path.basename(args.out))[0]
+            if base.startswith("og-"):
+                html_path = os.path.join(ROOT, base[3:] + ".html")
+                if os.path.exists(html_path):
+                    diagram = extract_post(html_path)["diagram"]
+        if diagram and os.path.exists(diagram):
+            try:
+                render_diagram(diagram, args.chip, args.title, args.out)
+                print("wrote [diagram]", args.out)
+                return
+            except Exception as e:
+                print(f"경고: 다이어그램 렌더링 실패({e}), 텍스트 카드로 대체")
+        render_text(args.chip, args.title, args.subtitle, args.color, args.out)
+        print("wrote [text]", args.out)
     else:
-        ap.error("--all 또는 --title/--out 이 필요합니다")
+        ap.error("--all, --html, 또는 --title/--out 이 필요합니다")
 
 
 if __name__ == "__main__":
