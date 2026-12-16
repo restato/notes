@@ -430,5 +430,68 @@
     "tag": "도구",
     "summary": "12월 15일부터 셀프서비스 파인튜닝 API와 대시보드 탭이 사라져 작업 상태·이력을 조회할 수 없다. 기존 모델은 베이스 모델 종료 전까지 추론할 수 있으니, 작업·파일 ID 기록을 먼저 백업해야 한다.",
     "importance": 2
+  },
+  {
+    "date": "2026-12-17",
+    "importance": 3,
+    "source": "Hugging Face",
+    "summary": "26.9B 모델의 가중치를 -1, 0, +1 세 값으로 저장해 6.16GB GGUF 파일 하나로 줄였다. 도구 호출과 에이전트 과제 지표는 제작사 발표 기준이며, 패치된 llama.cpp 빌드가 필요하다.",
+    "tag": "모델",
+    "title": "Loyal 6GB — 27B가 6.16GB 파일 하나에 들어간다",
+    "url": "https://huggingface.co/LoyalAI/loyal-6gb"
+  },
+  {
+    "date": "2026-12-17",
+    "importance": 2,
+    "source": "loyal.ai",
+    "summary": "Loyal 6GB의 소개 페이지. 삼진 가중치로 노트북에서 도는 개인 비서를 노린다는 방향과 다운로드 경로를 확인할 수 있다.",
+    "tag": "모델",
+    "title": "Loyal 6GB 소개 — 로컬 비서를 위한 삼진 모델",
+    "url": "https://loyal.ai/6gb"
+  },
+  {
+    "date": "2026-12-17",
+    "importance": 2,
+    "source": "Hugging Face",
+    "summary": "과잉사고로 이어지는 토큰만 벌주는 방식으로 생각 토큰 중앙값을 54.2% 줄이면서 점수는 올렸다는 제작사 발표. gated 저장소라 접근 동의가 필요하다.",
+    "tag": "모델",
+    "title": "Swift Qwen4-35B-A3B — 생각 토큰을 절반으로 줄인 파생 모델",
+    "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+  },
+  {
+    "date": "2026-12-17",
+    "importance": 2,
+    "source": "Hugging Face",
+    "summary": "루프형 트랜스포머로 자기 기계에서 곡을 스트리밍 생성한다. 한국어 포함 29개 언어를 적었고, 라이선스는 자체 커뮤니티 라이선스다.",
+    "tag": "모델",
+    "title": "ACE Music V1 Flash — 로컬에서 곡을 쓰는 음악 모델",
+    "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+  },
+  {
+    "date": "2026-12-17",
+    "importance": 2,
+    "source": "Hugging Face",
+    "summary": "전체 1.1T, 활성 55B, 컨텍스트 1M의 코딩·에이전트용 오픈 웨이트. MXFP4만 626GB라 셀프호스팅보다 Bedrock 단가 비교가 먼저다.",
+    "tag": "모델",
+    "title": "Amazon Ergo — 1.1조 파라미터 코딩 모델과 Bedrock 단가",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo"
+  },
+  {
+    "date": "2026-12-17",
+    "importance": 1,
+    "source": "Hugging Face",
+    "summary": "트렌딩 15위에 오른 9B 베이스 모델. 접근 제한이 걸려 있어 카드 내용은 확인하지 못했다.",
+    "tag": "모델",
+    "title": "Bilge-9B-base — 접근 제한 중인 터키어 중심 베이스 모델",
+    "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base"
+  },
+  {
+    "date": "2026-12-17",
+    "importance": 1,
+    "source": "Hugging Face",
+    "summary": "어제 다룬 베이스 체크포인트의 완성품 쪽 모델. 포스트트레이닝된 어시스턴트가 필요하면 이쪽을 보라는 안내가 베이스 카드에 있다.",
+    "tag": "모델",
+    "title": "Inkling 2 Mini — 베이스가 아닌 완성품 쪽 체크포인트",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
   }
 ]

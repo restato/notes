@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="mn17-title mn17-desc" data-motion-mode="reveal" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="mn17-title">27B가 6.16GB에 들어간다</title>
+<desc id="mn17-desc">Loyal 6GB는 26.9B 파라미터 모델의 가중치를 -1, 0, +1 세 값으로 저장해 16비트 기준 53.8GB를 6.16GB 파일 하나로 줄였다.</desc>
+<style>:root{--motion-total:5000ms;--motion-ease:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.6s var(--motion-ease) both}@keyframes grow{from{transform:scaleX(.08)}to{transform:scaleX(1)}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#7c3aed">MODEL NEWS · 2026-12-17 · LOYAL 6GB</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">27B가</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#7c3aed">6.16GB</tspan>에 들어간다</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">가중치를 -1, 0, +1 세 값으로만</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">저장하는 삼진(ternary) 모델</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#7c3aed" letter-spacing="-2">8.7×</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">16비트 대비 파일 크기 축소</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">53.8GB → 6.16GB, 컨텍스트 262K 유지</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">노트북에서 도는 개인 비서용</text>
+<text x="72" y="650" font-size="18" fill="#86868b">단, 패치된 llama.cpp 빌드가 필요합니다</text>
+<g font-weight="700">
+<text x="640" y="150" font-size="20" fill="#6e6e73">같은 26.9B, 16비트</text>
+<rect class="bar" x="640" y="166" width="480" height="54" rx="12" fill="#d8d8de"/>
+<text x="1096" y="202" font-size="24" fill="#1d1d1f" text-anchor="end">53.8GB</text>
+<text x="640" y="282" font-size="20" fill="#7c3aed">Loyal 6GB, 삼진 가중치</text>
+<rect class="bar" x="640" y="298" width="55" height="54" rx="12" fill="#7c3aed"/>
+<text x="712" y="334" font-size="24" fill="#1d1d1f">6.16GB</text>
+<g font-size="34" text-anchor="middle">
+<rect x="640" y="420" width="140" height="84" rx="16" fill="#f2f2f7"/><text x="710" y="476" fill="#1d1d1f">-1</text>
+<rect x="800" y="420" width="140" height="84" rx="16" fill="#f2f2f7"/><text x="870" y="476" fill="#1d1d1f">0</text>
+<rect x="960" y="420" width="140" height="84" rx="16" fill="#7c3aed"/><text x="1030" y="476" fill="#ffffff">+1</text>
+</g>
+<text x="640" y="556" font-size="20" font-weight="400" fill="#6e6e73">디코더 가중치 5.13GB + 출력 헤드·임베딩</text>
+<text x="640" y="592" font-size="18" font-weight="400" fill="#86868b">수치는 제작사 발표 기준 (2026-12-17 확인)</text>
+</g>
+</svg>

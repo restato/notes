@@ -138,5 +138,40 @@
       "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
       "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF"
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "models": [
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "Qwen/Qwen4-35B-A3B",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "ACE-Music/ACE-Music-V1-Flash",
+      "ideogram-ai/Ideogram-4.6-dev",
+      "unsloth/Qwen4-35B-A3B-GGUF",
+      "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "ukisai/Swift-Qwen4-35B-A3B",
+      "Nanbeige/Nanbeige4.3-3B",
+      "SteelmanLabs/Dexter-1-0.8B",
+      "thinkingmachines/Inkling-2-Mini-Base",
+      "Lightricks/LTX-2.5",
+      "Cloudflare/clef-2",
+      "BILGEM-AI/Bilge-9B-base",
+      "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "CohereLabs/cohere-transcribe-2.0",
+      "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "baidu/Unlimited-SVG",
+      "LoyalAI/loyal-6gb",
+      "facebook/grog3d",
+      "strata-engine/Qwen4-35B-A3B-Strata",
+      "fishaudio/realtime1-mini-thinker",
+      "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "google/magenta-realtime-3",
+      "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "thinkingmachines/Inkling-2-Mini"
+    ]
   }
 ]
