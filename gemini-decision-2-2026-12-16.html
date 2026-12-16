@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>답을 쓰지 않는 모델이 공동 1위에 올랐다: Gemini Decision 2 · 노트</title>
+  <meta name="description" content="Gemini Decision 2는 텍스트·이미지·오디오·비디오·PDF를 한 번 읽고 확률만 돌려줍니다. 79점의 근거와 단가, Jev·Clef-2와의 차이, 한국어 빈칸까지 봅니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/gemini-decision-2-2026-12-16.html">
+  <meta property="og:title" content="답을 쓰지 않는 모델이 공동 1위에 올랐다: Gemini Decision 2">
+  <meta property="og:description" content="Gemini Decision 2는 텍스트·이미지·오디오·비디오·PDF를 한 번 읽고 확률만 돌려줍니다. 79점의 근거와 단가, Jev·Clef-2와의 차이, 한국어 빈칸까지 봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/gemini-decision-2-2026-12-16.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-gemini-decision-2-2026-12-16.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-gemini-decision-2-2026-12-16.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="답을 쓰지 않는 모델이 공동 1위에 올랐다: Gemini Decision 2 — 노트">
+  <meta name="twitter:title" content="답을 쓰지 않는 모델이 공동 1위에 올랐다: Gemini Decision 2">
+  <meta name="twitter:description" content="Gemini Decision 2는 텍스트·이미지·오디오·비디오·PDF를 한 번 읽고 확률만 돌려줍니다. 79점의 근거와 단가, Jev·Clef-2와의 차이, 한국어 빈칸까지 봅니다.">
+  <meta name="twitter:image:alt" content="답을 쓰지 않는 모델이 공동 1위에 올랐다: Gemini Decision 2 — 노트">
+  <meta property="article:published_time" content="2026-12-16T18:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "답을 쓰지 않는 모델이 공동 1위에 올랐다: Gemini Decision 2",
+    "description": "Gemini Decision 2는 텍스트·이미지·오디오·비디오·PDF를 한 번 읽고 확률만 돌려줍니다. 79점의 근거와 단가, Jev·Clef-2와의 차이, 한국어 빈칸까지 봅니다.",
+    "datePublished": "2026-12-16T18:30:00+09:00",
+    "url": "https://notes.restatolabs.com/gemini-decision-2-2026-12-16.html",
+    "image": "https://notes.restatolabs.com/images/og-gemini-decision-2-2026-12-16.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/gemini-decision-2-2026-12-16.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · Gemini Decision 2 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-16T18:30:00+09:00">2026년 12월 16일 수요일</time>
+      <h1>답을 쓰지 않는 모델이 공동 1위에 올랐다: Gemini Decision 2</h1>
+      <p class="lead">Google이 12월 15일 내놓은 Gemini Decision 2는 글을 쓰는 모델이 아닙니다. 입력과 고정된 질문을 받아 선택지별 확률만 한 번에 돌려주는 판단 전용 모델이에요. <a href="jev-research-2026-12-14.html">Jev 리서치 글</a>에서 비워 뒀던 Google 칸이 이걸로 채워졌습니다. 결론부터 말하면, 멀티모달 입력과 긴 문서 판단에서는 지금 가장 먼저 시험해 볼 후보가 됐고, 단가와 한국어 근거에서는 여전히 빈칸이 남습니다.</p>
+
+      <figure>
+        <img src="images/gemini-decision-2.svg" alt="텍스트·이미지·오디오·비디오·PDF 공유 입력이 Gemini Decision 2를 한 번 통과해 질문별 확률로 돌아오는 그림">
+        <figcaption>입력은 다섯 가지로 넓어졌지만, 출력 계약은 확률 하나로 좁혀져 있습니다.</figcaption>
+      </figure>
+
+      <h2>뭐가 나왔나</h2>
+      <p>Gemini Decisions API는 지난달 먼저 열렸고, 이번에 그 위에서 도는 모델이 2세대로 바뀌었습니다. 모델 코드는 <code>gemini-decision-2</code>이고, Google AI Studio에서 바로 쓸 수 있으며 기업용 Gemini for business에서는 공개 프리뷰입니다. Google 발표 기준으로는 출시 이후 API로 300억 건이 넘는 판단이 처리됐다고 합니다. 이 숫자는 제작사 발표이니 규모 감각 정도로만 읽으면 됩니다.</p>
+      <p>전작과 비교한 변화는 세 가지로 정리됩니다. Artificial Analysis Decision Index 79점으로 공동 1위(전작보다 13점 상승), 종단 간 API 지연 120–170ms, 가격은 그대로 입력 100만 토큰당 0.10달러에 출력 0달러입니다. 개선 폭이 큰 영역으로 Google은 다단계 추론, 256K 긴 컨텍스트, 루브릭 채점, 다국어 이해, 네이티브 멀티모달을 꼽았습니다.</p>
+
+      <h2>어떻게 동작하나</h2>
+      <p>호출 구조는 Jev와 같은 문법입니다. 공유 입력 하나와 질문 맵을 보내면 질문마다 타입이 정해진 답이 돌아옵니다. 질문 타입은 세 가지예요. <code>noul</code>은 예/아니오 명제가 참일 확률, <code>choice</code>는 고정된 선택지별 확률 분포, <code>score</code>는 순서 있는 루브릭 레벨에 대한 가중 점수입니다. 각 답에는 confidence가 같이 붙어서, 코드가 자동 실행할지 사람에게 넘길지를 가를 수 있습니다.</p>
+      <pre><code>from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+result = client.decisions.create(
+    model="gemini-decision-2",
+    input="월요일에 주문한 파란 머그컵이 수요일에 깨져서 도착했어요.",
+    questions={
+        "is_damaged": {
+            "type": "noul",
+            "instructions": "제품이 파손된 상태로 도착했나요?",
+        },
+        "department": {
+            "type": "choice",
+            "instructions": "어느 부서가 처리해야 하나요?",
+            "criteria": {
+                "billing": "결제, 청구서, 환불.",
+                "shipping": "배송과 추적.",
+                "other": "위 범주에 들지 않는 문의.",
+            },
+        },
+    },
+)
+
+print(result.answers["is_damaged"].noul)
+print(result.answers["department"].choice)</code></pre>
+      <p>여기서 비용 구조가 중요합니다. 공유 입력은 질문을 몇 개 붙이든 요청당 한 번만 과금되고, 출력 토큰은 0이라 생성 비용이 없습니다. 질문은 서로를 보지 못하고 병렬로 채점되며, 질문 수를 늘려도 지연이 거의 평평하게 유지된다고 문서가 설명합니다. 한 요청에 질문 최대 1,000개, choice 선택지와 score 레벨은 각각 최대 255개, 컨텍스트는 공유 입력과 질문을 합쳐 262,144토큰입니다. 발표에서 말하는 256K가 이 값이에요.</p>
+      <p>입력 쪽이 이 모델의 진짜 차별점입니다. 텍스트와 JSON만이 아니라 이미지, 오디오, 비디오, PDF를 네이티브로 받습니다. 전화 녹음을 음성 인식 없이 바로 채점하거나, 계약서 PDF 수백 건에 서명 여부를 묻거나, 화면 상태를 보고 클릭 전에 검증하는 식의 판단이 한 번의 패스로 끝납니다. <a href="clef-2-2026-12-14.html">Clef-2</a>가 호스팅판에서 오디오·비디오를 받지 못하는 것과 대조적이에요.</p>
+
+      <h2>79점은 어디까지 믿을까</h2>
+      <p>Artificial Analysis Decision Index는 문서 판단, 도구 호출, 지식·환각, 추론, 표현이 바뀌어도 답이 유지되는지를 여섯 개 평가로 묶은 지표입니다. 정답 여부만이 아니라 확신의 보정까지 점수에 반영하는 설계라, "맞히긴 하는데 확률이 엉망인 모델"은 점수가 깎입니다. 판단 부품에서는 정확도만큼 보정이 중요하니 방향은 맞습니다.</p>
+      <p>다만 두 가지는 구분해야 합니다. 첫째, 79점과 13점 상승은 Google 발표에 실린 값입니다. 지수 자체는 외부 기관이 만들지만, 어떤 버전을 어떤 조건으로 쟀는지는 발표문만으로 다 확인되지 않아요. 둘째, 지수의 구성은 문서·텍스트 과제 중심이라 오디오나 비디오 판단 품질까지 이 점수가 보장하지는 않습니다. 멀티모달이 강점이라는 주장과 79점이라는 숫자는 서로 다른 근거 위에 서 있어요.</p>
+      <p>지연 120–170ms도 마찬가지입니다. 에이전트 루프나 라우팅 층에 넣어도 병목이 안 되는 속도라는 방향은 읽히지만, 자기 입력 길이와 질문 수로 다시 재는 게 맞습니다. 특히 긴 문서에 질문을 수백 개 붙이는 형태는 발표 데모와 조건이 다를 수 있어요.</p>
+
+      <h2>Jev·Clef-2와 나란히 놓으면</h2>
+      <table>
+        <tr><th></th><th>Gemini Decision 2</th><th>Jev 1.14</th><th>pplx-decider v1.3 / Flash</th><th>Clef-2</th></tr>
+        <tr><td>입력 100만 토큰당</td><td>$0.10</td><td>$0.042</td><td>$0.02 / $0.01</td><td>호스팅 $0.24 / 가중치 무료</td></tr>
+        <tr><td>가중치</td><td>닫힘</td><td>닫힘</td><td>Apache-2.0 공개</td><td>Apache-2.0 공개</td></tr>
+        <tr><td>컨텍스트</td><td>262,144</td><td>64k (긴 모드 262k)</td><td>256k</td><td>호스팅 65,536</td></tr>
+        <tr><td>입력</td><td>텍스트·JSON·이미지·오디오·비디오·PDF</td><td>텍스트·이미지, Box 질문</td><td>텍스트·이미지, 웹 그라운딩 옵션</td><td>텍스트·JSON·이미지 32장</td></tr>
+        <tr><td>질문 상한</td><td>요청당 1,000개</td><td>—</td><td>—</td><td>호스팅 64개</td></tr>
+        <tr><td>한국어 근거</td><td>수치 없음</td><td>수치 없음 (표본 90건 실측 83.3%는 별도)</td><td>수치 없음</td><td>수치 없음</td></tr>
+      </table>
+      <p>표에서 Gemini Decision 2의 자리는 "플랫폼 가격에 멀티모달을 얹은 쪽"입니다. 단가 0.10달러는 Jev의 두 배가 넘고 pplx-decider의 다섯 배라, 텍스트 판단만 대량으로 돌리면 비쌉니다. 대신 오디오·비디오·PDF를 전처리 없이 바로 판단하고, 질문 1,000개를 한 입력에 붙여도 입력 과금은 한 번이라는 구조가 단가를 상쇄하는 구간이 있어요. 계약서 한 건에 규정 체크 50개를 붙이는 형태라면, 질문마다 문서를 다시 읽는 생성 모델 호출보다 훨씬 싸게 끝납니다.</p>
+      <p>반대로 데이터가 밖으로 못 나가는 팀에게는 답이 아닙니다. 가중치가 닫혀 있어 자체 호스팅이 안 되니, 그쪽은 여전히 pplx-decider와 Clef-2의 영역이에요. 전체 카테고리 비교는 <a href="decision.html">디시전 모델 비교 페이지</a>에 갱신해 뒀습니다.</p>
+
+      <h2>한국어 기준: 또 빈칸입니다</h2>
+      <p>Google 발표는 다국어 이해가 크게 좋아졌다고 하지만, 한국어 판단 정확도나 보정 수치는 발표문과 API 문서 어디에도 없습니다. Decision Index 구성에도 한국어 과제가 따로 보이지 않아요. Jev, Clef-2, pplx-decider와 똑같은 빈칸입니다. 표본 90건의 독립 실측이 있는 Jev(83.3%)와 Solar Decide(57.8%)를 빼면, 한국어 근거가 있는 디시전 모델은 아직 없습니다.</p>
+      <p>그래서 한국어 서비스에 붙인다면 순서는 같습니다. 실제 문의·문서·녹음 수백 건에 사람 라벨을 붙이고, 정확도와 함께 "0.8이라고 말한 것 중 실제로 80%가 맞는가"라는 보정을 확인한 뒤 임계값을 정하세요. 오디오 판단까지 쓸 거면 한국어 전화 녹음으로 따로 재야 합니다. 텍스트에서 통한 임계값이 음성에서도 통한다는 보장은 없어요.</p>
+
+      <h2>갈아탈 때 조심할 것</h2>
+      <ul>
+        <li><strong>확률 범위가 바뀌었습니다.</strong> Decision 1의 noul은 0.01–0.99였는데, 2는 0–1 전체를 씁니다. 1에 맞춰 둔 임계값과 파서 검증은 그대로 가져오면 안 되고, 자기 라벨로 다시 맞춰야 합니다.</li>
+        <li><strong>질문 구성이 숫자를 흔듭니다.</strong> 질문끼리 서로를 보지 않는데도, 형제 질문을 더하거나 빼면 배치 패킹 때문에 작은 수치 이동이 생길 수 있다고 문서가 적어 뒀습니다. 임계값 근처 판단은 질문 세트를 고정해 두고 재는 게 안전합니다.</li>
+        <li><strong>choice는 뭐든 고릅니다.</strong> 맞는 선택지가 없어도 확률을 나눠 갖습니다. confidence 임계값이나 "other" 같은 포괄 선택지, 별도 범위 확인 질문을 같이 두세요.</li>
+        <li><strong>아직 v1beta이고 빠진 게 있습니다.</strong> 컨텍스트 캐싱과 Batch API가 없어 반복 입력은 매번 전액 과금됩니다. 질문 지시문은 텍스트만 되고, 안전 필터에 걸리면 답 대신 400 오류가 돌아옵니다. 기업용은 공개 프리뷰라 조건이 바뀔 수 있어요.</li>
+      </ul>
+
+      <h2>그래서 언제 쓰나</h2>
+      <ul>
+        <li><strong>입력에 오디오·비디오·PDF가 섞일 때</strong> — 전처리 파이프라인 없이 판단까지 한 번에 끝내는 선택지는 지금 이쪽이 가장 넓습니다.</li>
+        <li><strong>긴 문서에 체크가 많을 때</strong> — 입력 과금이 한 번이라 질문을 늘릴수록 건당 비용이 내려갑니다. 규정·루브릭 검사가 대표적이에요.</li>
+        <li><strong>에이전트 라우팅 층</strong> — 도구 호출 여부, 모델 라우팅, 에스컬레이션 판단은 지연이 짧아야 하는데 120–170ms면 루프 안에 넣을 만합니다. LiteLLM 같은 게이트웨이 연동도 발표에 포함돼 있어요.</li>
+        <li><strong>텍스트 판단만 대량으로</strong> — Jev나 pplx-decider가 단가에서 낫습니다. 멀티모달을 안 쓰면 0.10달러를 낼 이유가 약해요.</li>
+        <li><strong>데이터가 밖으로 못 나갈 때</strong> — 자체 호스팅 가능한 pplx-decider·Clef-2로 가세요.</li>
+      </ul>
+      <p>정리하면 Gemini Decision 2는 디시전 모델 경쟁의 축을 "누가 더 싸게 텍스트를 판단하나"에서 "누가 더 넓은 입력을 한 번에 판단하나"로 옮긴 출시에 가깝습니다. 79점이라는 숫자는 출발점으로만 쓰고, 한국어와 멀티모달 품질은 자기 데이터로 재는 것. 그 순서만 지키면 지금 시험해 볼 가치가 충분한 모델입니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 16일 확인한 <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Google 공식 발표</a>, <a href="https://aistudio.google.com/docs/decisions-api">Decisions API 문서</a>, <a href="https://artificialanalysis.ai/methodology/decision-index">Artificial Analysis Decision Index 방법론</a>. 점수·지연·처리량은 제작사 발표 기준이며, Jev·pplx-decider·Clef-2 수치는 <a href="jev-research-2026-12-14.html">Jev 리서치 글</a>과 <a href="clef-2-2026-12-14.html">Clef-2 글</a>에서 확인한 값입니다. 한국어 판단 정확도 수치는 발표문과 공식 문서에서 확인하지 못했습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
