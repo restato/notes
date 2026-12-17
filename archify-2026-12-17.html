@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>모델에게 그림을 맡기지 않는 법: Archify · 노트</title>
+  <meta name="description" content="Archify는 에이전트가 타입 있는 JSON만 쓰게 하고 검증 게이트를 통과한 다이어그램만 단일 HTML로 내보냅니다. 111K 스타의 실체와 한계를 봅니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/archify-2026-12-17.html">
+  <meta property="og:title" content="모델에게 그림을 맡기지 않는 법: Archify">
+  <meta property="og:description" content="Archify는 에이전트가 타입 있는 JSON만 쓰게 하고 검증 게이트를 통과한 다이어그램만 단일 HTML로 내보냅니다. 111K 스타의 실체와 한계를 봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/archify-2026-12-17.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-archify-2026-12-17.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-archify-2026-12-17.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="모델에게 그림을 맡기지 않는 법: Archify — 노트">
+  <meta name="twitter:title" content="모델에게 그림을 맡기지 않는 법: Archify">
+  <meta name="twitter:description" content="Archify는 에이전트가 타입 있는 JSON만 쓰게 하고 검증 게이트를 통과한 다이어그램만 단일 HTML로 내보냅니다. 111K 스타의 실체와 한계를 봅니다.">
+  <meta name="twitter:image:alt" content="모델에게 그림을 맡기지 않는 법: Archify — 노트">
+  <meta property="article:published_time" content="2026-12-17T10:12:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "모델에게 그림을 맡기지 않는 법: Archify",
+    "description": "Archify는 에이전트가 타입 있는 JSON만 쓰게 하고 검증 게이트를 통과한 다이어그램만 단일 HTML로 내보냅니다. 111K 스타의 실체와 한계를 봅니다.",
+    "datePublished": "2026-12-17T10:12:00+09:00",
+    "url": "https://notes.restatolabs.com/archify-2026-12-17.html",
+    "image": "https://notes.restatolabs.com/images/og-archify-2026-12-17.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/archify-2026-12-17.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · Archify <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-17T10:12:00+09:00">2026년 12월 17일 목요일</time>
+      <h1>모델에게 그림을 맡기지 않는 법: Archify</h1>
+      <p class="lead">코딩 에이전트에게 아키텍처 그림을 시키면 보통 Mermaid 블록이 돌아오고, 렌더링하면 박스가 격자로 늘어서고 화살표가 서로를 가로지릅니다. Archify의 답은 모델을 더 잘 그리게 만드는 게 아닙니다. 모델에게는 그림을 아예 맡기지 않아요. 에이전트는 타입 있는 JSON만 쓰고, 결정적인 렌더러가 검사하고 그립니다. 이 분업이 이 도구의 전부이자, 스타 11만 개가 붙은 이유입니다.</p>
+
+      <figure>
+        <img src="images/archify.svg" alt="코드베이스나 설명을 받은 에이전트가 타입 있는 JSON을 쓰고, 스키마·레이아웃·브라우저 검증 게이트를 통과한 것만 단일 HTML과 진단·PR 워크스루로 나가는 그림.">
+        <figcaption>그리는 일은 렌더러가, 무엇을 그릴지는 에이전트가 맡는다.</figcaption>
+      </figure>
+
+      <h2>110K 스타, 확인해 보니</h2>
+      <p>원본은 <a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a>입니다. 2026년 4월 15일 만들어졌고, 12월 17일 확인 기준 스타 111,476개, 포크 7,628개입니다. "110K"라는 소개는 오히려 보수적인 수치예요. 현재 안정 버전은 v3.3.5이고, 라이선스는 Apache-2.0입니다. 과거 릴리스의 MIT 허락은 그대로 유지되고, 서드파티 부품은 각자 라이선스를 따릅니다. 만든 콘텐츠의 소유권은 라이선스가 건드리지 않아요.</p>
+      <p>정체는 앱이 아니라 에이전트 스킬입니다. Claude Code, Cursor, Codex CLI, OpenCode가 기본 대상이고, 설치 스위처는 GitHub Copilot과 Devin까지 덮습니다. Hermes Agent용 커뮤니티 통합도 따로 있어요. <a href="claude-code-best-practice-1-2026-12-16.html">Command → Agent → Skill 글</a>에서 본 그 Skill 자리에 들어가는 물건입니다. 에이전트가 필요할 때 불러 쓰는 절차와 도구 묶음이죠.</p>
+
+      <h2>핵심은 검증 게이트다</h2>
+      <p>흐름은 네 단계입니다. 에이전트가 설명이나 저장소를 읽고 타입 있는 JSON 중간 표현(IR)을 씁니다. 번들된 검증기가 스키마와 레이아웃 규칙을 검사합니다. 통과한 후보만 렌더링되어 기존 파일을 원자적으로 교체합니다. 실패하면 마지막으로 통과했던 좋은 파일이 그대로 남아요.</p>
+      <p>검증이 형식 검사에서 끝나지 않는 게 중요합니다. 스키마, 레이아웃, HTML/SVG, 경로, 라벨과 경로 사이 간격까지 보고, 최종 게이트는 실제 브라우저에서 열어 확인합니다. 실패하면 스택 트레이스가 아니라 규칙 코드와 측정 근거, 허용된 수리 방법만 기계가 읽을 수 있는 JSON으로 돌아와요. 에이전트가 "뭔가 틀렸으니 다시 그려 봐"가 아니라 "이 라벨이 이 경로와 몇 px 겹쳤으니 이렇게 고쳐"를 받는 구조입니다.</p>
+      <p>다만 검증의 범위를 정확히 읽어야 합니다. 게이트가 보증하는 건 그림이 읽힌다는 것이지, 그림이 사실이라는 게 아니에요. 노드와 관계가 실제 코드와 맞는지는 에이전트가 저장소를 얼마나 제대로 읽었느냐에 달렸습니다. 저장소 기반 다이어그램에서는 노드에 소스 근거를 붙일 수 있습니다. 특정 커밋에 고정된 파일과 줄 범위를 열어 보여 주는 방식이라, 의심스러운 노드부터 눌러 확인하는 습관이 이 도구의 올바른 사용법입니다.</p>
+
+      <h2>무엇을 만들 수 있나</h2>
+      <table>
+        <tr><th>기능</th><th>실제 범위</th><th>주의</th></tr>
+        <tr><td>다이어그램 10종</td><td>아키텍처, 워크플로, 시퀀스, 데이터 흐름, 라이프사이클, ERD, 클래스, 트리, 타임라인, 워터폴</td><td>ERD·클래스·트리·타임라인·워터폴은 3.1에서 추가. 타임라인·워터폴 예시는 예시 데이터라, 로그·트레이스에서 온 값일 때만 실측으로 읽어야 함</td></tr>
+        <tr><td>한 페이지 답변</td><td>결론 먼저, 질문마다 패널 하나, 표·단계·차트·검증된 다이어그램, 출처 번호</td><td>기본값은 채팅으로 답하고 복잡할 때만 제안. 규칙 파일로 끄거나 자동화 가능</td></tr>
+        <tr><td>아키텍처 진단</td><td>의존성 순환, 강한 결합, 복잡도 핫스팟, 레이어 규칙 위반을 소스 링크와 함께 표시. 수정 작업을 에이전트에게 되돌려 줄 수 있음</td><td>JS/TS, Python, Java, Go, Rust, C, C++만 지원. 정적 발견이 런타임 장애를 증명하지는 않음</td></tr>
+        <tr><td>스토리 영상</td><td>가이드 스토리 모드와 타임라인·자막, 1080p 60fps WebM/MP4 내보내기</td><td>스토리를 따로 작성해야 함. 다이어그램만 만들면 영상이 저절로 생기지 않음</td></tr>
+        <tr><td>PR 워크스루</td><td>바뀐 부분을 다이어그램에 표시, GitHub PR·GitLab MR에 라이트/다크 다이어그램 첨부. Before/Delta/After 비교</td><td>기본 설치에 동반 스킬 포함. 문서·락파일 같은 작은 변경에는 침묵하고 실질적인 diff에만 제안. 영향·위험·머지 안전성은 추론하지 않음</td></tr>
+        <tr><td>단일 HTML</td><td>뷰어까지 담은 자체 완결 파일. 노드 검색, 상·하류 추적, 경로 탐색, 테마 전환, PNG/SVG/WebM 내보내기</td><td>받는 사람은 설치 없이 열 수 있음. 외부 링크는 네트워크 필요. 호스팅 공유는 범위 밖</td></tr>
+      </table>
+      <p>소개 글의 기능 목록은 대체로 사실입니다. 빠진 맥락은 조건이에요. 진단은 지원 언어가 정해져 있고, 영상은 스토리 작성이 선행돼야 하고, PR 비교는 작성된 사실의 차이만 보여 줄 뿐 "이 변경이 위험한가"는 답하지 않습니다. 그 절제가 오히려 신뢰를 줍니다. 뷰어의 상호작용도 작성된 노드와 관계만 재사용하고, 없는 토폴로지를 지어내지 않아요.</p>
+
+      <h2>설치와 요구 사항</h2>
+      <p>설치는 에이전트에게 시키는 방식과 명령 한 줄 방식이 있습니다. Claude Code 기준으로는 이렇습니다.</p>
+      <pre><code>npx -y skills@latest add https://archify.si \
+  --skill archify --skill archify-pr \
+  --agent claude-code --global --copy --yes</code></pre>
+      <p><code>--agent</code>를 반복하면 여러 에이전트에 한 번에 깔리고, <code>--copy</code>는 심링크 대신 복사본을 둡니다. 기본 설치에는 PR 동반 스킬이 같이 들어갑니다. 원치 않으면 규칙 파일에 끄는 줄을 넣거나 동반 스킬만 제거하면 돼요. 설치 위치는 Claude Code가 <code>~/.claude/skills/</code>, Codex가 <code>~/.agents/skills/</code>입니다. 렌더러는 Node.js로 돌아가므로 Node 18 이상이 필요하고, 최종 브라우저 검사까지 돌리려면 Chrome이나 Chromium이 있어야 합니다. 스킬 패키지 안에서는 별도 설치가 필요 없다고 문서가 적어 둡니다.</p>
+      <p>알아 둘 동작이 하나 있습니다. 업데이트 확인입니다. 하루에 한 번쯤 고정된 안정 버전 매니페스트를 조회해 알림만 띄우고, 자동으로 내려받거나 설치하지는 않습니다. 서버가 보는 건 IP와 시각 같은 일반 HTTP 메타데이터뿐이고 버전·프로젝트·프롬프트는 보내지 않는다고 명시돼 있어요. 그래도 네트워크를 완전히 끊고 싶으면 <code>ARCHIFY_UPDATE_CHECK_DISABLED=1</code>로 끌 수 있습니다. 사내 환경이라면 이 스위치부터 정해 두는 게 맞습니다.</p>
+      <p>한국어 쪽은 뷰어 UI에 한국어 로케일이 번들로 들어 있습니다. 제목, 범례, 상태·오류 문구, 접근성 라벨이 한국어로 나오고, 작성한 콘텐츠 자체는 번역하지 않아요. README도 한국어판이 따로 있습니다. 다이어그램 라벨을 한국어로 쓰는 건 에이전트 몫이라, 프롬프트에 언어를 명시하는 게 좋습니다.</p>
+
+      <h2>한계: 일부러 안 하는 것들</h2>
+      <ul>
+        <li><strong>일반 그림 편집기가 아닙니다.</strong> WYSIWYG 편집, 호스팅 공유, Mermaid 자동 파싱은 현재 범위 밖이라고 스스로 적어 둡니다. Mermaid 입력은 의미를 읽어 새 JSON으로 다시 쓰는 방식이라, 기존 Mermaid의 스타일이 그대로 옮겨 오지는 않습니다.</li>
+        <li><strong>자동 배치는 아키텍처 타입에서 선택 사항입니다.</strong> 다른 타입은 각자 렌더러 규칙을 따릅니다. 레이아웃 판단의 상당 부분은 여전히 에이전트 몫이고, 게이트는 그 판단이 읽히는지를 검사할 뿐입니다.</li>
+        <li><strong>사실 검증은 사람 몫입니다.</strong> 소스 근거를 붙일 수 있지만, 붙이는 것도 에이전트입니다. 큰 저장소에서는 핵심 컴포넌트 8–12개, 주 경로 하나처럼 범위를 좁혀 시키는 게 문서의 권장 방식이에요.</li>
+        <li><strong>제3자 서비스와 구분하세요.</strong> 공식 채널은 archify.si와 GitHub이고, 유료 플랜을 파는 온라인 서비스는 각 운영자 몫으로 프로젝트를 대표하지 않는다고 명시돼 있습니다. 이름이 비슷하다고 공식이 아닙니다.</li>
+      </ul>
+
+      <h2>그래서 언제 쓰나</h2>
+      <p>PR 설명, 온보딩 문서, 장애 회고처럼 "그림 한 장이 회의 30분을 줄이는" 자리에서 가장 빛납니다. 결과물이 단일 HTML이라 위키에 올리거나 파일로 보내면 받는 쪽은 설치 없이 눌러 가며 읽을 수 있어요. 반대로 매일 바뀌는 살아 있는 아키텍처 문서의 원본으로 삼기에는, JSON 소스를 저장소에 같이 커밋하고 재생성 절차를 정해 두는 운영이 필요합니다. 그림 파일만 남기면 다음 수정 때 에이전트가 처음부터 다시 읽어야 합니다.</p>
+      <p>Archify가 보여 주는 건 스킬 설계의 한 방향입니다. 모델이 잘하는 것(읽고, 요약하고, 구조를 판단하는 것)과 못하는 것(픽셀 단위 배치, 일관된 렌더링)을 갈라서, 못하는 쪽을 결정적인 코드와 검증 게이트로 넘기는 것. <a href="claude-code-best-practice-2-2026-12-16.html">Research → Plan → Execute → Review → Ship 글</a>의 Review 단계가 그림에서는 이렇게 생겼습니다. 에이전트에게 일을 시킬 때 결과물의 합격 기준을 코드로 검사할 수 있게 만드는 것, 그게 이 도구의 진짜 교훈입니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 17일 확인한 <a href="https://github.com/tt-a1i/archify">tt-a1i/archify 저장소</a> README와 <a href="https://github.com/tt-a1i/archify/blob/main/archify/SKILL.md">SKILL.md</a>(안정 버전 v3.3.5, 스타 111,476개·포크 7,628개는 같은 날 확인 기준). 라이선스 Apache-2.0, 진단 지원 언어와 업데이트 확인 동작, 범위 밖 항목은 저장소 문서로 확인했습니다. 관련 글: <a href="claude-code-best-practice-1-2026-12-16.html">Command → Agent → Skill</a>, <a href="claude-code-best-practice-2-2026-12-16.html">Research → Plan → Execute → Review → Ship</a>.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
