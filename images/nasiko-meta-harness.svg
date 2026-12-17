@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" data-motion-mode="loop" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">하네스는 여럿, 규칙은 한 곳</title>
+<desc id="d">Claude Code, Codex, 자체 에이전트 등 여러 하네스가 메타 하네스 레이어를 거쳐 모델과 도구로 가고, 비용·권한·기록이 한 곳에 모이는 그림.</desc>
+<style>@media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms!important;animation-iteration-count:1!important}[data-motion-decorative]{display:none}}@media print{[data-motion-decorative]{display:none}}.dot{animation:down 5s cubic-bezier(.2,.8,.2,1) infinite}@keyframes down{0%{transform:translateY(0);opacity:0}12%{opacity:1}55%{transform:translateY(268px);opacity:1}70%,100%{transform:translateY(268px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#6d28d9">META-HARNESS · NASIKO</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">하네스는 여럿,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">규칙은 <tspan fill="#6d28d9">한 곳</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">비용·권한·기록을 하네스 밖으로</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">꺼내는 레이어가 생기고 있습니다</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#6d28d9" letter-spacing="-2">42%</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">입력 토큰 절감 주장</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">시스템 로그 50문항, 제작사 측정</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">Free $0 · Pro $99/월~</text>
+<text x="72" y="650" font-size="18" fill="#86868b">2026-12-17 확인 · 모델 키는 본인 부담</text>
+<g font-size="24" font-weight="700" fill="#1d1d1f">
+<rect x="640" y="84" width="150" height="72" rx="10" fill="#f5f5f7" stroke="#d2d2d7"/><text x="715" y="130" text-anchor="middle">Claude</text>
+<rect x="810" y="84" width="150" height="72" rx="10" fill="#f5f5f7" stroke="#d2d2d7"/><text x="885" y="130" text-anchor="middle">Codex</text>
+<rect x="980" y="84" width="150" height="72" rx="10" fill="#f5f5f7" stroke="#d2d2d7"/><text x="1055" y="130" text-anchor="middle">자체 에이전트</text>
+</g>
+<line x1="885" y1="156" x2="885" y2="220" stroke="#d2d2d7" stroke-width="3"/>
+<rect x="640" y="220" width="490" height="118" rx="12" fill="#6d28d9"/>
+<text x="885" y="272" text-anchor="middle" font-size="32" font-weight="700" fill="#ffffff">메타 하네스</text>
+<text x="885" y="310" text-anchor="middle" font-size="21" fill="#e9d5ff">비용 귀속 · 허용/질문/차단 · 기록</text>
+<line x1="885" y1="338" x2="885" y2="424" stroke="#d2d2d7" stroke-width="3"/>
+<circle data-motion-decorative="1" class="dot" cx="885" cy="156" r="10" fill="#6d28d9"/>
+<g font-size="24" font-weight="700" fill="#1d1d1f">
+<rect x="640" y="424" width="235" height="82" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/><text x="757" y="476" text-anchor="middle">모델</text>
+<rect x="895" y="424" width="235" height="82" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/><text x="1012" y="476" text-anchor="middle">도구 · MCP</text>
+</g>
+<text x="885" y="580" text-anchor="middle" font-size="21" fill="#6e6e73">모든 호출이 지나는 길목에서 규칙을 건다</text>
+</svg>
