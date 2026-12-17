@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">RisingWave 머티리얼라이즈드 뷰는 REFRESH 없이 최신 집계를 유지한다</title>
+<desc id="d">주문 이벤트가 들어올 때마다 머티리얼라이즈드 뷰가 바뀐 부분만 증분으로 반영해, 조회 시점에는 이미 최신 집계가 준비돼 있다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · RISINGWAVE</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">집계는 미리,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">조회는 <tspan fill="#1a7f37">최신으로</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">머티리얼라이즈드 뷰가 바뀐 부분만</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">계속 반영해 둡니다</text>
+<line x1="72" y1="384" x2="520" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">0회</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">REFRESH 명령을 돌릴 일이 없습니다</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">전체 재계산이 아니라 증분 반영입니다</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">대시보드는 그냥 SELECT 하면 됩니다</text>
+<text x="72" y="650" font-size="18" fill="#86868b">대신 뷰 상태가 저장 공간을 계속 씁니다</text>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="700" y="72" width="360" height="104" rx="14" fill="#1d1d1f"/>
+<text x="880" y="118" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">주문 이벤트</text>
+<text x="880" y="150" font-size="19" fill="#ffffff" text-anchor="middle">INSERT · UPDATE · DELETE</text>
+<path d="M880 176 V246" fill="none" stroke="#1a7f37" stroke-width="3" marker-end="url(#arrA)"/>
+<circle class="token" cx="880" cy="176" r="9" fill="#1a7f37"><animateMotion dur="5s" repeatCount="indefinite" path="M880 176 V246 M880 362 V432"/></circle>
+<rect x="700" y="252" width="360" height="110" rx="14" fill="#1a7f37"/>
+<text x="880" y="300" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">머티리얼라이즈드 뷰</text>
+<text x="880" y="334" font-size="19" fill="#ffffff" text-anchor="middle">바뀐 행만 증분 반영</text>
+<path d="M880 362 V432" fill="none" stroke="#a1a1a6" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="700" y="438" width="360" height="110" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="880" y="486" font-size="27" font-weight="700" fill="#1d1d1f" text-anchor="middle">SELECT</text>
+<text x="880" y="520" font-size="19" fill="#6e6e73" text-anchor="middle">이미 계산된 최신 집계 조회</text>
+<text x="880" y="606" font-size="20" font-weight="700" fill="#1d1d1f" text-anchor="middle">조회할 때 다시 세지 않습니다</text>
+</svg>

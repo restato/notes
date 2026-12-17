@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>REFRESH 없이 최신 집계: RisingWave 머티리얼라이즈드 뷰 · 팁 · 노트</title>
+  <meta name="description" content="RisingWave 머티리얼라이즈드 뷰는 REFRESH를 돌리지 않아도 바뀐 행만 증분으로 반영해 최신 집계를 유지합니다. 대시보드 쿼리를 뷰 하나로 바꾸는 법과 상태 비용 주의점을 정리했습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-17-1452.html">
+  <meta property="og:title" content="REFRESH 없이 최신 집계: RisingWave 머티리얼라이즈드 뷰">
+  <meta property="og:description" content="RisingWave 머티리얼라이즈드 뷰는 REFRESH를 돌리지 않아도 바뀐 행만 증분으로 반영해 최신 집계를 유지합니다. 대시보드 쿼리를 뷰 하나로 바꾸는 법과 상태 비용 주의점을 정리했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-17-1452.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-17-1452.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-17-1452.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="REFRESH 없이 최신 집계: RisingWave 머티리얼라이즈드 뷰 — 노트">
+  <meta name="twitter:title" content="REFRESH 없이 최신 집계: RisingWave 머티리얼라이즈드 뷰">
+  <meta name="twitter:description" content="RisingWave 머티리얼라이즈드 뷰는 REFRESH를 돌리지 않아도 바뀐 행만 증분으로 반영해 최신 집계를 유지합니다. 대시보드 쿼리를 뷰 하나로 바꾸는 법과 상태 비용 주의점을 정리했습니다.">
+  <meta name="twitter:image:alt" content="REFRESH 없이 최신 집계: RisingWave 머티리얼라이즈드 뷰 — 노트">
+  <meta property="article:published_time" content="2026-12-17T14:52:54+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "REFRESH 없이 최신 집계: RisingWave 머티리얼라이즈드 뷰",
+    "description": "RisingWave 머티리얼라이즈드 뷰는 REFRESH를 돌리지 않아도 바뀐 행만 증분으로 반영해 최신 집계를 유지합니다. 대시보드 쿼리를 뷰 하나로 바꾸는 법과 상태 비용 주의점을 정리했습니다.",
+    "datePublished": "2026-12-17T14:52:54+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-17-1452.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-17-1452.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-17-1452.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · RisingWave <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-17T14:52:54+09:00">2026년 12월 17일 목요일</time>
+      <h1>REFRESH 없이 최신 집계: RisingWave 머티리얼라이즈드 뷰</h1>
+      <p class="lead"><strong>문제:</strong> 대시보드가 열릴 때마다 주문 테이블 전체를 다시 집계하면 느리고, 일반 DB의 머티리얼라이즈드 뷰로 빼면 <code>REFRESH</code>를 돌린 시점까지만 최신이라 그 사이 데이터가 비어 보입니다.</p>
+      <figure>
+        <img src="images/tip-risingwave-mv.svg" alt="주문 이벤트가 들어올 때마다 머티리얼라이즈드 뷰가 바뀐 행만 증분 반영해, SELECT 시점에는 이미 최신 집계가 준비돼 있는 흐름" width="1200" height="675">
+        <figcaption>계산은 데이터가 들어올 때 조금씩, 조회는 이미 끝난 결과를 읽는 쪽으로 옮깁니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 집계 쿼리를 뷰로 한 번만 선언하기</h2>
+      <p>자주 보는 집계를 머티리얼라이즈드 뷰(계산 결과를 실제로 저장해 두는 뷰)로 만들어 두면, 이후에는 그냥 조회만 하면 됩니다.</p>
+      <pre><code>CREATE MATERIALIZED VIEW mv_revenue_by_region AS
+SELECT region,
+       COUNT(*)        AS order_count,
+       SUM(amount)     AS revenue
+FROM orders
+GROUP BY region;
+
+-- 대시보드는 이걸로 끝. REFRESH는 없습니다.
+SELECT * FROM mv_revenue_by_region ORDER BY revenue DESC;</code></pre>
+      <p>뷰를 만드는 순간 기존 데이터를 한 번 읽어 초기 결과를 채우고(백필), 그 뒤로는 새 주문이 들어오거나 기존 행이 바뀌고 지워질 때마다 해당 지역 행만 갱신됩니다. 뷰 위에 또 뷰를 얹는 것도 됩니다. 지역별 집계를 만든 뒤 그 위에서 상위 지역만 뽑는 뷰를 쌓는 식입니다.</p>
+
+      <h2>왜 되는지</h2>
+      <p>RisingWave는 이 선언을 한 번 실행하고 끝나는 쿼리가 아니라, 계속 돌아가는 스트리밍 데이터플로로 바꿉니다. 집계 연산자가 지역별 합계 같은 중간 상태를 들고 있다가, 바뀐 행이 도착하면 그 차이(델타)만 반영합니다. 그래서 데이터가 아무리 쌓여도 갱신 비용은 전체 크기가 아니라 이번에 바뀐 양에 비례하고, 조회는 미리 계산된 결과를 읽으니 빠릅니다. PostgreSQL 머티리얼라이즈드 뷰가 스냅샷이라 주기적으로 다시 찍어야 하는 것과 갈리는 지점이 여기입니다.</p>
+
+      <h2>주의할 점</h2>
+      <p>공짜는 아닙니다. 뷰마다 중간 상태를 계속 저장하므로, 그룹 키가 무한히 늘어나는 집계(사용자 ID별 누적 같은 것)는 상태가 그만큼 불어납니다. 처음 만들 때의 백필도 데이터 양에 따라 오래 걸릴 수 있으니, 큰 테이블이면 백그라운드 DDL(<code>SET BACKGROUND_DDL=true;</code>)로 돌리는 편이 낫습니다. 참고로 주기적 배치 갱신이 오히려 맞는 경우를 위해 <code>WITH (refresh.interval.sec = 60)</code> 같은 배치 리프레시 옵션도 있지만, 그건 기본 동작이 아니라 명시해서 고르는 쪽입니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 17일 확인한 RisingWave 공식 문서 — <a href="https://docs.risingwave.com/sql/commands/sql-create-mv">CREATE MATERIALIZED VIEW</a>. 백필·배치 리프레시 옵션의 동작은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
