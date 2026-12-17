@@ -173,5 +173,40 @@
       "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
       "thinkingmachines/Inkling-2-Mini"
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "models": [
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "Qwen/Qwen4-35B-A3B",
+      "ACE-Music/ACE-Music-V1-Flash",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "unsloth/Qwen4-35B-A3B-GGUF",
+      "ukisai/Swift-Qwen4-35B-A3B",
+      "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "ideogram-ai/Ideogram-4.6-dev",
+      "SteelmanLabs/Dexter-1-0.8B",
+      "thinkingmachines/Inkling-2-Mini-Base",
+      "Lightricks/LTX-2.5",
+      "Cloudflare/clef-2",
+      "LoyalAI/loyal-6gb",
+      "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "BILGEM-AI/Bilge-9B-base",
+      "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "Nanbeige/Nanbeige4.3-3B",
+      "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "fishaudio/realtime1-mini-thinker",
+      "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "baidu/Unlimited-SVG",
+      "Sandflow/dust-research-v1-9b",
+      "CohereLabs/cohere-transcribe-2.0",
+      "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "strata-engine/Qwen4-35B-A3B-Strata",
+      "thinkingmachines/Inkling-2-Mini"
+    ]
   }
 ]

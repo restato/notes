@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>모델 뉴스 · 2026년 12월 18일 · 노트</title>
+  <meta name="description" content="Mistral과 NVIDIA가 함께 사전학습한 Mistral 5 Nano·Flash 프리뷰. 전체 95.2B 중 6.7B만 켜져 H100 한 장에 올라가는 Nano와 SmolSwarm을 봅니다.">
+  <meta name="difficulty" content="입문">
+  <link rel="canonical" href="https://notes.restatolabs.com/model-news-2026-12-18.html">
+  <meta property="og:title" content="95B인데 켜지는 건 6.7B: Mistral 5 Nano">
+  <meta property="og:description" content="Mistral과 NVIDIA가 함께 사전학습한 Mistral 5 Nano·Flash 프리뷰. 전체 95.2B 중 6.7B만 켜져 H100 한 장에 올라가는 Nano와 SmolSwarm을 봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/model-news-2026-12-18.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-model-news-2026-12-18.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-model-news-2026-12-18.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="95B인데 켜지는 건 6.7B: Mistral 5 Nano — 노트">
+  <meta name="twitter:title" content="95B인데 켜지는 건 6.7B: Mistral 5 Nano">
+  <meta name="twitter:description" content="Mistral과 NVIDIA가 함께 사전학습한 Mistral 5 Nano·Flash 프리뷰. 전체 95.2B 중 6.7B만 켜져 H100 한 장에 올라가는 Nano와 SmolSwarm을 봅니다.">
+  <meta name="twitter:image:alt" content="95B인데 켜지는 건 6.7B: Mistral 5 Nano — 노트">
+  <meta property="article:published_time" content="2026-12-18T08:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "95B인데 켜지는 건 6.7B: Mistral 5 Nano",
+    "description": "Mistral과 NVIDIA가 함께 사전학습한 Mistral 5 Nano·Flash 프리뷰. 전체 95.2B 중 6.7B만 켜져 H100 한 장에 올라가는 Nano와 SmolSwarm을 봅니다.",
+    "datePublished": "2026-12-18",
+    "url": "https://notes.restatolabs.com/model-news-2026-12-18.html",
+    "image": "https://notes.restatolabs.com/images/og-model-news-2026-12-18.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/model-news-2026-12-18.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">모델 뉴스 · Hugging Face <span class="difficulty difficulty-intro">입문</span></p>
+      <time datetime="2026-12-18T08:30:00+09:00">2026년 12월 18일 금요일</time>
+      <h1>95B인데 켜지는 건 6.7B: Mistral 5 Nano</h1>
+      <p class="lead">금요일 아침 트렌딩 상단은 DeepSeek V4.1 Flash 1214판과 Qwen4-35B-A3B가 지키고 있지만, 어제 새로 들어온 이름이 둘 있습니다. Mistral 5 Nano와 Flash, 코드네임 NemoChonk예요. 오늘은 작은 쪽인 Nano를 깊게 보고, 협업하는 법을 배운 9B 모델 SmolSwarm, 결정 어댑터를 갈아엎은 Granite Switch 4.1.2, 11.5MB짜리 음성 합성 Phonon까지 훑습니다.</p>
+
+      <h2>오늘의 헤드라인</h2>
+      <h3><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">mistralai/NemoChonk-Nano-95B-A7B-Preview</a></h3>
+      <p class="news-meta">MoE 멀티모달 프리뷰 · 전체 95.2B, 활성 6.7B · 컨텍스트 1M 토큰 · MXFP4 약 63GB · 자체 오픈 웨이트 라이선스 · 12월 17일 공개 · 좋아요 701 (12월 18일 오전 기준)</p>
+
+      <p>이름은 Nano인데 전체 파라미터는 95.2B입니다. 대신 토큰마다 실제로 계산에 참여하는 건 6.7B뿐이에요. 전문가(expert) 512개 중 10개와 공용 전문가 하나만 골라 쓰는 MoE 구조라서 그렇습니다. 그래서 파일은 MXFP4 기준 약 63GB로 크지만, 카드가 제시하는 필요 하드웨어는 H100이나 H200 한 장입니다. 24GB짜리 소비자 카드에 들어간다는 뜻은 아니에요. 가중치만 63GB라 그 아래 카드에서는 처음부터 계산이 안 맞습니다. &quot;작다&quot;는 말은 어디까지나 데이터센터 GPU 한 장 기준입니다.</p>
+
+      <figure>
+        <img src="images/model-news-2026-12-18.svg" alt="Mistral 5 Nano와 Flash의 전체 파라미터와 활성 파라미터 비교. Nano는 전체 95.2B 중 6.7B, Flash는 전체 422.1B 중 24.1B만 토큰마다 활성화된다." width="1200" height="675">
+        <figcaption>전체 크기와 켜지는 크기의 간격이 이 모델의 핵심입니다. Flash는 그 간격을 유지한 채 422B까지 키운 형제 모델이에요.</figcaption>
+      </figure>
+
+      <p>이번 공개에서 더 눈여겨볼 건 출처입니다. 카드가 &quot;NVIDIA와 Nemotron Coalition을 통해 함께 사전학습한 첫 모델&quot;이라고 적어요. 다른 모델에서 이어받은 게 아니라 처음부터 학습한 체크포인트이고, 텍스트와 이미지를 받아 텍스트로 답하며, 추론 강도를 low·high·max 세 단계로 요청마다 고를 수 있습니다. 지원 언어는 약 50개라고 적혀 있는데 한국어 성능 수치는 카드에 없습니다. 국내 용도라면 한국어 감각부터 자기 질문으로 확인하는 게 순서예요.</p>
+
+      <p>성적표는 제작사 발표 기준으로 읽어야 합니다. 카드의 Artificial Analysis Intelligence Index 표에서 Nano(max)가 35.7로 Inkling 2 Small 30.7, Qwen4-35B-A3B 24.7보다 앞에 있어요. 형제인 <a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview">Flash</a>는 전체 422.1B·활성 24.1B에 같은 표에서 40.4를 적었고, 필요 하드웨어는 8×H100, 4×H200, 2×B200/B300입니다. 파일만 약 258GB라 셀프호스팅보다는 API 단가와 비교하는 쪽이 현실적이에요. 두 모델 다 프리뷰라 외부 안전성 평가가 진행 중이라고 카드가 밝히고, 독립 재현 결과는 아직 없습니다.</p>
+
+      <p>써볼 때 걸리는 곳은 실행 경로입니다. 공식 경로는 Mistral이 유지하는 vLLM 포크이고, 카드 스스로 &quot;최고 속도용이 아니라 레퍼런스 구현&quot;이라고 적어요. 업스트림 vLLM에 그대로 올라가는 모델이 아닙니다. 라이선스도 Apache가 아닌 자체 오픈 웨이트 라이선스라, 남에게 호스팅해 주는 서비스로 쓰려면 조건을 따로 읽어야 합니다. 정리하면 완성품을 갈아 끼울 자리가 아니라, H100 한 장으로 1M 컨텍스트 멀티모달을 어디까지 끌어올릴 수 있는지 검증해 볼 재료에 가깝습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 18일 확인한 <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Nano 모델 카드</a>와 <a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview">Flash 모델 카드</a>. 벤치마크 수치는 제작사 발표 기준입니다.</p>
+
+      <h2>주목할 새 모델</h2>
+      <h3><a href="https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B">HuggingFaceSwarms/SmolSwarm-9B</a></h3>
+      <p class="news-meta">협업 훈련 9B · Qwen3.5-9B 파인튜닝 · Apache-2.0 · 12월 17일 공개</p>
+      <p>에이전트를 여러 개 돌리면 좋아지긴 하는데 토큰이 그만큼 늡니다. 이 모델은 그 비용을 훈련으로 줄이려는 시도예요. 같은 모델 네 개가 공유 게시판으로 협업해 수학 문제를 푸는 기록 중 성공한 4,119개를 골라, 그 기록으로 모델 자신을 다시 학습시켰습니다. 제작사 발표 기준 AoPS-400에서 네 개 팀이 76.0%로 베이스 모델 네 개 팀의 67.7%를 앞섰고, 베이스 열여섯 개 팀(74.6%)과 비슷하면서 출력 토큰은 약 4.8분의 1이었다고 해요. 훈련도 평가도 경시 수학뿐이라 코딩이나 일반 업무로 그대로 옮겨지는지는 아직 모릅니다. 그래도 데이터·코드·레시피가 전부 공개돼 있어, 협업 훈련 자체를 자기 과제에 적용해 볼 수 있다는 점이 큽니다.</p>
+
+      <h3><a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2">Granite Switch 4.1.2</a></h3>
+      <p class="news-meta">결정·에이전트 어댑터 업데이트 · Granite 4.1 8B·30B용 · 12월 17일 공개</p>
+      <p>베이스 모델을 다시 학습하지 않고 어댑터만 갈아 끼우는 Granite Switch의 새 판입니다. 핵심은 결정(Decision) 어댑터를 다시 훈련해, 정답 선택지를 1순위에 놓고 확률이 실제 신뢰도와 맞도록 했다는 점이에요. 제작사 발표 기준 Jev Decision Index에서 30B LoRA가 53.8에서 67.6으로, 8B가 48.2에서 64.4로 올랐습니다. 여기에 질문 명확화, 답할 수 있는지 검사, 환각 탐지, 인용 생성을 맡는 에이전트 어댑터가 MCP 서버 형태로 붙어, Granite가 아닌 모델도 도구 호출로 빌려 쓸 수 있어요. 라우팅을 큰 모델에 맡기고 있는 스택이라면, 그 자리를 작은 결정 모델로 내릴 수 있는지 시험해 볼 만한 업데이트입니다. 한국어 근거는 공개된 게 없습니다.</p>
+
+      <h3><a href="https://huggingface.co/blog/phonon-small">Gradium Phonon 4.5M·6.8M·13M</a></h3>
+      <p class="news-meta">온디바이스 영어 TTS · 다운로드 11.5~22.1MB(q8, 코덱 포함) · CC BY-NC 4.0 · 12월 15일 공개</p>
+      <p>음성 합성 모델을 마이크로컨트롤러와 브라우저에 넣을 크기로 줄인 세 모델입니다. 가장 작은 4.5M은 목소리 아홉 개가 가중치에 들어 있고, 6.8M과 13M은 설명으로 만들거나 짧은 녹음으로 복제한 목소리를 쓸 수 있어요. 제작사 발표 기준 13M은 어려운 문장 오류율이 1.83%로 기존 31M의 2.08%보다 낮았습니다. 다만 영어 전용이고 라이선스가 비상업용이라, 제품에 넣으려면 별도 계약이 필요합니다. 한국어는 이 작은 판이 아니라 15개 언어를 지원하는 큰 판 쪽을 봐야 해요.</p>
+
+      <h2>짧게 보는 소식</h2>
+      <ul>
+        <li><strong>deepseek-ai/DeepSeek-V4.1-Flash-1214</strong> — 트렌딩 1위, 좋아요 3,574, 다운로드 66,827 (12월 18일 오전 기준). 어제보다 다운로드가 또 늘었습니다.</li>
+        <li><strong>Qwen/Qwen4-35B-A3B</strong> — 2위, 좋아요 10,410, 다운로드 378,565. 뒤로는 여전히 GGUF·언센서드 파생본이 줄을 잇습니다.</li>
+        <li><strong>ACE-Music/ACE-Music-V1-Flash</strong> — 3위, 좋아요 1,076, 다운로드 9,008. 어제 다룬 로컬 음악 생성 모델의 상승세가 이어집니다.</li>
+        <li><strong>tokenizers v1.0.0</strong> — 허깅페이스 토크나이저 라이브러리가 1.0이 됐습니다. 제작사 발표 기준 0.23보다 최대 50배 빠르고 토큰 id는 99.99% 동일하지만, 아직 훈련 API가 없고 transformers는 여전히 0.23을 씁니다.</li>
+        <li><strong>naklecha/caramel-2</strong> — 1.1B 영어 TTS가 트렌딩에 새로 들어왔습니다. Apple Silicon에서 오프라인으로 돈다고 적혀 있어요.</li>
+      </ul>
+
+      <h2>오늘의 한줄평</h2>
+      <p>오늘의 숫자는 전체 크기가 아니라 켜지는 크기입니다. 95B를 들고도 6.7B만 계산하는 모델과, 네 개가 협업해 열여섯 개 몫을 하는 9B가 같은 날 나왔어요. 내일도 같은 시간에 정리해 올릴게요.</p>
+
+      <p class="news-source">수치는 2026년 12월 18일 오전 허깅페이스 트렌딩 기준 스냅샷이며, 벤치마크와 속도 수치는 본문에 표시한 대로 제작사 발표 기준입니다. 상세 스펙과 라이선스는 각 모델 페이지에서 확인하세요.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

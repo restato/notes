@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Mistral 5 Nano (NemoChonk 95B) — 켜지는 건 6.7B뿐인 프리뷰",
+    "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "전체 95.2B·활성 6.7B, 1M 컨텍스트, H100 한 장. NVIDIA와 공동 사전학습한 첫 Mistral 모델로, 전용 vLLM 포크가 필요하다.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Mistral 5 Flash (NemoChonk 422B) — 형제 모델은 노드 한 대급",
+    "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "전체 422.1B·활성 24.1B, 파일 약 258GB, 8×H100 또는 2×B200 필요. 셀프호스팅보다 API 단가 비교가 먼저다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Mistral5-NemoChonk-Preview — 전용 vLLM 포크",
+    "url": "https://github.com/mistral/Mistral5-NemoChonk-Preview",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "Nano·Flash 서빙용 Mistral 유지 vLLM 포크. 카드 스스로 최고 속도가 아닌 레퍼런스 구현이라고 밝힌다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-18",
+    "title": "SmolSwarm-9B — 협업 기록으로 다시 배운 9B",
+    "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "성공한 협업 기록 4,119개로 자기 자신을 학습. 네 개 팀이 베이스 열여섯 개 팀 수준을 토큰 4.8분의 1로 낸다는 제작사 발표. Apache-2.0.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-18",
+    "title": "SmolSwarm 레시피 — 자기 증류로 협업 훈련하기",
+    "url": "https://huggingface.co/blog/smolswarm",
+    "source": "Hugging Face",
+    "tag": "기타",
+    "summary": "데이터 생성부터 평가까지 공개된 협업 훈련 레시피. 훈련·평가 모두 경시 수학이라 다른 도메인 전이는 미검증이다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Granite Switch 4.1.2 — 결정 어댑터 재훈련과 MCP 에이전트 어댑터",
+    "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "결정 어댑터 Jev 지수 53.8→67.6(30B, 제작사 발표). 명확화·환각 탐지·인용 어댑터를 MCP로 다른 모델도 빌려 쓸 수 있다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Phonon gets smaller — 11.5MB부터 시작하는 온디바이스 TTS",
+    "url": "https://huggingface.co/blog/phonon-small",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "영어 TTS 4.5M·6.8M·13M, 코덱 포함 11.5~22.1MB. CC BY-NC라 상업 사용은 별도 계약이 필요하다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-18",
+    "title": "gradium/phonon-13m-en — 복제 목소리를 받는 작은 판",
+    "url": "https://huggingface.co/gradium/phonon-13m-en",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "13M 영어 TTS, q8 22.1MB. 설명으로 만들거나 복제한 목소리를 쓸 수 있지만 한국어는 큰 판 쪽이다.",
+    "importance": 1
+  },
+  {
     "date": "2026-12-16",
     "title": "Inkling 2 Mini Base — 층은 24개, 통과는 48번인 베이스 모델",
     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
