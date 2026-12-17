@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>새 형식은 나왔는데 변환기가 없었다: ohi LinkML이 채운 Neo4j 온톨로지 · 노트</title>
+  <meta name="description" content="Neo4j가 온톨로지 형식을 내놓고도 OWL·SHACL 변환기는 없었습니다. ohi LinkML이 LinkML을 허브로 그 빈틈을 메우고, 카탈로그 1,000개 이상을 Neo4j 형식으로 제공합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/ohi-linkml-2026-12-18.html">
+  <meta property="og:title" content="새 형식은 나왔는데 변환기가 없었다: ohi LinkML이 채운 Neo4j 온톨로지">
+  <meta property="og:description" content="Neo4j가 온톨로지 형식을 내놓고도 OWL·SHACL 변환기는 없었습니다. ohi LinkML이 LinkML을 허브로 그 빈틈을 메우고, 카탈로그 1,000개 이상을 Neo4j 형식으로 제공합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/ohi-linkml-2026-12-18.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-ohi-linkml-2026-12-18.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-ohi-linkml-2026-12-18.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="새 형식은 나왔는데 변환기가 없었다: ohi LinkML이 채운 Neo4j 온톨로지 — 노트">
+  <meta name="twitter:title" content="새 형식은 나왔는데 변환기가 없었다: ohi LinkML이 채운 Neo4j 온톨로지">
+  <meta name="twitter:description" content="Neo4j가 온톨로지 형식을 내놓고도 OWL·SHACL 변환기는 없었습니다. ohi LinkML이 LinkML을 허브로 그 빈틈을 메우고, 카탈로그 1,000개 이상을 Neo4j 형식으로 제공합니다.">
+  <meta name="twitter:image:alt" content="새 형식은 나왔는데 변환기가 없었다: ohi LinkML이 채운 Neo4j 온톨로지 — 노트">
+  <meta property="article:published_time" content="2026-12-18T08:10:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "새 형식은 나왔는데 변환기가 없었다: ohi LinkML이 채운 Neo4j 온톨로지",
+    "description": "Neo4j가 온톨로지 형식을 내놓고도 OWL·SHACL 변환기는 없었습니다. ohi LinkML이 LinkML을 허브로 그 빈틈을 메우고, 카탈로그 1,000개 이상을 Neo4j 형식으로 제공합니다.",
+    "datePublished": "2026-12-18T08:10:00+09:00",
+    "url": "https://notes.restatolabs.com/ohi-linkml-2026-12-18.html",
+    "image": "https://notes.restatolabs.com/images/og-ohi-linkml-2026-12-18.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/ohi-linkml-2026-12-18.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · ohi LinkML <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-18T08:10:00+09:00">2026년 12월 18일 금요일</time>
+      <h1>새 형식은 나왔는데 변환기가 없었다: ohi LinkML이 채운 Neo4j 온톨로지</h1>
+      <p class="lead">Neo4j가 지난달 온톨로지 형식을 새로 내놓았습니다. 그런데 정작 기존 온톨로지 세계의 표준인 OWL이나 SHACL에서 그 형식으로 넘어오는 변환기는 같이 나오지 않았어요. 새 형식은 있는데 기존 자산이 못 들어오는 상태였던 겁니다. ohi LinkML이 그 빈틈을 메웠습니다. 핵심은 변환 쌍을 하나씩 만드는 게 아니라, LinkML이라는 중간 모델을 허브로 둔 구조예요.</p>
+
+      <figure>
+        <img src="images/ohi-linkml.svg" alt="OWL, SHACL, Apache Ossie 온톨로지가 LinkML 중간 모델을 거쳐 Neo4j 온톨로지 형식으로 변환되고, 못 옮긴 부분은 경고 목록으로 보고되는 그림.">
+        <figcaption>형식끼리 직접 잇지 않고, LinkML 하나를 허브로 삼는다.</figcaption>
+      </figure>
+
+      <h2>Neo4j가 내놓은 것: 스키마가 아니라 의미</h2>
+      <p>먼저 새 형식부터 봅니다. <a href="https://github.com/neo4j/ontology-graph-spec">Neo4j Ontology Graph Specification</a>(줄여서 OGS)은 2026년 11월 5일 발표된 오픈소스 형식으로, 그래프의 도메인 모델을 YAML이나 JSON 한 파일에 적습니다. 노드와 관계, 속성 타입, 관계 양쪽 끝의 개수(cardinality), 유일성·존재 제약이 들어가고, 모든 요소에 설명과 별칭, 외부 정의를 가리키는 <code>reference</code> 필드가 붙습니다. JSON Schema로 구조를 검사할 수 있고, 에이전트나 MCP 서버가 실행할 이름 있는 Cypher 도구까지 모델 안에 선언할 수 있어요.</p>
+      <p>왜 지금 이런 형식이 필요할까요. Neo4j는 스키마가 선택 사항인 데이터베이스라, 그래프의 모델이 담당자 머릿속이나 적재 스크립트, 다이어그램 속에만 있는 경우가 많습니다. 사람에게는 불편한 정도지만, 에이전트에게는 치명적이에요. 스키마는 무엇이 존재하는지만 알려 주고, 그것이 무슨 뜻인지는 알려 주지 않거든요. OGS는 그 의미를 기계가 읽을 수 있는 파일로 고정하려는 시도입니다. 라이선스는 Apache-2.0이고, JVM·JavaScript/TypeScript·Go·Rust 라이브러리가 있습니다.</p>
+      <p>다만 아직 어린 규격입니다. 관계 개수 제약과 <code>one_of</code>는 모델에는 있지만 데이터베이스가 아직 강제하지 않는다고 저장소가 스스로 적어 둡니다. RDF 기반 직렬화도 없습니다. "열려 있다"는 말도 중립 표준 기구가 아니라 Apache-2.0 공개 저장소라는 뜻으로 읽어야 해요.</p>
+
+      <h2>ohi는 온톨로지 패키지 매니저다</h2>
+      <p>변환기를 만든 쪽은 <a href="https://github.com/NeverBlink-OSS/ohi">NeverBlink-OSS/ohi</a>입니다. 2026년 6월 23일 만들어졌고, 12월 18일 확인 기준 스타 121개, 포크 12개로 아직 작은 프로젝트예요. Apache-2.0입니다. 정체는 두 가지가 한 바이너리에 들어간 도구입니다. <strong>ohi</strong>는 온톨로지를 찾고 내려받고 버전을 고정하는 패키지 매니저이고, <strong>ohi LinkML</strong>은 LinkML 스키마를 검증하고 다른 형식으로 변환하는 엔진입니다. LinkML은 YAML로 데이터 모델을 한 번 적으면 코드와 스키마를 생성해 주는 모델링 언어예요.</p>
+      <p>패키지 매니저라는 비유가 핵심입니다. <a href="https://ohi.dev">ohi.dev</a> 카탈로그에서 온톨로지를 찾고, 원하는 형식으로 내려받고, 의존하는 온톨로지까지 함께 받고, 정확한 파일과 체크섬을 <code>ohi.lock.json</code>에 기록합니다. 팀원과 CI가 같은 파일을 받는 구조죠. 카탈로그 규모는 제작사 표기로 1,000개 이상인데, 문서마다 800개 이상, 1,100개 이상으로 숫자가 조금씩 다릅니다. 정확한 개수보다 "기존 표준 온톨로지 상당수가 이미 변환돼 올라가 있다"로 읽는 게 안전해요.</p>
+
+      <h2>변환은 허브 방식으로 돈다</h2>
+      <p>이번에 추가된 건 Neo4j OGS로 가는 생성기와, OGS에서 돌아오는 임포터입니다. 방향을 정리하면 이렇습니다.</p>
+      <table>
+        <tr><th>방향</th><th>지원</th><th>비고</th></tr>
+        <tr><td>기존 형식 → LinkML</td><td>OWL, RDFS, SHACL, Apache Ossie, Neo4j OGS</td><td>못 가져온 항목은 경고와 임포트 리포트로 보고</td></tr>
+        <tr><td>LinkML → 다른 형식</td><td>Neo4j OGS, Ossie, OWL, SHACL, JSON Schema, JSON-LD, Pydantic, TypeScript 등</td><td>OGS 출력은 현재 1.1.0 모델, YAML/JSON 선택</td></tr>
+        <tr><td>카탈로그에서 바로 받기</td><td><code>--format neo4j-yaml</code></td><td>변환 없이 Neo4j 형식 파일만 내려받기</td></tr>
+      </table>
+      <p>허브 방식의 장점은 조합 폭발을 피하는 겁니다. OWL→Neo4j, SHACL→Neo4j, Ossie→Neo4j를 각각 만들면 형식 쌍마다 매핑 규칙과 테스트가 늘어납니다. 중간 모델 하나로 모으면 임포터와 생성기를 각각 한 번씩만 만들면 돼요. 대가는 중간 모델이 표현 못 하는 개념에서 생기는 손실인데, 그건 아래에서 봅니다.</p>
+      <p>실제로는 이렇게 씁니다. 카탈로그에 있는 온톨로지라면 변환 자체가 필요 없습니다.</p>
+      <pre><code># 카탈로그에서 Neo4j 형식으로 바로 받기
+ohi get w3c/prov-o --format neo4j-yaml
+
+# 내 OWL 온톨로지를 LinkML로 거쳐 Neo4j 형식으로
+ohi linkml from owl ontology.ttl
+ohi linkml to neo4j-ontology --format json \
+  --to model.neo4j.json model.yaml
+
+# 반대 방향: Neo4j 모델을 LinkML로
+ohi linkml from neo4j-ontology --to model.yaml model.neo4j.yaml</code></pre>
+      <p>CLI만이 아닙니다. Python(<code>neverblink-linkml</code>), JavaScript/TypeScript, Rust, C/C++, JVM 라이브러리가 있어 파이프라인 안에 변환을 넣을 수 있습니다. 소개 글의 "CLI, JS, Python, Rust, C/C++, Java에서 된다"는 주장은 저장소 기준으로 사실이에요.</p>
+
+      <h2>관계에 속성이 붙는 경우를 어떻게 다루나</h2>
+      <p>변환에서 제일 까다로운 건 관계 자체가 속성을 갖는 경우입니다. "A가 B 회사에서 2020년부터 일한다"에서 시작 연도는 사람도 회사도 아닌 관계의 속성이죠. OWL 같은 RDF 세계에서는 이런 걸 중간 노드로 풀어 쓰는 경우가 많고, 속성 그래프에서는 관계에 직접 붙입니다. ohi LinkML은 최근 레이블 속성 그래프(LPG) 지원을 다듬어, <code>represents_relationship</code> 클래스로 관계 속성과 다중 역할 관계를 표현합니다.</p>
+      <ul>
+        <li><strong>두 끝점 + 속성</strong>이면 속성 있는 관계 하나로 변환됩니다. <code>ActedIn</code> 클래스가 <code>ACTED_IN</code> 관계가 되는 식이에요.</li>
+        <li><strong>끝점이 셋 이상</strong>이면 관계 하나로 못 접으니 노드로 남기고, 각 끝점과 관계로 잇습니다.</li>
+        <li><strong>관계 종류가 열거형</strong>이면 값마다 관계 타입을 나눕니다. 좋아요와 공유가 각각 <code>LIKES</code>, <code>SHARES</code>가 되고 공통 속성은 양쪽에 붙어요.</li>
+        <li>추상 클래스와 믹스인은 노드가 되지 않고, 자손 노드의 레이블로만 남습니다.</li>
+      </ul>
+      <p>이 설계가 중요한 이유는, 온톨로지 변환의 실패가 보통 클래스 목록이 아니라 이런 관계 표현에서 나기 때문입니다. 중간 모델이 속성 그래프의 모양을 직접 표현할 수 있어야 Neo4j 쪽으로 접을 때 정보가 덜 샙니다.</p>
+
+      <h2>손실은 숨기지 않고 경고로 낸다</h2>
+      <p>"가능한 한 무손실"이라는 소개 문구는 정확히 읽어야 합니다. 무손실이 아니라, 잃는 부분을 경고로 보고한다는 뜻이에요. 공식 문서가 적어 둔 손실 목록이 구체적입니다.</p>
+      <ul>
+        <li>Neo4j 쪽에 자리가 없는 LinkML 필드는 <code>extensions.custom.linkml</code>에 넣어 두고, 임포터가 되읽습니다. 왕복 변환에서는 살아남지만, Neo4j 도구만 보는 사람에게는 보이지 않는 정보예요.</li>
+        <li><code>rules</code>와 클래스 불리언 식, <code>deprecated</code>, 주석, 매핑 메타슬롯 등은 매핑되지 않습니다.</li>
+        <li><code>any_of</code>에 타입이 여럿이면 첫 번째만 가져가고, 관계 클래스를 가리키는 일부 슬롯은 건너뜁니다. 전부 경고로 나옵니다.</li>
+        <li>반대 방향에서는 인덱스, 표시 위치, 선택 레이블을 읽지 않고, 정확히 대응하는 타입이 없으면 가장 가까운 타입으로 바꾸며 경고합니다.</li>
+      </ul>
+      <p>이 태도가 오히려 신뢰를 줍니다. 변환기가 조용히 버리는 것과, 버린 목록을 주는 것은 운영에서 완전히 다른 물건이거든요. 도입한다면 경고 출력을 CI에서 수집해, 온톨로지를 갱신할 때 손실 목록이 늘었는지 보는 게 올바른 사용법입니다.</p>
+
+      <h2>그래서 어디에 쓰나</h2>
+      <p>가장 직접적인 자리는 지식 그래프와 에이전트입니다. <a href="auto-ontology-2026-12-14.html">NVIDIA Auto Ontology 글</a>에서 본 것처럼, 에이전트가 만든 용어를 표준 온톨로지에 맞추는 흐름이 늘고 있습니다. 그런데 표준 온톨로지는 대부분 OWL로 존재하고, 그래프 데이터베이스는 속성 그래프로 존재해요. 그 사이를 잇는 변환기와, 변환된 자산을 버전 고정해서 받는 패키지 매니저가 같이 있는 게 ohi의 자리입니다. OGS 모델에 에이전트용 Cypher 도구를 선언할 수 있는 점까지 합치면, "표준 온톨로지를 받아서 에이전트가 읽는 그래프 모델로 고정한다"는 파이프라인이 그려집니다.</p>
+      <p>주의할 점도 분명합니다. 첫째, OGS 자체가 아직 어리고 ohi도 스타 121개의 작은 프로젝트라, 규격이 바뀌면 변환기도 따라 바뀌어야 합니다. 실제로 ohi의 출력은 OGS 1.1.0인데 규격 쪽 스키마는 이미 그보다 앞선 버전이 공개돼 있어요. 둘째, 도구 라이선스(Apache-2.0)와 온톨로지 각각의 라이선스는 별개입니다. 카탈로그에서 받는 온톨로지마다 라이선스와 출처 표기 조건을 확인해야 해요. 셋째, 설치 스크립트를 파이프로 실행하는 방식이 기본 안내라, 사내 환경에서는 스크립트를 먼저 읽거나 Homebrew·수동 다운로드로 고정하는 게 맞습니다. 한국어 온톨로지나 한국어 레이블 품질에 대한 근거는 확인하지 못했습니다.</p>
+      <p>새 형식을 만드는 것보다, 기존 자산이 그 형식으로 들어올 길을 만드는 게 채택을 가릅니다. Neo4j가 형식을 내놓고 변환기를 비워 둔 자리에서, 작은 오픈소스 프로젝트가 허브 구조로 그 길을 냈습니다. 온톨로지를 그래프에 올릴 계획이 있다면, 직접 변환 스크립트를 짜기 전에 카탈로그에 이미 있는지부터 보는 게 순서예요.</p>
+
+      <p class="news-source">기준: 2026년 12월 18일 확인한 <a href="https://github.com/NeverBlink-OSS/ohi">NeverBlink-OSS/ohi 저장소</a>(스타 121개·포크 12개는 같은 날 확인 기준, Apache-2.0), <a href="https://linkml.ohi.dev/docs/generators/neo4j-ontology/">Neo4j 온톨로지 생성기 문서</a>와 <a href="https://linkml.ohi.dev/docs/property-graphs/">속성 그래프 모델링 가이드</a>, <a href="https://github.com/neo4j/ontology-graph-spec">Neo4j Ontology Graph Specification 저장소</a>. 카탈로그 온톨로지 개수는 제작사 표기 기준이며 문서마다 수치가 다릅니다. 관련 글: <a href="auto-ontology-2026-12-14.html">스키마를 프롬프트에 붓지 말고 지도를 만들어라: NVIDIA Auto Ontology</a>.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

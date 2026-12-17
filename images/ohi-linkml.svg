@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="ohi-title ohi-desc" data-motion-mode="loop" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="ohi-title">온톨로지 변환의 허브는 LinkML이다</title>
+<desc id="ohi-desc">OWL, SHACL, Apache Ossie 온톨로지가 LinkML 중간 모델을 거쳐 Neo4j 온톨로지 형식으로 변환되고, 잃는 부분은 경고로 보고된다.</desc>
+<style>:root{--motion-ease:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.dot{animation:down 5s var(--motion-ease) infinite}@keyframes down{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(330px);opacity:1}68%,100%{transform:translateY(330px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#087f5b">OHI LINKML · ONTOLOGY</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">변환의 허브는</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#087f5b">LinkML</tspan>이다</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">OWL · SHACL · Ossie를 거쳐</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">Neo4j 온톨로지로</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#087f5b" letter-spacing="-2">1,000+</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">카탈로그 온톨로지, Neo4j 형식으로</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">잃는 부분은 경고로 보고</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">★ 121 · Apache-2.0</text>
+<text x="72" y="650" font-size="18" fill="#86868b">2026-12-18 확인 · NeverBlink</text>
+<rect x="648" y="80" width="140" height="84" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="718" y="130" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">OWL</text>
+<rect x="808" y="80" width="140" height="84" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="878" y="130" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">SHACL</text>
+<rect x="968" y="80" width="160" height="84" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="1048" y="130" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">Ossie</text>
+<path d="M718 164 L878 232 M878 164 L878 232 M1048 164 L878 232" stroke="#a1a1a6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="648" y="240" width="480" height="118" rx="10" fill="#087f5b"/>
+<text x="888" y="292" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">LinkML 중간 모델</text>
+<text x="888" y="328" font-size="19" fill="rgba(255,255,255,.88)" text-anchor="middle">관계 속성 · 다중 역할 관계까지 표현</text>
+<line x1="888" y1="358" x2="888" y2="392" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path d="m878 380 10 14 10-14" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="648" y="400" width="480" height="104" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="888" y="446" font-size="28" font-weight="700" fill="#1d1d1f" text-anchor="middle">Neo4j 온톨로지 (OGS 1.1.0)</text>
+<text x="888" y="480" font-size="19" fill="#6e6e73" text-anchor="middle">YAML · JSON · 노드와 관계, 제약 포함</text>
+<rect x="648" y="528" width="480" height="72" rx="10" fill="#ffffff" stroke="#087f5b" stroke-width="2"/>
+<text x="888" y="573" font-size="21" font-weight="700" fill="#087f5b" text-anchor="middle">⚠ 못 옮긴 것은 경고 목록으로</text>
+<circle class="dot" data-motion-decorative="true" cx="888" cy="180" r="9" fill="#087f5b"/>
+</svg>
