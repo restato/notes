@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="voicestudio-title voicestudio-desc" data-motion-mode="loop" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="voicestudio-title">공짜 스튜디오, 기본 목소리는 비영리</title>
+<desc id="voicestudio-desc">VoiceStudio는 TTS 16개와 ASR 11개 엔진을 로컬 localhost 3900에서 묶지만, 기본 OmniVoice 가중치는 CC-BY-NC 비영리 조건이다.</desc>
+<style>:root{--motion-ease:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.dot{animation:down 5s var(--motion-ease) infinite}@keyframes down{0%{transform:translateY(0);opacity:0}10%{opacity:1}55%{transform:translateY(300px);opacity:1}68%,100%{transform:translateY(300px);opacity:0}}.wave{animation:pulse 2.5s var(--motion-ease) infinite;transform-origin:center}@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#0b7285">VOICESTUDIO · LOCAL VOICE</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">공짜 스튜디오,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">기본 목소리는 <tspan fill="#0b7285">비영리</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">복제·더빙·받아쓰기를 내 컴퓨터에서.</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">다만 엔진마다 라이선스가 다릅니다</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#0b7285" letter-spacing="-2">27개</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">TTS 16 · ASR 11 엔진</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">646개 언어 카탈로그, 품질은 엔진별</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">★ 약 12.9만 · v0.6.1</text>
+<text x="72" y="650" font-size="18" fill="#86868b">2026-12-16~17 확인 · 앱 AGPL-3.0</text>
+<rect x="660" y="92" width="468" height="92" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="688" y="134" font-size="27" font-weight="700" fill="#1d1d1f">내 목소리 · 텍스트 · 영상</text>
+<text x="688" y="166" font-size="19" fill="#6e6e73">복제 샘플 5–15초 권장</text>
+<rect x="1004" y="118" width="104" height="36" rx="18" fill="#ffffff"/>
+<text x="1056" y="143" text-anchor="middle" font-size="17" font-weight="700" fill="#0b7285">로컬 입력</text>
+<line x1="894" y1="190" x2="894" y2="214" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path d="m884 202 10 14 10-14" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660" y="222" width="468" height="118" rx="10" fill="#0b7285"/>
+<text x="688" y="272" font-size="26" font-weight="700" fill="#fff">VoiceStudio · localhost:3900</text>
+<text x="688" y="306" font-size="19" fill="rgba(255,255,255,.88)">OmniVoice 기본 · Whisper 계열 ASR</text>
+
+<line x1="894" y1="346" x2="894" y2="370" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round"/><path d="m884 358 10 14 10-14" fill="none" stroke="#a1a1a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660" y="378" width="220" height="104" rx="10" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="684" y="422" font-size="24" font-weight="700" fill="#1d1d1f">더빙 · 오디오북</text>
+<text x="684" y="454" font-size="18" fill="#6e6e73">복제 · 디자인 · 자막</text>
+<rect x="908" y="378" width="220" height="104" rx="10" fill="#ffffff" stroke="#0b7285" stroke-width="2"/>
+<text x="932" y="422" font-size="24" font-weight="700" fill="#1d1d1f">API · MCP</text>
+<text x="932" y="454" font-size="18" fill="#6e6e73">OpenAI 호환 오디오</text>
+<rect x="660" y="512" width="468" height="84" rx="10" fill="#fff4e5" stroke="#e8c98a" stroke-width="1.5"/>
+<text x="688" y="548" font-size="22" font-weight="700" fill="#1d1d1f">한국어 상업용이면 엔진 교체부터</text>
+<text x="688" y="578" font-size="18" fill="#6e6e73">Kokoro 한국어 없음 · Qwen3-TTS는 MLX 중심</text>
+<circle class="dot" aria-hidden="true" data-motion-decorative="true" opacity="0" cx="894" cy="92" r="9" fill="#0b7285" stroke="#fff" stroke-width="3"/>
+</svg>
