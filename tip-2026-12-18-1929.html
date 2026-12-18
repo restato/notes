@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>메모리는 다음 세션부터 보인다: Hermes Agent · 팁 · 노트</title>
+  <meta name="description" content="Hermes Agent 메모리는 세션 시작 때 고정된 스냅샷이라 저장해도 지금 세션에는 안 보입니다. 경계에서 /new로 끊고 MEMORY.md·USER.md와 session_search로 잇는 법입니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-18-1929.html">
+  <meta property="og:title" content="메모리는 다음 세션부터 보인다: Hermes Agent">
+  <meta property="og:description" content="Hermes Agent 메모리는 세션 시작 때 고정된 스냅샷이라 저장해도 지금 세션에는 안 보입니다. 경계에서 /new로 끊고 MEMORY.md·USER.md와 session_search로 잇는 법입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-18-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-18-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-18-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="메모리는 다음 세션부터 보인다: Hermes Agent — 노트">
+  <meta name="twitter:title" content="메모리는 다음 세션부터 보인다: Hermes Agent">
+  <meta name="twitter:description" content="Hermes Agent 메모리는 세션 시작 때 고정된 스냅샷이라 저장해도 지금 세션에는 안 보입니다. 경계에서 /new로 끊고 MEMORY.md·USER.md와 session_search로 잇는 법입니다.">
+  <meta name="twitter:image:alt" content="메모리는 다음 세션부터 보인다: Hermes Agent — 노트">
+  <meta property="article:published_time" content="2026-12-18T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "메모리는 다음 세션부터 보인다: Hermes Agent",
+    "description": "Hermes Agent 메모리는 세션 시작 때 고정된 스냅샷이라 저장해도 지금 세션에는 안 보입니다. 경계에서 /new로 끊고 MEMORY.md·USER.md와 session_search로 잇는 법입니다.",
+    "datePublished": "2026-12-18T19:29:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-18-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-18-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-18-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · Hermes Agent <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-18T19:29:00+09:00">2026년 12월 18일 금요일</time>
+      <h1>메모리는 다음 세션부터 보인다: Hermes Agent</h1>
+      <p class="lead"><strong>문제:</strong> 긴 작업을 한 세션에서 며칠씩 이어 가면 컨텍스트 압축이 반복돼 비싸지고, "기억해 뒀다"고 저장한 내용도 정작 지금 세션에서는 보이지 않습니다.</p>
+      <figure>
+        <img src="images/tip-hermes-memory-new-session.svg" alt="길어진 세션에서 MEMORY.md와 USER.md에 핵심만 저장하고 /new로 새 세션을 열면 약 1,300토큰의 메모리만 싣고 시작하며, 세부 과거 대화는 session_search로 찾는 흐름" width="1200" height="675">
+        <figcaption>긴 히스토리를 끌고 가는 대신, 핵심만 파일에 남기고 세션을 끊는 게 이어가는 방법입니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 경계에서 저장 확인하고 /new</h2>
+      <p>작업이 끝났거나 주제가 바뀌는 지점에서, 다음에도 필요한 사실만 저장하게 하고 실제로 파일에 들어갔는지 확인한 뒤 새 세션을 여세요. 말로 "기억했다"는 답만으로는 저장이 보장되지 않습니다.</p>
+      <pre><code># 세션 안에서: 핵심 사실을 memory 도구로 저장하게 한 뒤
+cat ~/.hermes/memories/MEMORY.md   # 환경·프로젝트 규칙·교훈
+cat ~/.hermes/memories/USER.md     # 선호·작업 방식
+
+/new                               # 경계에서 새 세션 시작</code></pre>
+      <p>새 세션은 <code>MEMORY.md</code>(2,200자, 약 800토큰)와 <code>USER.md</code>(1,375자, 약 500토큰)만 시스템 프롬프트에 싣고 짧게 시작합니다. "지난주에 그 서버 주소 뭐였지" 같은 세부 과거 대화는 전부 들고 있지 말고, 필요할 때 <code>session_search</code>로 지난 세션을 검색하게 하세요. 전체 세션이 SQLite 전문 검색으로 남아 있어 검색 자체는 LLM 호출 없이 됩니다.</p>
+
+      <h2>왜 되는지</h2>
+      <p>메모리는 세션 시작 때 한 번 읽어 고정된 스냅샷으로 들어갑니다. 세션 중간에 저장하면 파일에는 즉시 쓰이지만 지금 세션의 프롬프트는 바뀌지 않는데, 이는 프롬프트 앞부분 캐시(prefix cache)를 깨지 않기 위한 의도된 설계입니다. 그래서 저장의 효과는 다음 세션부터 나타나고, 세션을 안 끊으면 그 효과가 영영 오지 않습니다. 메신저 게이트웨이에서는 재시작해도 같은 세션이 이어지므로, 경계는 직접 만들어야 합니다. 반대로 CLI는 실행할 때마다 새 세션이라 이 문제가 덜합니다.</p>
+      <p>용량 상한도 같은 방향입니다. 두 파일을 합쳐 약 1,300토큰으로 묶어 두고, 넘치면 조용히 버리는 대신 오류를 내서 오래된 항목을 합치거나 지우게 합니다. 항상 들고 다닐 핵심만 남기라는 강제 장치인 셈입니다.</p>
+
+      <h2>주의할 점</h2>
+      <p><code>/new</code>를 하면 저장 안 된 라이브 맥락은 사라집니다. 끊기 전에 결정·경로·다음 할 일을 저장했는지 파일로 확인하고, 프로필을 나눠 쓴다면 메모리가 프로필별로 따로 있다는 점도 기억하세요(<code>hermes -p work</code>는 다른 폴더를 읽습니다).</p>
+
+      <p class="news-source">기준: 2026년 12월 18일 확인한 Hermes Agent 공식 문서 — <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory">Persistent Memory</a>. 문자 상한과 기본값은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
