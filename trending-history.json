@@ -208,5 +208,40 @@
       "strata-engine/Qwen4-35B-A3B-Strata",
       "thinkingmachines/Inkling-2-Mini"
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "models": [
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "Qwen/Qwen4-35B-A3B",
+      "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "ACE-Music/ACE-Music-V1-Flash",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "unsloth/Qwen4-35B-A3B-GGUF",
+      "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "ukisai/Swift-Qwen4-35B-A3B",
+      "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "LoyalAI/loyal-6gb",
+      "thinkingmachines/Inkling-2-Mini-Base",
+      "Lightricks/LTX-2.5",
+      "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "apple/FLiTo",
+      "Cloudflare/clef-2",
+      "ideogram-ai/Ideogram-4.6-dev",
+      "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+      "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "SteelmanLabs/Dexter-1-0.8B",
+      "fishaudio/realtime1-mini-thinker",
+      "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "Sandflow/dust-research-v1-9b",
+      "Nanbeige/Nanbeige4.3-3B",
+      "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+      "baidu/Unlimited-SVG",
+      "CohereLabs/cohere-transcribe-2.0"
+    ]
   }
 ]

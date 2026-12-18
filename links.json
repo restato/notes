@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Relic-Y2K-20B-Chat — 1999년에서 멈춘 20B",
+    "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "2000년 전 글 1조 토큰으로만 사전학습한 시점 고정 모델. 예측을 실제 역사로 채점할 수 있지만 현대 모델보다 일반 성능은 뒤진다. Apache-2.0.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-19",
+    "title": "Introducing Relic — 시점 고정 모델 발표 글",
+    "url": "https://gr.inc/releases/relic",
+    "source": "General Reasoning",
+    "tag": "기타",
+    "summary": "Relic 시리즈의 설계 이유와 ChatY2K·API 안내. 기술 보고서는 새해에 나온다고 밝힌다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-19",
+    "title": "apple/FLiTo — 사진 한 장을 한 단계로 3D로",
+    "url": "https://huggingface.co/apple/FLiTo",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "LiTo의 25단계를 한 단계로 증류한 이미지→3D 모델. B200 0.2초, M5 Max 3.2초(제작사 발표), 가중치는 연구 라이선스.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-19",
+    "title": "NVIDIA Nemotron 3.5 Decision 8B NVFP4 — 고르기만 하는 8B",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "옵션별 확률을 한 번에 내놓는 결정 모델. NVFP4 약 7.09GB, 결정당 약 18ms(제작사 발표), 한국어 근거는 없다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-19",
+    "title": "Qwen4-35B-A3B-pi-adapted — 추론 강도 셋을 덮는 LoRA 하나",
+    "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "pi 코딩 에이전트용 하네스 어댑터. 해결률은 비슷하고 푼 과제당 출력 토큰이 9~33% 줄었다는 제작사 발표.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-19",
+    "title": "One Qwen4 harness adapter — 하네스 어댑터 훈련 글",
+    "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+    "source": "Hugging Face",
+    "tag": "기타",
+    "summary": "에이전트 하네스 안에서 강화학습하는 방법과 실패한 실험까지 공개한 글. 자기 하네스에 적용할 레시피가 핵심이다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-19",
+    "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 — 0.6B 초안 모델",
+    "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "Qwen4 추측 디코딩용 초안 모델. 검증 단계당 평균 4.02토큰 수용(제작사 발표), SGLang 플러그인이 필요하다.",
+    "importance": 1
+  },
+  {
     "date": "2026-12-18",
     "title": "Mistral 5 Nano (NemoChonk 95B) — 켜지는 건 6.7B뿐인 프리뷰",
     "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",

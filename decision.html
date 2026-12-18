@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>디시전 모델 비교 — 노트</title>
-  <meta name="description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 8개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
+  <meta name="description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 9개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
   <link rel="canonical" href="https://notes.restatolabs.com/decision.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
   <meta property="og:title" content="디시전 모델 비교 — 노트">
-  <meta property="og:description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 8개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
+  <meta property="og:description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 9개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
   <meta property="og:url" content="https://notes.restatolabs.com/decision.html">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-decision.png">
@@ -21,7 +21,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="디시전 모델 비교 — 노트">
   <meta name="twitter:title" content="디시전 모델 비교 — 노트">
-  <meta name="twitter:description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 8개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
+  <meta name="twitter:description" content="Jev, pplx-decider, Solar Decide 등 디시전 모델 9개를 입력 단가, 가중치 공개와 자체 호스팅, 스키마, 한국어 근거 기준으로 한눈에 비교합니다.">
   <meta name="twitter:image:alt" content="디시전 모델 비교 — 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
@@ -72,7 +72,7 @@
     "url": "https://notes.restatolabs.com/decision.html",
     "inLanguage": "ko-KR",
     "isPartOf": { "@type": "WebSite", "name": "노트", "url": "https://notes.restatolabs.com/" },
-    "description": "디시전 모델 8개를 입력 단가, 자체 호스팅, 스키마, 한국어 근거 기준으로 비교합니다."
+    "description": "디시전 모델 9개를 입력 단가, 자체 호스팅, 스키마, 한국어 근거 기준으로 비교합니다."
   }
   </script>
 </head>
@@ -206,6 +206,18 @@
         </div>
         <p class="note">Solar Mini 4 기반, 한국어 강점을 내세우는 베타. 다만 제작사가 공개한 한국어 판단 정확도 수치는 없고, *표본 90건 독립 실측에서는 Jev(83.3%)보다 낮았습니다. "한국어 회사 모델이니 더 잘 판단하겠지"라는 가정이 자동으로 성립하지 않는다는 경고로 읽어야 합니다.</p>
       </article>
+
+      <article class="dec-card" data-selfhost="1" data-ko="0">
+        <p class="org">NVIDIA</p>
+        <h3>Nemotron 3.5 Decision 8B</h3>
+        <div class="dec-badges"><span class="yes">OpenMDW 1.1 공개</span><span class="yes">자체 호스팅 가능</span><span>한국어 근거 없음</span></div>
+        <div class="dec-stats">
+          <div><b>가중치 무료</b><span>NVFP4 약 7.09GB · BF16 약 17GB</span></div>
+          <div><b>131,072</b><span>컨텍스트</span></div>
+          <div><b>JSON 결정</b><span>스키마</span></div>
+        </div>
+        <p class="note">NVIDIA의 첫 결정 모델. 8.49B dense에 양방향 어텐션을 써서 상태·질문·선택지를 한 번 읽고 옵션별 확률을 돌려줍니다. 제작사 발표 기준 NVFP4 처리량 모드가 Decision Index 0.4.1 전체 56.53, 결정당 중앙값 약 18ms(RTX PRO 6000 한 장)였고, 신뢰도는 맞을 확률로 보정된 값이 아니며 전용 가드레일을 대체하지 않습니다. 한국어 판단 수치는 공개되지 않았습니다. 자세한 내용은 <a href="model-news-2026-12-19.html">12월 19일 모델 뉴스</a>에 정리했습니다.</p>
+      </article>
     </div>
 
     <section class="chart-card">
@@ -221,7 +233,7 @@
       <div class="bar-row"><span class="name">Clef-2 (호스팅)</span><div class="bar-track"><div class="bar-fill open" style="width:100%"></div></div><span class="val">$0.24</span></div>
     </section>
 
-    <p class="cost-note">기준: 2026년 12월 16일 확인(Gemini Decision 2 반영). 가격·컨텍스트는 각 제작사 발표 기준이며 조건이 서로 달라 품질 순위와는 무관합니다. 한국어 실측은 표본 90건의 독립 측정(ReportJevBench) 하나뿐이고, 나머지 모델은 제작사 공개 한국어 판단 수치를 확인하지 못했습니다. 판단 근거와 자체 호스팅 대안(Laya, 인코더 분류기, vLLM 심판)까지는 <a href="jev-research-2026-12-14.html">Jev 리서치 글</a>에 정리했습니다.</p>
+    <p class="cost-note">기준: 2026년 12월 19일 확인(Nemotron 3.5 Decision 반영). 가격·컨텍스트는 각 제작사 발표 기준이며 조건이 서로 달라 품질 순위와는 무관합니다. 한국어 실측은 표본 90건의 독립 측정(ReportJevBench) 하나뿐이고, 나머지 모델은 제작사 공개 한국어 판단 수치를 확인하지 못했습니다. 판단 근거와 자체 호스팅 대안(Laya, 인코더 분류기, vLLM 심판)까지는 <a href="jev-research-2026-12-14.html">Jev 리서치 글</a>에 정리했습니다.</p>
   </main>
   <footer>
     <span>© 2026 노트</span>
