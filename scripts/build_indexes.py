@@ -68,6 +68,7 @@ SERIES = [
     ("hermes-mobile-", "도구 탐구"),
     ("mini-frontier-lab-", "논문 읽기"),
     ("ohi-linkml-", "도구 탐구"),
+    ("pesto-", "논문 읽기"),
 ]
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
@@ -166,7 +167,8 @@ def load_posts(root):
         + sorted(root.glob("simplefold2-*.html")) \
         + sorted(root.glob("hermes-mobile-*.html")) \
         + sorted(root.glob("mini-frontier-lab-*.html")) \
-        + sorted(root.glob("ohi-linkml-*.html"))
+        + sorted(root.glob("ohi-linkml-*.html")) \
+        + sorted(root.glob("pesto-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 
