@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>토큰 수는 마지막 청크에: LiteLLM 스트리밍 usage · 팁 · 노트</title>
+  <meta name="description" content="스트리밍 응답에는 토큰 수가 기본으로 없습니다. stream_options에 include_usage를 켜면 마지막에 usage만 담긴 청크가 하나 더 오는 구조와, choices 빈 배열을 처리하는 법을 정리했습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-18-1130.html">
+  <meta property="og:title" content="토큰 수는 마지막 청크에: LiteLLM 스트리밍 usage">
+  <meta property="og:description" content="스트리밍 응답에는 토큰 수가 기본으로 없습니다. stream_options에 include_usage를 켜면 마지막에 usage만 담긴 청크가 하나 더 오는 구조와, choices 빈 배열을 처리하는 법을 정리했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-18-1130.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-18-1130.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-18-1130.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="토큰 수는 마지막 청크에: LiteLLM 스트리밍 usage — 노트">
+  <meta name="twitter:title" content="토큰 수는 마지막 청크에: LiteLLM 스트리밍 usage">
+  <meta name="twitter:description" content="스트리밍 응답에는 토큰 수가 기본으로 없습니다. stream_options에 include_usage를 켜면 마지막에 usage만 담긴 청크가 하나 더 오는 구조와, choices 빈 배열을 처리하는 법을 정리했습니다.">
+  <meta name="twitter:image:alt" content="토큰 수는 마지막 청크에: LiteLLM 스트리밍 usage — 노트">
+  <meta property="article:published_time" content="2026-12-18T11:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "토큰 수는 마지막 청크에: LiteLLM 스트리밍 usage",
+    "description": "스트리밍 응답에는 토큰 수가 기본으로 없습니다. stream_options에 include_usage를 켜면 마지막에 usage만 담긴 청크가 하나 더 오는 구조와, choices 빈 배열을 처리하는 법을 정리했습니다.",
+    "datePublished": "2026-12-18T11:30:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-18-1130.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-18-1130.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-18-1130.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · LiteLLM <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-18T11:30:00+09:00">2026년 12월 18일 금요일</time>
+      <h1>토큰 수는 마지막 청크에: LiteLLM 스트리밍 usage</h1>
+      <p class="lead"><strong>문제:</strong> 스트리밍으로 답을 받으면 청크마다 <code>usage</code>가 <code>null</code>이라, 요청당 토큰 수와 비용을 앱 쪽에서 기록할 수가 없습니다. 비스트리밍 응답에 있던 <code>response.usage</code>가 스트리밍에는 기본으로 오지 않기 때문입니다.</p>
+      <figure>
+        <img src="images/tip-litellm-stream-usage.svg" alt="델타 청크들이 흐른 뒤 DONE 직전에 choices가 빈 배열이고 usage만 담긴 청크가 하나 더 오는 구조" width="1200" height="675">
+        <figcaption>usage는 델타에 섞여 오지 않습니다. 맨 끝에 청크 하나로 따로 옵니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: include_usage를 켜고 빈 choices를 처리하기</h2>
+      <p>호출할 때 <code>stream_options={"include_usage": True}</code>를 함께 넘기면 됩니다. 그러면 <code>[DONE]</code> 직전에 청크가 하나 더 오는데, 이 청크는 <code>choices</code>가 빈 배열이고 <code>usage</code>에만 요청 전체의 토큰 수(prompt·completion·total)가 채워져 있습니다.</p>
+      <pre><code>from litellm import completion
+
+stream = completion(
+    model="gpt-5-mini",  # 쓰는 모델 이름으로 교체
+    messages=[{"role": "user", "content": "안녕"}],
+    stream=True,
+    stream_options={"include_usage": True},
+)
+
+usage = None
+for chunk in stream:
+    if chunk.choices:                      # 델타 청크
+        print(chunk.choices[0].delta.content or "", end="")
+    elif chunk.usage:                      # 마지막 usage 청크
+        usage = chunk.usage
+
+print(usage)  # prompt_tokens / completion_tokens / total_tokens</code></pre>
+      <p>프록시를 쓴다면 클라이언트마다 챙기지 않아도 됩니다. 프록시 <code>config.yaml</code>에 아래를 넣으면 모든 스트리밍 응답에 usage 청크가 자동으로 붙습니다. 클라이언트가 이미 <code>stream_options</code>를 보낸 경우에도 다른 옵션은 건드리지 않고 <code>include_usage</code>만 더해 줍니다.</p>
+      <pre><code>general_settings:
+  always_include_stream_usage: true</code></pre>
+
+      <h2>왜 되는지</h2>
+      <p>토큰 수는 답이 다 생성돼야 확정되므로, 중간 델타 청크에는 넣을 수가 없습니다. 그래서 OpenAI 호환 스트리밍 규약은 usage를 맨 끝 청크 하나로 분리해 두고, 요청한 경우에만 보냅니다. LiteLLM은 이 규약을 프로바이더가 달라도 같은 모양으로 맞춰 주므로, 위 코드의 <code>usage</code> 객체는 어느 모델을 부르든 같은 필드로 읽으면 됩니다. 비용까지 스트림에서 받고 싶다면 프록시의 <code>/v1/chat/completions</code> 스트림은 마지막 <code>usage</code> 안에 <code>cost</code>도 함께 실어 줍니다.</p>
+
+      <h2>주의할 점</h2>
+      <p>기존 스트리밍 코드가 <code>chunk.choices[0]</code>을 무조건 읽고 있었다면, <code>include_usage</code>를 켜는 순간 마지막 청크에서 인덱스 오류로 죽습니다. 켜기 전에 빈 <code>choices</code> 분기부터 넣으세요. 그리고 중간에 연결이 끊기면 usage 청크 자체가 오지 않으니, 비용 기록이 꼭 필요하면 프록시 쪽 지출 로그를 원본으로 삼는 편이 안전합니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 18일 확인한 LiteLLM 공식 문서 — <a href="https://docs.litellm.ai/docs/completion/usage">Usage (Streaming Usage, Proxy: Always Include Streaming Usage)</a>. 동작은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
