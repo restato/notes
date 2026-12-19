@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "INTELLECT-4 — 코드를 쓰며 일하는 284B",
+    "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "전체 284B·활성 13B MoE를 재귀 언어 모델로 훈련. 파이썬 커널에서 도구 호출·위임·컨텍스트 압축을 반복한다. MIT.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-20",
+    "title": "INTELLECT-4 발표 글 — 훈련 규모와 성적표",
+    "url": "https://www.primeintellect.ai/blog/intellect-4",
+    "source": "Prime Intellect",
+    "tag": "기타",
+    "summary": "RL 1,130스텝, B200 456장 9.5일, 롤아웃 500만 개 이상. 벤치마크는 하네스 조건이 서로 달라 순위보다 방향으로 읽어야 한다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Nemotron-Labs Cascade-3 30B-A3B — 환경 100만 개로 연습한 코딩 모델",
+    "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "활성 3B로 Terminal-Bench 2.1 85.3(제작사 발표). BF16 약 63GB, vLLM 0.25.1 이상과 전용 파서가 필요하다. OpenMDW 1.1.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Matilda Quokka 1 40B — 두 Qwen을 이어 붙인 모델",
+    "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "사전학습 없이 두 Qwen 27B의 층을 Relay 층으로 접합. 베이스 제작 약 8,800 GPU시간(제작사 추정), 커스텀 구조라 전용 플러그인이 필요하다. Apache-2.0.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-20",
+    "title": "다음 Olmo를 TPU에 맞춰 설계하기 — Google Cloud와 Ai2",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+    "source": "Google Cloud",
+    "tag": "인프라",
+    "summary": "72.6B·활성 4.1B 하이브리드 MoE를 TPU v4 3,072장으로 14조 토큰 17.8일 사전학습. 연구 프리뷰 신청 중, 전체 공개는 2027년 초.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-20",
+    "title": "MCP Python SDK 2.4.0 — OAuth 클라이언트와 스킬 확장",
+    "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "토큰 저장·갱신을 맡는 OAuth 클라이언트 추가, Python 3.10 지원 종료. 3.10에서는 2.3.0이 조용히 계속 설치된다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Prime Agent — INTELLECT-4와 함께 훈련된 하네스",
+    "url": "https://github.com/PrimeIntellect-ai/prime-agent",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "재귀 언어 모델용 오픈 하네스. 모델과 하네스를 함께 설계·훈련한 사례를 직접 뜯어볼 수 있다.",
+    "importance": 1
+  },
+  {
     "date": "2026-12-19",
     "title": "Relic-Y2K-20B-Chat — 1999년에서 멈춘 20B",
     "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
