@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">Claude Code Plan mode: 고치기 전에 계획부터 승인받기</title>
+<desc id="d">Plan mode에서는 Claude가 코드를 읽고 탐색해 계획을 세우지만 파일 편집은 승인 전까지 막힌다. 계획을 보고 승인하면 그때부터 편집이 시작되고, 마음에 안 들면 계획 단계에 머물며 고쳐 달라고 할 수 있다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#248a3d">TIP · CLAUDE CODE</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">고치기 전에</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#248a3d">계획부터</tspan> 승인</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">큰 변경일수록 방향을 먼저 보고,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">편집은 그다음에 시작하기</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#248a3d" letter-spacing="-2">0건</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">승인 전 파일 편집</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">읽기·탐색·계획까지만 진행</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">Shift+Tab 또는 /plan</text>
+<text x="72" y="650" font-size="18" fill="#86868b">상태줄에서 plan mode on 확인</text>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#248a3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<line x1="884" y1="196" x2="884" y2="228" stroke="#a1a1a6" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="884" y1="332" x2="884" y2="374" stroke="#248a3d" stroke-width="3" marker-end="url(#arrA)"/>
+<line x1="884" y1="478" x2="884" y2="506" stroke="#a1a1a6" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="640" y="104" width="488" height="92" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="884" y="146" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">읽고 탐색하기</text>
+<text x="884" y="178" font-size="19" fill="#6e6e73" text-anchor="middle">관련 파일과 구조를 먼저 파악</text>
+<rect x="640" y="240" width="488" height="92" rx="14" fill="#248a3d"/>
+<text x="884" y="282" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">계획 제시 — 여기서 멈춤</text>
+<text x="884" y="312" font-size="18" fill="#ffffff" text-anchor="middle">Ctrl+G로 계획을 직접 고칠 수도 있음</text>
+<rect x="640" y="386" width="488" height="92" rx="14" fill="#ffffff" stroke="#248a3d" stroke-width="3"/>
+<text x="884" y="428" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">사람의 승인</text>
+<text x="884" y="460" font-size="19" fill="#6e6e73" text-anchor="middle">아니면 계획 단계에서 수정 요청</text>
+<rect x="640" y="518" width="488" height="84" rx="14" fill="#1d1d1f"/>
+<text x="884" y="556" font-size="23" font-weight="700" fill="#ffffff" text-anchor="middle">승인 후 편집 시작</text>
+<text x="884" y="584" font-size="18" fill="#d2d2d7" text-anchor="middle">auto로 갈지, 편집마다 확인할지 선택</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="196" r="11" fill="#248a3d">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V90 V190 V322 V0" keyPoints="0;0.3;0.55;0.85;1" keyTimes="0;0.3;0.55;0.85;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="5s" repeatCount="indefinite"/>
+</circle>
+</svg>
