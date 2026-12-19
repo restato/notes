@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>프롬프트 원문 없이 지표만 모으기: OpenTelemetry NO_CONTENT · 팁 · 노트</title>
+  <meta name="description" content="OpenTelemetry GenAI 규약은 프롬프트·응답 원문 기록이 기본 꺼짐(NO_CONTENT)입니다. 모델·토큰 수·지연 같은 메타데이터만 스팬에 남겨 비용과 오류 추세를 원문 없이 보는 법을 정리합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-19-1929.html">
+  <meta property="og:title" content="프롬프트 원문 없이 지표만 모으기: OpenTelemetry NO_CONTENT">
+  <meta property="og:description" content="OpenTelemetry GenAI 규약은 프롬프트·응답 원문 기록이 기본 꺼짐(NO_CONTENT)입니다. 모델·토큰 수·지연 같은 메타데이터만 스팬에 남겨 비용과 오류 추세를 원문 없이 보는 법을 정리합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-19-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-19-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-19-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="프롬프트 원문 없이 지표만 모으기: OpenTelemetry NO_CONTENT — 노트">
+  <meta name="twitter:title" content="프롬프트 원문 없이 지표만 모으기: OpenTelemetry NO_CONTENT">
+  <meta name="twitter:description" content="OpenTelemetry GenAI 규약은 프롬프트·응답 원문 기록이 기본 꺼짐(NO_CONTENT)입니다. 모델·토큰 수·지연 같은 메타데이터만 스팬에 남겨 비용과 오류 추세를 원문 없이 보는 법을 정리합니다.">
+  <meta name="twitter:image:alt" content="프롬프트 원문 없이 지표만 모으기: OpenTelemetry NO_CONTENT — 노트">
+  <meta property="article:published_time" content="2026-12-19T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "프롬프트 원문 없이 지표만 모으기: OpenTelemetry NO_CONTENT",
+    "description": "OpenTelemetry GenAI 규약은 프롬프트·응답 원문 기록이 기본 꺼짐(NO_CONTENT)입니다. 모델·토큰 수·지연 같은 메타데이터만 스팬에 남겨 비용과 오류 추세를 원문 없이 보는 법을 정리합니다.",
+    "datePublished": "2026-12-19T19:29:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-19-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-19-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-19-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · AI 거버넌스 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-19T19:29:00+09:00">2026년 12월 19일 토요일</time>
+      <h1>프롬프트 원문 없이 지표만 모으기: OpenTelemetry NO_CONTENT</h1>
+      <p class="lead"><strong>문제:</strong> 비용과 오류를 보려고 트레이스를 켰더니, 사용자 프롬프트와 응답 원문이 관측 백엔드에 그대로 쌓이기 시작합니다.</p>
+      <figure>
+        <img src="images/tip-otel-no-content.svg" alt="모델 호출에서 스팬에는 모델·토큰 수·지연 같은 메타데이터만 남기고 프롬프트 원문은 기본값 NO_CONTENT로 기록하지 않는 흐름" width="1200" height="675">
+        <figcaption>지표는 숫자로 충분하고, 원문은 기본값으로 남지 않습니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 원문 캡처를 끈 채 메타데이터만 남기기</h2>
+      <p>OpenTelemetry GenAI 의미 규약(semantic conventions)은 원문 기록을 명시적 옵트인으로 둡니다. 환경 변수로 설정하는 계측이라면 기본값이 <code>NO_CONTENT</code>이니, 그 값을 그대로 명시해 두는 것만으로 의도가 코드와 배포 설정에 남습니다.</p>
+      <pre><code># 기본값이지만 명시해 둔다 — 원문은 기록하지 않음
+export OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT=NO_CONTENT
+
+# 스팬에 남는 것 (예시)
+# gen_ai.operation.name        = chat
+# gen_ai.provider.name         = openai
+# gen_ai.request.model         = &lt;모델 이름&gt;
+# gen_ai.usage.input_tokens    = 1234
+# gen_ai.usage.output_tokens   = 567
+# gen_ai.response.finish_reasons = ["stop"]
+# 남지 않는 것: gen_ai.input.messages / output.messages (원문)</code></pre>
+      <p>디버깅으로 원문이 꼭 필요해지면 <code>SPAN_ONLY</code>, <code>EVENT_ONLY</code>, <code>SPAN_AND_EVENT</code> 중 하나로 켜는 선택지가 있지만, 운영 환경에서는 원문을 접근 통제가 강한 별도 저장소에 두고 스팬에는 <code>gen_ai.input.messages_ref</code> 같은 참조만 남기는 쪽이 규약이 권하는 방향입니다.</p>
+
+      <h2>왜 되는지</h2>
+      <p>비용 추세, 모델별 지연, 종료 이유, 오류율은 전부 숫자·범주형 메타데이터라 원문이 없어도 대시보드가 그대로 만들어집니다. 반대로 원문은 개인정보와 자격 증명이 섞여 들어올 수 있는 가장 민감하고 부피 큰 부분이라, 기본 꺼짐이면 관측 백엔드가 그 데이터의 보관자가 되는 일을 피할 수 있습니다. 켜는 결정이 환경 변수 한 줄로 드러나니, 누가 언제 왜 켰는지도 추적하기 쉽습니다.</p>
+
+      <h2>주의할 점</h2>
+      <p>GenAI 규약은 아직 Development 단계라 속성 이름이 바뀔 수 있고, 라이브러리마다 기본값이 규약과 다를 수 있으니(원문 기록이 기본 켜짐인 도구도 있습니다) 실제 스팬에 <code>gen_ai.input.messages</code>가 없는지 한 번은 직접 확인하세요. 기준 버전을 고정해 두는 것도 잊지 마세요.</p>
+
+      <p class="news-source">기준: 2026년 12월 19일 확인한 OpenTelemetry GenAI 의미 규약 v0.1.0(2026-11-21 첫 단독 릴리스, Development 단계) — <a href="https://opentelemetry.io/docs/specs/semconv/">OpenTelemetry Semantic Conventions</a>. 속성 이름과 기본값은 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

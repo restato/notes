@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">프롬프트 원문 없이 지표만 모으기: OpenTelemetry NO_CONTENT</title>
+<desc id="d">모델 호출에서 스팬에는 모델 이름, 토큰 수, 지연 시간 같은 메타데이터만 남기고 프롬프트와 응답 원문은 기본값 NO_CONTENT로 기록하지 않는다. 원문이 필요하면 별도 저장소에 두고 참조만 남긴다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#248a3d">TIP · AI GOVERNANCE</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">원문 없이</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#248a3d">지표만</tspan> 모으기</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">비용·지연·오류는 숫자로 보고,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">프롬프트 원문은 트레이스에 안 넣기</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#248a3d" letter-spacing="-2">0줄</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">기본값으로 남는 원문</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">NO_CONTENT가 기본, 켜는 건 명시적 선택</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">OTEL_…_CAPTURE_CONTENT</text>
+<text x="72" y="650" font-size="18" fill="#86868b">기본값 NO_CONTENT 그대로 두기</text>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#a1a1a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#248a3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<line x1="884" y1="196" x2="884" y2="228" stroke="#248a3d" stroke-width="3" marker-end="url(#arrA)"/>
+<line x1="884" y1="356" x2="884" y2="388" stroke="#248a3d" stroke-width="3" marker-end="url(#arrA)"/>
+<rect x="640" y="104" width="488" height="92" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="884" y="146" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">모델 호출 1건</text>
+<text x="884" y="178" font-size="19" fill="#6e6e73" text-anchor="middle">프롬프트 · 응답 · 도구 인자</text>
+<rect x="640" y="232" width="488" height="124" rx="14" fill="#eaf6ec" stroke="#248a3d" stroke-width="2"/>
+<text x="884" y="274" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">스팬에는 메타데이터만</text>
+<text x="884" y="308" font-size="19" fill="#3a3a3c" text-anchor="middle">모델 · 토큰 수 · 지연 · 종료 이유</text>
+<text x="884" y="336" font-size="17" fill="#6e6e73" text-anchor="middle">gen_ai.usage.input_tokens 등</text>
+<rect x="640" y="392" width="488" height="92" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="884" y="434" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle">대시보드 · 비용 계산</text>
+<text x="884" y="466" font-size="19" fill="#6e6e73" text-anchor="middle">원문 없이도 추세는 다 보인다</text>
+<rect x="640" y="516" width="488" height="84" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="884" y="552" font-size="22" font-weight="700" fill="#86868b" text-anchor="middle">원문이 꼭 필요하면</text>
+<text x="884" y="582" font-size="18" fill="#86868b" text-anchor="middle">별도 저장소 + 참조(*_ref)만 스팬에</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="200" r="10" fill="#248a3d">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V32 V156 V188 V0" keyPoints="0;0.17;0.83;1;1" keyTimes="0;0.3;0.6;0.85;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="5s" repeatCount="indefinite"/>
+</circle>
+</svg>
