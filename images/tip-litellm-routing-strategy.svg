@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">한쪽만 바쁜데도 계속 몰린다면: LiteLLM least-busy와 latency-based</title>
+<desc id="d">배포 A는 진행 중 요청 7개에 최근 지연 0.4초, 배포 B는 진행 중 1개에 지연 1.8초인 상황에서 least-busy는 한가한 B를, latency-based-routing은 빠른 A를 고른다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#248a3d">TIP · LITELLM</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">한가한 쪽인가,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#248a3d">빠른 쪽</tspan>인가</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">같은 숫자라도 전략에 따라</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">다음 요청이 정반대로 갑니다</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#248a3d" letter-spacing="-2">2가지</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">least-busy는 진행 중 요청 수</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">latency-based는 최근 응답 지연</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">기본값은 simple-shuffle</text>
+<text x="72" y="650" font-size="18" fill="#86868b">문제가 보일 때만 전략을 바꾸기</text>
+<defs><marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#248a3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="724" y="72" width="320" height="76" rx="14" fill="#1d1d1f"/>
+<text x="884" y="118" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">다음 요청 1개</text>
+<path d="M800 148 C760 190 740 210 740 248" fill="none" stroke="#248a3d" stroke-width="3" marker-end="url(#arrA)"/>
+<path d="M968 148 C1008 190 1028 210 1028 248" fill="none" stroke="#248a3d" stroke-width="3" marker-end="url(#arrA)"/>
+<rect x="620" y="256" width="240" height="196" rx="14" fill="#eaf6ec" stroke="#248a3d" stroke-width="2"/>
+<text x="740" y="304" font-size="27" font-weight="700" fill="#1d1d1f" text-anchor="middle">배포 A</text>
+<text x="740" y="356" font-size="21" fill="#3a3a3c" text-anchor="middle">진행 중 7개</text>
+<text x="740" y="396" font-size="30" font-weight="700" fill="#248a3d" text-anchor="middle">지연 0.4초</text>
+<rect x="908" y="256" width="240" height="196" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="1028" y="304" font-size="27" font-weight="700" fill="#1d1d1f" text-anchor="middle">배포 B</text>
+<text x="1028" y="356" font-size="30" font-weight="700" fill="#248a3d" text-anchor="middle">진행 중 1개</text>
+<text x="1028" y="396" font-size="21" fill="#3a3a3c" text-anchor="middle">지연 1.8초</text>
+<rect x="620" y="488" width="240" height="112" rx="14" fill="#ffffff" stroke="#248a3d" stroke-width="2"/>
+<text x="740" y="532" font-size="20" font-weight="700" fill="#1d1d1f" text-anchor="middle">latency-based</text>
+<text x="740" y="572" font-size="24" font-weight="700" fill="#248a3d" text-anchor="middle">빠른 A 선택</text>
+<rect x="908" y="488" width="240" height="112" rx="14" fill="#ffffff" stroke="#248a3d" stroke-width="2"/>
+<text x="1028" y="532" font-size="20" font-weight="700" fill="#1d1d1f" text-anchor="middle">least-busy</text>
+<text x="1028" y="572" font-size="24" font-weight="700" fill="#248a3d" text-anchor="middle">한가한 B 선택</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="800" cy="150" r="10" fill="#248a3d">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 C-40 42 -60 62 -60 100" keyPoints="0;1;1" keyTimes="0;0.45;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.45;0.55;1" dur="5s" repeatCount="indefinite"/>
+</circle>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="968" cy="150" r="10" fill="#248a3d">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 C40 42 60 62 60 100" keyPoints="0;0;1;1" keyTimes="0;0.5;0.95;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.58;0.95;1" dur="5s" repeatCount="indefinite"/>
+</circle>
+</svg>
