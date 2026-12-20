@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-21",
+    "title": "Dust 9B — 메시 대신 편집 가능한 3D 코드를 쓰는 모델",
+    "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "사진·설명을 부품 이름과 치수가 적힌 Sand3D 파이썬으로 바꾼다. 9B는 40GB, 2B·4B는 24GB GPU. CC BY-NC 4.0.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Sand3D — Dust가 쓰는 3D 프로그램 언어",
+    "url": "https://github.com/Sandflow-ai/sand3d",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "부품·치수·움직임을 코드로 선언하는 파이썬 라이브러리. 모델 출력은 샌드박스에서 실행해야 한다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-21",
+    "title": "DualDet-v3-9B — 휴머나이즈된 AI 글을 잡는 탐지기",
+    "url": "https://huggingface.co/ecogpt/dualdet-v3-9b",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "GPTZero·Pangram 통과 확률과 출처 3분류를 한 번에 내놓는 9B LoRA 탐지기. 성적은 제작사 자체 평가, 출처 표기 조건으로 상업 사용 가능.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-21",
+    "title": "EcoGPT Humanizer v195b — 122.6B 글 고치기 모델",
+    "url": "https://huggingface.co/ecogpt/humanizer-v195b-nvfp4",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "Mistral Large 기반 dense 122.6B를 NVFP4로 79.64GiB까지 줄였다. 연구 라이선스라 상업 사용은 별도 협의가 필요하다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Qwen-Audio-3.1-Jev-Tiny — 소리를 듣고 확률만 내놓는 결정 모델",
+    "url": "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "Choice·Noul·Score 세 인터페이스로 오디오 판단을 구조화해 반환. 가중치 1.73GiB, CPU 실행 가능, CC BY-NC-SA 4.0.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Dust 논문 — 편집 가능한 3D 프로그램 생성",
+    "url": "https://arxiv.org/abs/2612.20963",
+    "source": "arXiv",
+    "tag": "논문",
+    "summary": "메시 대신 부품 단위 프로그램을 생성하는 접근과 평가를 다룬 Sandflow 논문.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-21",
+    "title": "ComfyUI용 Dust 노드",
+    "url": "https://github.com/Sandflow-ai/comfyui-dust",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "Dust를 ComfyUI 워크플로에서 바로 쓰는 노드. 생성 코드 실행 경계는 직접 챙겨야 한다.",
+    "importance": 1
+  },
+  {
     "date": "2026-12-20",
     "title": "INTELLECT-4 — 코드를 쓰며 일하는 284B",
     "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
