@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>스택 노트 · 2026년 12월 21일 · 노트</title>
+  <meta name="description" content="LiteLLM의 사고 강도 기본값 상승과 MCP 내부 주소 차단, Claude Code의 MCP 스킬 정식 출시, LangGraph의 step_timeout deprecation까지 이번 주 변경을 골랐습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/stack-news-2026-12-21.html">
+  <meta property="og:title" content="스택 노트: 기본값이 조용히 바뀌는 주">
+  <meta property="og:description" content="LiteLLM의 사고 강도 기본값 상승과 MCP 내부 주소 차단, Claude Code의 MCP 스킬 정식 출시, LangGraph의 step_timeout deprecation까지 이번 주 변경을 골랐습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/stack-news-2026-12-21.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-stack-news-2026-12-21.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-stack-news-2026-12-21.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="스택 노트: 기본값이 조용히 바뀌는 주 — 노트">
+  <meta name="twitter:title" content="스택 노트: 기본값이 조용히 바뀌는 주">
+  <meta name="twitter:description" content="LiteLLM의 사고 강도 기본값 상승과 MCP 내부 주소 차단, Claude Code의 MCP 스킬 정식 출시, LangGraph의 step_timeout deprecation까지 이번 주 변경을 골랐습니다.">
+  <meta name="twitter:image:alt" content="스택 노트: 기본값이 조용히 바뀌는 주 — 노트">
+  <meta property="article:published_time" content="2026-12-21T09:58:42+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "스택 노트: 기본값이 조용히 바뀌는 주",
+    "description": "LiteLLM의 사고 강도 기본값 상승과 MCP 내부 주소 차단, Claude Code의 MCP 스킬 정식 출시, LangGraph의 step_timeout deprecation까지 이번 주 변경을 골랐습니다.",
+    "datePublished": "2026-12-21",
+    "url": "https://notes.restatolabs.com/stack-news-2026-12-21.html",
+    "image": "https://notes.restatolabs.com/images/og-stack-news-2026-12-21.png",
+    "author": {"@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/"},
+    "publisher": {"@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/"},
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://notes.restatolabs.com/stack-news-2026-12-21.html"},
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">스택 노트 · LLM 도구 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-21T09:58:42+09:00">2026년 12월 21일 월요일</time>
+      <h1>스택 노트: 기본값이 조용히 바뀌는 주</h1>
+      <p class="lead">이번 주는 새 기능보다 기본값이 주인공이었습니다. 업그레이드 버튼 하나 눌렀을 뿐인데 사고 강도가 올라가 비용이 늘고, 쓰던 실험 기능이 꺼지고, 내부 주소로 붙던 MCP 로그인이 막힐 수 있어요. 코드 변경이 없어서 더 놓치기 쉬운 종류입니다.</p>
+
+      <h2>이번 주 결론</h2>
+      <ul>
+        <li><strong>LiteLLM v1.114.0</strong>은 조치 필요 항목이 9개입니다. 특히 effort를 안 정한 adaptive thinking 요청의 기본값이 medium에서 high로 올라가, 그대로 두면 출력 토큰 비용이 늘어납니다.</li>
+        <li><strong>LiteLLM v1.114.1~v1.114.2</strong>는 MCP OAuth의 내부 주소 접근과 리다이렉트를 기본 차단으로 바꿨고, 비용 대조·프롬프트 캐시 알림은 실험 플래그를 켜야만 돕니다.</li>
+        <li><strong>Claude Code v2.1.353</strong>에서 MCP 서버가 제공하는 스킬이 정식 출시(GA)됐습니다. 스킬 배포 경로가 로컬 파일에서 서버로 넓어지는 신호예요.</li>
+      </ul>
+
+      <figure>
+        <img src="images/stack-defaults-2026-12-21.svg" alt="LiteLLM 업그레이드만으로 사고 강도 기본값이 medium에서 high로, 실험 기능이 켜짐에서 꺼짐으로, 내부 MCP 주소가 허용에서 차단으로 바뀌는 그림">
+        <figcaption>이번 주 위험은 새 API가 아니라, 안 건드린 설정의 의미가 바뀐 데 있습니다.</figcaption>
+      </figure>
+
+      <table>
+        <thead><tr><th>도구</th><th>바뀐 것</th><th>해야 할 일</th></tr></thead>
+        <tbody>
+          <tr><td>LiteLLM v1.114.0~v1.114.2</td><td>effort 기본값 high, MCP 내부 주소·리다이렉트 차단, 실험 기능 기본 꺼짐</td><td>effort 기본값 명시, MCP 허용 호스트 등록, 실험 플래그 확인</td></tr>
+          <tr><td>Claude Code v2.1.347~v2.1.353</td><td>MCP 스킬 GA, MCP 도구 파라미터 단위 권한 규칙</td><td>쓰는 MCP 서버가 스킬을 주는지, 권한 규칙을 좁힐 수 있는지 확인</td></tr>
+          <tr><td>LangGraph 1.3.4~1.3.5</td><td><code>step_timeout</code> deprecation, 체크포인트에 transcript 저장</td><td>새 코드에서 step_timeout 사용 중단</td></tr>
+          <tr><td>Langfuse v4.99~v4.101</td><td>AI 게이트웨이의 MCP 정책·가상 모델 설정 확장</td><td>게이트웨이를 쓰는 팀만 해당 설정 검토</td></tr>
+          <tr><td>Hermes Agent v1.0.5~v1.0.8</td><td>패치 4개에 PR 수백 개씩, 정식 노트는 v1.1.0으로 연기</td><td>패치라도 백업 후 업데이트</td></tr>
+        </tbody>
+      </table>
+
+      <h2>도구별로 보기</h2>
+
+      <h3>LiteLLM v1.114.0~v1.114.2 — 비용과 보안, 양쪽 기본값이 움직였다</h3>
+      <p>v1.114.0은 PR 661개가 들어간 큰 릴리스인데, 릴리스 노트 맨 위에 "조치 필요"가 9개 적혀 있습니다. 그중 제일 먼저 볼 건 Messages API의 effort 기본값이에요. adaptive thinking을 쓰면서 effort를 지정하지 않은 요청은 이제 medium이 아니라 high로 돕니다. 품질은 좋아질 수 있지만 출력 토큰이 늘어 비용이 오르는 변경이라, 의도한 게 아니면 기본 effort를 명시해서 고정하세요.</p>
+      <p>나머지 조치 항목도 성격이 비슷합니다. <code>gpt-sol-latest</code> 같은 latest 별칭이 가리키는 버전이 바뀌었고, 키·팀·JWT의 접근 권한과 예산은 별칭이 아니라 버전이 고정된 모델 쪽에 걸어야 합니다. pip으로 프록시를 설치했다면 <code>litellm[proxy]</code>로 업그레이드해야 새 의존성인 meteorjson이 같이 깔리고, 안 그러면 프록시가 아예 안 뜹니다. SpendLogs 원장에 모든 요청을 남기던 팀은 <code>use_spend_logs_ledger: true</code>를 켜야 그 동작이 유지돼요.</p>
+      <p>v1.114.1은 보안 쪽입니다. MCP OAuth 토큰·등록 요청이 내부 주소에 닿으려면 허용 목록(<code>user_url_allowed_hosts</code>)에 올려야 하고, 리다이렉트도 더 이상 따라가지 않습니다. OpenAPI 기반 MCP 도구도 다른 호스트로 리다이렉트되면 멈춰요. 사내 IdP나 내부 API를 MCP로 붙여 둔 구성이라면 업그레이드 직후 로그인이 깨질 수 있으니, 최종 URL을 직접 적거나 호스트를 허용 목록에 넣는 작업을 먼저 하세요. 검증을 통째로 끄는 <code>user_url_validation: false</code>도 있지만, 그건 모든 아웃바운드 URL 검사를 끄는 거라 임시방편으로만 쓰는 게 맞습니다.</p>
+      <p>v1.114.2에서는 방향이 반대인 변경도 있었습니다. v1.114.0에서 들어간 비용 대조(spend reconciliation)와 프롬프트 캐시 알림이, 이제 <code>LITELLM_ENABLE_EXPERIMENTAL_*</code> 플래그를 켜지 않으면 돌지 않습니다. 실험 기능이 기본으로 켜져 있던 게 부담이었다는 판단으로 보이는데, 이미 그 알림에 기대고 있었다면 조용히 멈춘 걸 뒤늦게 알게 됩니다. 쓰는 기능이면 플래그를 켜 두세요.</p>
+      <p>좋은 소식도 하나 있습니다. 롤링 업그레이드 중에 키를 지우거나 교체하는 마이그레이션은 모든 파드가 새 버전으로 올라온 뒤 한 시간이 지나야 실행되도록 바뀌었어요. 파드가 섞인 상태에서 스키마가 먼저 바뀌어 구버전 파드가 깨지는 사고를 줄이는 장치입니다.</p>
+
+      <h3>Claude Code v2.1.347~v2.1.353 — 스킬이 서버에서 온다</h3>
+      <p>일주일 사이 패치가 일곱 번 나왔지만 챙길 건 두 가지입니다. 첫째, MCP 서버가 제공하는 스킬이 베타를 벗어나 정식 출시됐습니다(v2.1.353). 지금까지 스킬은 로컬 파일이나 플러그인으로 배포했는데, 이제 서버가 접속한 클라이언트에게 스킬을 건넬 수 있어요. 사내 MCP 서버를 운영하는 팀이라면 "도구만 주는 서버"에서 "작업 방식까지 주는 서버"로 설계 범위가 넓어집니다. 반대로 받는 쪽에서는, 연결한 서버가 어떤 스킬을 주입하는지 확인하는 습관이 필요해졌고요.</p>
+      <p>둘째, 권한 규칙이 MCP 도구의 파라미터 단위까지 좁혀졌습니다(v2.1.352). 예를 들어 GitHub PR 생성 도구 전체를 허용하는 대신 <code>mcp__github__create_pull_request(repo:acme*)</code>처럼 특정 레포 패턴만 허용할 수 있어요. 자동 모드를 넓게 열어 두는 대신, 위험한 도구만 파라미터로 조이는 식의 설정이 가능해졌습니다. 그 밖에 <code>claude -p --output-format json</code>에 이전 턴 답변을 담는 <code>earlier_results</code>가 추가돼, 백그라운드 작업이 새 턴을 여는 자동화에서 결과를 놓치지 않게 됐습니다.</p>
+
+      <h3>LangGraph 1.3.4~1.3.5 — step_timeout, 이제 그만</h3>
+      <p>지난주 Python 3.10 지원을 끊은 LangGraph는 이번 주 조용했습니다. 그래도 하나는 적어 둘 만해요. 1.3.4에서 <code>invoke()</code>와 <code>stream()</code>의 <code>step_timeout</code> 인자가 deprecated 됐습니다. 당장 깨지지는 않지만, 새 코드에서는 쓰지 말고 기존 사용처는 경고를 보면서 정리해 두는 게 좋습니다. 체크포인트 쪽에서는 saver 인터페이스에 transcript(대화 기록) 저장이 들어갔고(checkpoint 4.4.0), prebuilt 1.2.0에서는 ToolNode가 도구를 실행할 때 config에 도구 호출 이름을 실어 줍니다. 커스텀 체크포인터를 직접 구현한 팀은 인터페이스 변경을 확인하세요.</p>
+
+      <h3>Langfuse v4.99~v4.101 — 게이트웨이가 MCP 정책까지</h3>
+      <p>Langfuse는 사흘 간격으로 마이너를 세 번 올렸습니다. 흐름은 지난주와 같아요. AI 게이트웨이에 가상 모델의 파라미터·신뢰성·헤더 설정, MCP 접근 정책과 도구 강제, MCP 서버 템플릿 갤러리 같은 것들이 계속 붙고 있습니다. 트레이싱만 쓰는 팀에게는 챙길 게 거의 없지만, 게이트웨이를 Langfuse로 합치는 걸 검토 중이라면 이제 MCP 정책까지 한곳에서 다룰 수 있는지가 판단 재료에 추가됐습니다. 클라우드 쪽에서는 조직을 ClickHouse 과금으로 옮기는 마이그레이션 장치가 들어갔으니, 해당 안내를 받은 조직은 전환 시점을 확인하세요.</p>
+
+      <h3>Hermes Agent v1.0.5~v1.0.8 — 패치 네 개, PR은 천 개 넘게</h3>
+      <p>지난주에 "패치라는 이름의 대규모 릴리스"라고 적었는데, 이번 주도 같은 패턴입니다. v1.0.5부터 v1.0.8까지 나흘 사이 패치가 네 개 나왔고, 각 패치에 머지된 PR이 358개, 148개, 416개씩 들어 있어요. 정식 큐레이션 노트는 여전히 v1.1.0으로 미뤄진 상태라, 변경 내용을 온전히 읽고 업데이트하기는 어렵습니다.</p>
+      <p>그래도 눈에 띄는 건 있습니다. v1.0.6은 Hermes Cloud 모바일 푸시 알림이 페어링 후에도 끊겨 있던 문제를 고쳤으니, 모바일 설정을 중간에 포기했던 사람은 게이트웨이 업데이트 후 다시 시도해 볼 만합니다. v1.0.8에는 에이전트 간 프로젝트 공유, 예약 작업의 시작 시간 분산(stagger), 웹훅 이벤트 큐 같은 운영 기능이 들어갔어요. 예약 작업이 정각에 몰려 부하를 만드는 문제는 에이전트 운영에서도 똑같이 나타나는데, 시작 시간을 흩뜨리는 옵션이 생긴 건 반가운 일입니다. 다만 업데이트 자체는 백업부터 하고 하세요. 패치 번호를 믿을 수 없는 릴리스가 네 번 연속이면, 그게 이 프로젝트의 현재 속도라고 보는 게 맞습니다.</p>
+
+      <h3>이번 주 조용한 도구들</h3>
+      <p>vLLM은 지난 7일 새 안정 릴리스가 없었고, RisingWave는 v3.2.0-rc.1 프리릴리스만 나왔습니다. RC는 운영에 올릴 물건이 아니니, 정식 v3.2.0이 나오면 그때 챙기겠습니다.</p>
+
+      <h2>이번 주 허깅페이스 모델</h2>
+      <p>트렌딩 상위는 파생 GGUF가 여전히 많습니다. 원본 위주로 세 개만 골랐고, 수치는 2026년 12월 21일 오전 확인 기준입니다.</p>
+      <ul>
+        <li><strong>deepseek-ai/DeepSeek-V4.1-Flash-1214</strong> — 트렌딩 1위, 이미지+텍스트를 받는 모델로 MIT 라이선스입니다. 좋아요 약 4,300개. Flash 계열답게 속도와 비용 쪽에서 먼저 재 볼 만합니다.</li>
+        <li><strong>Qwen/Qwen4-35B-A3B</strong> — 전체 35B 중 토큰마다 3B만 활성화되는 MoE 구조, Apache-2.0입니다. 좋아요 약 10,900개로 이번 주에도 파생 모델이 줄줄이 나오는 중심에 있어요. 셀프호스팅 후보를 고른다면 기준점으로 삼기 좋습니다.</li>
+        <li><strong>nvidia/Nemotron-Labs-Cascade-3-30B-A3B</strong> — 12월 18일 공개된 30B MoE 텍스트 모델입니다. 라이선스가 "other"로 표시돼 있어, 실험은 몰라도 상업적 사용 전에는 조건 확인이 먼저예요.</li>
+      </ul>
+
+      <h2>지식 한 스푼: 기본값은 계약이다</h2>
+      <p>이번 주 변경들을 관통하는 건 하나입니다. 기본값은 편의를 위한 초기값이 아니라, 사실상 계약이라는 거예요. effort를 안 정했다는 건 "medium이면 충분하다"는 암묵의 합의였고, 내부 주소가 닿았다는 건 "사내망은 믿는다"는 합의였고, 실험 기능이 켜져 있었다는 건 "알림이 온다"는 합의였습니다. 업그레이드는 그 합의를 일방적으로 다시 쓰는 행위라, 릴리스 노트에서 "Action required"와 "기본값"이라는 단어를 먼저 찾는 습관이 새 기능 목록을 읽는 것보다 중요합니다.</p>
+      <p>방어법은 단순합니다. 비용과 보안과 동작을 좌우하는 값은 기본값에 맡기지 말고 설정 파일에 명시해 두세요. 명시한 값은 업그레이드해도 의미가 바뀌지 않습니다. 반대로 명시하지 않은 값은, 언젠가 릴리스 노트 어딘가에서 조용히 바뀝니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 21일 확인한 각 프로젝트의 GitHub 릴리스 노트 — <a href="https://github.com/BerriAI/litellm/releases/tag/v1.114.0">LiteLLM v1.114.0</a>, <a href="https://github.com/BerriAI/litellm/releases/tag/v1.114.1">v1.114.1</a>, <a href="https://github.com/BerriAI/litellm/releases/tag/v1.114.2">v1.114.2</a>, <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Claude Code v2.1.353</a>, <a href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.4">LangGraph 1.3.4</a>, <a href="https://github.com/langfuse/langfuse/releases/tag/v4.101.0">Langfuse v4.101.0</a>, <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8">Hermes Agent v1.0.8</a>, 그리고 허깅페이스 트렌딩 목록. 기본값과 동작은 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
