@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">탐색은 남의 컨텍스트에서: Claude Code 서브에이전트로 나누기</title>
+<desc id="d">메인 대화가 읽기 전용 Explore 서브에이전트에 코드 탐색을 맡기면 검색 결과와 파일 내용은 서브에이전트 컨텍스트에 남고 요약만 돌아온다. 구현 결정은 메인 대화에서 한다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · CLAUDE CODE</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">탐색은 남의</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">컨텍스트</tspan>에서</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">검색 결과와 파일 내용은 서브에이전트에 남기고</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">메인 대화에는 요약만 가져옵니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">2갈래</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">Explore는 탐색만, 구현은 메인에서</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">Explore는 Edit·Write가 빠진 읽기 전용</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">다시 안 볼 로그는 위임하세요</text>
+<text x="72" y="650" font-size="18" fill="#86868b">서브에이전트 요청도 사용량 한도에 합산됩니다</text>
+<defs><marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="620" y="72" width="528" height="104" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="656" y="118" font-size="23" font-weight="700" fill="#1d1d1f">메인 대화</text>
+<text x="656" y="150" font-size="19" fill="#6e6e73">결정과 구현만 남기기</text>
+<path d="M884 176 V232" fill="none" stroke="#1a7f37" stroke-width="3" marker-end="url(#arrA)"/>
+<rect x="620" y="240" width="528" height="150" rx="14" fill="#1a7f37"/>
+<text x="656" y="292" font-size="26" font-weight="700" fill="#ffffff">Explore 서브에이전트</text>
+<text x="656" y="330" font-size="20" fill="#d9f2df">파일 검색 · 코드 읽기 · 로그 확인</text>
+<text x="656" y="362" font-size="20" fill="#d9f2df">Edit·Write 없음 — 고칠 수 없음</text>
+<path d="M884 390 V446" fill="none" stroke="#1a7f37" stroke-width="3" marker-end="url(#arrA)"/>
+<rect x="788" y="402" width="192" height="34" rx="17" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="884" y="425" font-size="15" font-weight="700" fill="#1a7f37" text-anchor="middle">요약만 반환</text>
+<rect x="620" y="454" width="528" height="104" rx="14" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<text x="656" y="500" font-size="23" font-weight="700" fill="#1d1d1f">경로 + 핵심 함수 + 근거</text>
+<text x="656" y="532" font-size="19" fill="#3a3a3c">이 요약으로 메인에서 수정합니다</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="176" r="10" fill="#1a7f37">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V140 V280" keyPoints="0;0.5;1" keyTimes="0;0.5;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="5s" repeatCount="indefinite"/>
+</circle>
+</svg>

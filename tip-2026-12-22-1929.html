@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>탐색은 남의 컨텍스트에서: Claude Code 서브에이전트로 나누기 · 팁 · 노트</title>
+  <meta name="description" content="Claude Code 서브에이전트는 자기 컨텍스트에서 일하고 요약만 돌려줍니다. 읽기 전용 Explore에 탐색을 맡기고 구현 결정은 메인 대화에 남기는 분리법.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-22-1929.html">
+  <meta property="og:title" content="탐색은 남의 컨텍스트에서: Claude Code 서브에이전트로 나누기">
+  <meta property="og:description" content="Claude Code 서브에이전트는 자기 컨텍스트에서 일하고 요약만 돌려줍니다. 읽기 전용 Explore에 탐색을 맡기고 구현 결정은 메인 대화에 남기는 분리법.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-22-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-22-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-22-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="탐색은 남의 컨텍스트에서: Claude Code 서브에이전트로 나누기 — 노트">
+  <meta name="twitter:title" content="탐색은 남의 컨텍스트에서: Claude Code 서브에이전트로 나누기">
+  <meta name="twitter:description" content="Claude Code 서브에이전트는 자기 컨텍스트에서 일하고 요약만 돌려줍니다. 읽기 전용 Explore에 탐색을 맡기고 구현 결정은 메인 대화에 남기는 분리법.">
+  <meta name="twitter:image:alt" content="탐색은 남의 컨텍스트에서: Claude Code 서브에이전트로 나누기 — 노트">
+  <meta property="article:published_time" content="2026-12-22T19:29:57+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "탐색은 남의 컨텍스트에서: Claude Code 서브에이전트로 나누기",
+    "description": "Claude Code 서브에이전트는 자기 컨텍스트에서 일하고 요약만 돌려줍니다. 읽기 전용 Explore에 탐색을 맡기고 구현 결정은 메인 대화에 남기는 분리법.",
+    "datePublished": "2026-12-22T19:29:57+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-22-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-22-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-22-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · Claude Code <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-22T19:29:57+09:00">2026년 12월 22일 화요일</time>
+      <h1>탐색은 남의 컨텍스트에서: Claude Code 서브에이전트로 나누기</h1>
+      <p class="lead"><strong>문제:</strong> 코드베이스를 뒤지다 보면 검색 결과와 파일 내용이 메인 대화를 가득 채워, 정작 구현할 차례에는 컨텍스트가 지저분해집니다. 다시 볼 일 없는 탐색은 서브에이전트에 맡기세요.</p>
+      <figure>
+        <img src="images/tip-claude-code-subagent-split.svg" alt="메인 대화가 읽기 전용 Explore 서브에이전트에 파일 검색과 코드 읽기를 맡기면 그 내용은 서브에이전트 컨텍스트에 남고 경로와 핵심 함수 요약만 돌아와 메인에서 수정한다" width="1200" height="675">
+        <figcaption>탐색의 부산물은 서브에이전트에 남고, 메인에는 요약만 옵니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 탐색은 Explore, 결정은 메인</h2>
+      <p>Claude Code에는 내장 서브에이전트가 있습니다. 그중 <strong>Explore</strong>는 파일 발견과 코드 검색 전용으로, Edit·Write·NotebookEdit 도구가 빠져 있어 코드를 고칠 수 없습니다. 탐색을 맡길 때는 무엇을, 어디까지, 어떤 형태로 돌려받을지 한 번에 적어 주는 게 요령입니다.</p>
+      <pre><code>Explore 서브에이전트로 결제 재시도가 어디서 결정되는지 찾아줘.
+관련 파일 경로와 핵심 함수, 재시도 횟수가 정해지는 근거만
+요약해서 돌려줘. 코드는 수정하지 마.</code></pre>
+      <p>서브에이전트는 자기 컨텍스트 창에서 검색과 읽기를 다 하고 요약만 메인 대화로 돌려줍니다. 그 요약을 보고 무엇을 어떻게 고칠지는 메인에서 결정하고 직접 수정하세요. 반대로 탐색과 수정을 한 덩어리로 맡겨도 되는 일, 예를 들어 "이 패턴을 쓰는 곳을 전부 찾아 같은 방식으로 바꿔줘" 같은 작업은 모든 도구를 쓸 수 있는 <strong>general-purpose</strong> 서브에이전트 쪽이 맞습니다. 기준은 간단합니다. 중간 과정을 다시 볼 필요가 없으면 위임하고, 판단이 필요한 지점은 메인에 남기는 거예요.</p>
+
+      <h2>왜 되는지</h2>
+      <p>서브에이전트는 메인 대화와 분리된 컨텍스트에서 돕니다. 검색 결과 수백 줄과 파일 전문이 그쪽에 쌓이고, 메인에는 결론만 들어오니 이후 구현 논의가 가벼워집니다. Explore가 읽기 전용이라는 점도 분리 장치입니다. 탐색 단계에서 실수로 코드가 바뀌는 일이 구조적으로 막히거든요. 같은 종류의 위임을 반복하게 되면 <code>.claude/agents/</code>에 마크다운 파일로 커스텀 서브에이전트를 정의해 도구와 모델을 고정할 수도 있습니다.</p>
+
+      <h2>주의할 점</h2>
+      <p>서브에이전트는 새 컨텍스트로 시작해 지금까지의 대화를 모릅니다. 위임 메시지에 경로, 제약, 검증 방법을 빠짐없이 적어야 엉뚱한 곳을 뒤지지 않아요. 또 Explore와 Plan은 빠른 탐색을 위해 CLAUDE.md를 읽지 않고 시작하니, 프로젝트 규칙이 필요한 판단은 메인이나 다른 서브에이전트에서 하세요. 그리고 서브에이전트의 요청도 메인 대화와 같은 사용량 한도에 합산됩니다. 컨텍스트를 아끼는 장치이지 비용을 없애는 장치는 아닙니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 22일 확인한 Claude Code 공식 문서 <a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a>. Explore의 읽기 전용 도구 구성, 요약만 반환하는 동작, CLAUDE.md를 읽지 않는 점, 사용량 합산은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
