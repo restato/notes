@@ -1,5 +1,77 @@
 [
  {
+  "date": "2026-12-23",
+  "title": "Hy World 3 — 편집 가능한 3D 세계를 만드는 월드 모델",
+  "url": "https://huggingface.co/papers/2612.34622",
+  "source": "Hugging Face",
+  "tag": "논문",
+  "summary": "텍스트·이미지로 탐색 가능한 3D 세계를 만들고 객체를 따로 편집한다. 가중치와 가격은 아직 없고 기하 품질이 약점이다.",
+  "importance": 1
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Mistral Discovery — 오픈 사이언스를 내건 연구팀",
+  "url": "https://mistral.ai/news/mistral-discovery/",
+  "source": "Mistral AI",
+  "tag": "기타",
+  "summary": "물리·화학·수학 연구팀을 공식화하고 CNRS·INRIA·CERN 등과 방법론과 데이터셋 공개를 약속했다.",
+  "importance": 1
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Beam 2.0 Base — 승인 기업에게만 여는 839B 베이스 모델",
+  "url": "https://venturebeat.com/ai/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models",
+  "source": "VentureBeat",
+  "tag": "모델",
+  "summary": "베이스 가중치는 전용 라이선스로 신청제, 파생 모델 소유권은 기업 몫. 완성판은 2027년 초 허용적 라이선스 예정.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-23",
+  "title": "ZDTaichu5.1-4B — 절반 크기로 줄어든 로봇 모델",
+  "url": "https://huggingface.co/TaichuAI/ZDTaichu5.1-4B",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "계획과 실행 가능한 로봇 제어 코드를 내놓는 4B 멀티모달 모델. 훈련 파이프라인과 데이터까지 공개됐고 성적은 제작사 발표다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-23",
+  "title": "ParseBench-2 — 문서 파싱을 여섯 갈래로 채점하는 벤치마크",
+  "url": "https://huggingface.co/datasets/llamaindex/ParseBench-2",
+  "source": "Hugging Face",
+  "tag": "논문",
+  "summary": "문서 2,645건, 4,317페이지. 텍스트·서식·표·차트·위치·양식을 심각도 가중으로 채점한다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Infinity-Parser3-Preview — 2B로 문서 파싱 1위를 주장하는 파서",
+  "url": "https://huggingface.co/infly/Infinity-Parser3-Preview",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "ParseBench-2 종합 87.48, 표와 위치 grounding이 강하다. 비교 행마다 채점기 버전이 다를 수 있다는 단서가 카드에 있다.",
+  "importance": 3
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Kimi K3.2 Flash 단가 안내 — 캐시 쓰기까지 포함한 예정 가격",
+  "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+  "source": "Kimi",
+  "tag": "모델",
+  "summary": "입력 $0.30, 캐시 $0.006, 출력 $1.20. 캐시 쓰기는 5분 $0.30, 1시간 $0.60으로 반복 작업 비용 계산에 필요하다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Kimi K3.2 Flash — 입력 30센트, 캐시 0.6센트의 첫 Flash 모델",
+  "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+  "source": "Kimi",
+  "tag": "모델",
+  "summary": "100만 토큰 컨텍스트와 이미지·비디오 입력을 유지한 경량 모델. API와 가중치는 수주 내 예정이고 약점 세 가지가 발표문에 적혀 있다.",
+  "importance": 3
+ },
+ {
   "date": "2026-12-22",
   "title": "Caramel-2 — 맥북에서 오프라인으로 말하는 1.1B 음성 모델",
   "url": "https://huggingface.co/naklecha/caramel-2",

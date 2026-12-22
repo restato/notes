@@ -348,5 +348,40 @@
    "SteelmanLabs/Dexter-1-0.8B",
    "HuggingFaceSwarms/SmolSwarm-9B"
   ]
+ },
+ {
+  "date": "2026-12-23",
+  "models": [
+   "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "meta-models/Muse-Glimmer-1.5-30B",
+   "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "Qwen/Qwen4-35B-A3B",
+   "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+   "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "apple/FLiTo",
+   "LoyalAI/loyal-6gb",
+   "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+   "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+   "Lightricks/LTX-2.5",
+   "unsloth/Qwen4-35B-A3B-GGUF",
+   "ACE-Music/ACE-Music-V1-Flash",
+   "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+   "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+   "Sandflow/dust-research-v1-9b",
+   "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+   "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+   "ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "GeneralReasoning/Relic-Y2K-20B-Chat",
+   "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+   "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+   "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "fishaudio/realtime1-mini-thinker",
+   "naklecha/caramel-2",
+   "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+   "jesdga/Mistral-5-Nano-Basalt",
+   "SteelmanLabs/Dexter-1-0.8B",
+   "HuggingFaceSwarms/SmolSwarm-9B"
+  ]
  }
 ]
