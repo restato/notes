@@ -1,5 +1,68 @@
 [
  {
+  "date": "2026-12-24",
+  "title": "GLM-5.4 — 28개 층을 두 번 돌리는 754B, 가중치 공개",
+  "url": "https://huggingface.co/zai-org/GLM-5.4",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "루프 트랜스포머 플래그십의 가중치가 열렸다. 약 780GB, 전용 라이선스라 자체 호스팅은 데이터센터급 장비 전제다.",
+  "importance": 3
+ },
+ {
+  "date": "2026-12-24",
+  "title": "GLM-5.4 공식 블로그 — 루프 구조와 약점까지",
+  "url": "https://z.ai/blog/glm-5.4",
+  "source": "Z.ai",
+  "tag": "모델",
+  "summary": "KV 캐시 재사용 같은 설계 설명과 추론이 길어지는 경향이라는 약점이 함께 적혀 있다. 성능 주장은 제작사 발표다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-24",
+  "title": "GLM-5.4 단가 안내 — 입력 $1.4, 출력 $4.4",
+  "url": "https://docs.z.ai/guides/overview/pricing",
+  "source": "Z.ai",
+  "tag": "모델",
+  "summary": "전작과 같은 단가, 캐시 입력 $0.26. 긴 추론이 출력 비용으로 이어지는 구조라 함께 봐야 한다.",
+  "importance": 1
+ },
+ {
+  "date": "2026-12-24",
+  "title": "SenseNova-Decision-4B — 글 대신 확률을 내놓는 4B",
+  "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "후보 최대 255개의 확률, 박스, 비디오 시간 구간을 한 번에 내놓는다. Apache-2.0, 점수는 제작사 측정, 한국어 근거는 없다.",
+  "importance": 3
+ },
+ {
+  "date": "2026-12-24",
+  "title": "SenseNova-Decision 코드 — 추론 런타임과 API 안내",
+  "url": "https://github.com/OpenSenseNova/SenseNova-Decision",
+  "source": "GitHub",
+  "tag": "도구",
+  "summary": "결정 모델을 로컬에서 돌리는 추론 코드와 HTTP API 문서. GGUF 런타임도 여기서 이어진다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-24",
+  "title": "EmbeddingGemma for Biomedicine — 병원 안에서 도는 의료 임베딩",
+  "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+  "source": "Google",
+  "tag": "모델",
+  "summary": "의료 이미지·임상 텍스트·단일세포를 768차원 한 공간에 넣는다. 텍스트 전용 270M, 라이선스는 HAI-DEF 약관이다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-24",
+  "title": "Comfy Tatami — 텍스처 한 장에서 PBR 맵 다섯 장",
+  "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "베이스컬러·노멀·높이·거칠기·AO를 뽑는 LoRA 5종 세트. 배경 제거 부품은 비상업 라이선스라 상업 작업 전 교체가 필요하다.",
+  "importance": 1
+ },
+ {
   "date": "2026-12-23",
   "title": "Hy World 3 — 편집 가능한 3D 세계를 만드는 월드 모델",
   "url": "https://huggingface.co/papers/2612.34622",

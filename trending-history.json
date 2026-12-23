@@ -383,5 +383,40 @@
    "SteelmanLabs/Dexter-1-0.8B",
    "HuggingFaceSwarms/SmolSwarm-9B"
   ]
+ },
+ {
+  "date": "2026-12-24",
+  "models": [
+   "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "meta-models/Muse-Glimmer-1.5-30B",
+   "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "Qwen/Qwen4-35B-A3B",
+   "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+   "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "apple/FLiTo",
+   "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+   "zai-org/GLM-5.4",
+   "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+   "LoyalAI/loyal-6gb",
+   "Lightricks/LTX-2.5",
+   "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+   "unsloth/Qwen4-35B-A3B-GGUF",
+   "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "GeneralReasoning/Relic-Y2K-20B-Chat",
+   "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "ACE-Music/ACE-Music-V1-Flash",
+   "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+   "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+   "jesdga/Mistral-5-Nano-Basalt",
+   "ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "HuggingFaceSwarms/SmolSwarm-9B",
+   "DataifyResearch/Minimax-h3_Singularity_V3",
+   "black-forest-labs/flux-3-image-klein-comfy",
+   "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+   "Comfy-Org/Comfy-Tatami",
+   "facebook/sam-3d-body-dinov3",
+   "sabicap/sabi-noema-1.5",
+   "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF"
+  ]
  }
 ]
