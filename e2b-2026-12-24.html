@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>모델이 쓴 코드를 어디서 돌릴까 — E2B 샌드박스의 값 · 노트</title>
+  <meta name="description" content="E2B는 에이전트가 만든 코드를 격리된 리눅스 마이크로VM에서 실행하는 샌드박스 인프라다. 초 단위 과금과 무료 크레딧, 셀프호스팅 조건, GPU가 없다는 한계까지 정리한다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/e2b-2026-12-24.html">
+  <meta property="og:title" content="모델이 쓴 코드를 어디서 돌릴까 — E2B 샌드박스의 값">
+  <meta property="og:description" content="E2B는 에이전트가 만든 코드를 격리된 리눅스 마이크로VM에서 실행하는 샌드박스 인프라다. 초 단위 과금과 무료 크레딧, 셀프호스팅 조건, GPU가 없다는 한계까지 정리한다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/e2b-2026-12-24.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>article.post table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95rem}article.post th,article.post td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}</style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-e2b-2026-12-24.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-e2b-2026-12-24.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="모델이 쓴 코드를 어디서 돌릴까 — E2B 샌드박스의 값 — 노트">
+  <meta name="twitter:title" content="모델이 쓴 코드를 어디서 돌릴까 — E2B 샌드박스의 값">
+  <meta name="twitter:description" content="E2B는 에이전트가 만든 코드를 격리된 리눅스 마이크로VM에서 실행하는 샌드박스 인프라다. 초 단위 과금과 무료 크레딧, 셀프호스팅 조건, GPU가 없다는 한계까지 정리한다.">
+  <meta name="twitter:image:alt" content="모델이 쓴 코드를 어디서 돌릴까 — E2B 샌드박스의 값 — 노트">
+  <meta property="article:published_time" content="2026-12-24T17:12:01+09:00">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"모델이 쓴 코드를 어디서 돌릴까 — E2B 샌드박스의 값","description":"E2B는 에이전트가 만든 코드를 격리된 리눅스 마이크로VM에서 실행하는 샌드박스 인프라다. 초 단위 과금과 무료 크레딧, 셀프호스팅 조건, GPU가 없다는 한계까지 정리한다.","datePublished":"2026-12-24T17:12:01+09:00","url":"https://notes.restatolabs.com/e2b-2026-12-24.html","image":"https://notes.restatolabs.com/images/og-e2b-2026-12-24.png","author":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"publisher":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://notes.restatolabs.com/e2b-2026-12-24.html"},"inLanguage":"ko-KR"}
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · E2B <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-24T17:12:01+09:00">2026년 12월 24일 목요일</time>
+      <h1>모델이 쓴 코드를 어디서 돌릴까 — E2B 샌드박스의 값</h1>
+<p class="lead">에이전트에게 코드를 짜게 하는 건 쉬워졌다. 어려운 건 그 코드를 어디서 돌리느냐다. 내 서버에서 그대로 실행하면 파일 삭제든 비밀 키 유출이든 모델의 실수가 곧 내 사고가 된다. E2B는 이 실행을 격리된 리눅스 기계 한 대씩 빌려주는 방식으로 푼다. 모델도 프레임워크도 아니고, 에이전트가 손을 쓰는 작업 공간을 맡는 층이다.</p>
+
+<figure>
+<img src="images/e2b.svg" alt="에이전트가 SDK로 템플릿에서 Firecracker 마이크로VM을 띄워 코드를 격리 실행하고 일시정지해 재개하는 E2B 흐름도">
+<figcaption>샌드박스마다 자기 커널을 가진 마이크로VM이 뜨고, 멈추면 상태째 보관됐다가 이어서 재개된다.</figcaption>
+</figure>
+
+<h2>뭔지 한눈에</h2>
+<p>E2B의 샌드박스는 Firecracker 마이크로VM이다. 컨테이너처럼 호스트 커널을 공유하지 않고, 샌드박스마다 자기 커널과 메모리를 가진 작은 리눅스 기계가 뜬다. 안에서 패키지를 설치하고, 셸 명령을 돌리고, 파일을 만들고, 허용한 도메인으로 네트워크 요청을 보낼 수 있다.</p>
+<p>쓰는 쪽은 SDK다. Python과 JavaScript/TypeScript SDK로 샌드박스를 만들고 명령을 실행한다. 코드 실행에 특화된 Code Interpreter SDK를 쓰면 <code>run_code</code> 한 번으로 코드를 돌리고, 변수와 임포트가 다음 호출까지 이어지는 노트북 같은 상태와 차트 같은 결과물을 받을 수 있다. GUI를 다루는 데스크톱 샌드박스도 따로 있다.</p>
+
+<h2>핵심 동작 원리</h2>
+<p>샌드박스는 템플릿에서 시작한다. 기본 템플릿으로 바로 띄울 수도 있고, 프로젝트 의존성을 미리 구워 넣은 커스텀 템플릿을 만들어 두면 매번 설치하는 시간을 아낀다. 스냅샷에서 부팅하는 구조라 시작이 빠른 편이다.</p>
+<p>수명 관리가 이 도구의 중심이다. 작업이 끝나면 샌드박스를 죽이는 대신 일시정지할 수 있는데, 이때 파일시스템과 메모리 상태가 통째로 보관되고 컴퓨트 과금은 멈춘다. 나중에 다시 연결하면 변수와 파일이 그대로인 채로 이어진다. 에이전트가 모델 응답을 기다리는 동안 기계가 놀면서 요금이 나가는 구조를 피할 수 있다는 뜻이다.</p>
+<p>격리의 반대편은 권한 설정이다. 기본값은 인터넷 접근이 켜져 있어, 허용 도메인을 좁히거나 아예 끄는 설정을 개발자가 챙겨야 한다. 비밀 키를 샌드박스 안에 넣을 때도 마찬가지다. 격리는 사고 범위를 줄여주지, 설계를 대신해주지 않는다.</p>
+
+<h2>기존 스택에 없는 칸</h2>
+<p>지금 챙기는 도구 중 어느 것도 이 칸을 맡지 않는다. LiteLLM은 모델 호출 중계, vLLM은 모델 서빙, Langfuse는 실행 기록, LangGraph는 흐름과 상태 관리다. Hermes Agent와 Claude Code는 에이전트 자체이지만, 그 실행은 기본적으로 내 기계 위에서 일어난다. RisingWave는 스트리밍 데이터 쪽이다.</p>
+<p>즉 "신뢰할 수 없는 코드를 남의 기계에서 격리해 돌리고, 상태를 보관했다가 재개하는" 층이 비어 있다. 에이전트 제품을 만들 때 직접 Firecracker를 운영할지, 컨테이너로 타협할지, E2B 같은 서비스를 쓸지가 갈리는 지점이 여기다.</p>
+
+<h2>써볼 만한 경우, 아닌 경우</h2>
+<table>
+  <thead>
+    <tr><th>상황</th><th>판단</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>사용자 요청마다 모델이 코드를 짜서 실행하는 제품</td><td>맞는다. 사용자별 샌드박스 분리가 기본 사용법이다.</td></tr>
+    <tr><td>데이터 분석·문서 처리처럼 패키지와 파일이 필요한 에이전트</td><td>맞는다. 템플릿에 도구를 구워 두는 방식과 잘 맞는다.</td></tr>
+    <tr><td>내 기계에서 나 혼자 쓰는 코딩 에이전트</td><td>아니다. 로컬 실행이 더 빠르고 싸다.</td></tr>
+    <tr><td>GPU가 필요한 작업</td><td>아니다. E2B 샌드박스는 CPU 전용이고 GPU를 제공하지 않는다.</td></tr>
+    <tr><td>윈도우·맥 환경이 필요한 작업</td><td>아니다. 샌드박스는 리눅스만 된다.</td></tr>
+  </tbody>
+</table>
+<p>가격은 초 단위 사용량 과금이다. vCPU당 초 0.000014달러, RAM GiB당 초 0.0000045달러로, 시간으로 바꾸면 vCPU 하나가 시간당 약 0.05달러다. Hobby 플랜은 월 요금 없이 일회성 100달러 크레딧이 주어지고, 동시 샌드박스 10개, 세션 최대 1시간까지 쓸 수 있다. Pro는 월 150달러에 사용료가 별도로 붙고, 동시 100개와 세션 24시간으로 늘어난다. 무료로 시작해 판단하기는 쉽지만, 본격적으로 쓰려면 월 150달러라는 문턱을 넘어야 한다.</p>
+
+<h2>한계와 주의</h2>
+<p>첫째, 기다리는 시간도 돈이다. 샌드박스가 켜져 있는 동안은 실제로 계산을 하든 모델 응답을 기다리든 초 단위로 과금된다. 일시정지를 제때 거는 설계가 없으면 비용이 샌다. 반대로 일시정지·재개를 잘 쓰면 이 구조가 장점이 된다.</p>
+<p>둘째, 셀프호스팅은 가능하지만 가볍지 않다. SDK와 런타임이 Apache-2.0 오픈소스라, KVM이 되는 리눅스 호스트 한 대에 Docker Compose로 전체 스택을 올리는 Embed 방식과 AWS·GCP·Azure용 Terraform, 쿠버네티스 구성이 제공된다. 다만 마이크로VM 인프라를 직접 운영하는 일이라, 호스팅 서비스의 편의와 맞바꾸는 결정이다.</p>
+<p>셋째, SDK 변화가 빠르다. 2026년 12월 14일 나온 2.68.0은 JavaScript SDK 내부 HTTP 클라이언트를 바꾸며 일부 공개 표면이 깨지는 변경을 포함했다. 활발하다는 신호이기도 하지만, 버전을 고정하고 변경 내역을 챙기는 운영이 필요하다.</p>
+<p>넷째, 공식 수치의 조건을 봐야 한다. "누적 30억 개 이상 샌드박스 시작"은 공식 페이지의 표현인데, 무엇이 한 개로 세어지는지까지는 공개 자료에서 확인하지 못했다. 규모 감각으로만 읽는 게 맞다. 한국어 문서는 찾지 못했고, 문서와 콘솔은 영어 기준이다.</p>
+
+<h2>워치리스트에 넣을 만한가</h2>
+<p>넣을 만하다. 에이전트 실행 격리라는, 기존 스택에 없는 칸을 맡고 릴리즈도 활발해 챙길 변화가 꾸준히 생긴다. 다만 직접 코드 실행 제품을 만들 계획이 없다면 Pro 월 150달러를 낼 이유는 없으니, 무료 크레딧으로 감만 잡고 지켜보는 쪽이 맞다.</p>
+
+<p class="news-source">기준: 2026년 12월 24일 확인한 공식 문서와 원본 — <a href="https://e2b.dev/pricing">가격</a>, <a href="https://docs.e2b.dev/billing">과금과 한도</a>, <a href="https://docs.e2b.dev/faq/calculate-sandbox-price">샌드박스 가격 계산</a>, <a href="https://e2b.dev/product-updates">제품 업데이트</a>, <a href="https://github.com/e2b-dev/E2B">GitHub</a>. 누적 샌드박스 수치는 공식 페이지 표현이며 집계 기준은 확인하지 못했다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js" data-repo="restato/notes" data-repo-id="R_kgDOWQg_wg" data-category="Announcements" data-category-id="DIC_kwDOWQg_w84C2M7d" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="ko" data-loading="lazy" crossorigin="anonymous" async></script>
+  </section>
+  </main>
+  <footer><span>© 2026 노트</span><span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span></footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

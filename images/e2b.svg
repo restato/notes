@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" data-motion-mode="loop" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">E2B</title><desc id="d">에이전트가 SDK로 템플릿에서 Firecracker 마이크로VM을 띄워 코드를 격리 실행하고 일시정지해 재개하는 E2B 흐름도</desc>
+<style>:root{--motion-ease:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.tok{animation:flow 5s var(--motion-ease) infinite}@keyframes flow{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{transform:translateY(416px);opacity:1}100%{transform:translateY(416px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#E8590C">E2B · 도구 탐구</text>
+<text x="72" y="152" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-1">모델이 쓴 코드는</text>
+<text x="72" y="224" font-size="54" font-weight="700" fill="#E8590C" letter-spacing="-1">남의 기계에서</text>
+<text x="72" y="282" font-size="23" fill="#6e6e73">E2B 샌드박스</text>
+<text x="72" y="318" font-size="23" fill="#6e6e73">격리된 리눅스 마이크로VM</text>
+<line x1="72" y1="372" x2="600" y2="372" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="482" font-size="82" font-weight="700" fill="#E8590C" letter-spacing="-2">1h / 24h</text>
+<text x="72" y="528" font-size="22" font-weight="700" fill="#1d1d1f">Hobby와 Pro 세션 상한</text>
+<text x="72" y="562" font-size="20" fill="#6e6e73">일시정지하면 상태째 보관</text>
+<rect x="700" y="118" width="420" height="82" rx="18" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="730" y="154" font-size="24" font-weight="700" fill="#1d1d1f">에이전트</text>
+<text x="730" y="182" font-size="18" fill="#6e6e73">코드와 명령 생성</text>
+<line x1="910" y1="200" x2="910" y2="222" stroke="#86868b" stroke-width="3"/><path d="M902 214 L910 224 L918 214" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="700" y="222" width="420" height="82" rx="18" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="730" y="258" font-size="24" font-weight="700" fill="#1d1d1f">SDK</text>
+<text x="730" y="286" font-size="18" fill="#6e6e73">샌드박스 생성·연결</text>
+<line x1="910" y1="304" x2="910" y2="326" stroke="#86868b" stroke-width="3"/><path d="M902 318 L910 328 L918 318" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="700" y="326" width="420" height="82" rx="18" fill="#E8590C" stroke="#d2d2d7"/>
+<text x="730" y="362" font-size="24" font-weight="700" fill="#ffffff">템플릿</text>
+<text x="730" y="390" font-size="18" fill="#e8f0fe">의존성 미리 구운 이미지</text>
+<line x1="910" y1="408" x2="910" y2="430" stroke="#86868b" stroke-width="3"/><path d="M902 422 L910 432 L918 422" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="700" y="430" width="420" height="82" rx="18" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="730" y="466" font-size="24" font-weight="700" fill="#1d1d1f">마이크로VM</text>
+<text x="730" y="494" font-size="18" fill="#6e6e73">자기 커널 · 격리 실행</text>
+<line x1="910" y1="512" x2="910" y2="534" stroke="#86868b" stroke-width="3"/><path d="M902 526 L910 536 L918 526" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="700" y="534" width="420" height="82" rx="18" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="730" y="570" font-size="24" font-weight="700" fill="#1d1d1f">일시정지·재개</text>
+<text x="730" y="598" font-size="18" fill="#6e6e73">상태 보관 · 과금 중단</text>
+<circle class="tok" data-motion-decorative="1" cx="910" cy="159" r="11" fill="#ff9500"/>
+</svg>
