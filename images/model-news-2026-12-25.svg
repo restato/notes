@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="mn25-title mn25-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="mn25-title">220B인데 토큰당 12B: Hy4.1 Flash 가중치 공개</title>
+<desc id="mn25-desc">Hy4.1 Flash는 전체 220B 중 63.5B가 n-gram 임베딩 표이고, 토큰당 활성 파라미터는 약 12B다. 42개 층 백본에 내장 추측 디코딩 초안 모델이 붙었다.</desc>
+<style>:root{--motion-total:5000ms}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.dot{animation:loop 5s linear infinite}@keyframes loop{0%{transform:translate(0,0);opacity:1}70%{transform:translate(330px,0);opacity:1}85%{transform:translate(330px,0);opacity:0}100%{transform:translate(0,0);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#7c3aed">MODEL NEWS · 2026-12-25 · HY4.1 FLASH</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">220B인데</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">토큰당 <tspan fill="#7c3aed">12B</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">63.5B는 계산이 아니라 찾아보는 사전,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">컴퓨터 사용을 배운 텐센트의 일상 업무 모델</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1d1d1f">74.9<tspan font-size="40" fill="#7c3aed">%</tspan></text>
+<text x="72" y="532" font-size="21" fill="#6e6e73">OSWorld 2.1 과제 성공률 (제작사 발표)</text>
+<text x="72" y="600" font-size="19" fill="#aeaeb2">컨텍스트 100만 토큰 · 텍스트·이미지 입력</text>
+<g font-size="20" font-weight="700">
+<rect x="640" y="120" width="150" height="64" rx="14" fill="#f5f5f7"/><text x="715" y="160" text-anchor="middle" fill="#1d1d1f">토큰</text>
+<rect x="850" y="96" width="300" height="112" rx="18" fill="#7c3aed"/>
+<text x="1000" y="144" text-anchor="middle" font-size="25" fill="#ffffff">42개 층 백본 155.5B</text>
+<text x="1000" y="180" text-anchor="middle" font-size="19" fill="#e9e2ff">전문가 512개 중 16개 활성</text>
+<rect x="850" y="248" width="300" height="88" rx="18" fill="#f5f5f7"/>
+<text x="1000" y="286" text-anchor="middle" font-size="23" fill="#1d1d1f">Engram 사전 63.5B</text>
+<text x="1000" y="316" text-anchor="middle" font-size="18" fill="#6e6e73">2·3-gram 해시 조회</text>
+<rect x="640" y="380" width="220" height="64" rx="14" fill="#1d1d1f"/><text x="750" y="420" text-anchor="middle" fill="#ffffff">초안 모델 내장</text>
+<path d="M790 152 h52 M1000 208 v32 M750 336 v36" stroke="#c7c7cc" stroke-width="4" fill="none"/>
+<circle class="dot" data-motion-decorative="" cx="810" cy="152" r="10" fill="#ffb340"/>
+<text x="640" y="530" font-size="21" fill="#6e6e73">BF16 가중치 약 440GB · INT4판 별도 공개</text>
+<text x="640" y="570" font-size="21" fill="#6e6e73">vLLM · SGLang 전용 이미지 제공</text>
+</g>
+</svg>

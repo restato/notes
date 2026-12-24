@@ -1,5 +1,68 @@
 [
  {
+  "date": "2026-12-25",
+  "title": "Hy4.1 Flash — 220B인데 토큰당 12B, 사전 63.5B를 품은 모델",
+  "url": "https://huggingface.co/tencent/Hy4.1-flash",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "텐센트 일상 업무 모델의 가중치가 열렸다. OSWorld 2.1 74.9%는 제작사 발표, 라이선스는 Tencent Hy 전용이다.",
+  "importance": 3
+ },
+ {
+  "date": "2026-12-25",
+  "title": "ZONOS3-Small — 말하고 듣는 일을 한 모델에 담은 61B",
+  "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "TTS·ASR·오디오 이해 통합, Apache-2.0. 이름과 달리 8비트도 H100 한 장이 필요하다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-25",
+  "title": "ZONOS3-Small 공식 글 — 음성 에이전트를 한 모델로",
+  "url": "https://www.zyphra.com/our-work/zonos3-small",
+  "source": "Zyphra",
+  "tag": "모델",
+  "summary": "목소리 복제·설계와 프롬프트로 정하는 받아쓰기 형식 등 설계 의도를 제작사가 설명한다.",
+  "importance": 1
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Agent-Venus-35BA3B — 안전 점수를 앞세운 에이전트 모델",
+  "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "Qwen4-35B-A3B 파인튜닝, Apache-2.0. 능력·안전 벤치마크는 전부 제작사 측정이다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Agent-Venus-125BA6B — 큰 쪽은 라이선스가 다르다",
+  "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "능력 평균은 더 높지만 Qwen 커뮤니티 라이선스라 작은 쪽과 상업 조건이 갈린다.",
+  "importance": 1
+ },
+ {
+  "date": "2026-12-25",
+  "title": "Sage-NCP-Preview-9B-Agent — 네 토큰을 한 덩어리로 예측하기",
+  "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+  "source": "Hugging Face",
+  "tag": "모델",
+  "summary": "다음 개념 예측 구조의 8.9B 도구 사용 모델. 이기는 표와 지는 표를 함께 공개했다.",
+  "importance": 2
+ },
+ {
+  "date": "2026-12-25",
+  "title": "ZONOS3-Small 코드 — 네이티브 엔진과 Studio UI",
+  "url": "https://github.com/Zyphra/ZONOS3-Small",
+  "source": "GitHub",
+  "tag": "도구",
+  "summary": "Hopper GPU용 추론 엔진과 웹 UI. OpenAI 호환 음성 엔드포인트를 제공한다.",
+  "importance": 1
+ },
+ {
   "date": "2026-12-24",
   "title": "GLM-5.4 — 28개 층을 두 번 돌리는 754B, 가중치 공개",
   "url": "https://huggingface.co/zai-org/GLM-5.4",
