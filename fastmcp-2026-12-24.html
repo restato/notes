@@ -51,7 +51,7 @@
 <p class="lead">FastMCP는 파이썬 함수를 MCP(Model Context Protocol) 서버의 도구로 바꿔 주는 프레임워크다. 함수에 데코레이터를 붙이면 타입 힌트와 docstring에서 입력 스키마와 설명이 만들어지고, 프로토콜 처리와 전송 방식은 프레임워크가 맡는다. 다만 같은 이름이 두 곳에 있어, 어느 FastMCP를 말하는지부터 갈라야 한다.</p>
 
 <figure class="post-figure">
-  <!-- diagram: fastmcp-two-packages -->
+  <img src="images/fastmcp.svg" alt="Python 함수를 도구로 선언하는 FastMCP가 독립 패키지와 공식 SDK 내장 클래스로 갈라진 관계를 보여 주는 구조도">
   <figcaption>독립 패키지 fastmcp와 공식 SDK 안의 클래스는 뿌리가 같지만 지금은 다른 코드베이스다. SDK v2에서 내장 클래스는 MCPServer로 이름이 바뀌었다.</figcaption>
 </figure>
 

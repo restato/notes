@@ -51,7 +51,7 @@
 <p class="lead">Temporal은 오래 걸리고, 중간에 실패하고, 사람의 승인을 기다리기도 하는 일을 코드로 적어 두면 그 진행 상태를 서버가 기억해 주는 내구 실행(durable execution) 플랫폼이다. 핵심은 재시도 라이브러리가 아니라, 실행 자체를 기록하고 재생(replay)해서 중단 지점부터 이어 가는 데 있다.</p>
 
 <figure class="post-figure">
-  <!-- diagram: temporal-durable-execution -->
+  <img src="images/temporal.svg" alt="이벤트 히스토리를 저장하고 워커가 죽으면 다른 워커가 기록을 재생해 남은 단계부터 이어 실행하는 Temporal 구조도">
   <figcaption>워크플로는 흐름을, 액티비티는 외부 호출을 맡는다. 각 단계의 결과가 이벤트 히스토리에 남아 워커가 바뀌어도 같은 지점부터 이어진다.</figcaption>
 </figure>
 
