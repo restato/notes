@@ -1,0 +1,26 @@
+.subscribe-page {max-width:850px}
+.subscribe-page h2 {font-size:1.2rem;margin:0;letter-spacing:-.025em;line-height:1.4}
+.subscribe-page .hero{padding-bottom:26px}
+.subscribe-all{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px;margin:0 0 28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.subscribe-all p,.subscribe-row p{color:var(--muted);font-size:.9rem;margin:5px 0 0}
+.subscribe-heading{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:4px}
+.subscribe-heading a{font-size:.83rem;white-space:nowrap}
+.subscribe-muted{color:var(--muted);font-size:.85rem;margin:6px 0 10px;line-height:1.6}
+.subscribe-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.subscribe-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--border)}
+.subscribe-row h3{font-size:1rem;line-height:1.45;margin:0;letter-spacing:-.015em}
+.subscribe-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;white-space:nowrap}
+.subscribe-actions a,.subscribe-actions button,.subscribe-fallback button{display:inline-flex;align-items:center;min-height:42px;padding:9px 14px;border-radius:9px;font:inherit;font-size:.85rem;font-weight:600;line-height:1.35;cursor:pointer}
+.subscribe-actions a{color:var(--accent);background:transparent}
+.subscribe-actions button,.subscribe-fallback button{color:var(--text);background:var(--bg);border:1px solid var(--border)}
+.subscribe-actions button:hover{background:var(--surface)}
+.subscribe-help{margin-top:30px;border-top:1px solid var(--border);padding-top:20px}
+.subscribe-help ol{margin:12px 0;padding-left:23px;color:var(--muted);font-size:.92rem}
+.subscribe-help li{padding-bottom:5px}
+.subscribe-help details{margin-top:16px;padding:12px 0;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted)}
+.subscribe-help summary{color:var(--text);cursor:pointer}
+.subscribe-feedback{font-size:.88rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;max-width:calc(100vw - 36px);width:max-content;margin:0}
+.subscribe-fallback{margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.86rem}
+.subscribe-fallback[hidden]{display:none}
+.subscribe-fallback input{min-width:0;flex:1 1 12rem;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px}
+@media(max-width:600px){.subscribe-all{padding:16px;align-items:flex-start;flex-direction:column;gap:12px}.subscribe-row{grid-template-columns:1fr;gap:6px}.subscribe-row .subscribe-actions{gap:10px}.subscribe-actions a{padding-left:0}.subscribe-actions button{min-height:42px}.subscribe-page .hero{padding-bottom:20px}}

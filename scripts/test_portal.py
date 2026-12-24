@@ -36,7 +36,7 @@ class PortalTests(unittest.TestCase):
         home = Page(root / "index.html")
         explore = Page(root / "explore.html")
         self.assertTrue({"trends.html", "guides.html", "models.html", "explore.html"} <= home.links)
-        self.assertTrue({"trends.html", "guides.html", "models.html", "tools.html",
+        self.assertTrue({"trends.html", "guides.html", "models.html", "tools.html", "subscribe.html", "benchmarks.html", "stack-map.html",
                          "gpus.html", "mcp.html", "calculator.html", "recipes.html"} <= explore.links)
 
     def test_shared_asset_version_is_consistent_and_changes(self):
@@ -64,7 +64,7 @@ class PortalTests(unittest.TestCase):
         article_names = {p["url"] for p in posts}
         locs = [x.text for x in ET.fromstring(indexes.build_sitemap(root, posts))
                 .findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        for name in ["trends.html", "guides.html"]:
+        for name in ["trends.html", "guides.html", "releases.html", "subscribe.html", "benchmarks.html", "stack-map.html"]:
             page = Page(root / name)
             url = indexes.BASE_URL + "/" + name
             self.assertEqual(page.canonical, url)

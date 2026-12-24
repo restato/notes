@@ -46,8 +46,10 @@ jobs:
           fi
           python3 scripts/build_release_catalog.py
           cp release-catalog.json /tmp/notes-release-cache/release-catalog.json
+      - name: Generate tool release RSS feeds
+        run: python3 scripts/build_release_feeds.py
       - name: Test portal data
-        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs
+        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js
       - name: Validate image files
         run: python3 scripts/check_images.py --require-pillow
       - name: Version shared assets
