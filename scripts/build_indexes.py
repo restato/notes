@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """블로그 인덱스 파일 자동 생성 스크립트.
 
-글 HTML(model-news-*.html, stack-news-*.html, feature-*.html, hello.html)에서
+루트의 글 HTML(og:type=article)에서
 제목·설명·날짜·시리즈를 추출해 아래 파일들을 재생성한다.
 
   - feed.xml          RSS 2.0 피드
@@ -14,7 +14,8 @@
   python3 scripts/build_indexes.py --dry-run    # 쓰지 않고 기존 파일과 차이만 출력
   python3 scripts/build_indexes.py --out-dir /tmp/out   # 다른 폴더에 출력
 
-새 글을 발행한 뒤 한 번 실행하면 된다. 제목은 og:title, 설명은 meta
+글 파일명과 무관하게 자동 수집한다. 기존 시리즈 분류는 유지하며 새 파일명은
+본문 eyebrow의 시리즈 이름을 사용한다. 제목은 og:title, 설명은 meta
 description, 날짜는 <time datetime="..."> 또는 파일명의 날짜를 쓴다.
 태그는 watchlist.json의 도구 이름이 제목·본문에 등장하면 붙인다.
 
@@ -97,12 +98,14 @@ class PostParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.meta = {}
         self.h1 = ""
+        self.eyebrow = ""
         self.datetime = ""
         self.thumb = ""
         self.thumb_alt = ""
         self.text_parts = []
         self._in_article = 0
         self._in_h1 = False
+        self._in_eyebrow = False
         self._skip = 0
 
     def handle_starttag(self, tag, attrs):
@@ -113,6 +116,8 @@ class PostParser(HTMLParser):
                 self.meta[key] = a["content"]
         elif tag == "article" and "post" in (a.get("class") or ""):
             self._in_article += 1
+        elif tag == "p" and self._in_article and "eyebrow" in (a.get("class") or "").split():
+            self._in_eyebrow = True
         elif tag == "time" and a.get("datetime") and not self.datetime:
             self.datetime = a["datetime"]
         elif tag == "h1":
@@ -132,21 +137,54 @@ class PostParser(HTMLParser):
             self._in_article -= 1
         elif tag == "h1":
             self._in_h1 = False
+        elif tag == "p" and self._in_eyebrow:
+            self._in_eyebrow = False
         if self._in_article and tag in ("script", "style") and self._skip:
             self._skip -= 1
 
     def handle_data(self, data):
         if self._in_h1:
             self.h1 += data
+        if self._in_eyebrow:
+            self.eyebrow += data
         if self._in_article and not self._skip:
             self.text_parts.append(data)
 
 
-def series_of(filename):
+def series_of(filename, eyebrow=""):
+    # 기존 글의 분류는 그대로 유지한다. 새 제목/파일명은 eyebrow에서 읽는다.
     for prefix, name in SERIES:
         if filename.startswith(prefix):
             return name
-    return "소개"
+    for name in SERIES_ORDER:
+        if re.match(r"^" + re.escape(name) + r"(?:\s|·|$)", eyebrow.strip()):
+            return name
+    return "소개" if filename == "hello.html" else "글"
+
+
+def discover_posts(root):
+    """글만 자동 발견하고, 글 메타가 잘못돼 누락되는 경우 발행을 중단한다."""
+    for path in sorted(root.glob("*.html")):
+        source = path.read_text(encoding="utf-8")
+        parser = PostParser()
+        parser.feed(source)
+        is_article = parser.meta.get("og:type") == "article"
+        # 글 템플릿의 독립적인 표시도 검사해 메타 누락으로 사라지는 글을 막는다.
+        structured_article = any(
+            re.search(r'"@type"\s*:\s*"BlogPosting"', block)
+            for block in re.findall(
+                r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+                source, re.DOTALL | re.IGNORECASE,
+            )
+        )
+        known_post = path.name == "hello.html" or any(
+            path.name.startswith(prefix) for prefix, _ in SERIES
+        )
+        if not is_article:
+            if structured_article or known_post:
+                raise ValueError(f"{path.name}: 글의 og:type=article 메타 누락")
+            continue
+        yield path, parser
 
 
 def load_posts(root):
@@ -155,55 +193,8 @@ def load_posts(root):
     if watchlist.exists():
         tools = [p["name"] for p in json.loads(watchlist.read_text())["projects"]]
 
-    files = sorted(root.glob("model-news-*.html")) + sorted(root.glob("stack-news-*.html")) \
-        + sorted(root.glob("feature-*.html")) + sorted(root.glob("tip-*.html")) \
-        + sorted(root.glob("retro-*.html")) + sorted(root.glob("nooa-*.html")) \
-        + sorted(root.glob("stt-compare-*.html")) \
-        + sorted(root.glob("nemotron-*.html")) \
-        + sorted(root.glob("jeveval-*.html")) \
-        + sorted(root.glob("jev-research-*.html")) \
-        + sorted(root.glob("auto-ontology-*.html")) \
-        + sorted(root.glob("coding-agent-tokens-*.html")) \
-        + sorted(root.glob("self-improvement-memory-*.html")) \
-        + sorted(root.glob("openbot-*.html")) \
-        + sorted(root.glob("risingwave-params-*.html")) \
-        + sorted(root.glob("risingwave-deep-*.html")) \
-        + sorted(root.glob("agent-eval-*.html")) \
-        + sorted(root.glob("clef-2-*.html")) \
-        + sorted(root.glob("uber-agent-*.html")) \
-        + sorted(root.glob("looped-transformer-fusion-*.html")) \
-        + sorted(root.glob("claude-code-best-practice-*.html")) \
-        + sorted(root.glob("deepseek-v41-flash-1214-*.html")) \
-        + sorted(root.glob("gemini-decision-2-*.html")) \
-        + sorted(root.glob("voicestudio-*.html")) \
-        + sorted(root.glob("archify-*.html")) \
-        + sorted(root.glob("nasiko-meta-harness-*.html")) \
-        + sorted(root.glob("simplefold2-*.html")) \
-        + sorted(root.glob("hermes-mobile-*.html")) \
-        + sorted(root.glob("mini-frontier-lab-*.html")) \
-        + sorted(root.glob("ohi-linkml-*.html")) \
-        + sorted(root.glob("pesto-*.html")) \
-        + sorted(root.glob("agensh-*.html")) \
-        + sorted(root.glob("glimmer-*.html")) \
-        + sorted(root.glob("skillnet-*.html")) \
-        + sorted(root.glob("hermes-agent-*.html")) \
-        + sorted(root.glob("shadow-company-*.html")) \
-        + sorted(root.glob("mem0-*.html")) \
-        + sorted(root.glob("e2b-*.html")) \
-        + sorted(root.glob("browser-use-*.html")) \
-        + sorted(root.glob("livekit-agents-*.html")) \
-        + sorted(root.glob("temporal-*.html")) \
-        + sorted(root.glob("fastmcp-*.html")) \
-        + sorted(root.glob("boris-cherny-*.html")) \
-        + sorted(root.glob("ai-db-*.html")) \
-        + sorted(root.glob("agent-memory-*.html"))
-    if (root / "hello.html").exists():
-        files.append(root / "hello.html")
-
     posts = []
-    for path in files:
-        parser = PostParser()
-        parser.feed(path.read_text(encoding="utf-8"))
+    for path, parser in discover_posts(root):
         m = re.search(r"(\d{4}-\d{2}-\d{2})", path.name)
         date_str = (parser.datetime[:10] if parser.datetime else (m.group(1) if m else ""))
         datetime_str = parser.datetime if "T" in parser.datetime else (date_str + "T00:00:00+09:00" if date_str else "")
@@ -212,7 +203,9 @@ def load_posts(root):
         text = re.sub(r"\s+", " ", " ".join(parser.text_parts)).strip()
         haystack = (title + " " + text).lower()
         tags = [t for t in tools if t.lower() in haystack]
-        series = series_of(path.name)
+        if not title or not date_str:
+            raise ValueError(f"{path.name}: 글의 제목 또는 발행일 누락")
+        series = series_of(path.name, parser.eyebrow)
         posts.append({
             "title": title,
             "url": path.name,

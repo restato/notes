@@ -136,7 +136,7 @@
         }).join("");
       }
 
-      fetch("search-index.json")
+      fetch("search-index.json", { cache: "no-cache" })
         .then(function (r) { return r.json(); })
         .then(function (data) {
           posts = data;

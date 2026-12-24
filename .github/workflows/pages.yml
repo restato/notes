@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test index discovery
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Regenerate indexes
         run: python3 scripts/build_indexes.py
       - name: Check internal links
