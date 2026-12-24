@@ -193,7 +193,8 @@ def load_posts(root):
         + sorted(root.glob("livekit-agents-*.html")) \
         + sorted(root.glob("temporal-*.html")) \
         + sorted(root.glob("fastmcp-*.html")) \
-        + sorted(root.glob("boris-cherny-*.html"))
+        + sorted(root.glob("boris-cherny-*.html")) \
+        + sorted(root.glob("ai-db-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 
