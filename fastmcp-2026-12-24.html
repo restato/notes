@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>FastMCP, 파이썬 함수 하나로 MCP 서버를 만드는 법과 이름의 혼선 · 노트</title>
+  <meta name="description" content="FastMCP는 파이썬 함수에 데코레이터를 붙여 MCP 도구·리소스·프롬프트로 노출하는 프레임워크다. 공식 SDK 내장 클래스와의 관계와 도입 경계를 정리한다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/fastmcp-2026-12-24.html">
+  <meta property="og:title" content="FastMCP, 파이썬 함수 하나로 MCP 서버를 만드는 법과 이름의 혼선">
+  <meta property="og:description" content="FastMCP는 파이썬 함수에 데코레이터를 붙여 MCP 도구·리소스·프롬프트로 노출하는 프레임워크다. 공식 SDK 내장 클래스와의 관계와 도입 경계를 정리한다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/fastmcp-2026-12-24.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>article.post table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95rem}article.post th,article.post td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}</style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-fastmcp-2026-12-24.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-fastmcp-2026-12-24.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="FastMCP, 파이썬 함수 하나로 MCP 서버를 만드는 법과 이름의 혼선 — 노트">
+  <meta name="twitter:title" content="FastMCP, 파이썬 함수 하나로 MCP 서버를 만드는 법과 이름의 혼선">
+  <meta name="twitter:description" content="FastMCP는 파이썬 함수에 데코레이터를 붙여 MCP 도구·리소스·프롬프트로 노출하는 프레임워크다. 공식 SDK 내장 클래스와의 관계와 도입 경계를 정리한다.">
+  <meta name="twitter:image:alt" content="FastMCP, 파이썬 함수 하나로 MCP 서버를 만드는 법과 이름의 혼선 — 노트">
+  <meta property="article:published_time" content="2026-12-24T19:22:04+09:00">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"FastMCP, 파이썬 함수 하나로 MCP 서버를 만드는 법과 이름의 혼선","description":"FastMCP는 파이썬 함수에 데코레이터를 붙여 MCP 도구·리소스·프롬프트로 노출하는 프레임워크다. 공식 SDK 내장 클래스와의 관계와 도입 경계를 정리한다.","datePublished":"2026-12-24T17:09:47+09:00","url":"https://notes.restatolabs.com/fastmcp-2026-12-24.html","image":"https://notes.restatolabs.com/images/og-fastmcp-2026-12-24.png","author":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"publisher":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://notes.restatolabs.com/fastmcp-2026-12-24.html"},"inLanguage":"ko-KR"}
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · FastMCP <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-24T19:22:04+09:00">2026년 12월 24일 목요일</time>
+      <h1>FastMCP, 파이썬 함수 하나로 MCP 서버를 만드는 법과 이름의 혼선</h1>
+<p class="lead">FastMCP는 파이썬 함수를 MCP(Model Context Protocol) 서버의 도구로 바꿔 주는 프레임워크다. 함수에 데코레이터를 붙이면 타입 힌트와 docstring에서 입력 스키마와 설명이 만들어지고, 프로토콜 처리와 전송 방식은 프레임워크가 맡는다. 다만 같은 이름이 두 곳에 있어, 어느 FastMCP를 말하는지부터 갈라야 한다.</p>
+
+<figure class="post-figure">
+  <!-- diagram: fastmcp-two-packages -->
+  <figcaption>독립 패키지 fastmcp와 공식 SDK 안의 클래스는 뿌리가 같지만 지금은 다른 코드베이스다. SDK v2에서 내장 클래스는 MCPServer로 이름이 바뀌었다.</figcaption>
+</figure>
+
+<h2>먼저 이름부터: FastMCP가 둘이다</h2>
+<p>2024년 FastMCP 1.0의 고수준 API가 공식 MCP 파이썬 SDK에 편입됐고, 그 클래스는 SDK 안에서 <code>mcp.server.fastmcp.FastMCP</code>라는 이름으로 살았다. 한편 원래 프로젝트는 Prefect가 맡아 독립 패키지 <code>fastmcp</code>로 계속 개발됐고, 지금은 서버·클라이언트·앱을 아우르는 더 큰 프레임워크가 됐다. 즉 뿌리는 같지만 유지보수 주체, 버전, 기능 범위가 다른 두 코드베이스다.</p>
+<p>혼선은 공식 SDK v2에서 정리됐다. SDK 내장 클래스의 이름이 <code>MCPServer</code>로 바뀌면서 옛 임포트 경로는 deprecated가 아니라 아예 사라졌다. 그래서 예전 튜토리얼의 <code>from mcp.server.fastmcp import FastMCP</code>는 SDK 2.x에서 <code>ModuleNotFoundError</code>로 죽고, <code>from fastmcp import FastMCP</code>는 독립 패키지를 가리킨다. 한국어 튜토리얼 상당수가 아직 옛 임포트를 쓰고 있어, 코드를 복사하기 전에 어느 쪽인지 확인하는 습관이 필요하다.</p>
+
+<table>
+  <thead>
+    <tr><th>구분</th><th>독립 패키지 FastMCP</th><th>공식 SDK 내장 클래스</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>설치</td><td><code>uv add fastmcp</code></td><td><code>uv add mcp</code></td></tr>
+    <tr><td>임포트</td><td><code>from fastmcp import FastMCP</code></td><td><code>from mcp.server import MCPServer</code> (v2)</td></tr>
+    <tr><td>유지보수</td><td>Prefect (PrefectHQ/fastmcp)</td><td>modelcontextprotocol/python-sdk</td></tr>
+    <tr><td>라이선스</td><td>Apache-2.0</td><td>MIT</td></tr>
+    <tr><td>범위</td><td>서버·클라이언트·앱, 인증 제공자, 프록시·합성, OpenAPI 연동</td><td>프로토콜 구현과 고수준 서버 클래스</td></tr>
+  </tbody>
+</table>
+
+<h2>무엇인가: 함수가 곧 도구 명세</h2>
+<p>사용법 자체는 짧다. <code>@mcp.tool</code>을 붙인 함수의 이름이 도구 이름이 되고, 타입 힌트가 인자 스키마, docstring이 모델이 읽는 설명이 된다. 리소스와 프롬프트도 같은 방식으로 등록한다. 전송은 로컬 클라이언트가 자식 프로세스로 띄우는 stdio와, 원격 접속용 Streamable HTTP를 지원한다. 클라이언트 라이브러리도 함께 있어 다른 MCP 서버를 파이썬에서 호출하거나, 메모리 내 연결로 테스트를 돌릴 수 있다.</p>
+<p>독립 패키지가 SDK 내장 클래스보다 넓은 지점은 운영 쪽이다. GitHub·Google·Azure 같은 OAuth 제공자와 JWT 검증, 서버 합성과 프록시, OpenAPI·FastAPI 스펙에서 도구를 생성하는 기능, CLI와 배포 보조 도구가 패키지 안에 들어 있다. 반대로 로컬에서 쓰는 개인용 서버 하나라면 SDK의 <code>MCPServer</code>만으로 충분한 경우가 많고, 의존성을 하나 덜 얹는 쪽이 단순하다.</p>
+
+<h2>기존 스택의 빈칸: 도구를 만드는 쪽</h2>
+<p>지금 워치리스트는 도구를 쓰는 쪽에 몰려 있다. Claude Code와 Hermes Agent는 MCP 도구를 소비하는 실행 환경이고, LangGraph는 에이전트 그래프 안에서 도구를 호출하며, LiteLLM은 모델 호출을 중계하고, Langfuse는 그 실행을 관측한다. vLLM은 모델 서빙, RisingWave는 스트리밍 데이터 처리다. 정작 사내 API나 데이터베이스를 MCP 도구로 노출하는 서버를 만드는 층은 비어 있다. FastMCP는 그 제작 층을 맡는 후보이며, 에이전트 프레임워크와 경쟁하기보다 그 아래에서 도구 공급을 담당한다.</p>
+
+<h2>써볼 경우와 아닌 경우</h2>
+<ul>
+  <li><strong>써볼 경우:</strong> 파이썬으로 사내 API·DB·문서를 MCP 도구로 노출해야 하고, 원격 HTTP 배포에 인증까지 붙여야 할 때. OAuth 제공자와 프록시·합성이 패키지에 있는 점이 직접 구현 대비 시간을 줄인다.</li>
+  <li><strong>써볼 경우:</strong> 여러 MCP 서버를 하나로 합치거나, OpenAPI 스펙이 이미 있는 서비스를 도구로 바꿀 때.</li>
+  <li><strong>아닌 경우:</strong> 로컬 전용 개인 서버 하나. 공식 SDK의 <code>MCPServer</code>로 충분하고, 이름 혼선도 피할 수 있다.</li>
+  <li><strong>아닌 경우:</strong> 파이썬이 아닌 스택이 중심일 때. 같은 팀의 TypeScript판이 따로 있지만, 워치리스트에 올릴 대상은 파이썬 패키지 기준으로 판단하는 편이 맞다.</li>
+</ul>
+
+<h2>한계: 빠른 릴리즈와 보안 패치의 속도</h2>
+<p>독립 패키지는 릴리즈 주기가 짧고, 마이너 버전에도 동작이 바뀌는 수정이 섞여 들어간다. 실제로 2026년 12월 한 달에만 루프백 서버의 Host·Origin 검사, OpenAPI 경로 파라미터 처리 같은 보안 수정이 여러 차례 나왔고, 3.x 유지보수 라인에도 같은 수정이 백포트됐다. 그만큼 보안 대응은 빠르지만, 운영 환경에서는 버전 고정과 릴리즈 노트 확인이 사실상 필수다. 인증 기본값도 짚어둘 부분이다. HTTP 전송에서는 인증을 설정하지 않으면 엔드포인트가 열린 상태가 되므로, 원격 배포 시 인증 제공자나 게이트웨이 보호를 명시해야 한다.</p>
+<p>비용 구조는 단순하다. 프레임워크 자체는 Apache-2.0 오픈소스라 셀프호스팅 비용은 서버 운영비뿐이다. Prefect의 관리형 게이트웨이(FastMCP Gateway)는 개인 플랜이 무료이고, 개발자 플랜은 개발자당 월 35달러에 사용량이 더해지며, SSO·RBAC·감사 로그 같은 거버넌스 기능은 엔터프라이즈 플랜에 있다. 프레임워크 사용 자체에 유료 게이트가 있는 구조는 아니다.</p>
+
+<h2>워치리스트 판단</h2>
+<p>기존 스택이 도구를 쓰는 쪽에 몰려 있는 만큼, MCP 서버를 만드는 층을 맡는 FastMCP는 빈칸을 메우는 후보로 올릴 만하되, 공식 SDK의 MCPServer와 구분해 추적해야 한다.</p>
+
+<p class="news-source">출처: <a href="https://github.com/PrefectHQ/fastmcp">PrefectHQ/fastmcp</a>, <a href="https://gofastmcp.com/docs/servers/auth/authentication">FastMCP 문서 — Authentication</a>, <a href="https://gofastmcp.com/docs/updates">FastMCP 업데이트</a>, <a href="https://py.sdk.modelcontextprotocol.io/migration/">MCP Python SDK 마이그레이션 가이드</a>, <a href="https://www.prefect.io/pricing?product=horizon">Prefect 가격</a> (2026-12-24 확인)</p>
+</article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js" data-repo="restato/notes" data-repo-id="R_kgDOWQg_wg" data-category="Announcements" data-category-id="DIC_kwDOWQg_w84C2M7d" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="ko" data-loading="lazy" crossorigin="anonymous" async></script>
+  </section>
+  </main>
+  <footer><span>© 2026 노트</span><span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span></footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
