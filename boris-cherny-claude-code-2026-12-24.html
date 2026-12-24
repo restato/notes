@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지 · 노트</title>
+  <meta name="description" content="Claude Code 창시자 Boris Cherny가 공개한 지금의 사용법 12가지를 원본과 공식 문서로 확인했습니다. Projects와 클라우드, verify 스킬, 자동 리뷰까지 실무 적용 순서를 정리합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/boris-cherny-claude-code-2026-12-24.html">
+  <meta property="og:title" content="터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지">
+  <meta property="og:description" content="Claude Code 창시자 Boris Cherny가 공개한 지금의 사용법 12가지를 원본과 공식 문서로 확인했습니다. Projects와 클라우드, verify 스킬, 자동 리뷰까지 실무 적용 순서를 정리합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/boris-cherny-claude-code-2026-12-24.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-boris-cherny-claude-code-2026-12-24.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-boris-cherny-claude-code-2026-12-24.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지 — 노트">
+  <meta name="twitter:title" content="터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지">
+  <meta name="twitter:description" content="Claude Code 창시자 Boris Cherny가 공개한 지금의 사용법 12가지를 원본과 공식 문서로 확인했습니다. Projects와 클라우드, verify 스킬, 자동 리뷰까지 실무 적용 순서를 정리합니다.">
+  <meta name="twitter:image:alt" content="터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지 — 노트">
+  <meta property="article:published_time" content="2026-12-24T17:47:27+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지",
+    "description": "Claude Code 창시자 Boris Cherny가 공개한 지금의 사용법 12가지를 원본과 공식 문서로 확인했습니다. Projects와 클라우드, verify 스킬, 자동 리뷰까지 실무 적용 순서를 정리합니다.",
+    "datePublished": "2026-12-24T17:47:27+09:00",
+    "url": "https://notes.restatolabs.com/boris-cherny-claude-code-2026-12-24.html",
+    "image": "https://notes.restatolabs.com/images/og-boris-cherny-claude-code-2026-12-24.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/boris-cherny-claude-code-2026-12-24.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">실무 노트 · Claude Code <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-24T17:47:27+09:00">2026년 12월 24일 목요일</time>
+      <h1>터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지</h1>
+      <p class="lead">Claude Code를 만든 Boris Cherny가 2026년 12월 23일, 지금 자기가 쓰는 방식을 12가지로 공개했습니다. 요약 글들이 "프롬프트 비법"처럼 포장하지만 원본을 읽으면 결이 다릅니다. 열두 개 중 프롬프트 요령은 거의 없습니다. 전부 사람이 하던 판단을 장치로 옮기는 이야기입니다. 업무의 95%를 Projects에서 하고, 실행은 클라우드에서, 승인 판단은 두 번째 모델이, 검증은 레포 안의 verify 스킬이, 리뷰는 CI가 합니다. 사람이 남는 자리는 목표를 정하고, 맥락을 채우고, 가끔 더 큰 일을 시키는 쪽입니다.</p>
+
+      <figure>
+        <img src="images/boris-cherny-claude-code.svg" alt="업무의 95%를 Projects에서 처리하고 목표만 주면 클라우드 서브에이전트가 일하고 verify 스킬과 자동 리뷰로 확인하는 구조를 그린 그림.">
+        <figcaption>12가지의 공통점은 하나다. 사람을 루프 밖으로 빼는 장치를 만든다.</figcaption>
+      </figure>
+
+      <h2>12가지 한눈에</h2>
+      <table>
+        <tr><th>#</th><th>원본의 주장</th><th>오늘 해볼 것</th></tr>
+        <tr><td>1</td><td>업무 95%는 Projects, 5%는 Slack의 Tag. CLI는 거의 안 연다</td><td>큰 작업 하나를 Project에 통째로 맡기기</td></tr>
+        <tr><td>2</td><td>전부 클라우드에서 실행. 로컬은 와이파이 디버깅 같은 로컬 전용 작업만</td><td>긴 작업을 클라우드 세션으로 옮기기</td></tr>
+        <tr><td>3</td><td>auto mode 상시. 두 번째 Claude가 도구 호출 허용을 판단</td><td>자주 막히는 명령만 /permissions로 규칙화</td></tr>
+        <tr><td>4</td><td>스스로 확인할 수단을 주기. 1년 전과 똑같이 중요한 유일한 팁</td><td>.claude/skills/verify 스킬 만들기</td></tr>
+        <tr><td>5</td><td>Routines를 많이. 죽은 코드, 퍼징, flaky 테스트, CI 속도, 문서</td><td>유지보수 하나를 주간 예약으로</td></tr>
+        <tr><td>6</td><td>단계가 아니라 목표를 말하기. 동료에게 말하듯</td><td>프롬프트에서 절차 지우기</td></tr>
+        <tr><td>7</td><td>자기 도구와 MCP를 그대로 주기. GitHub·Datadog·Slack·BigQuery·Docs</td><td>오류 로그부터 읽기 전용으로 연결</td></tr>
+        <tr><td>8</td><td>docs/PRODUCT.md, DESIGN.md, SECURITY.md를 레포에</td><td>위협 모델 한 장부터 쓰기</td></tr>
+        <tr><td>9</td><td>리뷰·스튜어딩·승인 대부분을 Claude가. 본인은 CI에서 리뷰</td><td>/code-review medium부터</td></tr>
+        <tr><td>10</td><td>숫자 목표를 주고 최적화시키기. CI p90 5분 미만, 클릭 후 500ms</td><td>측정 가능한 목표 하나 정하기</td></tr>
+        <tr><td>11</td><td>설명 영상과 인터랙티브 아티팩트로 이해하기</td><td>낯선 코드베이스에 설명 페이지 요청</td></tr>
+        <tr><td>12</td><td>너무 어려워 보이는 일을 시키기. 안 되면 한두 달 뒤 재시도</td><td>실패했던 작업 하나 다시 던지기</td></tr>
+      </table>
+      <p>순서는 원본 그대로입니다. 아래에서는 묶어서 봅니다. 환경(1~3), 검증과 예약(4~5), 맥락(6~8), 리뷰와 최적화(9~10), 이해와 야심(11~12)입니다.</p>
+
+      <h2>환경: 탭 여러 개에서 Project 하나로</h2>
+      <p>1년 전 방식은 터미널 탭을 여러 개 열고 같은 레포를 여러 벌 체크아웃해 오가며 막힌 세션을 풀어 주는 것이었습니다. Cherny 본인의 평가는 "주의가 조각나고, 일하는 대신 탭 전환에 시간을 쓴다"입니다. 지금은 Project 몇 개를 열어 두고 큰 작업을 던집니다. Project 안에서 Claude가 서브에이전트를 나눠 부리고, 도움이 필요할 때만 사람에게 올라옵니다. 공식 문서 기준으로 Projects는 Pro·Max·Ultra·Team·Enterprise 요금제의 공개 베타이고, 스레드마다 클라우드 세션이 기본이라 노트북을 닫아도 계속 돕니다. 프로젝트 지침을 한 번 정하면 새 스레드마다 따라갑니다.</p>
+      <p>2번 클라우드 전환도 같은 방향입니다. 약 6개월 전에 전부 옮겼고, 이유는 단순합니다. 노트북을 열어 둬야 하고, 체크아웃과 worktree 청소를 기억해야 하고, 병렬 타입 검사가 노트북을 죽이는 일이 사라졌다는 겁니다. 몇 시간에서 몇 주까지 무인으로 돌 수 있다는 게 핵심입니다. 다만 이건 Anthropic 내부 인프라와 요금제가 받쳐 주는 환경의 이야기입니다. 회사 코드 반출 규정이나 사내망 접근이 필요한 작업은 그대로 옮길 수 없습니다. 한국 팀이라면 클라우드 세션에 어떤 레포와 자격증명이 닿는지부터 확인하는 게 순서입니다.</p>
+      <p>3번 auto mode는 "예, 예, 예" 클릭을 없애는 장치입니다. 규칙표가 아니라 두 번째 Claude가 도구 호출 허용 여부를 판단하고, 잘못 막으면 /permissions로 이번만 또는 앞으로 계속 허용하라고 알려 줄 수 있습니다. 여기서 오해하면 안 되는 게, auto mode는 안전 보장이 아닙니다. 판단하는 것도 모델이라 틀릴 수 있습니다. 그래서 4번 검증과 8번 보안 원칙 문서가 같이 있어야 합니다. 삭제·배포·결제처럼 되돌리기 어려운 명령은 auto mode와 별개로 항상 묻는 규칙을 남겨 두는 편이 낫습니다.</p>
+
+      <h2>검증: 12개 중 하나만 남긴다면</h2>
+      <p>Cherny가 직접 "1년 전과 똑같이 중요한 유일한 팁"이라고 표시한 게 4번입니다. Claude가 자기 작업을 끝에서 끝까지 확인할 수 있어야 한다는 겁니다. iOS 시뮬레이터든, 브라우저 확장으로 웹사이트를 클릭해 보든, Docker 컨테이너로 서비스를 띄우든, 직접 손으로 만져 볼 수 있어야 버그와 경계 조건과 화면 어긋남을 스스로 찾습니다.</p>
+      <p>방법은 verify라는 이름의 스킬을 만드는 것입니다. <code>.claude/skills/</code> 아래에 두고, 여러 개를 중첩해도 됩니다. 원본에 실린 본인 스킬은 세 단계입니다. 빌드하고, 워크플로로 경계 조건을 찾아 CLI를 실행해 깨뜨려 보고(이상하거나 거대한 입력, 중간에 Escape, 같은 동작 두 번, 재개, 플래그 끄기), 무엇을 실행해 무엇을 봤는지 보고하라는 것입니다. 빌드가 안 되면 오류를 그대로 내놓으라고 합니다.</p>
+      <p>이게 프롬프트에 "검증해 줘"라고 쓰는 것과 다른 점은, 검증 기준이 레포 안 파일로 남아 팀원이 고칠 수 있고 모델이 알아서 찾아 쓴다는 데 있습니다. 한국어로 일하는 팀이라면 verify 스킬에 한국어 입력, 주민등록번호·전화번호 같은 국내 형식, 시간대(Asia/Seoul) 경계, 원화 금액 반올림 같은 항목을 경계 조건으로 넣어 두면 효과가 바로 납니다. 모델이 추측할 수 없는 우리 서비스의 규칙을 파일로 주는 겁니다.</p>
+      <p>5번 Routines는 유지보수를 달력에서 지우는 장치입니다. 죽은 코드 삭제, 퍼징으로 크래시 찾기, 출시된 실험 인라인, flaky 테스트 고치기, CI 속도, 번들 크기, 문서 최신화. 전부 안 해도 당장 사고는 안 나지만 몇 달 쌓이면 비싸지는 일입니다. 공식 문서에서는 이름이 scheduled tasks로 바뀌었고 클라우드 예약 작업은 아직 research preview입니다. 일정뿐 아니라 API 호출과 GitHub 이벤트로도 깨울 수 있습니다. 시작할 때는 완벽한 프롬프트를 짜지 말고 그냥 말하라고 합니다. 다만 예약 작업이 PR을 여는 구조라면, 머지 권한은 사람에게 남기고 결과 보고 형식을 먼저 정해 두는 게 안전합니다.</p>
+
+      <h2>맥락: 단계 대신 목표, 도구와 원칙을 통째로</h2>
+      <p>6번은 옛 모델 시절 습관을 버리라는 겁니다. 나쁜 예로 든 프롬프트는 단위 테스트를 전부 감사해 다섯 번 돌리고 결과를 파일에 적고 새 에이전트로 확인한 뒤 목록을 주면 자기가 고를 테스트를 알려 주겠다는, 사람이 메신저로 끼어 있는 네 단계 절차입니다. 좋은 예는 한 문장입니다. "flaky의 근본 원인을 전부 고쳐. CI 데이터로 찾고, 빠짐없이, 매주 해." 목표와 규율만 있고 절차는 없습니다.</p>
+      <p>그렇다고 계획이 필요 없다는 뜻은 아닙니다. 되돌리기 어려운 작업, 설계 결정이 갈리는 작업은 여전히 계획을 먼저 승인받는 편이 낫습니다. <a href="tip-2026-12-19-1452.html">Plan mode 팁</a>에서 다룬 경계가 여기에도 적용됩니다. 목표만 주는 방식은 검증 수단(4번)이 있을 때 안전합니다. 검증이 없으면 짧은 프롬프트는 그냥 막연한 프롬프트입니다.</p>
+      <p>7번은 틀린 판단을 볼 때마다 "무슨 맥락이 있었으면 제대로 했을까"를 묻는 습관입니다. 그렇게 모인 MCP가 GitHub, Datadog, Slack, BigQuery, Google Docs입니다. 요점은 도구를 더 주는 게 아니라 자기가 보는 화면을 그대로 보여 주는 겁니다. 적용할 때는 읽기 전용부터 시작하세요. 오류 로그와 CI 기록을 읽을 수 있게 하는 것만으로 진단 품질이 달라지고, 쓰기 권한은 검증 장치가 생긴 뒤에 넓히는 순서가 맞습니다. 사내 문서와 메신저를 연결할 때는 개인정보와 고객 정보가 맥락으로 새어 들어가지 않게 범위를 자르는 일이 먼저입니다.</p>
+      <p>8번은 제품·디자인·보안 원칙을 레포 안 문서로 두는 겁니다. <code>docs/PRODUCT.md</code>, <code>docs/DESIGN.md</code>, <code>docs/SECURITY.md</code>. 팀원과 모델이 같은 문장을 읽으니, 모델이 일반적인 제품 상식으로 추측하는 대신 우리 방식으로 일합니다. 특히 위협 모델이 중요합니다. 없으면 모델이 최악을 가정해 지나치게 보수적으로 굴고, 무엇을 지키려는지 적어 두면 판단이 좋아진다는 겁니다. <a href="tip-2026-12-16-1929.html">CLAUDE.md 팁</a>이 작업 규칙을 파일에 적는 이야기였다면, 이건 그 위층인 제품 원칙까지 적자는 이야기입니다. 한국 서비스라면 개인정보보호법상 수집·보관 기준, 결제와 본인확인 경계처럼 국내 규정이 걸리는 지점을 SECURITY.md에 명시해 두는 게 모델의 과잉 보수와 과소 방어를 동시에 줄입니다.</p>
+
+      <h2>리뷰와 최적화: diff를 다 읽지 않는다는 말의 조건</h2>
+      <p>9번이 가장 도발적입니다. Anthropic에서는 코드 리뷰와 스튜어딩(테스트와 빌드를 고치고 리뷰 코멘트를 해소해 PR이 머지되게 하는 일), PR 승인 대부분을 Claude가 하고, Cherny 본인은 모든 리뷰를 CI에서 돌리며, diff를 전부 직접 읽은 지 오래됐다고 답했습니다. 세션 안에서 돌리려면 <code>/code-review medium</code>처럼 노력 수준을 정할 수 있고, 공식 문서 기준으로 로컬 리뷰는 요금제와 무관하게 쓸 수 있습니다.</p>
+      <p>이걸 그대로 따라 하면 안 되는 이유가 4번에 있습니다. diff 읽기를 포기하는 대가는 자기 검증 장치가 실제로 작동한다는 베팅입니다. verify 스킬, 컨테이너, CI가 갖춰진 조직이라 가능한 이야기입니다. 검증이 약한 팀이 리뷰부터 자동화하면, 틀린 코드를 더 빨리 머지하는 장치가 됩니다. 순서는 검증 먼저, 리뷰 자동화는 그다음, 승인 자동화는 마지막입니다. <a href="claude-code-best-practice-2-2026-12-16.html">Research에서 Ship까지의 순서</a>를 다룬 글과 같이 읽으면 경계가 더 분명해집니다.</p>
+      <p>10번 최적화는 "빠르게 해 줘"가 아니라 숫자 목표입니다. CI 시간 90백분위수를 5분 미만으로, 매주 계속 조율하기. 파란 버튼을 누르면 페이지가 500ms 안에 뜨게, 될 때까지 반복해서 테스트하기. Opus 4.8 이후 최적화를 잘하게 됐다는 게 본인 평가이고, 4번 검증과 결합해야 한다는 단서가 붙습니다. 측정할 수 없으면 최적화도 없습니다. 목표 숫자와 측정 방법과 반복 기간, 세 가지가 한 세트입니다.</p>
+
+      <h2>이해와 야심: 읽는 법과 시키는 법</h2>
+      <p>11번은 낯선 코드베이스나 복잡한 시스템을 이해할 때 설명 영상과 인터랙티브 아티팩트를 달라고 하는 겁니다. 화이트보드 앞에서 동료와 짝을 이루는 느낌이고, 후속 질문으로 트레이드오프와 핵심 결정을 물을 수 있습니다. 만든 아티팩트는 코드 리뷰에 넣고 동료와 설계 논의에 씁니다. 코드를 첫 줄부터 읽는 대신, 먼저 그림을 받고 필요한 곳만 골라 읽는 순서입니다. 한국어로 설명을 요청하면 용어 번역이 흔들릴 수 있으니, 핵심 용어는 영어 원문 병기를 요구하는 편이 낫습니다.</p>
+      <p>12번은 본인이 "사람들이 가장 많이 틀리는 팁"이라고 한 겁니다. 모델이 몇 달마다 좋아지는데 시키는 일의 크기는 처음 습관 그대로라는 지적입니다. 테스트 하나 고치는 대신 전부 고치고 계속 고쳐진 상태로 유지하기, 버그 하나 대신 피드백 큐를 지켜보며 하나씩 고치고 검증하기, 시스템 일부 대신 전체를 설계하고 만들되 핵심 아키텍처 결정에만 사람을 끼우기. 안 되면 한두 달 뒤 다시 시도하라고 합니다.</p>
+      <p>이건 무작정 크게 시키라는 말이 아닙니다. 크게 시킬수록 4번 검증과 8번 원칙과 9번 리뷰가 받쳐 줘야 합니다. 실패한 작업을 기록해 두고 모델이 바뀔 때 다시 던지는 목록을 만드는 것, 그게 실무 버전입니다. <a href="tip-2026-12-22-1929.html">서브에이전트로 탐색을 나누는 팁</a>과 <a href="claude-code-best-practice-1-2026-12-16.html">Command·Agent·Skill 역할 나누기</a>가 이 큰 작업을 쪼개는 쪽의 도구입니다.</p>
+
+      <h2>요약 글이 놓치는 것</h2>
+      <p>첫째, 이건 누구나 오늘 전부 켤 수 있는 목록이 아닙니다. Projects는 공개 베타, 클라우드 예약 작업은 research preview이고 요금제 조건이 붙습니다. 둘째, 토큰과 인프라가 넉넉한 내부 환경의 이야기라 비용 감각이 다릅니다. 몇 주 무인 실행과 상시 리뷰 자동화는 사용량 한도가 있는 개인 계정에서는 계산이 달라집니다. 셋째, "diff를 안 읽는다"는 결론만 떼어 오면 위험합니다. 원본의 순서는 검증 장치를 먼저 만든 조직의 이야기입니다.</p>
+      <p>그래도 가져올 건 분명합니다. 오늘 하나만 한다면 verify 스킬입니다. 그다음이 목표만 말하는 프롬프트와 원칙 문서 세 장입니다. Projects와 클라우드와 auto mode는 그다음에 넓혀도 늦지 않습니다. 사람을 루프에서 빼는 속도는, 스스로 확인할 수 있는 만큼만 빨라집니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 24일 확인한 Boris Cherny의 원본 게시글(<a href="https://x.com/bcherny/status/2135821781680509089">X, 2026년 12월 23일</a>)과 Claude Code 공식 문서의 <a href="https://code.claude.com/docs/en/claude-projects">Projects</a>, <a href="https://code.claude.com/docs/en/routines">scheduled tasks</a>, <a href="https://code.claude.com/docs/en/code-review-local">/code-review</a> 페이지. 기능 상태와 요금제 조건은 문서 기준이며 바뀔 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
