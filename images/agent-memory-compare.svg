@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">에이전트 메모리 비교</title><desc id="d">Mem0는 사실 추출, Letta는 에이전트가 편집하는 파일, Zep과 Graphiti는 시간 그래프, LangMem은 LangGraph 내장 저장소, Cognee는 문서 지식 그래프로 기억하는 방식이 갈리는 비교도</desc>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#0b7285">비교 분석 · 에이전트 메모리</text>
+<text x="72" y="152" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-1">Mem0가 최고인가,</text>
+<text x="72" y="224" font-size="54" font-weight="700" fill="#0b7285" letter-spacing="-1">질문이 틀렸다</text>
+<text x="72" y="282" font-size="23" fill="#6e6e73">다섯 선택지는 같은 물건이 아니다</text>
+<text x="72" y="318" font-size="23" fill="#6e6e73">기억을 어디에, 누가 관리하느냐가 갈린다</text>
+<line x1="72" y1="372" x2="560" y2="372" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="482" font-size="88" font-weight="700" fill="#0b7285" letter-spacing="-2">5가지</text>
+<text x="72" y="528" font-size="22" font-weight="700" fill="#1d1d1f">붙이기 · 시간 축 · 내장 · 문서</text>
+<text x="72" y="562" font-size="20" fill="#6e6e73">상황이 정해지면 답도 정해진다</text>
+<g font-size="24" font-weight="700" fill="#1d1d1f">
+<rect x="640" y="92" width="488" height="88" rx="18" fill="#0b7285"/>
+<text x="676" y="132" fill="#ffffff">Mem0</text>
+<text x="676" y="162" font-size="19" font-weight="400" fill="#d3f2f7">대화에서 사실 추출 · add / search</text>
+<rect x="640" y="196" width="488" height="88" rx="18" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="676" y="236">Letta</text>
+<text x="676" y="266" font-size="19" font-weight="400" fill="#6e6e73">에이전트가 직접 편집하는 git 파일</text>
+<rect x="640" y="300" width="488" height="88" rx="18" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="676" y="340">Zep / Graphiti</text>
+<text x="676" y="370" font-size="19" font-weight="400" fill="#6e6e73">유효기간을 가진 시간 그래프</text>
+<rect x="640" y="404" width="488" height="88" rx="18" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="676" y="444">LangMem</text>
+<text x="676" y="474" font-size="19" font-weight="400" fill="#6e6e73">LangGraph 저장소 위에 얹는 도구</text>
+<rect x="640" y="508" width="488" height="88" rx="18" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="676" y="548">Cognee</text>
+<text x="676" y="578" font-size="19" font-weight="400" fill="#6e6e73">문서·코드를 지식 그래프로</text>
+</g>
+</svg>
