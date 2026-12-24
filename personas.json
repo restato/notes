@@ -12,7 +12,7 @@
         "모델 뉴스",
         "링크"
       ],
-      "portrait": "images/personas/collector.webp"
+      "portrait": "images/personas/collector-animal.webp"
     },
     {
       "id": "experimenter",
@@ -24,7 +24,7 @@
       "series": [
         "비교 분석"
       ],
-      "portrait": "images/personas/experimenter.webp"
+      "portrait": "images/personas/experimenter-animal.webp"
     },
     {
       "id": "senior",
@@ -39,7 +39,7 @@
         "실무 노트",
         "소개"
       ],
-      "portrait": "images/personas/senior.webp"
+      "portrait": "images/personas/senior-animal.webp"
     },
     {
       "id": "junior",
@@ -53,7 +53,7 @@
         "기능 하나씩",
         "도구 탐구"
       ],
-      "portrait": "images/personas/junior.webp"
+      "portrait": "images/personas/junior-animal.webp"
     },
     {
       "id": "verifier",
@@ -65,7 +65,7 @@
       "series": [
         "논문 읽기"
       ],
-      "portrait": "images/personas/verifier.webp"
+      "portrait": "images/personas/verifier-animal.webp"
     }
   ]
 }

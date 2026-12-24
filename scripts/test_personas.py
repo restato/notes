@@ -21,7 +21,7 @@ class PersonaPortraitTests(unittest.TestCase):
                 continue
             portrait = p["portrait"]
             self.assertRegex(portrait, r"^images/personas/[a-z0-9-]+\.webp$")
-            self.assertEqual(pathlib.Path(portrait).stem, p["id"])
+            self.assertEqual(pathlib.Path(portrait).stem, p["id"] + "-animal")
             self.assertIn("<svg ", p["icon"])
             content = (ROOT / portrait).read_bytes()
             self.assertEqual(content[:4], b"RIFF")
