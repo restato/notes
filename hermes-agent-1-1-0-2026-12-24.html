@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>한 에이전트가 여러 컴퓨터를 쓴다: Hermes Agent v1.1.0 · 노트</title>
+  <meta name="description" content="Hermes Agent v1.1.0은 동영상 지시·편집, 여러 컴퓨터 사용, Plugin SDK 베타를 더했습니다. 켜는 조건과 기본값 변경, 업그레이드 주의점을 원본 릴리스로 확인합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/hermes-agent-1-1-0-2026-12-24.html">
+  <meta property="og:title" content="한 에이전트가 여러 컴퓨터를 쓴다: Hermes Agent v1.1.0">
+  <meta property="og:description" content="Hermes Agent v1.1.0은 동영상 지시·편집, 여러 컴퓨터 사용, Plugin SDK 베타를 더했습니다. 켜는 조건과 기본값 변경, 업그레이드 주의점을 원본 릴리스로 확인합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/hermes-agent-1-1-0-2026-12-24.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-hermes-agent-1-1-0-2026-12-24.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-hermes-agent-1-1-0-2026-12-24.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="한 에이전트가 여러 컴퓨터를 쓴다: Hermes Agent v1.1.0 — 노트">
+  <meta name="twitter:title" content="한 에이전트가 여러 컴퓨터를 쓴다: Hermes Agent v1.1.0">
+  <meta name="twitter:description" content="Hermes Agent v1.1.0은 동영상 지시·편집, 여러 컴퓨터 사용, Plugin SDK 베타를 더했습니다. 켜는 조건과 기본값 변경, 업그레이드 주의점을 원본 릴리스로 확인합니다.">
+  <meta name="twitter:image:alt" content="한 에이전트가 여러 컴퓨터를 쓴다: Hermes Agent v1.1.0 — 노트">
+  <meta property="article:published_time" content="2026-12-24T17:02:03+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "한 에이전트가 여러 컴퓨터를 쓴다: Hermes Agent v1.1.0",
+    "description": "Hermes Agent v1.1.0은 동영상 지시·편집, 여러 컴퓨터 사용, Plugin SDK 베타를 더했습니다. 켜는 조건과 기본값 변경, 업그레이드 주의점을 원본 릴리스로 확인합니다.",
+    "datePublished": "2026-12-24T17:02:03+09:00",
+    "url": "https://notes.restatolabs.com/hermes-agent-1-1-0-2026-12-24.html",
+    "image": "https://notes.restatolabs.com/images/og-hermes-agent-1-1-0-2026-12-24.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/hermes-agent-1-1-0-2026-12-24.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · Hermes Agent <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-24T17:02:03+09:00">2026년 12월 24일 목요일</time>
+      <h1>한 에이전트가 여러 컴퓨터를 쓴다: Hermes Agent v1.1.0</h1>
+      <p class="lead">Hermes Agent v1.1.0 "The Marquee Release"가 2026년 12월 23일 나왔습니다. v1.0.0 이후 약 9,880개 커밋, 2,250개 병합 PR, 850명 넘는 기여자가 쌓인 릴리스로, v1.0.1부터 v1.0.8까지 패치 태그를 한 번에 정리한 성격도 있습니다. 겉으로 내세운 건 동영상 지시·편집이지만, 실무에서 더 크게 달라지는 건 다른 쪽입니다. 하나의 에이전트가 여러 컴퓨터를 오가고, 로컬 에이전트를 클라우드로 복사해 두고, 도구마다 허용·질문·거부를 정할 수 있게 됐습니다. 에이전트의 활동 반경이 넓어진 만큼, 권한을 어떻게 좁힐지가 같이 따라옵니다.</p>
+
+      <figure>
+        <img src="images/hermes-agent-1-1-0.svg" alt="Hermes Agent v1.1.0이 내 컴퓨터, 원격 SSH 컴퓨터, 클라우드, 동영상 작업을 한 에이전트로 연결하고 FAL 동영상 모델이 49개로 늘었다는 그림.">
+        <figcaption>이번 릴리스의 중심은 기능 추가보다 에이전트가 닿는 범위다.</figcaption>
+      </figure>
+
+      <h2>동영상은 "생성"에서 "지시"로</h2>
+      <p>사람·제품·장소 사진을 건네면 그 대상이 등장하는 동영상을 만들 수 있습니다. 참조 클립과 오디오를 더하고, 첫 프레임과 마지막 프레임을 정하고, 카메라 움직임을 고르고, 최대 여섯 장면까지 스토리보드로 나눌 수 있습니다. 얼굴 사진과 녹음을 합쳐 말하는 아바타를 만드는 것도 됩니다. 이미 있는 영상 편집도 들어갔습니다. 사람이나 물체를 바꾸고, 스타일을 입히고, 클립을 늘리는 식입니다.</p>
+      <p>뒤에서 쓰는 FAL 동영상 모델은 21개에서 49개로 늘었습니다. Seedance 2.6, Kling 4.5 Preview, HappyWan 같은 모델이 포함됩니다. 다만 공짜로 켜지는 기능은 아닙니다. <code>hermes tools</code>의 Video Generation에서 직접 켜야 하고, 유료 Nous 구독이나 자기 FAL 키가 필요합니다. 어떤 입력을 받을 수 있는지도 고른 모델마다 다릅니다. 참조 이미지를 받는 모델과 받지 않는 모델이 섞여 있으니, "49개 전부 같은 기능"으로 읽으면 안 됩니다. 모델별 단가도 다르니, 긴 클립을 반복 생성하기 전에 비용부터 확인하는 게 순서입니다.</p>
+
+      <h2>하나의 에이전트, 여러 컴퓨터</h2>
+      <p><code>hermes machines add</code>로 SSH 컴퓨터를 이름 붙여 저장하면, 한 채팅에서 그 컴퓨터에 명령을 실행하고 파일을 고칠 수 있습니다. 맥 미니에 상주하는 에이전트가 서버에서도 일하고, 노트북 파일을 건드리는 그림이 됩니다. 안전장치도 같이 왔습니다. 원격이나 클라우드 에이전트가 처음 내 컴퓨터에 손을 뻗으면 허용 카드가 뜨고, 허용하기 전에는 아무것도 실행되지 않습니다. 기존에 기계 전체에 걸어 둔 허용 설정은 그대로 이어지지 않고 에이전트마다 한 번씩 다시 묻습니다. 귀찮을 수 있지만, 반경이 넓어진 릴리스에서는 맞는 방향입니다.</p>
+      <p>로컬 에이전트를 Hermes Cloud로 복사하는 전송도 바뀌었습니다. 예전처럼 클라우드 쪽을 덮어쓰는 게 아니라, 이미 있는 에이전트 옆에 대화와 파일까지 함께 추가합니다. 컴퓨터를 꺼도 에이전트가 살아 있고 모바일 앱에서 닿을 수 있습니다. 다만 복사본이 생긴다는 건 자격증명과 파일이 머무는 곳이 하나 더 늘어난다는 뜻이기도 합니다. 무엇을 복사하는지 확인하고 옮기는 습관이 필요합니다.</p>
+      <p>프로젝트 공유도 손봤습니다. 같은 컴퓨터의 여러 에이전트가 한 프로젝트를 공유할 수 있고, 형제 git worktree에서 연 채팅도 프로젝트를 유지합니다. 에이전트를 여러 개 굴릴 때 작업 맥락이 흩어지던 부분이 정리된 겁니다.</p>
+
+      <h2>빠르게: 컴퓨터 사용과 음성</h2>
+      <p>컴퓨터 사용(Computer Use)은 원래 클릭 한 번마다 모델에게 되물었습니다. 이제 최대 16단계의 클릭과 키 입력을 한 번에 계획하고, 각 컨트롤을 누르기 전에 확인하고, 느린 화면은 기다렸다가 결과를 봅니다. 제작사 발표 기준 작은 리눅스 비교 테스트에서 자유 드로잉이 337초에서 132초로 줄었고, 사무 작업 세 개는 17% 빠르고 추정 API 비용은 19% 저렴했습니다. 조건을 같이 봐야 합니다. 작업마다 한 번씩만 돌린 작은 테스트라 분산이나 실패율은 없습니다. 방향은 믿을 만하지만, 자기 작업으로 재 보기 전에는 예산 계산에 넣지 않는 게 좋습니다. 맥 앱은 별도 드라이버 앱이 필요 없어졌습니다.</p>
+      <p>음성 채팅은 GPT-Live, Grok Voice, Gemini Live, ElevenLabs Realtime 네 엔진으로 말하는 동안에도 조사·코드 수정·중단 지시를 받을 수 있습니다. 첫 응답이 말을 멈춘 뒤 1.2~2.2초로, 이전 8.8~12.5초에서 크게 줄었다고 합니다. 이것도 제작사 발표 수치입니다. 엔진마다 필요한 구독이 다릅니다. GPT-Live는 ChatGPT 요금제나 OpenAI 키, 유료 크레딧 중 하나가 필요하고 Grok Voice는 SuperGrok이나 X Premium+가 필요합니다. 기존 설치는 설정의 Voice에서 직접 켜야 합니다.</p>
+      <p>긴 채팅 압축도 기다림이 사라졌습니다. 요약을 미리 백그라운드에서 써 두어 준비돼 있으면 압축이 약 0.1초에 끝나고, 기본으로 켜져 있습니다. 네트워크가 끊기면 최대 6시간까지 같은 요청을 이어서 처리하고, <code>/goal</code>은 20턴에서 250턴까지 돕니다. 마지막 항목은 비용과 직결되니 아래 주의점을 같이 보세요.</p>
+
+      <h2>Plugin SDK는 베타, 그래도 방향은 분명</h2>
+      <p>플러그인 작성자를 위한 파이썬 도구킷 <code>hermes_sdk</code>가 첫 베타로 나왔습니다. 데코레이터 하나로 일반 함수를 Hermes가 부를 수 있는 도구로 바꾸고, 훅·명령·채팅 플랫폼·프로바이더까지 같은 패키지로 다룹니다. 플러그인마다 프로필별 설정과 저장 공간이 분리되고, <code>TestHost</code>로 오프라인 테스트를 돌릴 수 있습니다. Hermes 안에 함께 실려 오고 기존 플러그인은 그대로 동작합니다.</p>
+      <p>베타라는 말을 가볍게 보면 안 됩니다. API 버전이 0.1.0-beta라 표면이 바뀔 수 있습니다. 새 플러그인을 지금 만든다면 SDK로 시작하되, 버전이 오를 때 손볼 각오는 해야 합니다. 반대로 기존 플러그인이 당장 깨지지는 않으니 급히 옮길 이유는 없습니다.</p>
+      <p>플러그인 자동 업데이트도 기본으로 켜집니다. 안전한 업데이트는 매일 들어오고 다음 채팅에서 뭐가 바뀌었는지 알려 줍니다. 새 권한이 필요한 업데이트는 기다리지만, 이미 쓰는 공식 플러그인은 예외입니다. 끄려면 <code>hermes plugins auto-update off</code>입니다.</p>
+
+      <h2>스킬 출처가 끊긴 것, 이게 제일 중요할 수 있다</h2>
+      <p>릴리스 하이라이트 뒤쪽에 조용히 있지만 실무 영향이 큰 변경이 있습니다. Hermes가 skills.sh와 ClawHub에서 스킬을 검색·설치·업데이트하지 않게 됐습니다. 철회 목록에 오른 스킬은 이미 설치돼 있어도 실행을 거부하고 이유를 알려 줍니다. 다른 설치 스킬은 그대로 동작합니다. 새 설치는 GitHub에서 직접 하는 방식(<code>hermes skills install owner/repo/path-to-skill</code>)으로 안내합니다.</p>
+      <p>이건 편의 후퇴가 아니라 공급망 방어입니다. 공개 레지스트리에 악성 스킬이 섞이면 에이전트가 그 절차를 그대로 실행합니다. 스킬을 많이 받아 쓰는 사람이라면, 업그레이드 후 어떤 스킬이 거부되는지 먼저 확인하고, 출처를 GitHub 레포로 옮겨 적어 두는 게 좋습니다.</p>
+
+      <h2>업그레이드와 기본값 변경</h2>
+      <p>CLI는 <code>hermes update</code>로 올립니다. 데스크톱 앱은 macOS·Windows·Linux 설치 파일이 릴리스에 함께 올라와 있습니다. 올리기 전에 기본값 변경을 확인하세요. 안 건드린 설정의 의미가 바뀐 항목이 여럿입니다.</p>
+      <table>
+        <tr><th>변경</th><th>무슨 일이 생기나</th><th>끄거나 되돌리기</th></tr>
+        <tr><td>예약 작업 제안</td><td>여행·마감·가격을 언급하면 Hermes가 일정을 제안</td><td><code>cron.proactive: false</code></td></tr>
+        <tr><td>다음 프롬프트 제안</td><td>제안마다 모델 요청이 한 번 더 나감</td><td><code>display.prompt_suggestions: false</code></td></tr>
+        <tr><td>목표 실행 250턴</td><td><code>/goal</code>이 오래 돌며 비용이 쌓일 수 있음</td><td><code>goals.max_turns</code>로 상한 지정</td></tr>
+        <tr><td>플러그인 자동 업데이트</td><td>안전한 업데이트가 매일 적용</td><td><code>hermes plugins auto-update off</code></td></tr>
+        <tr><td>언어 서버 꺼짐</td><td>저장된 <code>lsp.enabled: true</code>가 한 번 초기화</td><td><code>hermes config set lsp.enabled true</code></td></tr>
+        <tr><td>음성 메모 전사</td><td>키가 있다는 이유만으로 유료 API를 쓰지 않음</td><td>유료 전사기를 쓰려면 <code>stt.provider</code> 지정</td></tr>
+      </table>
+      <p>도구 권한도 이번에 세밀해졌습니다. 도구마다, 나아가 수신자나 동작 단위까지 허용·질문·거부를 정할 수 있습니다. 업무용 메일은 한 에이전트에게만 주고 다른 에이전트에게는 막는 식입니다. 여러 컴퓨터와 클라우드 복사로 반경이 넓어진 만큼, 업그레이드 직후 권한부터 다시 나누는 걸 권합니다. 비용 쪽에서는 프롬프트 제안과 250턴 목표가 조용히 쌓이는 항목이라, 먼저 상한을 정해 두는 게 안전합니다.</p>
+
+      <h2>그래서 뭘 할까</h2>
+      <p>동영상을 만들 일이 없다면 이 릴리스의 가치는 컴퓨터 사용 속도와 여러 컴퓨터 연결, 권한 세분화에 있습니다. 반대로 동영상이 목적이면 모델 49개라는 숫자보다, 내가 쓰려는 입력(참조 사진·클립·오디오)을 받는 모델이 무엇인지와 단가부터 확인해야 합니다. Plugin SDK는 베타라 실험용으로, 스킬 출처 차단은 업그레이드 전에 점검할 항목으로 보세요.</p>
+      <p>순서를 정하면 이렇습니다. <code>hermes update</code>로 올리고, 거부되는 스킬이 있는지 확인하고, 프롬프트 제안과 목표 턴 상한을 정하고, 원격 컴퓨터를 붙일 때 허용 카드를 에이전트별로 승인하기. 그다음에 동영상이나 음성을 켜도 늦지 않습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 24일 확인한 <a href="https://github.com/NousResearch/hermes-agent/releases">Hermes Agent 공식 릴리스</a>(v1.1.0, 2026년 12월 23일)와 <a href="https://github.com/nousresearch/hermes-agent">GitHub 레포</a>(MIT). 속도와 비용 수치는 제작사 발표 기준 작은 비교 테스트이며 독립 검증은 하지 않았습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
