@@ -14,13 +14,10 @@ class ReleaseCatalogTests(unittest.TestCase):
         self.assertEqual([r["tag"] for r in reference],["v1.0.1rc1"])
         self.assertTrue(reference[0]["reference"])
 
-    def test_signal_matching_no_note_reproduction(self):
-        rows=c.signal_rows("## Breaking changes\n- No breaking changes\n- Fix default configuration issue https://github.com/a/b/pull/8\n- Fix default configuration issue https://github.com/a/b/pull/8","a/b")
-        by_cat={r["category"]:r for r in rows}
-        self.assertNotIn("breaking",by_cat)
-        self.assertEqual(by_cat["config"]["count"],1)
-        self.assertEqual(by_cat["config"]["links"],["https://github.com/a/b/pull/8"])
-        self.assertNotIn("Fix default",str(rows))
+    def test_only_official_metadata(self):
+        stable,_=c.parse_releases([{"tag_name":"v1.0.0","published_at":"2026-12-24","body":"- Fix config security"}],"a/b")
+        self.assertEqual(stable,[{"tag":"v1.0.0","date":"2026-12-24","url":"https://github.com/a/b/releases/tag/v1.0.0"}])
+        self.assertEqual(c.metadata({**stable[0],"signals":[1],"source_hash":"x"}),stable[0])
 
     def test_failure_keeps_old_snapshot(self):
         projects=[{"name":"A","repo":"a/b","desc":"Example"}]

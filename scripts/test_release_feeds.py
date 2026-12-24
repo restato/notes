@@ -21,9 +21,8 @@ class ReleaseFeedsTests(unittest.TestCase):
             {"tag": "v2.0.0rc1", "date": "2026-12-04", "reference": True},
             {"tag": "broken-date", "date": "2026-02-31"},
         ]}]}
-        curated = {"Example/Tool": {"v1.0.1": [{"summary": "검증 <태그> & 요약", "check": "확인", "source": "https://github.com/Example/Tool/pull/1"}]}}
         with tempfile.TemporaryDirectory() as tmp:
-            results = feeds.generate(watch, catalog, curated, Path(tmp))
+            results = feeds.generate(watch, catalog, Path(tmp))
             self.assertEqual(set(results), {"rss/releases/all.xml", "rss/releases/example/tool.xml", "rss/releases/org/other.xml"})
             global_items = items(results[feeds.feed_path()])
             tool_items = items(results[feeds.feed_path("Example/Tool")])
@@ -32,25 +31,12 @@ class ReleaseFeedsTests(unittest.TestCase):
             self.assertEqual(tool_items[0].findtext("pubDate"), "Thu, 03 Dec 2026 00:00:00 GMT")
             self.assertEqual(tool_items[0].find("guid").attrib["isPermaLink"], "false")
             desc = tool_items[0].findtext("description")
-            self.assertIn("검증 &lt;태그&gt; &amp; 요약", desc)
-            self.assertIn("검증 제안: 확인", desc)
-            self.assertIn("자동 검토 후보", desc)
-            self.assertIn("설정 2", desc)
+            self.assertIn("공식 릴리스 원문", desc)
             self.assertIn("to=v1.0.1", desc)
-            self.assertIn("https://github.com/Example/Tool/pull/1", desc)
-            self.assertIn("검토된 변경 요약은 아직 없습니다", tool_items[1].findtext("description"))
+            self.assertIn("https://github.com/Example/Tool/releases/tag/v1.0.1", desc)
+            self.assertNotIn("자동 검토", desc)
+            self.assertNotIn("설정 2", desc)
             self.assertEqual(items(results[feeds.feed_path("org/other")]), [])
-
-    def test_review_state_annotation(self):
-        watch={"projects":[{"name":"A","repo":"a/b"}]}
-        cat={"projects":[{"repo":"a/b","status":"fresh","releases":[{"tag":"v1.0.0","date":"2026-12-24","source_hash":"a"*64,"url":"https://github.com/a/b/releases/tag/v1.0.0"}]}]}
-        state={"reviews":{"a/b":{"v1.0.0":{"status":"insufficient","reviewed_at":"2026-12-24T00:00:00Z","source_hash":"b"*64,"reason":"구체적 변경 미공개"}}}}
-        with tempfile.TemporaryDirectory() as tmp:
-            results=feeds.generate(watch,cat,{"a/b":{"v1.0.0":[]}},Path(tmp),state)
-            description=items(results[feeds.feed_path()])[0].findtext("description")
-            self.assertIn("자동 원문 검토: 2026-12-24",description)
-            self.assertIn("상세 확인 불가: 구체적 변경 미공개",description)
-            self.assertIn("재검토 대기",description)
 
     def test_paths_and_official_sources(self):
         for invalid in ("../bad", "abc/..", "my/repo/extra", "", "https://a.b"):
@@ -62,7 +48,7 @@ class ReleaseFeedsTests(unittest.TestCase):
 
     def test_existing_catalog_generation(self):
         root = feeds.ROOT
-        data = [json.loads((root / f).read_text()) for f in ("watchlist.json", "release-catalog.json", "release-curated.json")]
+        data = [json.loads((root / f).read_text()) for f in ("watchlist.json", "release-catalog.json")]
         with tempfile.TemporaryDirectory() as tmp:
             files = feeds.generate(*data, Path(tmp))
             self.assertEqual(len(files), len(data[0]["projects"])+1)

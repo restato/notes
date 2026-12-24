@@ -353,7 +353,7 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - 검색: {BASE_URL}/search.html
 - 최신 동향: {BASE_URL}/trends.html — 최근 소식과 함께 읽을 해설
 - 기술 가이드: {BASE_URL}/guides.html — 주제별 학습·실무 경로
-- 릴리스 영향 분석: {BASE_URL}/releases.html — 도구 버전 간 변경 검토와 업그레이드 확인
+- 공식 릴리스 기록: {BASE_URL}/releases.html — 정식 출시 버전·발행일·공식 원문 링크
 - 도구별 릴리스 구독: {BASE_URL}/subscribe.html — 도구별·전체 RSS
 - 벤치마크 DB: {BASE_URL}/benchmarks.html — 출처, 측정 조건별 비교
 - AI 기술 스택 지도: {BASE_URL}/stack-map.html — 구성 역할과 연결 관계
