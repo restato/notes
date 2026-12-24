@@ -74,6 +74,12 @@ SERIES = [
     ("skillnet-", "논문 읽기"),
     ("shadow-company-", "실무 노트"),
     ("hermes-agent-", "도구 탐구"),
+    ("mem0-", "도구 탐구"),
+    ("e2b-", "도구 탐구"),
+    ("browser-use-", "도구 탐구"),
+    ("livekit-agents-", "도구 탐구"),
+    ("temporal-", "도구 탐구"),
+    ("fastmcp-", "도구 탐구"),
 ]
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
@@ -178,7 +184,13 @@ def load_posts(root):
         + sorted(root.glob("glimmer-*.html")) \
         + sorted(root.glob("skillnet-*.html")) \
         + sorted(root.glob("hermes-agent-*.html")) \
-        + sorted(root.glob("shadow-company-*.html"))
+        + sorted(root.glob("shadow-company-*.html")) \
+        + sorted(root.glob("mem0-*.html")) \
+        + sorted(root.glob("e2b-*.html")) \
+        + sorted(root.glob("browser-use-*.html")) \
+        + sorted(root.glob("livekit-agents-*.html")) \
+        + sorted(root.glob("temporal-*.html")) \
+        + sorted(root.glob("fastmcp-*.html"))
     if (root / "hello.html").exists():
         files.append(root / "hello.html")
 

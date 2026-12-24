@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>대화를 다 넣지 않고 기억만 꺼낸다 — Mem0는 메모리 칸을 채울까 · 노트</title>
+  <meta name="description" content="Mem0는 대화에서 사실만 뽑아 저장하고 다음 세션에 필요한 기억만 검색해 넣는 메모리 레이어다. 오픈소스와 관리형 플랫폼의 차이, 비용, 최근 보안 사고까지 따져본다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/mem0-2026-12-24.html">
+  <meta property="og:title" content="대화를 다 넣지 않고 기억만 꺼낸다 — Mem0는 메모리 칸을 채울까">
+  <meta property="og:description" content="Mem0는 대화에서 사실만 뽑아 저장하고 다음 세션에 필요한 기억만 검색해 넣는 메모리 레이어다. 오픈소스와 관리형 플랫폼의 차이, 비용, 최근 보안 사고까지 따져본다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/mem0-2026-12-24.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>article.post table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95rem}article.post th,article.post td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}</style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-mem0-2026-12-24.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-mem0-2026-12-24.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="대화를 다 넣지 않고 기억만 꺼낸다 — Mem0는 메모리 칸을 채울까 — 노트">
+  <meta name="twitter:title" content="대화를 다 넣지 않고 기억만 꺼낸다 — Mem0는 메모리 칸을 채울까">
+  <meta name="twitter:description" content="Mem0는 대화에서 사실만 뽑아 저장하고 다음 세션에 필요한 기억만 검색해 넣는 메모리 레이어다. 오픈소스와 관리형 플랫폼의 차이, 비용, 최근 보안 사고까지 따져본다.">
+  <meta name="twitter:image:alt" content="대화를 다 넣지 않고 기억만 꺼낸다 — Mem0는 메모리 칸을 채울까 — 노트">
+  <meta property="article:published_time" content="2026-12-24T17:09:47+09:00">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"대화를 다 넣지 않고 기억만 꺼낸다 — Mem0는 메모리 칸을 채울까","description":"Mem0는 대화에서 사실만 뽑아 저장하고 다음 세션에 필요한 기억만 검색해 넣는 메모리 레이어다. 오픈소스와 관리형 플랫폼의 차이, 비용, 최근 보안 사고까지 따져본다.","datePublished":"2026-12-24T17:09:47+09:00","url":"https://notes.restatolabs.com/mem0-2026-12-24.html","image":"https://notes.restatolabs.com/images/og-mem0-2026-12-24.png","author":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"publisher":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://notes.restatolabs.com/mem0-2026-12-24.html"},"inLanguage":"ko-KR"}
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · Mem0 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-24T17:09:47+09:00">2026년 12월 24일 목요일</time>
+      <h1>대화를 다 넣지 않고 기억만 꺼낸다 — Mem0는 메모리 칸을 채울까</h1>
+<p class="lead">에이전트가 지난 대화를 기억하게 만드는 방법은 크게 두 가지다. 기록 전체를 다시 프롬프트에 넣거나, 기억할 사실만 따로 저장해 두었다가 필요한 것만 꺼내는 것이다. Mem0는 두 번째 쪽을 맡는 메모리 레이어다. 모델도, 에이전트 프레임워크도 아니고, 앱과 모델 사이에 앉아 <code>add</code>로 저장하고 <code>search</code>로 꺼내는 층이다.</p>
+
+<figure>
+<img src="images/mem0.svg" alt="대화에서 사실을 추출해 저장하고 다음 요청에 관련 기억만 검색해 프롬프트에 넣는 Mem0 흐름도">
+<figcaption>대화 전체가 아니라 추출된 사실이 저장되고, 다음 요청에는 관련 기억만 들어간다.</figcaption>
+</figure>
+
+<h2>뭔지 한눈에</h2>
+<p>Mem0(멤제로)는 사용자·에이전트·실행 단위로 기억을 나눠 저장한다. "커피는 디카페인으로", "지난달에 이사했다" 같은 사실이 대화가 끝나도 남고, 다음 세션에서 관련 질문이 오면 그 조각만 검색해 프롬프트에 넣을 수 있다.</p>
+<p>쓰는 방법은 세 가지다. Python·TypeScript 라이브러리를 앱에 직접 붙이는 방식, Docker Compose로 셀프호스팅 서버를 띄우는 방식, 그리고 API 키로 쓰는 관리형 플랫폼이다. 라이브러리와 서버는 Apache-2.0 오픈소스이고, 플랫폼은 같은 핵심 로직에 호스팅과 관리 화면, 일부 전용 기능을 얹은 서비스다.</p>
+
+<h2>핵심 동작 원리</h2>
+<p>저장은 추출이다. <code>add</code>에 대화 턴을 넘기면 LLM이 한 번 호출되어 재사용할 사실만 뽑아낸다. 2026년 4월 바뀐 현재 알고리즘은 ADD-only, 즉 추가만 한다. 기존 기억을 덮어쓰거나 지우지 않으므로, 이사 전 주소와 이사 후 주소가 시간 맥락과 함께 둘 다 남는다. 중복은 해시로 걸러지고, 각 기억은 임베딩되어 벡터 저장소에 들어간다.</p>
+<p>검색은 한 가지 신호만 보지 않는다. 의미 유사도, BM25 키워드 매칭, 기억 속 인물·장소 같은 개체(entity) 일치를 함께 채점해 순위를 매긴다. 플랫폼에서는 여기에 개체들을 잇는 그래프 메모리와, 질문의 시간 표현에 맞춰 날짜 메타데이터를 채점하는 시간 추론이 더해진다. 이 둘은 오픈소스에는 없다. 오픈소스에서 그래프 메모리 연동은 현재 알고리즘으로 넘어오며 제거됐다.</p>
+<p>중요한 점은 무엇을 프롬프트에 넣을지 최종 결정은 앱이 한다는 것이다. Mem0는 후보를 순위대로 돌려줄 뿐이라, 몇 개를 넣을지, 민감한 기억을 어떻게 거를지는 여전히 개발자 몫이다.</p>
+
+<h2>기존 스택에 없는 칸</h2>
+<p>지금 챙기는 도구들과 나란히 놓으면 빈칸이 분명하다. LiteLLM은 모델 호출을 중계하고, vLLM은 모델을 서빙하고, Langfuse는 실행 기록을 남기고, LangGraph는 에이전트 흐름과 상태를 관리한다. Hermes Agent와 Claude Code는 에이전트 그 자체이고, RisingWave는 스트리밍 데이터 쪽이다.</p>
+<p>어느 것도 "사용자별로 오래 남는 사실을 뽑아 저장하고, 다음 세션에 골라 꺼내는" 일을 맡지 않는다. LangGraph의 체크포인트는 한 실행의 상태를 이어주는 것이지, 대화에서 사실을 추출해 장기 기억으로 정리하는 정책이 아니다. Mem0가 들어갈 자리는 바로 그 정책 층이다.</p>
+
+<h2>써볼 만한 경우, 아닌 경우</h2>
+<table>
+  <thead>
+    <tr><th>상황</th><th>판단</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>사용자가 여럿이고 세션이 자주 끊기는 챗봇·에이전트</td><td>맞는다. 사용자 단위 기억 분리가 핵심 기능이다.</td></tr>
+    <tr><td>긴 대화 기록을 매번 통째로 넣고 있어 토큰 비용이 부담될 때</td><td>맞는다. 관련 사실만 꺼내 넣는 구조로 바꿀 수 있다.</td></tr>
+    <tr><td>한 번 쓰고 버리는 단발성 작업, 상태가 필요 없는 파이프라인</td><td>아니다. 저장·검색 층을 얹을 이유가 없다.</td></tr>
+    <tr><td>기억이 틀리면 안 되는 업무(결제 정보, 확정된 계약 조건 등)</td><td>조심해야 한다. 추출은 LLM 판단이라 원본 DB를 대체할 수 없다.</td></tr>
+    <tr><td>개인정보를 외부 서비스에 둘 수 없을 때</td><td>플랫폼이 아니라 오픈소스 셀프호스팅으로 가야 한다.</td></tr>
+  </tbody>
+</table>
+<p>가격은 시작이 가볍다. 플랫폼 무료 플랜은 첫 30일 월 1만 건 저장·1천 건 검색까지 모델 호출 비용을 Mem0가 대고, 이후에는 자기 LLM 키를 연결하면 월 5만 건 저장·1만 건 검색까지 Mem0 요금 없이 쓸 수 있다. 대신 그때부터 추출 호출 비용은 자기 계정으로 나간다. 오픈소스는 라이선스 비용이 없지만 LLM·임베딩·벡터 DB 비용과 운영은 전부 자기 몫이다.</p>
+
+<h2>한계와 주의</h2>
+<p>첫째, ADD-only는 양날이다. 기록이 사라지지 않는 대신 낡은 사실이 쌓인다. 검색 순위가 시간 맥락을 잘 반영하지 못하면 에이전트가 옛 정보를 최신처럼 말할 수 있고, 정리·삭제 정책을 앱 쪽에서 따로 설계해야 한다.</p>
+<p>둘째, 벤치마크 숫자는 조건을 봐야 한다. 공식 문서의 LoCoMo 92.5, LongMemEval 94.4는 관리형 플랫폼 기준이고, 쿼리당 평균 7천 토큰 미만을 쓴다고 적혀 있다. 다만 상위 200개 기억을 가져오는 설정(top_200)에서의 수치이고, 오픈소스 SDK에는 플랫폼의 독점 최적화가 빠져 있어 같은 숫자가 나오지 않는다고 문서 스스로 밝힌다.</p>
+<p>셋째, 한국어 근거가 얇다. 공식 문서에서 한국어 벤치마크를 찾지 못했다. 한국어 대화의 추출 품질은 결국 연결한 LLM과 임베딩 모델에 달렸고, 오픈소스의 키워드·개체 추출용 NLP 구성요소는 영어 모델(en_core_web_sm) 기준이라 한국어에서 같은 효과가 나는지 확인되지 않았다.</p>
+<p>넷째, 최근 보안 사고가 있었다. 2026년 12월 6~8일, 내부 시크릿을 이용해 721개 계정에 무단 접근한 사건이 있었고, 일부 계정의 저장된 기억이 읽히고 두 계정에서는 삭제됐다. 12월 18일 공개된 사후 보고서 시점에도 시크릿이 어떻게 유출됐는지는 조사 중이라고 적혀 있다. 기억을 맡기는 서비스인 만큼, 플랫폼을 쓴다면 이 후속 조치를 지켜볼 필요가 있다. 셀프호스팅이면 이 사고의 직접 영향은 없지만, 그만큼 보안 책임이 자기 쪽으로 온다.</p>
+
+<h2>워치리스트에 넣을 만한가</h2>
+<p>넣을 만하다. 기존 스택에 없는 장기 기억 층이고, 오픈소스로 직접 돌려볼 수 있어 판단 재료가 빨리 쌓인다. 다만 플랫폼 가격 정책이 2026년 10월에 바뀌었고 보안 사고 후속도 남아 있어, 릴리스보다 정책·사고 후속 변화를 챙기는 쪽으로 보는 게 맞다.</p>
+
+<p class="news-source">기준: 2026년 12월 24일 확인한 공식 문서와 원본 — <a href="https://docs.mem0.ai/core-concepts/how-it-works">동작 원리</a>, <a href="https://docs.mem0.ai/platform/platform-vs-oss">플랫폼과 오픈소스 비교</a>, <a href="https://docs.mem0.ai/core-concepts/memory-evaluation">메모리 평가</a>, <a href="https://mem0.ai/pricing">가격</a>, <a href="https://github.com/mem0ai/mem0">GitHub</a>, <a href="https://mem0.ai/blog/postmortem-december-2026-security-incident">2026년 12월 보안 사고 사후 보고서</a>. 벤치마크 수치는 관리형 플랫폼 기준이며, 한국어 성능 근거는 공식 문서에서 확인하지 못했다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js" data-repo="restato/notes" data-repo-id="R_kgDOWQg_wg" data-category="Announcements" data-category-id="DIC_kwDOWQg_w84C2M7d" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="ko" data-loading="lazy" crossorigin="anonymous" async></script>
+  </section>
+  </main>
+  <footer><span>© 2026 노트</span><span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span></footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
