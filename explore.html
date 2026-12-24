@@ -25,6 +25,7 @@
   <meta name="twitter:image:alt" content="탐색 — 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="stylesheet" href="home-layout.css?v=202612241944">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -48,7 +49,7 @@
   }
   </script>
 </head>
-<body>
+<body class="explore-page">
   <header class="site-header">
     <a class="logo" href="./">노트</a>
     <nav>
@@ -59,74 +60,63 @@
     </nav>
   </header>
   <main>
-    <nav class="explore-tabs" aria-label="탐색">
-      <a href="models.html">모델</a>
-      <a href="gpus.html">GPU</a>
-      <a href="stt.html">STT</a>
-      <a href="decision.html">디시전</a>
-      <a href="small-model.html">작은 모델</a>
-      <a href="games.html">게임</a>
-      <a href="tools.html">도구</a>
-      <a href="mcp.html">MCP</a>
-      <a href="recipes.html">레시피</a>
-      <a href="calculator.html">계산기</a>
-    </nav>
-    <section class="hero">
+    <section class="hero compact">
       <p class="eyebrow">탐색</p>
-      <h1>한눈에 보고,<br>비교해서 고르기.</h1>
-      <p class="lead">글은 피드에서 흘려보고, 숫자로 비교할 건 여기서 봅니다. 모델과 장비, 도구와 비용까지.</p>
+      <h1>한눈에 보고, 비교해서 고르기.</h1>
+      <p class="lead">모델·장비·도구를 비교하고, 직접 실험해 보세요.</p>
     </section>
-    <section class="series-section">
+    <section class="explore-group" aria-labelledby="explore-group-0">
+      <h2 id="explore-group-0">모델과 인프라</h2>
       <div class="series-grid explore-grid">
         <a class="post-card explore-card" href="models.html">
-          <p class="post-meta">모델</p>
           <h3>모델 한눈에</h3>
           <p>다운로드, 좋아요, 업데이트, VRAM과 비용까지. 지금 트렌딩도 여기서 봅니다.</p>
         </a>
         <a class="post-card explore-card" href="gpus.html">
-          <p class="post-meta">GPU</p>
           <h3>GPU 한눈에</h3>
           <p>VRAM과 대역폭, 클라우드 비용, 어떤 모델이 올라가는지까지.</p>
         </a>
         <a class="post-card explore-card" href="stt.html">
-          <p class="post-meta">STT</p>
           <h3>STT 모델 비교</h3>
           <p>Transcribe 2, Qwen3-ASR, Whisper를 한국어 기준으로 비교하고 데모도 해봅니다.</p>
         </a>
         <a class="post-card explore-card" href="decision.html">
-          <p class="post-meta">디시전</p>
           <h3>디시전 모델 비교</h3>
           <p>Jev부터 Solar Decide까지, 단가와 자체 호스팅, 한국어 근거를 한눈에 봅니다.</p>
         </a>
-        <a class="post-card explore-card" href="small-model.html">
-          <p class="post-meta">작은 모델</p>
-          <h3>작은 모델 실험실</h3>
-          <p>0.6B와 1.7B를 브라우저에서 직접 돌려 한국어 과제의 경계선을 봅니다.</p>
-        </a>
-        <a class="post-card explore-card" href="games.html">
-          <p class="post-meta">게임</p>
-          <h3>눌러 보면서 이해하기</h3>
-          <p>AI력 테스트부터 토큰 아끼기, 다음 토큰 게임까지 모아 뒀습니다.</p>
-        </a>
+      </div>
+    </section>
+    <section class="explore-group" aria-labelledby="explore-group-1">
+      <h2 id="explore-group-1">개발과 운영</h2>
+      <div class="series-grid explore-grid">
         <a class="post-card explore-card" href="tools.html">
-          <p class="post-meta">도구</p>
           <h3>챙겨보는 도구들</h3>
           <p>LiteLLM부터 RisingWave까지, 최신 버전과 릴리스 흐름을 모아 둡니다.</p>
         </a>
         <a class="post-card explore-card" href="mcp.html">
-          <p class="post-meta">MCP</p>
           <h3>MCP 주제 허브</h3>
           <p>도구 연결 표준의 구조와 보안, 서버 만들기부터 실무 적용까지 모아 둡니다.</p>
         </a>
         <a class="post-card explore-card" href="recipes.html">
-          <p class="post-meta">레시피</p>
           <h3>실전 레시피</h3>
           <p>자주 하는 구성을 목표, 준비물, 단계, 주의점 순서로 정리했습니다.</p>
         </a>
         <a class="post-card explore-card" href="calculator.html">
-          <p class="post-meta">계산기</p>
           <h3>API vs 셀프호스팅</h3>
           <p>토큰량과 GPU 비용을 넣어 어느 쪽이 싼지, 손익분기점은 어디인지 계산합니다.</p>
+        </a>
+      </div>
+    </section>
+    <section class="explore-group" aria-labelledby="explore-group-2">
+      <h2 id="explore-group-2">직접 실험</h2>
+      <div class="series-grid explore-grid">
+        <a class="post-card explore-card" href="small-model.html">
+          <h3>작은 모델 실험실</h3>
+          <p>0.6B와 1.7B를 브라우저에서 직접 돌려 한국어 과제의 경계선을 봅니다.</p>
+        </a>
+        <a class="post-card explore-card" href="games.html">
+          <h3>눌러 보면서 이해하기</h3>
+          <p>AI력 테스트부터 토큰 아끼기, 다음 토큰 게임까지 모아 뒀습니다.</p>
         </a>
       </div>
     </section>

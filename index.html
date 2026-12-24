@@ -15,6 +15,7 @@
   <meta property="og:locale" content="ko_KR">
     <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="stylesheet" href="home-layout.css?v=202612241944">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -70,30 +71,21 @@
   <main>
     <section class="hero home-hero">
       <p class="eyebrow">LLM 도구 · 모델 · 실무 기록</p>
-      <h1>도구와 모델을 쓰면서<br>배운 것들.</h1>
-      <p class="lead">새 글, 짧은 팁, 모아 둔 링크와 새 모델 소식을 최신순으로 흘려보냅니다. 긴 글은 왜 바뀌었고 무엇을 조심해야 하는지까지 풀어서 적습니다.</p>
+      <h1>도구와 모델을 쓰면서 배운 것들.</h1>
+      <p class="lead">AI 모델과 도구의 변화, 그리고 실무에 바로 쓰는 팁을 모았습니다.</p>
     </section>
 
-    <nav class="menu-strip" aria-label="메뉴 요약">
-      <div class="menu-strip-track">
-        <a class="menu-card" href="models.html"><span class="menu-card-top"><strong>모델</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">다운로드·VRAM·비용, 트렌딩까지</span><span class="menu-card-stat" id="menu-trending">주요 모델 20개</span></a>
-        <a class="menu-card" href="gpus.html"><span class="menu-card-top"><strong>GPU</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">VRAM·대역폭·클라우드 비용</span><span class="menu-card-stat">14종 비교</span></a>
-        <a class="menu-card" href="stt.html"><span class="menu-card-top"><strong>STT</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">한국어 기준으로 골라 비교</span><span class="menu-card-stat">모델 6개 · 데모</span></a>
-        <a class="menu-card" href="decision.html"><span class="menu-card-top"><strong>디시전</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">단가·자체 호스팅·한국어 근거</span><span class="menu-card-stat">모델 8개</span></a>
-        <a class="menu-card" href="small-model.html"><span class="menu-card-top"><strong>작은 모델</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">브라우저에서 직접 돌리는 실험</span><span class="menu-card-stat">0.6B vs 1.7B</span></a>
-        <a class="menu-card" href="games.html"><span class="menu-card-top"><strong>게임</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">AI력 테스트·토큰 아끼기</span><span class="menu-card-stat">게임 4개 + 실험</span></a>
-        <a class="menu-card" href="tools.html"><span class="menu-card-top"><strong>도구</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">챙겨보는 도구 최신 버전</span><span class="menu-card-stat">도구 7개</span></a>
-        <a class="menu-card" href="mcp.html"><span class="menu-card-top"><strong>MCP</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">도구 연결 표준, 구조와 보안</span><span class="menu-card-stat">주제 허브</span></a>
-        <a class="menu-card" href="recipes.html"><span class="menu-card-top"><strong>레시피</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">자주 하는 구성, 단계별로</span><span class="menu-card-stat">레시피 6개</span></a>
-        <a class="menu-card" href="calculator.html"><span class="menu-card-top"><strong>계산기</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">API vs 셀프호스팅 비용</span><span class="menu-card-stat">손익분기 계산</span></a>
-        <a class="menu-card" href="links.html"><span class="menu-card-top"><strong>링크</strong><span class="menu-card-arrow" aria-hidden="true">›</span></span><span class="menu-card-desc">매일 모아 두는 오늘의 링크</span><span class="menu-card-stat">링크 27개</span></a>
-      </div>
+    <nav class="home-shortcuts" aria-label="주요 비교 도구">
+      <a href="models.html">모델 비교</a>
+      <a href="gpus.html">GPU 비교</a>
+      <a href="mcp.html">MCP</a>
+      <a class="all-tools" href="explore.html">탐색 전체</a>
     </nav>
 
 
     <span id="recent" class="feed-anchor" aria-hidden="true"></span>
     <section id="feed" class="feed-section" aria-labelledby="feed-title">
-      <h2 class="sr-only" id="feed-title">피드</h2>
+      <h2 class="feed-heading" id="feed-title">최신 피드</h2>
       <div class="feed-filters" role="group" aria-label="피드 분류">
         <button class="feed-filter active" type="button" data-feed-filter="all" aria-pressed="true">전체 <span class="feed-filter-count"></span></button>
         <button class="feed-filter" type="button" data-feed-filter="post" aria-pressed="false">글 <span class="feed-filter-count"></span></button>
@@ -107,9 +99,9 @@
       <noscript><p class="feed-empty">피드를 보려면 자바스크립트가 필요합니다. <a href="series-model.html">시리즈에서 글 보기</a></p></noscript>
     </section>
     <section id="popular" class="recent-section" aria-labelledby="popular-title">
-      <h2 class="section-title" id="popular-title">많이 읽는 글</h2>
-      <p class="popular-note">시리즈별로 골라 둔 대표 글입니다.</p>
-      <ol class="popular-list" id="popular-list"><li class="popular-loading">글을 불러오는 중입니다.</li></ol>
+      <h2 class="section-title" id="popular-title">시리즈별 대표 글</h2>
+      <p class="popular-note">최근 글을 시리즈별로 하나씩 골랐습니다.</p>
+      <ul class="popular-list" id="popular-list"><li class="popular-loading">글을 불러오는 중입니다.</li></ul>
     </section>
 
     <section id="series" class="series-section">
@@ -154,6 +146,6 @@
   </footer>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="blog.js?v=202612141250" defer></script>
-  <script src="home-feed.js?v=202612141830" defer></script>
+  <script src="home-feed.js?v=202612241944" defer></script>
 </body>
 </html>

@@ -329,8 +329,8 @@
     sorted.forEach(function (post) {
       if (picked.length < 5 && post.series !== "소개" && picked.indexOf(post) === -1) picked.push(post);
     });
-    target.innerHTML = picked.slice(0, 5).map(function (post, index) {
-      return '<li><span class="popular-rank" aria-label="' + (index + 1) + '번째">' + (index + 1) + "</span>" +
+    target.innerHTML = picked.slice(0, 5).map(function (post) {
+      return "<li>" +
         '<p class="post-meta"><span class="tag">' + esc(post.series) + '</span> <time datetime="' + esc(post.date) + '">' +
         esc(dateLabel(post.date)) + "</time></p>" +
         '<h3><a href="' + esc(safeUrl(post.url, false)) + '">' + esc(post.title) + "</a></h3>" +
@@ -386,14 +386,4 @@
     }
   });
 
-  // 메뉴 카드: 모델 카드에 트렌딩 1위 녹이기
-  fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=1")
-    .then(function (response) { return response.ok ? response.json() : null; })
-    .then(function (data) {
-      if (!data || !data.length) return;
-      var el = document.getElementById("menu-trending");
-      if (!el) return;
-      el.textContent = "트렌딩 1위 " + data[0].id;
-      el.title = data[0].id;
-    }).catch(function () {});
 })();

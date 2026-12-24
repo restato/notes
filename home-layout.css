@@ -1,0 +1,71 @@
+/* 홈과 탐색 랜딩 전용. 나머지 글/도구의 디자인은 style.css를 따릅니다. */
+.home-page .home-hero {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 0 12px;
+}
+.home-page .home-hero .eyebrow { font-size: .8rem; margin-bottom: 7px; }
+.home-page .home-hero h1 {
+  font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+  line-height: 1.28;
+  margin-bottom: 8px;
+}
+.home-page .home-hero .lead { font-size: .94rem; }
+.home-shortcuts {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--feed-border);
+  font-size: .88rem;
+}
+.home-shortcuts a {
+  color: var(--text);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+.home-shortcuts .all-tools { color: var(--accent); margin-left: auto; }
+.home-page .feed-section { margin-top: 18px; }
+.feed-heading {
+  font-size: 1.2rem;
+  margin: 0 0 2px;
+  letter-spacing: -.02em;
+}
+
+/* 한 화면에서 목적별로 찾고, 같은 목록을 반복하지 않습니다. */
+.explore-page .hero.compact { padding: 30px 0 20px; }
+.explore-page .explore-group { margin: 18px 0 28px; }
+.explore-page .explore-group h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  letter-spacing: -.02em;
+}
+.explore-page .explore-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.explore-page .explore-card {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.explore-page .explore-card h3 { font-size: 1.08rem; margin: 0 0 4px; }
+.explore-page .explore-card p { font-size: .9rem; line-height: 1.5; }
+.explore-page .explore-card:hover { border-color: var(--accent); transform: none; box-shadow: none; }
+
+@media (max-width: 720px) {
+  .home-page .home-hero { padding: 22px 0 10px; }
+  .home-page .feed-section { margin-top: 14px; }
+  .home-shortcuts { gap: 4px 13px; padding-bottom: 8px; }
+  .home-shortcuts .all-tools { margin-left: auto; }
+  .explore-page .hero.compact { padding: 24px 0 10px; }
+  .explore-page .explore-group { margin: 14px 0 22px; }
+  .explore-page .explore-grid { grid-template-columns: 1fr; gap: 8px; }
+  .explore-page .explore-card { padding: 14px 16px; }
+}
