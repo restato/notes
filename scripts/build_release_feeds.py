@@ -56,7 +56,8 @@ def release_url(repo, tag):
     return f"https://github.com/{repo}/releases/tag/{quote(tag, safe='')}"
 
 
-def collect_items(watchlist, catalog, curated):
+def collect_items(watchlist, catalog, curated, review_state=None):
+    review_state = review_state or {}
     snapshots = {p["repo"].lower(): p for p in catalog.get("projects", [])}
     by_repo = {}
     for project in watchlist["projects"]:
@@ -94,6 +95,13 @@ def collect_items(watchlist, catalog, curated):
                 check_html = "<br>검증 제안: " + escape(check.strip()) if isinstance(check, str) and check.strip() else ""
                 notes.append(f'<li>{text}{check_html} <a href="{escape(source, quote=True)}">공식 근거</a></li>')
             desc = ("<ul>" + "".join(notes) + "</ul>") if notes else "<p>이 버전의 검토된 변경 요약은 아직 없습니다. 공식 릴리스 원문에서 확인하세요.</p>"
+            reviewed = review_state.get("reviews",{}).get(repo,{}).get(tag,{})
+            if reviewed.get("reviewed_at"):
+                desc += "<p>자동 원문 검토: "+escape(str(reviewed["reviewed_at"])[:10])+"</p>"
+                if reviewed.get("status")=="insufficient" and reviewed.get("reason"):
+                    desc += "<p>상세 확인 불가: "+escape(str(reviewed["reason"]))+"</p>"
+                if row.get("source_hash") and row.get("source_hash")!=reviewed.get("source_hash"):
+                    desc += "<p>공식 본문 개정 감지 · 재검토 대기</p>"
             labels = {"breaking":"호환성","config":"설정","performance":"성능·비용","security":"보안","feature":"기능","fix":"수정"}
             signals = []
             for signal in row.get("signals", []):
@@ -149,8 +157,8 @@ def render(projects, path, name):
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
-def generate(watchlist, catalog, curated, out_dir):
-    projects = collect_items(watchlist, catalog, curated)
+def generate(watchlist, catalog, curated, out_dir, review_state=None):
+    projects = collect_items(watchlist, catalog, curated, review_state)
     files = {feed_path(): render(projects, feed_path(), "전체 도구")}
     for p in projects:
         path = feed_path(p["repo"])
@@ -168,7 +176,9 @@ def main():
     parser.add_argument("--out-dir", type=Path, default=None, help="output root (defaults to --root)")
     args = parser.parse_args()
     inputs = [json.loads((args.root / f).read_text(encoding="utf-8")) for f in ("watchlist.json", "release-catalog.json", "release-curated.json")]
-    files = generate(*inputs, args.out_dir or args.root)
+    state_path = args.root / "release-review-state.json"
+    state=json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    files = generate(*inputs, args.out_dir or args.root, state)
     print(f"release RSS: {len(files)} feeds")
     for path in files:
         print(path)

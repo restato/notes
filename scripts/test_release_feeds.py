@@ -41,6 +41,17 @@ class ReleaseFeedsTests(unittest.TestCase):
             self.assertIn("검토된 변경 요약은 아직 없습니다", tool_items[1].findtext("description"))
             self.assertEqual(items(results[feeds.feed_path("org/other")]), [])
 
+    def test_review_state_annotation(self):
+        watch={"projects":[{"name":"A","repo":"a/b"}]}
+        cat={"projects":[{"repo":"a/b","status":"fresh","releases":[{"tag":"v1.0.0","date":"2026-12-24","source_hash":"a"*64,"url":"https://github.com/a/b/releases/tag/v1.0.0"}]}]}
+        state={"reviews":{"a/b":{"v1.0.0":{"status":"insufficient","reviewed_at":"2026-12-24T00:00:00Z","source_hash":"b"*64,"reason":"구체적 변경 미공개"}}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            results=feeds.generate(watch,cat,{"a/b":{"v1.0.0":[]}},Path(tmp),state)
+            description=items(results[feeds.feed_path()])[0].findtext("description")
+            self.assertIn("자동 원문 검토: 2026-12-24",description)
+            self.assertIn("상세 확인 불가: 구체적 변경 미공개",description)
+            self.assertIn("재검토 대기",description)
+
     def test_paths_and_official_sources(self):
         for invalid in ("../bad", "abc/..", "my/repo/extra", "", "https://a.b"):
             with self.assertRaises(ValueError):

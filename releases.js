@@ -40,7 +40,7 @@
   if(typeof document==="undefined")return;
   const $=id=>document.getElementById(id), projectEl=$("release-project"), fromEl=$("release-from"), toEl=$("release-to");
   const result=$("release-result"), err=$("release-error"), fresh=$("release-fresh");
-  let catalog, curated={};
+  let catalog, curated={}, reviewState={}, reviewQueue={pending:[]};
   const node=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x;};
   function link(text,url,repo){const safe=verifiedURL(url,repo);if(!safe)return node("span",text);const a=node("a",text);a.href=safe;a.target="_blank";a.rel="noopener noreferrer";return a;}
   function setOptions(el,items){el.replaceChildren(...items.map(o=>{const opt=node("option",o.text);opt.value=o.value;return opt;}));}
@@ -69,8 +69,12 @@
     err.hidden=true;result.hidden=false;
     const reviewed=walkReviewed(range,curated,p.repo);
     const stable=range.rows.filter(r=>!r.reference).length, refs=range.rows.length-stable;
+    const reviewMeta=reviewState.reviews?.[p.repo]||{};
+    const pending=new Set((reviewQueue.pending||[]).filter(r=>r.repo===p.repo).map(r=>r.tag));
+    const pendingCount=range.rows.filter(r=>pending.has(r.tag)).length;
+    const insufficientCount=range.rows.filter(r=>reviewMeta[r.tag]?.status==="insufficient").length;
     $("release-range").textContent=p.name+" · "+range.start.tag+" → "+range.end.tag;
-    $("release-coverage").textContent="정식 "+stable+"개"+(refs?" · 참고 RC "+refs+"개":"")+" · 확인된 주요 변경 "+reviewed.length+"건"+(range.uncertain?" · 원문 상세 부족 "+range.uncertain+"개":"")+(range.excluded.length?" · 목표 발행 이후 제외 "+range.excluded.length+"개":"")+(range.reverseDate?" · 현재 버전의 발행일이 목표보다 늦습니다. 브랜치 확인 필요.":"");
+    $("release-coverage").textContent="정식 "+stable+"개"+(refs?" · 참고 RC "+refs+"개":"")+" · 확인된 주요 변경 "+reviewed.length+"건"+(pendingCount?" · 원문 검토 대기 "+pendingCount+"개":"")+(insufficientCount?" · 상세 확인 불가 "+insufficientCount+"개":"")+(range.uncertain?" · 원문 상세 부족 "+range.uncertain+"개":"")+(range.excluded.length?" · 목표 발행 이후 제외 "+range.excluded.length+"개":"")+(range.reverseDate?" · 현재 버전의 발행일이 목표보다 늦습니다. 브랜치 확인 필요.":"");
     const diff=$("release-diff");diff.href="https://github.com/"+p.repo+"/compare/"+encodeURIComponent(range.start.tag)+"..."+encodeURIComponent(range.end.tag);
     $("release-metrics").replaceChildren(...Object.entries(categories).map(([k,label])=>{const d=node("div",null,"release-stat");d.append(node("span",label),node("b",String(range.metrics[k])));return d;}));
     const reviewBox=$("release-reviewed");reviewBox.replaceChildren();
@@ -79,13 +83,23 @@
       const item=node("article",null,"release-change"),meta=node("div"),body=node("div");
       meta.append(node("span",categories[x.category],"release-label"),node("p",x.tag+(x.reference?" · RC 참고":"")));
       body.append(node("p",x.summary),node("p","검증: "+x.check,"release-check"));
-      const source=node("p",null,"release-source");source.append(link("공식 근거 ↗",x.source,p.repo));body.append(source);item.append(meta,body);reviewBox.append(item);
+      const source=node("p",null,"release-source");source.append(link("공식 근거 ↗",x.source,p.repo));
+      const metaState=reviewMeta[x.tag];
+      if(metaState?.reviewed_at)source.append(document.createTextNode(" · 자동 원문 검토 "+String(metaState.reviewed_at).slice(0,10)));
+      if(pending.has(x.tag))source.append(document.createTextNode(" · 원문 재검토 대기"));
+      body.append(source);item.append(meta,body);reviewBox.append(item);
     });
     const versionBox=$("release-versions");versionBox.replaceChildren();
     range.rows.forEach((r,i)=>{
       const d=node("details",null,"release-version"), s=node("summary");
       s.append(node("strong",r.tag+(r.reference?" (RC 참고)":"")),node("span",r.date),node("span",r.notes==="notes"?"원문 있음":"상세 변경 미공개/부족"));
+      const checked=reviewMeta[r.tag];
+      if(pending.has(r.tag))s.append(node("span","원문 검토 대기","release-review-tag"));
+      else if(checked?.status==="reviewed")s.append(node("span","자동 원문 검토 완료","release-review-tag"));
+      else if(checked?.status==="insufficient")s.append(node("span","상세 확인 불가","release-review-tag"));
+      else if(Array.isArray(curated[p.repo]?.[r.tag])&&curated[p.repo][r.tag].length)s.append(node("span","공식 근거 요약","release-review-tag"));
       d.append(s);d.open=i===0;
+      if(checked?.status==="insufficient"&&checked.reason)d.append(node("p",checked.reason));
       const lead=node("p",null);lead.append(link("공식 릴리스 원문 ↗",r.url,p.repo));d.append(lead);
       if(r.signals?.length){
         const list=node("ul");
@@ -100,9 +114,9 @@
     try{const url=new URL(location.href);url.searchParams.set("tool",p.repo);url.searchParams.set("from",fromEl.value);url.searchParams.set("to",toEl.value);history.replaceState(null,"",url);}catch(_){}
   }
   function read(url){return fetch(url,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("unavailable");return r.json();});}
-  Promise.all([read("release-catalog.json"),read("release-curated.json").catch(()=>({}))]).then(([data,cur])=>{
+  Promise.all([read("release-catalog.json"),read("release-curated.json").catch(()=>({})),read("release-review-state.json").catch(()=>({})),read("release-review-queue.json").catch(()=>({pending:[]}))]).then(([data,cur,state,queue])=>{
     if(!Array.isArray(data.projects)||!data.projects.length)throw Error("invalid catalog");
-    catalog=data;curated=cur;
+    catalog=data;curated=cur;reviewState=state;reviewQueue=queue;
     setOptions(projectEl,data.projects.map(p=>({value:p.repo,text:p.name})));projectEl.disabled=false;
     const params=new URLSearchParams(location.search),requested=params.get("tool");
     projectEl.value=(data.projects.some(p=>p.repo===requested)?requested:data.projects.some(p=>p.repo==="vllm-project/vllm")?"vllm-project/vllm":data.projects[0].repo);

@@ -46,6 +46,8 @@ jobs:
           fi
           python3 scripts/build_release_catalog.py
           cp release-catalog.json /tmp/notes-release-cache/release-catalog.json
+      - name: Build and validate release review queue
+        run: python3 scripts/build_release_review_queue.py
       - name: Generate tool release RSS feeds
         run: python3 scripts/build_release_feeds.py
       - name: Test portal data

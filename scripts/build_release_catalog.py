@@ -7,6 +7,7 @@ not git ancestry. Curated, reviewed summaries live separately.
 """
 import argparse
 import concurrent.futures
+import hashlib
 from datetime import datetime, timezone
 import json
 import os
@@ -90,7 +91,7 @@ def parse_releases(raw, repo):
         url = f"https://github.com/{repo}/releases/tag/{tag}"
         rows = signal_rows(body, repo)
         kind = "notes" if len(body.strip()) >= 200 or rows else ("reference" if body.strip() else "empty")
-        item = {"tag":tag,"date":date[:10],"url":url,"notes":kind,"signals":rows}
+        item = {"tag":tag,"date":date[:10],"url":url,"notes":kind,"signals":rows,"source_hash":hashlib.sha256(body.encode("utf-8")).hexdigest()}
         if candidate:
             item["reference"] = True
             refs[tag] = item

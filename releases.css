@@ -28,3 +28,5 @@
 .release-meta button{border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;padding:7px 12px;min-height:36px;cursor:pointer;font:inherit;font-weight:650}
 .release-meta button:disabled{border-color:var(--border);background:var(--bg);color:var(--muted);cursor:default}
 .release-selection-note{margin:8px 0 0;color:var(--muted);font-size:.78rem;line-height:1.5}
+
+.release-version summary .release-review-tag{color:var(--accent);font-weight:600;border-radius:5px;background:var(--accent-soft);padding:1px 6px}
