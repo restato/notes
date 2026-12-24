@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="ai-db-title ai-db-desc" data-motion-mode="none" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="ai-db-title">AI 데이터베이스 여섯 자리</title><desc id="ai-db-desc">에이전트 앱 아래 선택적 메모리 층이 있고, 그 아래 임베디드 LanceDB와 DuckDB, 서버형 pgvector와 Qdrant와 Milvus, 그래프 Neo4j로 나뉘는 AI DB 층 지도</desc>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#0b7285">비교 분석 · AI 데이터베이스</text>
+<text x="72" y="152" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-1">대부분은</text>
+<text x="72" y="224" font-size="54" font-weight="700" fill="#0b7285" letter-spacing="-1">pgvector로 시작</text>
+<text x="72" y="282" font-size="23" fill="#6e6e73">전용 DB는 이유가 생길 때</text>
+<text x="72" y="318" font-size="23" fill="#6e6e73">층별로 대표 여섯만 비교</text>
+<line x1="72" y1="372" x2="560" y2="372" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="492" font-size="96" font-weight="700" fill="#0b7285" letter-spacing="-2">6자리</text>
+<text x="72" y="540" font-size="22" font-weight="700" fill="#1d1d1f">임베디드 · 서버 · 그래프</text>
+<text x="72" y="574" font-size="20" fill="#6e6e73">형태가 다르면 운영도 다르다</text>
+
+<rect x="640" y="64" width="488" height="72" rx="14" fill="#1d1d1f"/>
+<text x="672" y="98" font-size="24" font-weight="700" fill="#ffffff">에이전트 · RAG 앱</text>
+<text x="672" y="124" font-size="17" fill="#d2d2d7">질문하고, 기억하고, 찾아 쓴다</text>
+<line x1="884" y1="136" x2="884" y2="158" stroke="#86868b" stroke-width="3"/><path d="M876 150 L884 160 L892 150" fill="none" stroke="#86868b" stroke-width="3"/>
+
+<rect x="640" y="162" width="488" height="72" rx="14" fill="#ffffff" stroke="#0b7285" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="672" y="196" font-size="24" font-weight="700" fill="#0b7285">메모리 층 (선택) · Mem0</text>
+<text x="672" y="222" font-size="17" fill="#6e6e73">사실 추출·검색 정책 — DB는 아래에서 빌린다</text>
+<line x1="884" y1="234" x2="884" y2="256" stroke="#86868b" stroke-width="3"/><path d="M876 248 L884 258 L892 248" fill="none" stroke="#86868b" stroke-width="3"/>
+
+<rect x="640" y="260" width="488" height="104" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="672" y="296" font-size="17" font-weight="700" letter-spacing="2" fill="#6e6e73">임베디드 · 프로세스 안</text>
+<text x="672" y="334" font-size="27" font-weight="700" fill="#1d1d1f">LanceDB · DuckDB</text>
+
+<rect x="640" y="380" width="488" height="104" rx="14" fill="#0b7285"/>
+<text x="672" y="416" font-size="17" font-weight="700" letter-spacing="2" fill="#cdeef5">서버 · 확장하거나 전용으로</text>
+<text x="672" y="454" font-size="27" font-weight="700" fill="#ffffff">pgvector · Qdrant · Milvus</text>
+
+<rect x="640" y="500" width="488" height="104" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="672" y="536" font-size="17" font-weight="700" letter-spacing="2" fill="#6e6e73">그래프 · 관계가 본체</text>
+<text x="672" y="574" font-size="27" font-weight="700" fill="#1d1d1f">Neo4j</text>
+</svg>
