@@ -1,0 +1,41 @@
+/* 실무 가이드: 기존 노트의 색상 및 글꼴 변수를 사용합니다. */
+.guides-page .hero.compact { padding: 30px 0 16px; }
+.guide-jump { display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 0 0 22px; }
+.guide-jump a {
+  background: var(--surface); color: var(--text); border: 1px solid transparent;
+  border-radius: 8px; padding: 7px 12px; font-size: .85rem; font-weight: 550;
+}
+.guide-jump a:hover, .guide-jump a:focus-visible { border-color: var(--accent); text-decoration: none; }
+.guide-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; align-items: start; }
+.guide-card { border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; scroll-margin-top: 92px; }
+.guide-card:target { border-color: var(--accent); }
+.guide-domain { font-size: .78rem; color: var(--accent); font-weight: 650; letter-spacing: .015em; }
+.guide-card-head h2 { font-size: 1.25rem; line-height: 1.35; letter-spacing: -.02em; margin: 4px 0 5px; }
+.guide-card-head p { font-size: .91rem; line-height: 1.5; color: var(--muted); margin: 0; }
+.guide-steps { list-style: none; counter-reset: step; margin: 19px 0 15px; padding: 0; }
+.guide-steps li { counter-increment: step; position: relative; min-width: 0; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 11px; margin-bottom: 15px; align-items: start; }
+.guide-steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 50%; font-weight: 650; color: var(--muted); font-size: .8rem; background: var(--bg); z-index: 1; }
+.guide-steps li:not(:last-child)::after { content: ""; width: 1px; position: absolute; left: 13px; top: 28px; bottom: -15px; background: var(--border); }
+.guide-stage { display: block; color: var(--muted); font-size: .73rem; font-weight: 600; line-height: 1.4; }
+.guide-steps a { color: var(--text); font-size: .97rem; font-weight: 650; display: block; line-height: 1.4; margin-top: 3px; }
+.guide-steps a:hover { color: var(--accent); }
+.guide-steps p { color: var(--muted); font-size: .84rem; line-height: 1.5; margin: 3px 0 0; }
+.guide-action { display: block; padding: 10px 12px; background: var(--accent-soft); color: var(--accent); font-size: .86rem; font-weight: 650; border-radius: 8px; }
+.guide-latest:not([hidden]) { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 11px; }
+.guide-latest h3 { font-size: .78rem; color: var(--muted); margin: 0 0 4px; font-weight: 650; }
+.guide-latest ul { margin: 0; padding: 0; list-style: none; }
+.guide-latest li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; line-height: 1.4; }
+.guide-latest a { font-size: .86rem; color: var(--text); }
+.guide-latest time { font-size: .75rem; color: var(--muted); white-space: nowrap; flex: none; }
+.guide-note { font-size: .79rem; line-height: 1.6; color: var(--muted); margin: 16px 0 0; }
+@media (max-width: 720px) {
+  .guides-page .hero.compact { padding: 24px 0 12px; }
+  .guide-jump { padding-bottom: 15px; }
+  .guide-jump a { font-size: .82rem; min-height: 36px; padding: 6px 10px; }
+  .guide-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .guide-card { padding: 18px; scroll-margin-top: 75px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guides-page { scroll-behavior: auto; }
+  .guides-page .hero { animation: none; }
+}

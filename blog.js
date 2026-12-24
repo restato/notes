@@ -34,7 +34,43 @@
     ".series-progress .bar i{display:block;height:100%;background:var(--accent);border-radius:999px}",
     ".takeaway{background:var(--surface);border-radius:20px;padding:28px 32px;margin-top:3rem}",
     ".takeaway h2{font-size:1.05rem;margin:0 0 .5rem}",
-    ".takeaway p{margin:0;color:var(--muted);line-height:1.65}"
+    ".takeaway p{margin:0;color:var(--muted);line-height:1.65}",
+    "article.article-ux{padding-top:52px}",
+    ".article-ux .reading-time{margin:.25rem 0 1.25rem;color:var(--muted);font-size:.87rem}",
+    ".article-ux .takeaway{margin:0 0 1rem;padding:14px 18px;background:var(--surface);border-radius:12px;border-left:3px solid var(--accent)}",
+    ".article-ux .takeaway h2{font-size:.8rem;color:var(--accent-strong);letter-spacing:0;margin:0 0 4px}",
+    ".article-ux .takeaway p{font-size:.98rem;line-height:1.6;color:var(--text)}",
+    ".article-ux .takeaway.summary-is-lead p{font-size:1.06rem}",
+    ".article-ux .toc-box{margin:0 0 1.5rem;padding:0;background:none;border-radius:12px;overflow:hidden}",
+    ".article-ux .toc-box summary{display:flex;align-items:center;gap:.6rem;padding:11px 14px;cursor:pointer;min-height:44px;font-size:.9rem;font-weight:700;list-style:none;color:var(--text)}",
+    ".article-ux .toc-box summary::-webkit-details-marker{display:none}",
+    ".article-ux .toc-box summary::after{content:'';width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);margin:0 3px 4px 0;flex:none}",
+    ".article-ux .toc-box[open] summary::after{transform:rotate(225deg);margin:4px 3px 0 0}",
+    ".article-ux .toc-count{margin-left:auto;color:var(--muted);font-size:.76rem;font-weight:500;white-space:nowrap}",
+    ".article-ux .toc-box nav{border-top:1px solid var(--border);padding:6px 10px 8px;max-height:min(40vh,280px);overflow:auto;overscroll-behavior:contain}",
+    ".article-ux .toc-box ol{list-style:none;margin:0;padding:0;line-height:1.4}",
+    ".article-ux .toc-box li{margin:0}",
+    ".article-ux .toc-box li.toc-sub{margin:0 0 0 14px;font-size:.88rem}",
+    ".article-ux .toc-box a{display:block;padding:7px 10px;border-radius:6px;font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}",
+    ".article-ux .toc-box a[aria-current='location']{background:var(--accent-soft);color:var(--accent-strong);font-weight:650}",
+    ".article-ux .toc-box a:hover{background:var(--surface)}",
+    ".article-ux .toc-box summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}",
+    ".article-ux .diagram-figure-tools{display:flex;justify-content:flex-end;margin:6px 0 0}",
+    ".article-ux .diagram-open{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;min-height:44px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none;font:inherit;font-size:.84rem;font-weight:600}",
+    ".article-ux .diagram-open:hover{color:var(--accent-strong);border-color:var(--accent)}",
+    ".article-ux .diagram-open svg{width:15px;height:15px;border-radius:0;background:none;display:inline;margin:0;flex:none}",
+    ".diagram-dialog{width:min(1100px,calc(100% - 20px));max-width:none;max-height:90vh;max-height:90dvh;margin:auto;padding:0;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);box-shadow:var(--shadow);overflow:auto}",
+    ".diagram-dialog::backdrop{background:rgba(0,0,0,.72)}",
+    ".diagram-dialog .diagram-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1}",
+    ".diagram-dialog .diagram-title{font-size:.95rem;flex:1;margin:0;min-width:65px}",
+    ".diagram-dialog .diagram-toolbar button,.diagram-dialog .diagram-toolbar a{font:inherit;font-size:.82rem;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;padding:8px 10px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;cursor:pointer;white-space:nowrap}",
+    ".diagram-dialog .diagram-toolbar button:hover,.diagram-dialog .diagram-toolbar a:hover{color:var(--accent-strong);border-color:var(--accent)}",
+    ".diagram-dialog .diagram-viewport{overflow:auto;max-height:calc(90vh - 100px);max-height:calc(90dvh - 100px);padding:8px;overscroll-behavior:contain;background:var(--surface-muted)}",
+    ".diagram-dialog .diagram-viewport img{display:block;width:100%;height:auto;max-width:100%;background:var(--surface);margin:auto}",
+    ".diagram-dialog .diagram-viewport.original img{max-width:none;width:auto;margin:0}",
+    ".diagram-dialog .diagram-caption{padding:10px 14px;margin:0;font-size:.86rem;line-height:1.5;color:var(--muted)}",
+    "@media(max-width:720px){article.article-ux{padding-top:32px}.article-ux .takeaway{padding:12px 14px}.article-ux .toc-box nav{max-height:240px}.diagram-dialog .diagram-toolbar{padding:8px}.diagram-dialog .diagram-toolbar button,.diagram-dialog .diagram-toolbar a{font-size:.77rem;padding:6px 8px}}",
+    "@media print{.diagram-figure-tools,.diagram-dialog{display:none!important}.article-ux .toc-box{display:none}}"
   ].join("\n");
   document.head.appendChild(style);
 
@@ -81,17 +117,47 @@
   }
 
 
-  // 읽기 진행 바 (글 페이지)
+  // 발행된 글만 상세 UX를 적용하고 허브/소개/검색 페이지는 기존 동작을 유지한다.
+  var articleType = document.querySelector('meta[property="og:type"]');
+  var editorialArticle = articleType && articleType.content === "article"
+    ? document.querySelector("article.post") : null;
+  var originalEnd = null;
+  if (editorialArticle) {
+    editorialArticle.classList.add("article-ux");
+    originalEnd = document.createElement("span");
+    originalEnd.setAttribute("aria-hidden", "true");
+    originalEnd.style.display = "block";
+    editorialArticle.appendChild(originalEnd);
+  }
+
+  // 읽기 진행 바 (발행 글은 공유/추천/댓글이 아닌 본문 범위 기준)
   if (document.querySelector("article.post")) {
     var bar = document.createElement("div");
     bar.className = "reading-progress";
+    bar.setAttribute("aria-hidden", "true");
     document.body.appendChild(bar);
-    var onScroll = function () {
+    var scrollFrame = 0;
+    function updateProgress() {
+      scrollFrame = 0;
       var h = document.documentElement;
       var max = h.scrollHeight - h.clientHeight;
-      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+      var ratio = max > 0 ? h.scrollTop / max : 0;
+      if (editorialArticle && originalEnd) {
+        var top = editorialArticle.getBoundingClientRect().top + window.scrollY;
+        var end = originalEnd.getBoundingClientRect().bottom + window.scrollY;
+        var header = document.querySelector(".site-header");
+        var start = Math.max(0, top - (header ? header.offsetHeight : 0));
+        var finish = Math.max(start + 1, end - window.innerHeight);
+        ratio = (window.scrollY - start) / (finish - start);
+      }
+      bar.style.width = Math.min(100, Math.max(0, ratio * 100)) + "%";
+    }
+    var onScroll = function () {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateProgress);
     };
     document.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("load", onScroll, { once: true });
     onScroll();
   }
 
@@ -343,51 +409,211 @@
       .catch(function () { /* 페르소나를 못 불러오면 조용히 생략 */ });
   }
 
-  // 이 글에서 얻은 것: meta description 요약 박스 (공유 박스 앞)
+  // 핵심 요약: 기존 글의 meta description만 사용하고 새 사실을 만들지 않는다.
+  // 기존 글의 원래 section-N 앵커 번호를 지키기 위해 본문 뒤에 먼저 생성한다.
+  var originalText = (article.innerText || "").replace(/\s+/g, "");
   var descMeta = document.querySelector('meta[name="description"]');
+  var tk = null;
   if (descMeta && descMeta.content && !article.querySelector(".takeaway")) {
-    var tk = document.createElement("section");
+    tk = document.createElement("section");
     tk.className = "takeaway";
-    tk.setAttribute("aria-label", "이 글에서 얻은 것");
-    var th = document.createElement("h2"); th.textContent = "이 글에서 얻은 것";
+    tk.setAttribute("aria-label", editorialArticle ? "글 요약" : "이 글에서 얻은 것");
+    var th = document.createElement("h2"); th.textContent = editorialArticle ? "한눈에 보기" : "이 글에서 얻은 것";
     var tp = document.createElement("p"); tp.textContent = descMeta.content;
     tk.appendChild(th); tk.appendChild(tp);
     article.appendChild(tk);
   }
 
-  // 읽는 시간: 한국어 기준 분당 약 500자
-  var text = (article.innerText || "").replace(/\s+/g, "");
+  // 읽는 시간: 본문 원래 내용 기준, 한국어 분당 약 500자
+  var text = editorialArticle ? originalText : (article.innerText || "").replace(/\s+/g, "");
   var minutes = Math.max(1, Math.round(text.length / 500));
   var h1 = article.querySelector("h1");
+  var rt = null;
   if (h1) {
-    var rt = document.createElement("p");
+    rt = document.createElement("p");
     rt.className = "reading-time";
     rt.textContent = "읽는 데 약 " + minutes + "분";
     h1.insertAdjacentElement("afterend", rt);
   }
 
-  // 목차: h2/h3가 2개 이상일 때 첫 소제목 앞에 삽입
+  // 먼저 기존 번호와 명시된 ID를 보존한다. 실제 글에서만 목차를 접고 펼칠 수 있다.
   var headings = Array.prototype.slice.call(article.querySelectorAll("h2, h3"));
-  if (headings.length >= 2) {
-    var box = document.createElement("nav");
-    box.className = "toc-box";
-    box.setAttribute("aria-label", "목차");
-    var label = document.createElement("p");
-    label.textContent = "목차";
-    box.appendChild(label);
-    var ol = document.createElement("ol");
+  if (editorialArticle || headings.length >= 2) {
     headings.forEach(function (h, i) {
-      if (!h.id) h.id = "section-" + (i + 1);
+      if (h.id) return;
+      var base = "section-" + (i + 1), id = base, suffix = 1;
+      while (document.getElementById(id)) id = base + "-" + (++suffix);
+      h.id = id;
+    });
+  }
+  if (editorialArticle && tk && rt) {
+    var lead = article.querySelector(".lead");
+    // 소개문과 요약이 동일하면 기존 lead를 카드 안으로 옮긴다. 원문의 링크도 보존한다.
+    function normalizeSummary(value) { return value.replace(/[\s.!?。！？]+/g, "").trim(); }
+    if (lead && normalizeSummary(lead.textContent) === normalizeSummary(tp.textContent)) {
+      tk.classList.add("summary-is-lead");
+      lead.classList.remove("lead");
+      tk.replaceChild(lead, tp);
+    }
+    rt.insertAdjacentElement("afterend", tk);
+  }
+
+  // 목차: 요약이나 추천 등 자동 생성한 UI를 본문 소제목으로 세지 않는다.
+  var contentHeadings = editorialArticle ? headings.filter(function (h) {
+    return !h.closest(".takeaway,.subscribe,.related-posts,.share-box,.comments") && h.textContent.trim();
+  }) : headings;
+  if (contentHeadings.length >= 2) {
+    var box, listNav;
+    if (editorialArticle) {
+      box = document.createElement("details");
+      box.className = "toc-box";
+      box.open = window.matchMedia("(min-width: 721px)").matches && contentHeadings.length <= 6;
+      var summary = document.createElement("summary");
+      var titleLabel = document.createElement("span"); titleLabel.textContent = "목차";
+      var countLabel = document.createElement("span"); countLabel.className = "toc-count";
+      countLabel.textContent = contentHeadings.length + "개 소제목";
+      summary.appendChild(titleLabel); summary.appendChild(countLabel);
+      box.appendChild(summary);
+      listNav = document.createElement("nav");
+      listNav.setAttribute("aria-label", "글 목차");
+    } else {
+      box = document.createElement("nav");
+      box.className = "toc-box";
+      box.setAttribute("aria-label", "목차");
+      var label = document.createElement("p");
+      label.textContent = "목차";
+      box.appendChild(label);
+      listNav = box;
+    }
+    var ol = document.createElement("ol");
+    var tocLinks = [];
+    contentHeadings.forEach(function (h) {
       var li = document.createElement("li");
       if (h.tagName === "H3") li.className = "toc-sub";
       var a = document.createElement("a");
-      a.href = "#" + h.id;
+      a.href = "#" + encodeURIComponent(h.id);
       a.textContent = h.textContent.trim();
+      tocLinks.push(a);
       li.appendChild(a);
       ol.appendChild(li);
     });
-    box.appendChild(ol);
-    headings[0].insertAdjacentElement("beforebegin", box);
+    listNav.appendChild(ol);
+    if (editorialArticle) {
+      box.appendChild(listNav);
+      var intro = article.querySelector(".lead");
+      if (intro && (intro.compareDocumentPosition(contentHeadings[0]) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+        intro.insertAdjacentElement("afterend", box);
+      } else {
+        (tk || rt || h1 || contentHeadings[0]).insertAdjacentElement("afterend", box);
+      }
+      var activeFrame = 0, activeIndex = -1;
+      function updateActive() {
+        activeFrame = 0;
+        var next = -1;
+        var header = document.querySelector(".site-header");
+        var boundary = (header ? header.offsetHeight : 0) + 35;
+        for (var i = 0; i < contentHeadings.length; i++) {
+          if (contentHeadings[i].getBoundingClientRect().top <= boundary) next = i;
+          else break;
+        }
+        if (activeIndex === next) return;
+        if (activeIndex >= 0) tocLinks[activeIndex].removeAttribute("aria-current");
+        if (next >= 0) tocLinks[next].setAttribute("aria-current", "location");
+        activeIndex = next;
+      }
+      function queueActive() {
+        if (!activeFrame) activeFrame = requestAnimationFrame(updateActive);
+      }
+      document.addEventListener("scroll", queueActive, { passive: true });
+      window.addEventListener("resize", queueActive);
+      box.addEventListener("toggle", queueActive);
+      queueActive();
+    } else {
+      headings[0].insertAdjacentElement("beforebegin", box);
+    }
+  }
+
+  // 이미지 확대: 기본은 기존 그림 원본으로 가는 링크, 지원하는 브라우저는 네이티브 대화상자.
+  // 대화상자에서는 맞춤 보기와 원본 크기(가로/세로 스크롤)를 전환할 수 있다.
+  if (editorialArticle) {
+    var figureImages = article.querySelectorAll("figure img");
+    if (figureImages.length) {
+      var dialog = document.createElement("dialog");
+      dialog.className = "diagram-dialog";
+      dialog.setAttribute("aria-labelledby", "note-diagram-title");
+      dialog.innerHTML =
+        '<div class="diagram-toolbar"><h2 class="diagram-title" id="note-diagram-title">그림 확대</h2>' +
+        '<button type="button" class="diagram-size" aria-pressed="false">원본 크기</button>' +
+        '<a class="diagram-original" target="_blank" rel="noopener noreferrer">원본 열기</a>' +
+        '<button type="button" class="diagram-close" autofocus>닫기</button></div>' +
+        '<div class="diagram-viewport" tabindex="0" role="region" aria-label="확대한 그림"><img></div>' +
+        '<p class="diagram-caption"></p>';
+      var dialogImg = dialog.querySelector("img");
+      var viewport = dialog.querySelector(".diagram-viewport");
+      var sizeBtn = dialog.querySelector(".diagram-size");
+      var closeBtn = dialog.querySelector(".diagram-close");
+      var sourceLink = dialog.querySelector(".diagram-original");
+      var caption = dialog.querySelector(".diagram-caption");
+      var trigger = null;
+      function resetZoom() {
+        viewport.classList.remove("original");
+        sizeBtn.textContent = "원본 크기";
+        sizeBtn.setAttribute("aria-pressed", "false");
+        viewport.scrollTop = viewport.scrollLeft = 0;
+      }
+      sizeBtn.addEventListener("click", function () {
+        var zoomed = viewport.classList.toggle("original");
+        sizeBtn.textContent = zoomed ? "화면에 맞춤" : "원본 크기";
+        sizeBtn.setAttribute("aria-pressed", zoomed ? "true" : "false");
+        viewport.scrollTop = viewport.scrollLeft = 0;
+      });
+      closeBtn.addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("close", function () {
+        resetZoom();
+        dialogImg.removeAttribute("src");
+        if (trigger) trigger.focus({ preventScroll: true });
+        trigger = null;
+      });
+      if (typeof dialog.showModal === "function") document.body.appendChild(dialog);
+      figureImages.forEach(function (img, index) {
+        if (img.closest("a") || !img.getAttribute("src")) return;
+        var figure = img.closest("figure");
+        var tools = document.createElement("div");
+        tools.className = "diagram-figure-tools";
+        var link = document.createElement("a");
+        link.className = "diagram-open";
+        link.href = img.src;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", figureImages.length > 1 ? "그림 " + (index + 1) + " 확대" : "그림 확대");
+        link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5M8 5.5v5M5.5 8h5"/></svg>그림 확대';
+        var figCaption = figure.querySelector("figcaption");
+        if (typeof dialog.showModal === "function") {
+          link.setAttribute("aria-haspopup", "dialog");
+          link.addEventListener("click", function (event) {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            var source = img.currentSrc || img.src;
+            dialogImg.src = source;
+            dialogImg.alt = img.alt || "";
+            sourceLink.href = source;
+            caption.textContent = figCaption ? figCaption.textContent.trim() : "";
+            caption.hidden = !caption.textContent;
+            trigger = link;
+            resetZoom();
+            try {
+              dialog.showModal();
+              event.preventDefault();
+              closeBtn.focus();
+            } catch (e) { /* 실패하면 원본 링크 기본 동작 */ }
+          });
+        }
+        tools.appendChild(link);
+        figure.appendChild(tools);
+      });
+    }
   }
 
   // 공유: 글 하단에 링크 복사 / (모바일) 공유하기 버튼

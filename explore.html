@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>탐색 — 노트</title>
-  <meta name="description" content="모델, GPU, STT, 디시전 모델, 작은 모델 실험부터 도구, 레시피, 비용 계산기까지. 글 바깥에서 한눈에 보고 비교할 수 있는 페이지들을 모아 뒀습니다.">
+  <meta name="description" content="AI 최신 동향과 기술 가이드, 모델·GPU·도구 비교, 레시피와 실험을 한곳에서 찾아보세요.">
   <link rel="canonical" href="https://notes.restatolabs.com/explore.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
   <meta property="og:title" content="탐색 — 노트">
-  <meta property="og:description" content="모델, GPU, STT, 디시전 모델, 작은 모델 실험부터 도구, 레시피, 비용 계산기까지. 글 바깥에서 한눈에 보고 비교할 수 있는 페이지들을 모아 뒀습니다.">
+  <meta property="og:description" content="AI 최신 동향과 기술 가이드, 모델·GPU·도구 비교, 레시피와 실험을 한곳에서 찾아보세요.">
   <meta property="og:url" content="https://notes.restatolabs.com/explore.html">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-explore.png">
@@ -21,7 +21,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="탐색 — 노트">
   <meta name="twitter:title" content="탐색 — 노트">
-  <meta name="twitter:description" content="모델, GPU, STT, 디시전 모델, 작은 모델 실험부터 도구, 레시피, 비용 계산기까지. 글 바깥에서 한눈에 보고 비교할 수 있는 페이지들을 모아 뒀습니다.">
+  <meta name="twitter:description" content="AI 최신 동향과 기술 가이드, 모델·GPU·도구 비교, 레시피와 실험을 한곳에서 찾아보세요.">
   <meta name="twitter:image:alt" content="탐색 — 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
@@ -45,7 +45,7 @@
       "name": "노트",
       "url": "https://notes.restatolabs.com/"
     },
-    "description": "모델, GPU, STT, 디시전, 도구, 레시피, 계산기를 한곳에 모은 탐색 페이지입니다."
+    "description": "AI 최신 동향과 기술 가이드, 모델·GPU·도구 비교, 레시피와 실험을 한곳에서 찾아보세요."
   }
   </script>
 </head>
@@ -62,15 +62,28 @@
   <main>
     <section class="hero compact">
       <p class="eyebrow">탐색</p>
-      <h1>한눈에 보고, 비교해서 고르기.</h1>
-      <p class="lead">모델·장비·도구를 비교하고, 직접 실험해 보세요.</p>
+      <h1>보고, 비교하고, 직접 적용하기.</h1>
+      <p class="lead">새로운 변화를 확인하고, 필요한 기술과 도구를 골라 보세요.</p>
+    </section>
+    <section class="explore-group" aria-labelledby="explore-group-start">
+      <h2 id="explore-group-start">먼저 볼 곳</h2>
+      <div class="series-grid explore-grid">
+        <a class="post-card explore-card" href="trends.html">
+          <h3>최신 동향</h3>
+          <p>최근 AI 소식과 핵심 출처, 함께 읽을 실무 노트.</p>
+        </a>
+        <a class="post-card explore-card" href="guides.html">
+          <h3>기술 가이드</h3>
+          <p>LLM 서빙·게이트웨이·평가·에이전트를 주제별로 차근차근.</p>
+        </a>
+      </div>
     </section>
     <section class="explore-group" aria-labelledby="explore-group-0">
       <h2 id="explore-group-0">모델과 인프라</h2>
       <div class="series-grid explore-grid">
         <a class="post-card explore-card" href="models.html">
           <h3>모델 한눈에</h3>
-          <p>다운로드, 좋아요, 업데이트, VRAM과 비용까지. 지금 트렌딩도 여기서 봅니다.</p>
+          <p>모델의 스펙·비용·VRAM을 비교하고 최신 모델도 살펴봅니다.</p>
         </a>
         <a class="post-card explore-card" href="gpus.html">
           <h3>GPU 한눈에</h3>
@@ -90,8 +103,8 @@
       <h2 id="explore-group-1">개발과 운영</h2>
       <div class="series-grid explore-grid">
         <a class="post-card explore-card" href="tools.html">
-          <h3>챙겨보는 도구들</h3>
-          <p>LiteLLM부터 RisingWave까지, 최신 버전과 릴리스 흐름을 모아 둡니다.</p>
+          <h3>도구 비교와 릴리스</h3>
+          <p>도구를 목적별로 비교하고 최신 버전과 주요 변경을 확인합니다.</p>
         </a>
         <a class="post-card explore-card" href="mcp.html">
           <h3>MCP 주제 허브</h3>

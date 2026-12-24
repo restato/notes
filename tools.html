@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>도구 모아보기 · 노트</title>
-  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
+  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <link rel="canonical" href="https://notes.restatolabs.com/tools.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
   <meta property="og:title" content="도구 모아보기 · 노트">
-  <meta property="og:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
+  <meta property="og:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <meta property="og:url" content="https://notes.restatolabs.com/tools.html">
   <meta property="og:locale" content="ko_KR">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="stylesheet" href="tool-compare.css?v=202612242010">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,7 +29,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="도구 모아보기 · 노트 — 노트">
   <meta name="twitter:title" content="도구 모아보기 · 노트">
-  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 챙겨보는 LLM 도구별 글 모아보기와 각 도구의 최신 릴리스를 확인합니다.">
+  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <meta name="twitter:image:alt" content="도구 모아보기 · 노트 — 노트">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -44,7 +45,7 @@
       "name": "노트",
       "url": "https://notes.restatolabs.com/"
     },
-    "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 챙겨보는 LLM 도구별 글 모아보기."
+    "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다."
   }
   </script>
   <style>
@@ -87,10 +88,94 @@
     <section class="hero compact">
       <p class="eyebrow">쓰고 있는 도구</p>
       <h1>도구</h1>
-      <p class="lead">최신 버전과 도구별 관련 글을 한곳에서 봅니다.</p>
+      <p class="lead">어떤 도구가 필요한지 비교하고, 최신 버전과 실무 글을 함께 봅니다.</p>
     </section>
 
-    <section class="series-section">
+    <section class="tool-compare" id="tool-compare" aria-labelledby="tool-compare-title">
+      <div class="tool-compare-heading">
+        <h2 id="tool-compare-title">어떤 도구가 필요한가</h2>
+        <p><a href="#tool-list">최신 버전 보기</a></p>
+      </div>
+      <p class="tool-compare-lead">서로 다른 층을 맡는 도구입니다. 순위보다는 역할과 필요한 운영 비용으로 먼저 고르세요.</p>
+
+      <div class="tool-stack-grid" aria-label="목적별 구성 예시">
+        <article class="tool-stack">
+          <h3>모델 API 운영</h3>
+          <p><a href="#compare-litellm">LiteLLM</a> <span aria-hidden="true">+</span> <a href="#compare-vllm">vLLM</a> <span aria-hidden="true">+</span> <a href="#compare-langfuse">Langfuse</a></p>
+          <span>요청을 통제하고, 자체 모델을 서빙하며, 실행을 관측</span>
+        </article>
+        <article class="tool-stack">
+          <h3>에이전트 만들기</h3>
+          <p><a href="#compare-langgraph">LangGraph</a> · <a href="#compare-hermes">Hermes Agent</a></p>
+          <span>상태를 코드로 정의할지, 이미 갖춘 실행 환경을 활용할지</span>
+        </article>
+        <article class="tool-stack">
+          <h3>코딩·데이터 운영</h3>
+          <p><a href="#compare-claude">Claude Code</a> · <a href="#compare-risingwave">RisingWave</a></p>
+          <span>코드 변경 자동화와 실시간 데이터 처리는 서로 다른 역할</span>
+        </article>
+      </div>
+
+      <div class="tool-compare-table-wrap">
+        <table class="tool-compare-table" role="table" aria-describedby="tool-compare-note">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">도구 / 역할</th>
+              <th scope="col" role="columnheader">언제 쓰나</th>
+              <th scope="col" role="columnheader">배포 / 라이선스·비용</th>
+              <th scope="col" role="columnheader">도입 전 확인</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr id="compare-litellm" role="row">
+              <th scope="row" role="rowheader"><a href="tool-litellm.html">LiteLLM</a><span class="tool-role">게이트웨이</span></th>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">언제 쓰나</span>멀티 모델 라우팅·폴백·예산 제어가 필요할 때</td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>자체 프록시 · MIT 코어<br><span class="tool-detail-muted">인프라와 모델 호출료, Enterprise 기능 별도</span><br><a class="tool-evidence" href="https://docs.litellm.ai/docs/agent_resources">공식 배포·라이선스</a></td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>키별 비용 집계와 폴백 시 실패·지연<br><a class="tool-evidence" href="recipes.html#litellm-routing">라우팅 레시피</a></td>
+            </tr>
+            <tr id="compare-vllm" role="row">
+              <th scope="row" role="rowheader"><a href="tool-vllm.html">vLLM</a><span class="tool-role">추론 서빙</span></th>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">언제 쓰나</span>오픈 모델을 직접 올려 처리량·지연을 튜닝할 때</td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>자체 서버 · Apache-2.0<br><span class="tool-detail-muted">GPU·CPU 자원과 운영비, 모델 라이선스 별도</span><br><a class="tool-evidence" href="https://github.com/vllm-project/vllm/blob/main/LICENSE">라이선스</a> · <a href="https://docs.vllm.ai/en/latest/getting_started/installation/gpu/index.html">장치 지원</a></td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>가중치+KV 캐시, 처리량, 첫 토큰 지연<br><a class="tool-evidence" href="gpus.html">GPU 비교</a></td>
+            </tr>
+            <tr id="compare-langfuse" role="row">
+              <th scope="row" role="rowheader"><a href="tool-langfuse.html">Langfuse</a><span class="tool-role">관측 · 평가</span></th>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">언제 쓰나</span>호출 흐름·비용·품질을 추적하고 평가할 때</td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>자체 호스팅 / Cloud · MIT 코어<br><span class="tool-detail-muted">코어 자체 호스팅 사용료 없음, 인프라·Cloud·고급 기능 별도</span><br><a class="tool-evidence" href="https://langfuse.com/pricing-self-host">자체 호스팅 정책</a> · <a href="https://langfuse.com/pricing">Cloud 요금</a></td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>민감 정보 마스킹, 보관 기간, 저장 비용<br><a class="tool-evidence" href="recipes.html#langfuse-tracing">트레이싱 레시피</a></td>
+            </tr>
+            <tr id="compare-langgraph" role="row">
+              <th scope="row" role="rowheader"><a href="tool-langgraph.html">LangGraph</a><span class="tool-role">워크플로 런타임</span></th>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">언제 쓰나</span>상태·분기·중단과 재개를 코드로 관리할 때</td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>앱 내 라이브러리 · MIT<br><span class="tool-detail-muted">실행 환경·저장소·모델 비용, LangSmith 배포 서비스 별도</span><br><a class="tool-evidence" href="https://github.com/langchain-ai/langgraph/blob/main/LICENSE">라이선스</a> · <a href="https://www.langchain.com/pricing">관리형 요금</a></td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>체크포인트, 재시도 시 중복 실행 방지<br><a class="tool-evidence" href="recipes.html#langgraph-checkpoint">체크포인터 레시피</a></td>
+            </tr>
+            <tr id="compare-hermes" role="row">
+              <th scope="row" role="rowheader"><a href="tool-hermes-agent.html">Hermes Agent</a><span class="tool-role">에이전트 하네스</span></th>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">언제 쓰나</span>도구·스킬·메모리와 메시징까지 갖춘 에이전트를 쓸 때</td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>로컬 / 자체 서버 · MIT<br><span class="tool-detail-muted">모델·도구·샌드박스 이용료와 호스팅 비용 별도</span><br><a class="tool-evidence" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">라이선스</a> · <a href="https://github.com/NousResearch/hermes-agent/">공식 프로젝트</a></td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>도구·파일 권한, 장기 메모리, 모델 연결 방식<br><a class="tool-evidence" href="hermes-agent-1-1-0-2026-12-24.html">Hermes 노트</a></td>
+            </tr>
+            <tr id="compare-claude" role="row">
+              <th scope="row" role="rowheader"><a href="tool-claude-code.html">Claude Code</a><span class="tool-role">코딩 에이전트</span></th>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">언제 쓰나</span>코드베이스 읽기·수정·테스트 실행을 맡길 때</td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>개발 환경에 설치 · Anthropic 약관<br><span class="tool-detail-muted">지원 구독 또는 API·클라우드 제공자 과금</span><br><a class="tool-evidence" href="https://code.claude.com/docs/en/setup">계정·설치</a> · <a href="https://code.claude.com/docs/en/legal-and-compliance">이용 조건</a></td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>파일·쉘 권한, 사용자 인증과 조직 정책<br><a class="tool-evidence" href="tool-claude-code.html">코딩 에이전트 노트</a></td>
+            </tr>
+            <tr id="compare-risingwave" role="row">
+              <th scope="row" role="rowheader"><a href="tool-risingwave.html">RisingWave</a><span class="tool-role">스트리밍 DB</span></th>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">언제 쓰나</span>이벤트 데이터 집계를 SQL로 지속 갱신할 때</td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>자체 호스팅 / Cloud · Apache-2.0 코어<br><span class="tool-detail-muted">컴퓨팅·스토리지·네트워크, 관리형·Premium 옵션 별도</span><br><a class="tool-evidence" href="https://risingwave.com/self-managed/">자체 호스팅</a> · <a href="https://risingwave.com/pricing/">요금</a></td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>상태 크기, 백필 시간, 지연과 복구 시간<br><a class="tool-evidence" href="risingwave-deep-1-2026-12-14.html">내부 동작 노트</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tool-compare-note" id="tool-compare-note">라이선스와 과금 방식은 2026.12.24 공식 문서 기준이며 행별 출처를 연결했습니다. 무료 라이선스는 운영비가 0원이라는 뜻이 아닙니다. 모델·장비·트래픽 조건이 달라 공통 성능 순위는 표시하지 않습니다.</p>
+    </section>
+
+    <section class="series-section" id="tool-list">
       <h2 class="section-title">도구 목록</h2>
       <div class="series-grid">
         <article class="series-card">

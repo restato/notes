@@ -88,7 +88,7 @@ SERIES = [
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
 STATIC_PAGES = ["series-model.html", "series-stack.html", "series-feature.html", "series-tip.html",
-                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "personas.html", "calculator.html", "recipes.html", "stt.html", "decision.html", "small-model.html", "games.html", "ai-test.html", "predict-model.html", "token-game.html", "next-token.html", "explore.html", "mcp.html"]
+                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "personas.html", "calculator.html", "recipes.html", "stt.html", "decision.html", "small-model.html", "games.html", "ai-test.html", "predict-model.html", "token-game.html", "next-token.html", "explore.html", "mcp.html", "trends.html", "guides.html"]
 
 
 class PostParser(HTMLParser):
@@ -351,6 +351,8 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - 기능 하나씩: {BASE_URL}/series-feature.html
 - 팁: {BASE_URL}/series-tip.html — 바로 써먹는 짧은 팁, 하루 세 번
 - 검색: {BASE_URL}/search.html
+- 최신 동향: {BASE_URL}/trends.html — 최근 소식과 함께 읽을 해설
+- 기술 가이드: {BASE_URL}/guides.html — 주제별 학습·실무 경로
 
 ## 도구·모델·GPU 페이지
 - 도구: {BASE_URL}/tools.html — 챙기는 LLM 도구들의 최신 릴리스 버전과 날짜, 도구별 모아보기
