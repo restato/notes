@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="oc-title oc-desc" data-motion-mode="none" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="oc-title">OpenClaw 구조</title><desc id="oc-desc">메신저 채널들이 내 컴퓨터의 게이트웨이를 거쳐 에이전트와 도구, 메모리에 닿는 구조</desc>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#d9480f">도구 탐구 · OPENCLAW</text>
+<text x="72" y="152" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-1">메신저에 사는</text>
+<text x="72" y="224" font-size="54" font-weight="700" fill="#d9480f" letter-spacing="-1">개인 비서</text>
+<text x="72" y="282" font-size="23" fill="#6e6e73">상태와 자격증명은 내 컴퓨터에</text>
+<text x="72" y="318" font-size="23" fill="#6e6e73">채널은 쓰던 메신저 그대로</text>
+<line x1="72" y1="372" x2="560" y2="372" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="492" font-size="96" font-weight="700" fill="#d9480f" letter-spacing="-2">23개</text>
+<text x="72" y="540" font-size="22" font-weight="700" fill="#1d1d1f">12월 안정 릴리즈</text>
+<text x="72" y="574" font-size="20" fill="#6e6e73">속도가 장점이자 운영 부담</text>
+<rect x="640" y="64" width="488" height="84" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="672" y="102" font-size="24" font-weight="700" fill="#1d1d1f">메신저 채널</text>
+<text x="672" y="130" font-size="17" fill="#6e6e73">Slack · Telegram · Discord · WhatsApp 등</text>
+<line x1="884" y1="148" x2="884" y2="174" stroke="#86868b" stroke-width="3"/><path d="M876 166 L884 176 L892 166" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="640" y="178" width="488" height="96" rx="14" fill="#d9480f"/>
+<text x="672" y="220" font-size="26" font-weight="700" fill="#ffffff">Gateway · 내 컴퓨터</text>
+<text x="672" y="250" font-size="17" fill="#ffe8d6">세션 · 도구 · 이벤트 · 채널 연결의 관제탑</text>
+<line x1="884" y1="274" x2="884" y2="300" stroke="#86868b" stroke-width="3"/><path d="M876 292 L884 302 L892 292" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="640" y="304" width="234" height="110" rx="14" fill="#ffffff" stroke="#d9480f" stroke-width="2.5"/>
+<text x="668" y="348" font-size="23" font-weight="700" fill="#1d1d1f">에이전트</text>
+<text x="668" y="380" font-size="16" fill="#6e6e73">모델·하네스 교체 가능</text>
+<rect x="894" y="304" width="234" height="110" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="2"/>
+<text x="922" y="348" font-size="23" font-weight="700" fill="#1d1d1f">도구 · 스킬</text>
+<text x="922" y="380" font-size="16" fill="#6e6e73">플러그인으로 확장</text>
+<rect x="640" y="438" width="488" height="84" rx="14" fill="#1d1d1f"/>
+<text x="672" y="476" font-size="23" font-weight="700" fill="#ffffff">상태 · 메모리 · 자격증명</text>
+<text x="672" y="504" font-size="17" fill="#d2d2d7">호스팅 서비스가 아니라 내 하드웨어에 남는다</text>
+</svg>

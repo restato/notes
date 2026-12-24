@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>도구 모아보기 · 노트</title>
-  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
+  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <link rel="canonical" href="https://notes.restatolabs.com/tools.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
   <meta property="og:title" content="도구 모아보기 · 노트">
-  <meta property="og:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
+  <meta property="og:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <meta property="og:url" content="https://notes.restatolabs.com/tools.html">
   <meta property="og:locale" content="ko_KR">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
@@ -29,7 +29,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="도구 모아보기 · 노트 — 노트">
   <meta name="twitter:title" content="도구 모아보기 · 노트">
-  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
+  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <meta name="twitter:image:alt" content="도구 모아보기 · 노트 — 노트">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -45,7 +45,7 @@
       "name": "노트",
       "url": "https://notes.restatolabs.com/"
     },
-    "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다."
+    "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다."
   }
   </script>
   <style>
@@ -106,7 +106,7 @@
         </article>
         <article class="tool-stack">
           <h3>에이전트 만들기</h3>
-          <p><a href="#compare-langgraph">LangGraph</a> · <a href="#compare-hermes">Hermes Agent</a></p>
+          <p><a href="#compare-langgraph">LangGraph</a> · <a href="#compare-hermes">Hermes Agent</a> · <a href="#compare-openclaw">OpenClaw</a></p>
           <span>상태를 코드로 정의할지, 이미 갖춘 실행 환경을 활용할지</span>
         </article>
         <article class="tool-stack">
@@ -199,6 +199,11 @@
           <p>Nous Research의 자기개선형 오픈소스 에이전트</p>
         </article>
         <article class="series-card">
+          <h3><a href="tool-openclaw.html">OpenClaw</a></h3>
+          <p class="tool-version" data-repo="openclaw/openclaw">최신 버전 확인 중…</p>
+          <p>내 컴퓨터에서 돌며 메신저 채널로 만나는 개인 비서형 오픈소스 에이전트</p>
+        </article>
+        <article class="series-card">
           <h3><a href="tool-langgraph.html">LangGraph</a></h3>
           <p class="tool-version" data-repo="langchain-ai/langgraph">최신 버전 확인 중…</p>
           <p>상태 기반 에이전트 워크플로 프레임워크</p>
@@ -238,7 +243,7 @@
   </script>
 <script>
   (function(){
-    var tools=[{name:"LiteLLM",repo:"BerriAI/litellm"},{name:"Langfuse",repo:"langfuse/langfuse"},{name:"vLLM",repo:"vllm-project/vllm"},{name:"Hermes Agent",repo:"NousResearch/hermes-agent"},{name:"LangGraph",repo:"langchain-ai/langgraph"},{name:"Claude Code",repo:"anthropics/claude-code"},{name:"RisingWave",repo:"risingwavelabs/risingwave"}];
+    var tools=[{name:"LiteLLM",repo:"BerriAI/litellm"},{name:"Langfuse",repo:"langfuse/langfuse"},{name:"vLLM",repo:"vllm-project/vllm"},{name:"Hermes Agent",repo:"NousResearch/hermes-agent"},{name:"OpenClaw",repo:"openclaw/openclaw"},{name:"LangGraph",repo:"langchain-ai/langgraph"},{name:"Claude Code",repo:"anthropics/claude-code"},{name:"RisingWave",repo:"risingwavelabs/risingwave"}];
     var grid=document.getElementById("timeline-grid"),section=document.getElementById("version-timeline"),shown=0,done=0;
     tools.forEach(function(tool){
       var card=document.createElement("article");card.className="timeline-card";

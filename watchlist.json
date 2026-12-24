@@ -22,6 +22,11 @@
       "repo": "NousResearch/hermes-agent"
     },
     {
+      "desc": "내 컴퓨터에서 돌며 메신저 채널로 만나는 개인 비서형 오픈소스 에이전트",
+      "name": "OpenClaw",
+      "repo": "openclaw/openclaw"
+    },
+    {
       "desc": "상태 기반 에이전트 워크플로 프레임워크",
       "name": "LangGraph",
       "repo": "langchain-ai/langgraph"
