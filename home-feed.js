@@ -304,6 +304,7 @@
     "</article>";
   }
 
+  var staticFeedFallback = listEl.innerHTML;
   function render() {
     var items = filteredItems();
     var visible = items.slice(0, state.limit);
@@ -383,7 +384,7 @@
     renderPopular(posts);
 
     if (!state.items.length) {
-      listEl.innerHTML = '<p class="feed-empty">피드를 불러오지 못했습니다. <a href="series-model.html">시리즈에서 글 보기</a></p>';
+      listEl.innerHTML = staticFeedFallback || '<p class="feed-empty">피드를 불러오지 못했습니다. <a href="archive.html">전체 글 보기</a></p>';
       statusEl.textContent = "";
     }
   });

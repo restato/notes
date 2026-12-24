@@ -132,6 +132,8 @@ jobs:
         run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs scripts/test_gpu_market.cjs scripts/test_incidents.cjs scripts/test_security.cjs scripts/test_deprecations.cjs scripts/test_ops_overview.cjs scripts/test_watch.cjs scripts/test_ops_feeds.cjs
       - name: Validate image files
         run: python3 scripts/check_images.py --require-pillow
+      - name: Pre-render search-friendly article navigation
+        run: python3 scripts/build_seo.py
       - name: Version shared assets
         run: python3 scripts/cache_bust_assets.py
       - name: Check internal links
@@ -152,3 +154,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Checkout for changed-page notification
+        if: github.event_name == 'push'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Notify participating search engines of changed public pages
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 scripts/indexnow.py --changed-since "$BEFORE"

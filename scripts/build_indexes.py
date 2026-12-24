@@ -88,7 +88,7 @@ SERIES = [
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
 STATIC_PAGES = ["series-model.html", "series-stack.html", "series-feature.html", "series-tip.html",
-                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "personas.html", "calculator.html", "recipes.html", "stt.html", "decision.html", "small-model.html", "games.html", "ai-test.html", "predict-model.html", "token-game.html", "next-token.html", "explore.html", "mcp.html", "trends.html", "guides.html", "releases.html", "subscribe.html", "benchmarks.html", "stack-map.html", "incidents.html", "security.html", "deprecations.html", "watch.html"]
+                "archive.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "personas.html", "calculator.html", "recipes.html", "stt.html", "decision.html", "small-model.html", "games.html", "ai-test.html", "predict-model.html", "token-game.html", "next-token.html", "explore.html", "mcp.html", "trends.html", "guides.html", "releases.html", "subscribe.html", "benchmarks.html", "stack-map.html", "incidents.html", "security.html", "deprecations.html", "watch.html"]
 
 
 class PostParser(HTMLParser):
@@ -167,7 +167,7 @@ def discover_posts(root):
     for path in sorted(root.glob("*.html")):
         source = path.read_text(encoding="utf-8")
         parser = PostParser()
-        parser.feed(source)
+        parser.feed(re.sub(r"<!-- SEO:RELATED:START -->.*?<!-- SEO:RELATED:END -->", "", source, flags=re.S))
         is_article = parser.meta.get("og:type") == "article"
         # 글 템플릿의 독립적인 표시도 검사해 메타 누락으로 사라지는 글을 막는다.
         structured_article = any(
@@ -212,6 +212,7 @@ def load_posts(root):
             "series": series,
             "date": date_str,
             "datetime": datetime_str,
+            "modified": parser.meta.get("article:modified_time", "")[:10] if re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:T.*)?", parser.meta.get("article:modified_time", "")) and parser.meta.get("article:modified_time", "")[:10]>=date_str else "",
             "tags": tags or [series],
             "summary": desc,
             "difficulty": parser.meta.get("difficulty", ""),
@@ -270,31 +271,25 @@ def build_feed(posts):
 
 
 def build_sitemap(root, posts):
-    latest = max((p["date"] for p in posts), default=date.today().isoformat())
-    entries = [(f"{BASE_URL}/", latest, "daily", "1.0")]
+    latest = max((p["date"] for p in posts), default=None)
+    entries = [(f"{BASE_URL}/", latest)]
     for p in sorted(posts, key=sort_key, reverse=True):
-        if p["url"] == "hello.html":
-            entries.append((f"{BASE_URL}/hello.html", p["date"], "monthly", "0.5"))
-        else:
-            entries.append((f"{BASE_URL}/{p['url']}", p["date"], "never", "0.8"))
+        entries.append((f"{BASE_URL}/{p['url']}", p.get("modified") or p["date"]))
     static = [n for n in STATIC_PAGES if (root / n).exists()]
     static += sorted(p.name for p in root.glob("tool-*.html"))
     for name in static:
-        mtime = datetime.fromtimestamp((root / name).stat().st_mtime).date().isoformat()
-        freq, prio = ("monthly", "0.5") if name == "about.html" else ("weekly", "0.6")
-        entries.append((f"{BASE_URL}/{name}", mtime, freq, prio))
-    urls = "\n".join(f"""  <url>
-    <loc>{loc}</loc>
-    <lastmod>{lastmod}</lastmod>
-    <changefreq>{freq}</changefreq>
-    <priority>{prio}</priority>
-  </url>""" for loc, lastmod, freq, prio in entries)
+        # Static files are checked out again on every build. Their mtime would
+        # make the sitemap incorrectly claim every page changed every hour.
+        entries.append((f"{BASE_URL}/{name}", latest if name == "archive.html" else None))
+    urls = "\n".join(
+        f"  <url>\n    <loc>{loc}</loc>" +
+        (f"\n    <lastmod>{lastmod}</lastmod>" if lastmod else "") +
+        "\n  </url>" for loc,lastmod in entries)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {urls}
 </urlset>
 """
-
 
 def build_search_index(posts):
     items = [{k: p[k] for k in ("title", "url", "series", "date", "datetime", "tags", "summary", "difficulty", "thumb", "thumbAlt", "text")}

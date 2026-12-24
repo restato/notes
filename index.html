@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <title>노트 — 도구와 모델을 쓰면서 배운 것들</title>
-  <meta name="description" content="LiteLLM, Langfuse, vLLM 같은 LLM 도구와 허깅페이스 모델을 직접 쓰면서 배운 것, 릴리스에서 챙길 것, 기능 하나하나의 동작 방식을 기록합니다.">
+  <title>노트 — LLM·AI 모델·에이전트 실무 기술 블로그</title>
+  <meta name="description" content="LLM·AI 모델과 에이전트 실무 기술 블로그. LiteLLM, vLLM, Langfuse 운영 팁, 모델 비교, GPU 임대 가격, 보안 권고와 지원 종료 일정을 확인하세요.">
   <link rel="canonical" href="https://notes.restatolabs.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
-  <meta property="og:title" content="노트 — 도구와 모델을 쓰면서 배운 것들">
-  <meta property="og:description" content="LiteLLM, Langfuse, vLLM 같은 LLM 도구와 허깅페이스 모델을 직접 쓰면서 배운 것, 릴리스에서 챙길 것, 기능 하나하나의 동작 방식을 기록합니다.">
+  <meta property="og:title" content="노트 — LLM·AI 모델·에이전트 실무 기술 블로그">
+  <meta property="og:description" content="LLM·AI 모델과 에이전트 실무 기술 블로그. LiteLLM, vLLM, Langfuse 운영 팁, 모델 비교, GPU 임대 가격, 보안 권고와 지원 종료 일정을 확인하세요.">
   <meta property="og:url" content="https://notes.restatolabs.com/">
   <meta property="og:locale" content="ko_KR">
     <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
-  <link rel="stylesheet" href="home-layout.css?v=202612241944">
+  <link rel="stylesheet" href="home-layout.css?v=2026122503">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,17 +27,17 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="노트 — 도구와 모델을 쓰면서 배운 것들 — 노트">
-  <meta name="twitter:title" content="노트 — 도구와 모델을 쓰면서 배운 것들">
-  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM 같은 LLM 도구와 허깅페이스 모델을 직접 쓰면서 배운 것, 릴리스에서 챙길 것, 기능 하나하나의 동작 방식을 기록합니다.">
-  <meta name="twitter:image:alt" content="노트 — 도구와 모델을 쓰면서 배운 것들 — 노트">
+  <meta property="og:image:alt" content="노트 — LLM·AI 모델·에이전트 실무 기술 블로그 — 노트">
+  <meta name="twitter:title" content="노트 — LLM·AI 모델·에이전트 실무 기술 블로그">
+  <meta name="twitter:description" content="LLM·AI 모델과 에이전트 실무 기술 블로그. LiteLLM, vLLM, Langfuse 운영 팁, 모델 비교, GPU 임대 가격, 보안 권고와 지원 종료 일정을 확인하세요.">
+  <meta name="twitter:image:alt" content="노트 — LLM·AI 모델·에이전트 실무 기술 블로그 — 노트">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "노트",
     "url": "https://notes.restatolabs.com/",
-    "description": "LiteLLM, Langfuse, vLLM 같은 LLM 도구와 허깅페이스 모델을 직접 쓰면서 배운 것, 릴리스에서 챙길 것, 기능 하나하나의 동작 방식을 기록합니다.",
+    "description": "LLM·AI 모델과 에이전트 실무 기술 블로그. LiteLLM, vLLM, Langfuse 운영 팁, 모델 비교, GPU 임대 가격, 보안 권고와 지원 종료 일정을 확인하세요.",
     "inLanguage": "ko-KR",
     "publisher": {
       "@type": "Organization",
@@ -94,7 +94,12 @@
         <button class="feed-filter" type="button" data-feed-filter="model" aria-pressed="false">모델 <span class="feed-filter-count"></span></button>
       </div>
       <p class="feed-status" id="feed-status" aria-live="polite"></p>
-      <div id="feed-list"><p class="feed-loading">피드를 불러오는 중입니다.</p></div>
+      <div id="feed-list">
+<!-- SEO:LATEST:START -->
+<ul class="seo-latest-list"><li><a href="agent-theater-2026-12-25.html">로그 대신 무대를 본다: agent-theater와 에이전트 관찰 가능성</a><span class="archive-meta">도구 탐구 · <time datetime="2026-12-25">2026-12-25</time></span><p>agent-theater는 Claude Code transcript를 읽어 에이전트 작업을 픽셀아트 무대로 실시간 표시한다. 트레이싱과 다른 관찰 층위, public/private 모드 설계, 라이선스 같은 한계를 정리한다.</p></li><li><a href="openclaw-2026-12-24.html">메신저에 사는 비서, 릴리즈는 하루 단위: OpenClaw 입문</a><span class="archive-meta">도구 탐구 · <time datetime="2026-12-24">2026-12-24</time></span><p>OpenClaw는 내 컴퓨터의 게이트웨이가 메신저 채널과 에이전트를 잇는 개인 비서형 오픈소스다. Hermes Agent와의 차이, 12월 릴리즈 속도와 채널 선택, 설치와 보안 주의점을 정리한다.</p></li><li><a href="ai-db-2026-12-24.html">대부분은 pgvector로 시작하면 된다 — AI DB 여섯 자리 비교</a><span class="archive-meta">비교 분석 · <time datetime="2026-12-24">2026-12-24</time></span><p>벡터 DB를 새로 띄우기 전에 형태부터 고르자. pgvector·Qdrant·Milvus·LanceDB·DuckDB·Neo4j를 층별로 비교하고, Mem0 같은 메모리 층과의 관계까지 정리한다.</p></li><li><a href="agent-memory-compare-2026-12-24.html">Mem0가 최고인가, 질문이 틀렸다 — 에이전트 메모리 다섯 갈래 비교</a><span class="archive-meta">비교 분석 · <time datetime="2026-12-24">2026-12-24</time></span><p>Mem0, Letta, Zep/Graphiti, LangMem, Cognee는 같은 물건의 등급 차이가 아니다. 기억 방식과 저장소, 가격, 기존 스택 연동을 놓고 상황별 답을 가른다.</p></li><li><a href="tip-2026-12-24-1929.html">한 장에 안 들어가면 네 장에 나눠 올리기: vLLM 텐서 병렬</a><span class="archive-meta">팁 · <time datetime="2026-12-24">2026-12-24</time></span><p>70B 모델은 BF16 가중치만 약 140GB라 GPU 한 장에 안 들어갑니다. --tensor-parallel-size로 레이어를 여러 GPU에 나눠 올리는 법과 NVLink가 없을 때의 대안입니다.</p></li><li><a href="fastmcp-2026-12-24.html">FastMCP, 파이썬 함수 하나로 MCP 서버를 만드는 법과 이름의 혼선</a><span class="archive-meta">도구 탐구 · <time datetime="2026-12-24">2026-12-24</time></span><p>FastMCP는 파이썬 함수에 데코레이터를 붙여 MCP 도구·리소스·프롬프트로 노출하는 프레임워크다. 공식 SDK 내장 클래스와의 관계와 도입 경계를 정리한다.</p></li><li><a href="temporal-2026-12-24.html">Temporal, 프로세스가 죽어도 워크플로를 이어서 실행하는 법</a><span class="archive-meta">도구 탐구 · <time datetime="2026-12-24">2026-12-24</time></span><p>Temporal은 워크플로 진행 상태를 이벤트 히스토리에 남겨 장애와 재배포 뒤에도 중단 지점부터 이어 실행하게 하는 내구 실행 플랫폼이다. 원리와 운영 비용, 도입 경계를 정리한다.</p></li><li><a href="livekit-agents-2026-12-24.html">음성 에이전트는 모델만으로 안 된다 — LiveKit Agents의 자리</a><span class="archive-meta">도구 탐구 · <time datetime="2026-12-24">2026-12-24</time></span><p>LiveKit Agents는 WebRTC 룸에 참여자로 들어가는 실시간 음성 에이전트 프레임워크다. 턴 감지와 전화 연동, 셀프호스팅과 분당 과금 구조까지 정리한다.</p></li><li><a href="boris-cherny-claude-code-2026-12-24.html">터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지</a><span class="archive-meta">실무 노트 · <time datetime="2026-12-24">2026-12-24</time></span><p>Claude Code 창시자 Boris Cherny가 공개한 지금의 사용법 12가지를 원본과 공식 문서로 확인했습니다. Projects와 클라우드, verify 스킬, 자동 리뷰까지 실무 적용 순서를 정리합니다.</p></li><li><a href="browser-use-2026-12-24.html">모델에게 브라우저를 맡기는 법 — Browser Use가 채우는 칸</a><span class="archive-meta">도구 탐구 · <time datetime="2026-12-24">2026-12-24</time></span><p>Browser Use는 모델이 Python 코드를 써서 실제 Chrome을 조작하는 오픈소스 브라우저 에이전트다. 로컬 실행과 클라우드 브라우저의 가격, 보안 경계까지 정리한다.</p></li><li><a href="glimmer-1-5-deep-2026-12-24.html">74.1의 조건을 뜯어보기: Glimmer 1.5 심층 분석</a><span class="archive-meta">도구 탐구 · <time datetime="2026-12-24">2026-12-24</time></span><p>Glimmer 1.5 심층판입니다. 구조 스펙, 벤치마크 전체 표, KV 캐시 메모리 산술, 엔진 지원 현황과 약한 지표까지 모델 카드 원본으로 확인했습니다.</p></li><li><a href="e2b-2026-12-24.html">모델이 쓴 코드를 어디서 돌릴까 — E2B 샌드박스의 값</a><span class="archive-meta">도구 탐구 · <time datetime="2026-12-24">2026-12-24</time></span><p>E2B는 에이전트가 만든 코드를 격리된 리눅스 마이크로VM에서 실행하는 샌드박스 인프라다. 초 단위 과금과 무료 크레딧, 셀프호스팅 조건, GPU가 없다는 한계까지 정리한다.</p></li></ul>
+<!-- SEO:LATEST:END -->
+</div>
+<p class="archive-link"><a href="archive.html">전체 글 모아보기</a></p>
       <button class="feed-more" id="feed-more" type="button" hidden>더 보기</button>
       <noscript><p class="feed-empty">피드를 보려면 자바스크립트가 필요합니다. <a href="series-model.html">시리즈에서 글 보기</a></p></noscript>
     </section>
@@ -146,6 +151,6 @@
   </footer>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="blog.js?v=202612141250" defer></script>
-  <script src="home-feed.js?v=202612242425" defer></script>
+  <script src="home-feed.js?v=2026122503" defer></script>
 </body>
 </html>

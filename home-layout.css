@@ -69,3 +69,5 @@
   .explore-page .explore-grid { grid-template-columns: 1fr; gap: 8px; }
   .explore-page .explore-card { padding: 14px 16px; }
 }
+
+.seo-latest-list{list-style:none;margin:0;padding:0}.seo-latest-list li{border-bottom:1px solid var(--border);padding:14px 0}.seo-latest-list a{font-weight:650;color:var(--text)}.seo-latest-list .archive-meta{display:block;font-size:.75rem;color:var(--muted);margin-top:4px}.seo-latest-list p{font-size:.88rem;color:var(--muted);margin:5px 0}.archive-link{margin-top:12px;font-size:.84rem;text-align:right}

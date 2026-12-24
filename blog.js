@@ -353,6 +353,10 @@
 
   var article = document.querySelector("article.post");
   if (!article) return;
+  // Build-time links are present in raw HTML for crawlers and no-JS readers.
+  // Remove temporarily so original reading time, headings, and progress are unaffected.
+  var staticPostLinks = article.querySelector("[data-static-post-links]");
+  if (staticPostLinks) staticPostLinks.remove();
 
   // 이 글을 읽음 기록
   try {
@@ -718,6 +722,8 @@
     article.appendChild(sub);
   }
 
+  // Preserve one related/previous-next block, after the usual article controls.
+  if (staticPostLinks) { article.appendChild(staticPostLinks); return; }
   // 관련 글: 같은 시리즈 또는 태그가 겹치는 다른 글
   var current = location.pathname.split("/").pop() || "index.html";
   fetch("search-index.json")

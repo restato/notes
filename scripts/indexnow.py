@@ -23,6 +23,7 @@ import argparse
 import json
 import re
 import sys
+import subprocess
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -100,18 +101,48 @@ def submit(key: str, urls: list[str], dry_run: bool) -> int:
         return 1
 
 
+def changed_urls(paths: list[str]) -> list[str]:
+    """Only public root content changes; never notify every scheduled rebuild."""
+    names = set()
+    for path in paths:
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.html", path) and path not in {"404.html","search.html"}:
+            names.add(path)
+    if not names:
+        return []
+    # A new or revised article also changes the navigation pages.
+    names.update({"index.html", "archive.html"})
+    return [f"https://{HOST}/" if n == "index.html" else f"https://{HOST}/{n}" for n in sorted(names)]
+
+
+def git_changed_urls(before: str) -> list[str]:
+    if not re.fullmatch(r"[0-9a-f]{40}", before) or before == "0"*40:
+        return []
+    # A fetch may be needed for a multi-commit push with a shallow checkout.
+    if subprocess.run(["git","cat-file","-e",before+"^{commit}"],cwd=ROOT,
+                      stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+        subprocess.run(["git","fetch","--depth=1","origin",before],cwd=ROOT,check=True)
+    output = subprocess.check_output(["git","diff","--name-only","-z","--no-renames",before,"HEAD"],cwd=ROOT)
+    return changed_urls(output.decode("utf-8").split("\0"))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="IndexNow URL 제출")
     parser.add_argument("urls", nargs="*", help="제출할 URL (생략하면 sitemap.xml 전체)")
     parser.add_argument("--dry-run", action="store_true", help="제출하지 않고 내용만 출력")
     parser.add_argument("--check-key", action="store_true", help="키 파일 배포 여부만 확인")
+    parser.add_argument("--changed-since", help="지정 커밋과 HEAD 사이 변경된 공개 HTML만 제출")
     args = parser.parse_args()
 
     key = find_key()
     if args.check_key:
         return 0 if check_key(key) else 1
 
-    urls = args.urls or sitemap_urls()
+    if args.changed_since and args.urls:
+        parser.error("--changed-since와 직접 URL 목록은 동시에 사용할 수 없습니다.")
+    urls = git_changed_urls(args.changed_since) if args.changed_since else (args.urls or sitemap_urls())
+    if not urls:
+        print("변경된 공개 HTML 없음. 제출하지 않습니다.")
+        return 0
     bad = [u for u in urls if not u.startswith(f"https://{HOST}/") and u != f"https://{HOST}"]
     if bad:
         sys.exit(f"이 호스트의 URL이 아닙니다: {bad}")
