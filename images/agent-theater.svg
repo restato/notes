@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="at-title at-desc" data-motion-mode="loop" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="at-title">에이전트 작업을 무대로</title>
+<desc id="at-desc">Claude Code transcript를 읽어 workflow lane과 phase station 위에 역할 캐릭터를 세우고, 말풍선 색으로 상태를 보여주는 로컬 픽셀아트 무대</desc>
+<style>:root{--motion-ease:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.walker{animation:walk 5s var(--motion-ease) infinite}@keyframes walk{0%{transform:translateX(0)}55%{transform:translateX(150px)}75%,100%{transform:translateX(150px);opacity:1}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#7d3c98">도구 탐구 · AGENT THEATER</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">로그 대신</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#7d3c98">무대</tspan>를 본다</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">누가 뭘 하는지, 말풍선 색으로</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">명령·경로·프롬프트는 화면 밖에</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#7d3c98" letter-spacing="-2">8종</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">역할 캐릭터 · coder부터 merger까지</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">로컬 전용 · 업로드 없음 · 의존성 없음</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">★ 582</text>
+<text x="72" y="650" font-size="18" fill="#86868b">2026-12-25 확인 · 라이선스 불명확</text>
+
+<!-- stage -->
+<rect x="620" y="64" width="508" height="520" rx="14" fill="#17141f"/>
+<text x="652" y="104" font-size="17" font-weight="700" letter-spacing="2" fill="#c9b8e8">WORKFLOW LANE</text>
+<!-- lanes -->
+<line x1="652" y1="252" x2="1096" y2="252" stroke="#3a3350" stroke-width="3"/>
+<line x1="652" y1="402" x2="1096" y2="402" stroke="#3a3350" stroke-width="3"/>
+<line x1="652" y1="552" x2="1096" y2="552" stroke="#3a3350" stroke-width="3"/>
+<!-- stations -->
+<g font-size="15" font-weight="700" fill="#8f83b3">
+<text x="660" y="282">설계</text><text x="830" y="282">구현</text><text x="1000" y="282">검토</text>
+<text x="660" y="432">준비</text><text x="830" y="432">수정</text><text x="1000" y="432">검증</text>
+</g>
+<!-- pixel characters: squares -->
+<g shape-rendering="crispEdges">
+  <!-- coder white bubble -->
+  <g class="walker">
+    <rect x="700" y="196" width="34" height="34" fill="#f2c94c"/><rect x="700" y="230" width="34" height="22" fill="#7d3c98"/>
+    <rect x="688" y="140" width="92" height="38" rx="8" fill="#ffffff"/>
+    <text x="734" y="166" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle">작업 중</text>
+  </g>
+  <!-- reviewer gray bubble -->
+  <rect x="990" y="196" width="34" height="34" fill="#f2c94c"/><rect x="990" y="230" width="34" height="22" fill="#2e86c1"/>
+  <rect x="962" y="140" width="92" height="38" rx="8" fill="#9a9aa2"/>
+  <text x="1008" y="166" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">생각 중</text>
+  <!-- fixer amber -->
+  <rect x="830" y="346" width="34" height="34" fill="#f2c94c"/><rect x="830" y="380" width="34" height="22" fill="#c0392b"/>
+  <rect x="802" y="290" width="92" height="38" rx="8" fill="#f5b041"/>
+  <text x="848" y="316" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle">대기</text>
+  <!-- helper cyan -->
+  <rect x="700" y="496" width="34" height="34" fill="#f2c94c"/><rect x="700" y="530" width="34" height="22" fill="#17a589"/>
+  <rect x="652" y="440" width="118" height="38" rx="8" fill="#48c9d8"/>
+  <text x="711" y="466" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle">백그라운드</text>
+  <!-- merger -->
+  <rect x="990" y="496" width="34" height="34" fill="#f2c94c"/><rect x="990" y="530" width="34" height="22" fill="#616a6b"/>
+  <rect x="962" y="440" width="92" height="38" rx="8" fill="#ffffff"/>
+  <text x="1008" y="466" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle">병합</text>
+</g>
+<g font-size="15" fill="#c9b8e8" font-weight="700">
+<text x="990" y="282" fill="none">.</text>
+</g>
+</svg>
