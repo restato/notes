@@ -10,6 +10,7 @@
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=202612141250"><link rel="stylesheet" href="deprecations.css?v=1"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"모델 지원 종료 캘린더 — 노트","url":"https://notes.restatolabs.com/deprecations.html","inLanguage":"ko-KR"}</script>
+<link rel="alternate" type="application/rss+xml" title="AI 모델 종료 RSS" href="rss/operations/retirements.xml">
 </head>
 <body>
   <header class="site-header"><a class="logo" href="./">노트</a><nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav></header>
@@ -21,7 +22,7 @@
       <div id="dep-timeline" class="dep-timeline"></div>
     </div>
     <section class="dep-controls" aria-label="일정 필터">
-      <div class="dep-heading"><h2>모델별 일정</h2><a href="#dep-sources">출처·수집 상태</a></div>
+      <div class="dep-heading"><h2>모델별 일정</h2><span><a href="subscribe.html">캘린더 구독</a> · <a href="#dep-sources">출처·수집 상태</a></span></div>
       <div class="dep-filter-row"><label>공급사<select id="dep-provider"><option value="all">전체 공급사</option><option>OpenAI</option><option>Anthropic</option><option>Google Cloud</option><option>AWS</option></select></label><label>모델·리전 검색<input id="dep-search" type="search" placeholder="예: gpt-4o, ap-northeast-2"></label></div>
       <div class="dep-tabs" role="group" aria-label="일정 상태"><button aria-pressed="true" data-view="upcoming">예정</button><button aria-pressed="false" data-view="past">종료·경과</button><button aria-pressed="false" data-view="unknown">미정·최소 보장</button><button aria-pressed="false" data-view="all">전체</button></div>
       <p id="dep-count" class="dep-muted" role="status" aria-live="polite"></p>

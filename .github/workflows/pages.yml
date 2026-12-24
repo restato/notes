@@ -126,8 +126,10 @@ jobs:
           cp release-catalog.json /tmp/notes-release-cache/release-catalog.json
       - name: Generate tool release RSS feeds
         run: python3 scripts/build_release_feeds.py
+      - name: Generate operations RSS and calendar feeds
+        run: python3 scripts/build_ops_feeds.py --root .
       - name: Test portal data
-        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs scripts/test_gpu_market.cjs scripts/test_incidents.cjs scripts/test_security.cjs scripts/test_deprecations.cjs scripts/test_ops_overview.cjs
+        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs scripts/test_gpu_market.cjs scripts/test_incidents.cjs scripts/test_security.cjs scripts/test_deprecations.cjs scripts/test_ops_overview.cjs scripts/test_watch.cjs scripts/test_ops_feeds.cjs
       - name: Validate image files
         run: python3 scripts/check_images.py --require-pillow
       - name: Version shared assets

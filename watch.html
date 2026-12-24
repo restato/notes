@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>나의 AI 운영 워치리스트 — 노트</title>
+  <meta name="description" content="사용하는 AI 도구, 서비스, 모델의 공식 업데이트와 장애·취약점·지원 종료 일정을 개인 워치리스트로 모아보세요.">
+  <link rel="canonical" href="https://notes.restatolabs.com/watch.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="나의 AI 운영 워치리스트 — 노트">
+  <meta property="og:description" content="관심 도구·서비스·모델의 공개 운영 정보를 한곳에.">
+  <meta property="og:url" content="https://notes.restatolabs.com/watch.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="watch.css">
+  <script src="blog.js" defer></script>
+  <script src="watch.js" defer></script>
+</head>
+<body class="watch-page">
+<header class="site-header"><a class="logo" href="./">노트</a><nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav></header>
+<main>
+  <section class="hero compact"><p class="eyebrow">AI 운영 · MY WATCH</p><h1>나의 워치리스트</h1><p class="lead">사용하는 것만 골라, 바뀌는 것부터 확인하세요.</p></section>
+  <section class="watch-setup" aria-labelledby="watch-setup-title">
+    <div class="watch-setup-head"><div><h2 id="watch-setup-title">나의 관심 대상</h2><p class="watch-note">선택은 이 브라우저에만 저장합니다. 로그인이나 서버 전송은 없습니다.</p></div><button id="watch-clear" type="button" class="watch-button watch-quiet" disabled>초기화</button></div>
+    <p id="watch-storage" role="status" class="watch-note"></p>
+    <div id="watch-chips" class="watch-chips" aria-label="선택한 관심 대상"></div>
+    <details id="watch-settings" open>
+      <summary>관심 대상 선택 및 변경</summary>
+      <div id="watch-options" class="watch-pickers">
+        <fieldset><legend>도구 <small>릴리스 · 보안</small></legend><label for="watch-tool-search" class="watch-input-label">도구 검색</label><input type="search" id="watch-tool-search" placeholder="vLLM, LangGraph 등" autocomplete="off"><div id="watch-tools" class="watch-options"></div></fieldset>
+        <fieldset><legend>공급사 <small>공개 장애 정보</small></legend><div id="watch-providers" class="watch-options"></div></fieldset>
+        <fieldset class="watch-model-field"><legend>모델 <small>공식 종료 일정</small></legend><label for="watch-model-source" class="watch-input-label">공급사 · 서비스</label><select id="watch-model-source"><option value="">모든 공식 문서</option></select><label for="watch-model-search" class="watch-input-label">정확한 모델 ID 검색</label><input type="search" id="watch-model-search" placeholder="예: claude, gpt-4o" autocomplete="off"><div id="watch-models" class="watch-options watch-model-results"></div><div class="watch-custom"><label for="watch-custom-model" class="watch-input-label">문서에 없는 모델 ID 직접 추가 (서비스 선택 후)</label><div class="watch-custom-row"><input id="watch-custom-model" type="search" maxlength="180" placeholder="exact-model-id" autocomplete="off"><button id="watch-add-model" class="watch-button" type="button">추가</button></div></div><p id="watch-model-note" class="watch-note">모델 목록은 종료 문서에 수록된 ID만 포함합니다. 직접 추가한 ID에 기록이 없더라도 지원 중이라는 뜻은 아닙니다.</p></fieldset>
+      </div>
+    </details>
+  </section>
+  <div class="watch-dashboard-head"><div><h2>내 운영 레이더</h2><p class="watch-note" id="watch-load" role="status">공식 데이터 준비 중…</p></div><a href="subscribe.html">RSS·캘린더 구독 ↗</a></div>
+  <div class="watch-period" aria-label="표시 기간"><label for="watch-period">장애·보안 공지 기간</label><select id="watch-period"><option value="7">7일</option><option value="30" selected>30일</option><option value="90">90일</option></select></div>
+  <div id="watch-dashboard" class="watch-dashboard" aria-live="polite"></div>
+  <section class="watch-subscribe" aria-labelledby="watch-subscribe-title"><div class="watch-panel-head"><h2 id="watch-subscribe-title">선택한 구독</h2><button id="watch-opml" class="watch-button" type="button" disabled>OPML 내보내기</button></div><p class="watch-note">선택한 도구·공급사·모델의 공식 출처별 피드 링크를 내보냅니다. 모델 종료 피드는 해당 서비스 전체의 일정이며 특정 모델만 필터링하지 않습니다. 내보내기는 기기에서만 이루어집니다.</p><div id="watch-feed-list" class="watch-feed-list"></div><p class="watch-note"><a href="subscribe.html">RSS·캘린더 구독 안내</a> · <a href="explore.html#operations">운영 레이더 전체</a></p></section><p class="watch-note watch-footer-note">공식 공개 데이터의 수집본을 비교합니다. 이전 수집본·누락은 최신 정상 상태를 뜻하지 않습니다. 보안 권고는 설치 버전 영향 여부를 판정하지 않으며, 공개 장애 공지도 개별 계정·리전의 실제 가용성을 보장하지 않습니다.</p>
+  <noscript><p>개인 워치리스트는 JavaScript가 필요합니다. <a href="explore.html#operations">운영 레이더</a>에서 원본 정보를 확인하세요.</p></noscript>
+</main>
+<footer><span>© 2026 노트</span><span class="footer-links"><a href="explore.html#operations">운영 레이더</a> · <a href="subscribe.html">구독</a> · <a href="about.html">소개</a></span></footer>
+</body>
+</html>

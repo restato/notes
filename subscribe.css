@@ -24,3 +24,18 @@
 .subscribe-fallback[hidden]{display:none}
 .subscribe-fallback input{min-width:0;flex:1 1 12rem;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px}
 @media(max-width:600px){.subscribe-all{padding:16px;align-items:flex-start;flex-direction:column;gap:12px}.subscribe-row{grid-template-columns:1fr;gap:6px}.subscribe-row .subscribe-actions{gap:10px}.subscribe-actions a{padding-left:0}.subscribe-actions button{min-height:42px}.subscribe-page .hero{padding-bottom:20px}}
+.subscribe-ops{margin-bottom:32px;scroll-margin-top:88px}
+.subscribe-ops h3{font-size:1.05rem;margin:0;letter-spacing:-.025em}
+.subscribe-ops .subscribe-all{margin-top:14px;margin-bottom:0;border-color:var(--accent);background:var(--surface)}
+.subscribe-by-source{margin:12px 0;border:1px solid var(--border);border-radius:12px;padding:12px 15px;background:var(--bg)}
+.subscribe-by-source summary{cursor:pointer;font-size:.88rem;font-weight:600}
+.subscribe-by-source .subscribe-list{margin-top:12px}
+.subscribe-by-source .subscribe-row:last-child{border-bottom:0}
+.subscribe-calendar{margin-top:24px;padding:22px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);scroll-margin-top:88px}
+.subscribe-calendar .eyebrow{margin-bottom:6px}
+.subscribe-calendar p{font-size:.88rem;color:var(--muted);line-height:1.6}
+.subscribe-calendar ol{margin:12px 0;padding-left:22px;font-size:.85rem;color:var(--muted)}
+.subscribe-calendar .subscribe-actions{margin-top:12px}
+.subscribe-calendar [hidden]{display:none}
+.release-heading{margin-bottom:12px}
+@media(max-width:600px){.subscribe-calendar{padding:16px}.subscribe-calendar .subscribe-actions{gap:6px}.subscribe-heading{flex-wrap:wrap}}
