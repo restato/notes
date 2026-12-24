@@ -25,6 +25,8 @@
   <meta name="twitter:image:alt" content="GPU 한눈에 — 노트">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="stylesheet" href="gpu-market.css?v=1">
+  <script src="gpu-market.js?v=1" defer></script>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -102,6 +104,16 @@
       <p class="eyebrow">모델을 띄우는 하드웨어</p>
       <h1>GPU</h1>
       <p class="lead">VRAM·메모리 대역폭·모델 탑재 여부·클라우드 시간당 비용을 비교합니다.</p>
+    </section>
+    <section class="gpu-market" id="market" aria-labelledby="gpu-market-title">
+      <div class="gpu-market-heading"><div><p class="eyebrow">GPU 시장 · 4시간 주기 관측</p><h2 id="gpu-market-title">GPU 가용량 레이더</h2></div><span id="gpu-market-date" role="status">시장 정보 불러오는 중…</span></div>
+      <p class="gpu-note"><span id="gpu-market-source-count">공개 임대 시장</span> · 실제 공급사 전체 잔여 물량이나 계정 쿼터가 아닌 매물별 관측이에요.</p>
+      <div id="gpu-market-controls" hidden>
+        <div class="gpu-market-filters"><label>GPU<select id="gpu-filter-model"></select></label><label>보고 VRAM<select id="gpu-filter-memory"></select></label><label>동시 임대 구성<select id="gpu-filter-count"><option value="1">1장</option><option value="2">2장</option><option value="4">4장</option><option value="8">8장</option></select></label><label>임대 방식<select id="gpu-filter-market"><option value="instant">온디맨드</option><option value="spot">Spot</option></select></label></div>
+        <div id="gpu-summary" class="gpu-market-summary"></div>
+        <div class="gpu-market-grid"><section><h3 id="gpu-results-label"></h3><p class="gpu-note">공급사·서비스 등급별 대표 매물 · 수량 보고 우선</p><div id="gpu-result"></div></section><section><h3>시장 변화</h3><div id="gpu-history"></div></section></div>
+      </div>
+      <details class="gpu-market-method"><summary>수집·비교 기준 및 한계</summary><p><a href="https://docs.aquanode.io/docs/api/marketplace">Aquanode 공개 Marketplace API</a>의 명시적 가격 단위와 매물별 재고 표현을 사용합니다. 수량 보고는 API가 양수 수량을 반환한 매물입니다. 수량은 공급사마다 정의가 다를 수 있으며 구성·리전 사이 중복 가능성이 있어 합산하지 않습니다. 낮음·보통·높음은 정성 신호로 수량 보장과 다릅니다. 8장은 API가 8장 묶음으로 표시한 매물만 비교하며 동일 물리 노드나 실제 할당을 보장하지 않습니다. 없는 매물은 미확인이지 품절이 아닙니다. AWS 등의 계정별 쿼터는 연결하지 않습니다. 보고 VRAM·임대 방식·GPU 장수를 고정해 공급사/등급별로 가격을 비교합니다. 가격은 제휴 시장 표시 USD 단가로 세금·별도 스토리지·네트워크 등은 다를 수 있습니다. 4시간마다 확인을 시도하며 마지막 정상 관측과 실패 여부를 표시합니다. 일별 차트는 각 날짜의 마지막 정상 관측만 기록하고 누락 날짜는 이어 그리지 않습니다.</p></details>
     </section>
     <div class="tabs">
       <button data-cat="all" class="active">전체</button>

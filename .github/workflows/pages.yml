@@ -5,7 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "17 0 * * *" # 09:17 KST daily release refresh
+    - cron: "17 0 * * *" # 09:17 KST daily release and radar refresh
+    - cron: "17 4,8,12,16,20 * * *" # GPU market refresh every four hours
 
 permissions:
   contents: read
@@ -36,19 +37,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$EVENT" = "push" ]; then
+          if [ "$EVENT" = "push" ] || { [ "$EVENT" = "schedule" ] && [ "$SCHEDULE" != "17 0 * * *" ]; }; then
             python3 scripts/build_radar.py --out radar-store/radar-history.json --skip-if-complete
           else
             python3 scripts/build_radar.py --out radar-store/radar-history.json
           fi
-      - name: Persist radar history (data branch only)
+      - name: Collect public GPU market
+        run: python3 scripts/build_gpu_market.py --out radar-store/gpu-market.json
+      - name: Persist radar and GPU histories (data branch only)
         run: |
           git -C radar-store config user.name "github-actions[bot]"
           git -C radar-store config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C radar-store add radar-history.json
+          git -C radar-store add radar-history.json gpu-market.json
           if ! git -C radar-store diff --cached --quiet; then
-            git -C radar-store commit -m "Record public AI metrics"
+            git -C radar-store commit -m "Record public AI and GPU metrics"
             git -C radar-store push origin HEAD:radar-data
           fi
   build:
@@ -67,6 +71,10 @@ jobs:
           else
             echo '{"schema":1,"days":[]}' > radar-history.json
           fi
+          if ! git show FETCH_HEAD:gpu-market.json > gpu-market.json; then
+            echo '{"schema":1,"latest":null,"days":[]}' > gpu-market.json
+          fi
+          python3 -c 'import json; assert json.load(open("gpu-market.json"))["schema"] == 1'
       - name: Install image decoder
         run: python3 -m pip install Pillow
       - name: Test index discovery
@@ -92,7 +100,7 @@ jobs:
       - name: Generate tool release RSS feeds
         run: python3 scripts/build_release_feeds.py
       - name: Test portal data
-        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs
+        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs scripts/test_gpu_market.cjs
       - name: Validate image files
         run: python3 scripts/check_images.py --require-pillow
       - name: Version shared assets
