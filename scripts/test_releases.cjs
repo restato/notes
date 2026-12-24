@@ -1,5 +1,5 @@
 const test=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs");
-const {selectRange,walkReviewed,verifiedURL}=require("../releases.js");
+const {selectRange,resolveSelection,walkReviewed,verifiedURL}=require("../releases.js");
 const catalog=JSON.parse(fs.readFileSync("release-catalog.json","utf8")), curated=JSON.parse(fs.readFileSync("release-curated.json","utf8")), watch=JSON.parse(fs.readFileSync("watchlist.json","utf8"));
 test("catalog includes all watchlist projects, real source links, stable core versions",()=>{
   assert.deepEqual(catalog.projects.map(p=>p.repo),watch.projects.map(p=>p.repo));
@@ -26,4 +26,13 @@ test("backport published after selected target excluded, RC not counted in stabl
   assert.equal(r.excluded.length,1);assert.equal(r.metrics.config,2);
   assert.equal(verifiedURL("https://github.com/other/repo/pull/1","a/b"),null);
   assert.equal(verifiedURL("javascript:alert(1)","a/b"),null);
+});
+
+test("default aliases follow new stable versions, historical selections stay pinned",()=>{
+  const p={releases:[{tag:"v0.31.0",date:"2026-10-01"},{tag:"v0.34.0",date:"2026-11-01"},{tag:"v0.35.0",date:"2026-12-01"}]};
+  assert.deepEqual(resolveSelection(p,"previous","latest"),{from:"v0.34.0",to:"v0.35.0"});
+  assert.deepEqual(resolveSelection(p,"v0.31.0","latest"),{from:"v0.31.0",to:"v0.35.0"});
+  p.releases.push({tag:"v0.36.0",date:"2026-12-24"});
+  assert.deepEqual(resolveSelection(p,"previous","latest"),{from:"v0.35.0",to:"v0.36.0"});
+  assert.deepEqual(resolveSelection(p,"v0.31.0","v0.34.0"),{from:"v0.31.0",to:"v0.34.0"});
 });

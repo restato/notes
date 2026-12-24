@@ -4,8 +4,16 @@
   const tagPattern=/^v?(\d+)\.(\d+)\.(\d+)(?:-?rc[.\-]?\d+)?$/i;
   function version(t){const m=tagPattern.exec(t||"");return m?m.slice(1,4).map(Number):null;}
   function cmp(a,b){const u=version(a),v=version(b);if(!u||!v)return 0;for(let i=0;i<3;i++){if(u[i]!==v[i])return u[i]-v[i];}return 0;}
+  // Aliases follow the refreshed official catalog instead of freezing a version in the URL.
+  function resolveSelection(project,from,to){
+    const releases=project.releases||[];
+    to=to==="latest"||!to?releases.at(-1)?.tag:to;
+    if(from==="previous"||!from)from=releases.filter(x=>cmp(x.tag,to)<0).at(-1)?.tag;
+    return {from,to};
+  }
   function selectRange(project,from,to){
     const releases=project.releases||[];
+    ({from,to}=resolveSelection(project,from,to));
     const start=releases.find(x=>x.tag===from), end=releases.find(x=>x.tag===to);
     if(!start||!end||cmp(from,to)>=0)return null;
     const all=releases.concat(project.reference_releases||[]).filter(x=>version(x.tag)&&cmp(x.tag,from)>0&&cmp(x.tag,to)<=0);
@@ -28,7 +36,7 @@
     });
     return entries;
   }
-  if(typeof module==="object"&&module.exports){module.exports={version,cmp,selectRange,walkReviewed,verifiedURL};return;}
+  if(typeof module==="object"&&module.exports){module.exports={version,cmp,selectRange,resolveSelection,walkReviewed,verifiedURL};return;}
   if(typeof document==="undefined")return;
   const $=id=>document.getElementById(id), projectEl=$("release-project"), fromEl=$("release-from"), toEl=$("release-to");
   const result=$("release-result"), err=$("release-error"), fresh=$("release-fresh");
@@ -41,19 +49,22 @@
   function prepareVersions(requestedFrom,requestedTo){
     const p=selected();if(!p)return;
     const releases=p.releases||[], opts=releases.slice().reverse().map(r=>({value:r.tag,text:r.tag+" · "+r.date}));
-    setOptions(fromEl,opts);setOptions(toEl,opts);
+    const latest=releases.at(-1);
+    setOptions(toEl,[...(latest?[{value:"latest",text:"최신 정식 버전 ("+latest.tag+")"}]:[]),...opts]);
+    setOptions(fromEl,[{value:"previous",text:"직전 정식 버전"},...opts]);
     fromEl.disabled=toEl.disabled=releases.length<2;
-    if(releases.length>=2){
-      toEl.value=releases.some(r=>r.tag===requestedTo)?requestedTo:releases.at(-1).tag;
-      const before=releases.filter(r=>cmp(r.tag,toEl.value)<0);
-      fromEl.value=before.some(r=>r.tag===requestedFrom)?requestedFrom:(before.at(-1)?.tag||releases[0].tag);
-    }
+    toEl.value=(requestedTo==="latest"||releases.some(r=>r.tag===requestedTo))?requestedTo:"latest";
+    fromEl.value=(requestedFrom==="previous"||releases.some(r=>r.tag===requestedFrom))?requestedFrom:"previous";
     render();
   }
   function render(){
     const p=selected();if(!p)return;
     fresh.textContent=(p.status==="fresh"?"수집 기준 ":p.status==="stale"?"이전 수집본 · 갱신 실패 · ":"수집 미확인 · ")+dateLabel(p.checked_at)+" KST · 정식 "+(p.releases||[]).length+"개 · 최근 API "+(p.scanned||0)+"개 조회";
-    const range=selectRange(p,fromEl.value,toEl.value);
+    const resolved=resolveSelection(p,fromEl.value,toEl.value);
+    const prev=resolveSelection(p,"previous",toEl.value).from;
+    if(fromEl.options[0]?.value==="previous")fromEl.options[0].textContent="직전 정식 버전"+(prev?" ("+prev+")":"");
+    $("release-latest").disabled=(p.releases||[]).length<2||toEl.value==="latest";
+    const range=selectRange(p,resolved.from,resolved.to);
     if(!range){result.hidden=true;err.hidden=false;err.textContent="비교할 정식 버전 두 개를 선택하세요. 현재 버전보다 목표 버전이 높아야 합니다.";return;}
     err.hidden=true;result.hidden=false;
     const reviewed=walkReviewed(range,curated,p.repo);
@@ -99,4 +110,11 @@
   }).catch(()=>{fresh.textContent="공식 릴리스 데이터를 불러오지 못했습니다.";err.hidden=false;err.textContent="도구 목록에서 공식 링크를 확인하거나 페이지를 새로고침해 주세요.";});
   projectEl.addEventListener("change",()=>prepareVersions());
   fromEl.addEventListener("change",render);toEl.addEventListener("change",render);
+  $("release-latest").addEventListener("click",()=>{
+    const p=selected();if(!p)return;
+    toEl.value="latest";
+    const r=resolveSelection(p,fromEl.value,toEl.value);
+    if(!r.from||cmp(r.from,r.to)>=0)fromEl.value="previous";
+    render();
+  });
 })(typeof globalThis!=="undefined"?globalThis:this);
