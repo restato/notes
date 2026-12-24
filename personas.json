@@ -11,7 +11,8 @@
       "series": [
         "모델 뉴스",
         "링크"
-      ]
+      ],
+      "portrait": "images/personas/collector.webp"
     },
     {
       "id": "experimenter",
@@ -22,7 +23,8 @@
       "intro": "비교 대상을 같은 조건에 놓고 직접 돌려보며, 숫자가 어떤 상황에서 나온 값인지까지 확인합니다.",
       "series": [
         "비교 분석"
-      ]
+      ],
+      "portrait": "images/personas/experimenter.webp"
     },
     {
       "id": "senior",
@@ -36,7 +38,8 @@
         "월간 회고",
         "실무 노트",
         "소개"
-      ]
+      ],
+      "portrait": "images/personas/senior.webp"
     },
     {
       "id": "junior",
@@ -49,7 +52,8 @@
         "팁",
         "기능 하나씩",
         "도구 탐구"
-      ]
+      ],
+      "portrait": "images/personas/junior.webp"
     },
     {
       "id": "verifier",
@@ -60,7 +64,8 @@
       "intro": "논문과 소개 글의 주장을 원본과 대조하고 측정 조건까지 확인해, 어디까지 믿을 만한지 따집니다.",
       "series": [
         "논문 읽기"
-      ]
+      ],
+      "portrait": "images/personas/verifier.webp"
     }
   ]
 }

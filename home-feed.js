@@ -22,7 +22,7 @@
 
   function safeThumb(value) {
     var url = String(value || "").trim();
-    return /^images\/[a-z0-9][a-z0-9._-]*\.(svg|png|gif|webp)$/i.test(url) &&
+    return /^images\/[a-z0-9][a-z0-9._-]*\.(svg|png|gif|webp)(?:\?v=[a-z0-9._-]+)?$/i.test(url) &&
       !/^images\/og-/i.test(url) ? url : "";
   }
 
@@ -103,6 +103,7 @@
         name: String(persona.name),
         role: String(persona.role || ""),
         icon: typeof persona.icon === "string" ? persona.icon : "",
+        portrait: /^images\/personas\/[a-z0-9-]+\.webp$/.test(String(persona.portrait || "")) ? persona.portrait : "",
         color: color,
         profileUrl: safeUrl("personas.html#" + persona.id, false)
       };
@@ -251,6 +252,7 @@
       ? '<a class="persona-link" href="' + esc(item.persona.profileUrl) + '" aria-label="' +
         esc(item.persona.name) + ' 글쓴이 소개 보기">' +
         '<span class="persona-avatar" style="--persona:' + esc(item.persona.color) +
+        (item.persona.portrait ? ";--portrait:url(" + esc(item.persona.portrait) + ")" : "") +
         '" aria-hidden="true">' + item.persona.icon + "</span>" +
         '<span class="feed-author-text">' +
           '<span class="feed-author-name">' + esc(item.persona.name) + "</span>" +

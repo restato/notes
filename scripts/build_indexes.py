@@ -88,7 +88,7 @@ SERIES = [
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
 STATIC_PAGES = ["series-model.html", "series-stack.html", "series-feature.html", "series-tip.html",
-                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "personas.html", "calculator.html", "recipes.html", "stt.html", "decision.html", "small-model.html", "games.html", "ai-test.html", "predict-model.html", "token-game.html", "next-token.html", "explore.html", "mcp.html", "trends.html", "guides.html"]
+                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "personas.html", "calculator.html", "recipes.html", "stt.html", "decision.html", "small-model.html", "games.html", "ai-test.html", "predict-model.html", "token-game.html", "next-token.html", "explore.html", "mcp.html", "trends.html", "guides.html", "releases.html"]
 
 
 class PostParser(HTMLParser):
@@ -125,7 +125,7 @@ class PostParser(HTMLParser):
         elif tag == "img" and self._in_article and not self.thumb:
             # 피드 썸네일: 본문 첫 그림(핵심 다이어그램/차트). OG 이미지는 제외.
             src = (a.get("src") or "").strip()
-            if re.fullmatch(r"images/[A-Za-z0-9][A-Za-z0-9._-]*\.(svg|png|gif|webp)", src) \
+            if re.fullmatch(r"images/[A-Za-z0-9][A-Za-z0-9._-]*\.(svg|png|gif|webp)(?:\?v=[A-Za-z0-9._-]+)?", src) \
                     and not src.rsplit("/", 1)[-1].startswith("og-"):
                 self.thumb = src
                 self.thumb_alt = (a.get("alt") or "").strip()
@@ -353,6 +353,7 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - 검색: {BASE_URL}/search.html
 - 최신 동향: {BASE_URL}/trends.html — 최근 소식과 함께 읽을 해설
 - 기술 가이드: {BASE_URL}/guides.html — 주제별 학습·실무 경로
+- 릴리스 영향 분석: {BASE_URL}/releases.html — 도구 버전 간 변경 검토와 업그레이드 확인
 
 ## 도구·모델·GPU 페이지
 - 도구: {BASE_URL}/tools.html — 챙기는 LLM 도구들의 최신 릴리스 버전과 날짜, 도구별 모아보기

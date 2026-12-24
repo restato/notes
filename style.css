@@ -562,10 +562,15 @@ pre { position: relative; }
 .persona-link:hover { color:var(--text); text-decoration:none; }
 .persona-avatar {
   display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  position:relative; overflow:hidden;
   width:30px; height:30px; border-radius:50%; background:var(--persona,#0066cc); color:#fff;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 2px 8px color-mix(in srgb,var(--persona,#0066cc) 28%,transparent);
 }
 .persona-avatar svg { width:62%; height:62%; display:block; }
+.persona-avatar::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:var(--portrait,none) center / cover no-repeat;
+}
 .post-byline { display:flex; align-items:center; gap:9px; margin:12px 0 0; }
 .post-byline .persona-link { font-size:.94rem; color:var(--text); }
 .post-byline .persona-avatar { width:34px; height:34px; }

@@ -368,7 +368,7 @@
   if (cur !== "about.html" && !article.querySelector(".post-byline")) {
     var eyebrow = article.querySelector(".eyebrow");
     var seriesName = eyebrow ? eyebrow.textContent.split("·")[0].trim() : "";
-    fetch("personas.json")
+    fetch("personas.json", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         var personas = data && Array.isArray(data.personas) ? data.personas : [];
@@ -391,6 +391,9 @@
         avatar.style.setProperty("--persona",
           /^#[0-9a-f]{6}$/i.test(String(persona.color || "")) ? persona.color : "#0066cc");
         avatar.innerHTML = typeof persona.icon === "string" ? persona.icon : "";
+        if (/^images\/personas\/[a-z0-9-]+\.webp$/.test(String(persona.portrait || ""))) {
+          avatar.style.setProperty("--portrait", "url(" + persona.portrait + ")");
+        }
         var name = document.createElement("span");
         name.textContent = persona.name;
         link.appendChild(avatar);
