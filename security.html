@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<title>AI 보안 레이더 — 노트</title>
+<meta name="description" content="AI 도구 공식 저장소의 공개 보안 권고, 취약 버전과 패치 버전을 확인합니다.">
+<link rel="canonical" href="https://notes.restatolabs.com/security.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="노트">
+<meta property="og:title" content="AI 보안 레이더 — 노트"><meta property="og:description" content="공식 보안 권고에서 영향 범위와 패치 정보를 확인합니다.">
+<meta property="og:url" content="https://notes.restatolabs.com/security.html"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://notes.restatolabs.com/images/og-index.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=202612141250"><link rel="stylesheet" href="security.css?v=2026122501">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI 보안 레이더 — 노트","url":"https://notes.restatolabs.com/security.html","inLanguage":"ko-KR"}</script>
+</head>
+<body class="security-page">
+<header class="site-header"><a class="logo" href="./">노트</a><nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav></header>
+<main>
+<section class="hero compact"><p class="eyebrow">운영 · 보안</p><h1>AI 보안 레이더</h1><p class="lead">어떤 버전이 영향을 받고, 어느 버전에서 수정됐을까.</p></section>
+<div class="security-nav"><a href="incidents.html">장애 레이더</a><a href="deprecations.html">지원 종료 캘린더</a><a href="releases.html">릴리스 기록</a></div>
+<p class="security-note" id="sec-status" role="status">공식 보안 정보 불러오는 중…</p>
+<div id="sec-dashboard" hidden>
+<div class="security-overview" id="sec-stats" aria-label="조회된 보안 권고 요약"></div>
+<details class="security-coverage" id="sec-coverage"><summary id="sec-coverage-title">공식 저장소별 수집 상태</summary><div id="sec-projects"></div></details>
+<section class="security-filter" aria-label="보안 권고 필터">
+<div><label for="sec-repo">저장소</label><select id="sec-repo"><option value="all">전체</option></select></div>
+<div><label for="sec-severity">심각도</label><select id="sec-severity"><option value="all">전체</option><option value="serious">심각 · 높음</option><option value="critical">심각</option><option value="high">높음</option><option value="medium">보통</option><option value="low">낮음</option><option value="unknown">미확인</option></select></div>
+<div><label for="sec-patch">패치 정보</label><select id="sec-patch"><option value="all">전체</option><option value="reported">버전 명시</option><option value="partial">일부 명시</option><option value="unknown">미기재</option></select></div>
+<div><label for="sec-period">공개일</label><select id="sec-period"><option value="30">최근 30일</option><option value="90" selected>최근 90일</option><option value="all">전체</option></select></div>
+<div class="security-search"><label for="sec-search">ID · 패키지 검색</label><input id="sec-search" type="search" placeholder="CVE, GHSA, 패키지명"></div>
+</section>
+<div class="security-result-head"><h2>공개 보안 권고</h2><p id="sec-count" role="status" aria-live="polite"></p></div>
+<div id="sec-results" class="security-results"></div>
+<button id="sec-more" class="security-more" type="button" hidden>더 보기</button>
+</div>
+<details class="security-method"><summary>출처와 판단 기준</summary>
+<p>watchlist의 공식 GitHub 저장소가 공개 발행한 보안 권고만 매일 오전 9시 17분경(한국시간)에 수집합니다. 각 권고의 GHSA/CVE, 심각도, 공식 영향 패키지의 버전 범위 및 패치 버전을 표시합니다. 저장소가 다른 제품·동반 패키지를 포함할 수 있으므로 반드시 영향을 받는 패키지명을 확인하세요. 심각도는 원문 등급, CVSS는 원문 점수입니다. 공개 권고 수는 실제 사용 중인 버전의 취약점 수가 아닙니다.</p>
+<p>패치 버전이 기재되지 않은 경우는 패치가 없다는 뜻이 아닙니다. 목록에 없는 취약점, 종속성·이미지·별도 보안 DB의 권고, 비공개·철회된 권고는 이 목록의 범위가 아닙니다. 수집 실패 시 마지막 정상 자료를 유지하며, 이전 정상 자료 없이 일부 페이지만 조회한 경우는 일부 조회로 표시합니다. 성공했더라도 수집된 권고가 0개라는 것은 안전을 보장하지 않습니다. 원문에서 영향 범위 및 권고 버전 확인 후 실제 설치 버전과 비교하고 패치하세요. <a href="https://docs.github.com/en/rest/security-advisories/repository-advisories">GitHub 공식 API</a></p></details>
+<noscript><p>보안 권고 목록을 표시하려면 자바스크립트가 필요합니다.</p></noscript>
+</main>
+<footer><span>© 2026 노트</span><span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span></footer>
+<script src="blog.js?v=202612141250" defer></script><script src="security.js?v=2026122501" defer></script>
+</body>
+</html>

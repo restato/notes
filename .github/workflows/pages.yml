@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 0 * * *" # 09:17 KST daily release and radar refresh
-    - cron: "17 4,8,12,16,20 * * *" # GPU market refresh every four hours
+    - cron: "17 4,8,12,16,20 * * *" # GPU market and incident refresh
+    - cron: "17 1-3,5-7,9-11,13-15,17-19,21-23 * * *" # Hourly incident refresh
 
 permissions:
   contents: read
@@ -45,14 +46,30 @@ jobs:
             python3 scripts/build_radar.py --out radar-store/radar-history.json
           fi
       - name: Collect public GPU market
+        if: ${{ github.event_name != 'schedule' || github.event.schedule == '17 0 * * *' || github.event.schedule == '17 4,8,12,16,20 * * *' }}
         run: python3 scripts/build_gpu_market.py --out radar-store/gpu-market.json
-      - name: Persist radar and GPU histories (data branch only)
+      - name: Collect official AI incidents
+        continue-on-error: true
+        run: python3 scripts/build_incidents.py --out radar-store/incidents-data.json
+      - name: Collect official security advisories
+        if: ${{ github.event_name != 'schedule' || github.event.schedule == '17 0 * * *' }}
+        continue-on-error: true
+        run: python3 scripts/build_security.py --out radar-store/security-data.json
+      - name: Collect official model retirement dates
+        if: ${{ github.event_name != 'schedule' || github.event.schedule == '17 0 * * *' }}
+        continue-on-error: true
+        run: python3 scripts/build_deprecations.py --out radar-store/deprecations-data.json
+      - name: Persist public metrics (data branch only)
         run: |
           git -C radar-store config user.name "github-actions[bot]"
           git -C radar-store config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C radar-store add radar-history.json gpu-market.json
+          for file in radar-history.json gpu-market.json incidents-data.json security-data.json deprecations-data.json; do
+            if [ -s "radar-store/$file" ]; then
+              git -C radar-store add -- "$file"
+            fi
+          done
           if ! git -C radar-store diff --cached --quiet; then
-            git -C radar-store commit -m "Record public AI and GPU metrics"
+            git -C radar-store commit -m "Record public AI and operation metrics"
             git -C radar-store push origin HEAD:radar-data
           fi
   build:
@@ -64,7 +81,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Read persisted radar history
+      - name: Read persisted public metrics
         run: |
           if git fetch --no-tags origin refs/heads/radar-data && git show FETCH_HEAD:radar-history.json > radar-history.json; then
             python3 -c 'import json; x=json.load(open("radar-history.json")); assert x["schema"] == 1'
@@ -75,6 +92,12 @@ jobs:
             echo '{"schema":1,"latest":null,"days":[]}' > gpu-market.json
           fi
           python3 -c 'import json; assert json.load(open("gpu-market.json"))["schema"] == 1'
+          for file in incidents-data.json security-data.json deprecations-data.json; do
+            if ! git show "FETCH_HEAD:$file" > "$file"; then
+              echo '{"schema":1,"sources":[]}' > "$file"
+            fi
+            python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["schema"] == 1' "$file"
+          done
       - name: Install image decoder
         run: python3 -m pip install Pillow
       - name: Test index discovery
@@ -90,17 +113,21 @@ jobs:
       - name: Refresh official releases
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           mkdir -p /tmp/notes-release-cache
           if [ -s /tmp/notes-release-cache/release-catalog.json ]; then
             cp /tmp/notes-release-cache/release-catalog.json release-catalog.json
           fi
-          python3 scripts/build_release_catalog.py
+          if [ "$EVENT" != "schedule" ] || [ "$SCHEDULE" = "17 0 * * *" ] || [ ! -s /tmp/notes-release-cache/release-catalog.json ]; then
+            python3 scripts/build_release_catalog.py
+          fi
           cp release-catalog.json /tmp/notes-release-cache/release-catalog.json
       - name: Generate tool release RSS feeds
         run: python3 scripts/build_release_feeds.py
       - name: Test portal data
-        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs scripts/test_gpu_market.cjs
+        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs scripts/test_gpu_market.cjs scripts/test_incidents.cjs scripts/test_security.cjs scripts/test_deprecations.cjs scripts/test_ops_overview.cjs
       - name: Validate image files
         run: python3 scripts/check_images.py --require-pillow
       - name: Version shared assets

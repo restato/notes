@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>모델 지원 종료 캘린더 — 노트</title>
+  <meta name="description" content="공식 문서에서 확인한 AI API 모델 종료 예정일과 대체 모델, 리전별 일정을 추적합니다.">
+  <link rel="canonical" href="https://notes.restatolabs.com/deprecations.html">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="노트"><meta property="og:title" content="모델 지원 종료 캘린더 — 노트"><meta property="og:description" content="AI 모델의 공식 지원 종료일과 전환 일정을 확인하세요."><meta property="og:url" content="https://notes.restatolabs.com/deprecations.html"><meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=202612141250"><link rel="stylesheet" href="deprecations.css?v=1"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"모델 지원 종료 캘린더 — 노트","url":"https://notes.restatolabs.com/deprecations.html","inLanguage":"ko-KR"}</script>
+</head>
+<body>
+  <header class="site-header"><a class="logo" href="./">노트</a><nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav></header>
+  <main class="dep-page">
+    <section class="hero compact"><p class="eyebrow">AI 운영 · 모델 수명 주기</p><h1>모델 지원 종료 캘린더</h1><p class="lead">언제 어떤 모델을 전환해야 하는지, 각 공급사의 공식 일정으로 확인합니다.</p></section>
+    <div class="dep-overview">
+      <div class="dep-fresh"><span class="dep-live-dot"></span><p id="dep-status" role="status" aria-live="polite">공식 문서 수집 결과를 불러오는 중…</p></div>
+      <div id="dep-summary" class="dep-summary" aria-label="일정 요약"></div>
+      <div id="dep-timeline" class="dep-timeline"></div>
+    </div>
+    <section class="dep-controls" aria-label="일정 필터">
+      <div class="dep-heading"><h2>모델별 일정</h2><a href="#dep-sources">출처·수집 상태</a></div>
+      <div class="dep-filter-row"><label>공급사<select id="dep-provider"><option value="all">전체 공급사</option><option>OpenAI</option><option>Anthropic</option><option>Google Cloud</option><option>AWS</option></select></label><label>모델·리전 검색<input id="dep-search" type="search" placeholder="예: gpt-4o, ap-northeast-2"></label></div>
+      <div class="dep-tabs" role="group" aria-label="일정 상태"><button aria-pressed="true" data-view="upcoming">예정</button><button aria-pressed="false" data-view="past">종료·경과</button><button aria-pressed="false" data-view="unknown">미정·최소 보장</button><button aria-pressed="false" data-view="all">전체</button></div>
+      <p id="dep-count" class="dep-muted" role="status" aria-live="polite"></p>
+      <div id="dep-list" class="dep-list"></div><button id="dep-more" hidden>더 보기</button>
+    </section>
+    <section id="dep-sources" class="dep-sources"><h2>공식 출처와 수집 상태</h2><div id="dep-source-list"></div><p class="dep-muted">매일 한국 시간 09:17경 자동 갱신합니다. 종료일이 지났어도 공급사가 종료를 명시하지 않았다면 '날짜 경과'로 구분합니다. '최소 보장'은 그 날짜까지의 제공 약속이며 종료 확정일로 집계하지 않습니다. Bedrock은 리전별 적용 범위를 확인해야 하며, 2026-09-07 이후 출시 모델의 개별 모델 카드 및 기타 비공개 계정별 공지는 수집 범위 밖입니다. 종료 일자는 공식 문서 기준으로 표시하며 UTC/KST 시각을 추정하지 않습니다. 기록이 없거나 수집에 실패했다고 해서 종료 계획이 없다는 뜻은 아닙니다.</p><p class="dep-muted"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html">Bedrock 신규 모델 수명 주기 정책</a> · <a href="incidents.html">장애 레이더</a> · <a href="security.html">보안 레이더</a></p></section>
+    <noscript><p>일정을 보려면 자바스크립트를 켜세요. <a href="https://developers.openai.com/api/docs/deprecations">OpenAI</a> · <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic</a> · <a href="https://docs.cloud.google.com/gemini/platform/models/model-versions">Google Cloud</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html">AWS</a></p></noscript>
+  </main>
+  <footer><span>© 2026 노트</span><span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span></footer>
+  <script src="blog.js?v=202612141250" defer></script><script src="deprecations.js?v=1" defer></script>
+</body>
+</html>

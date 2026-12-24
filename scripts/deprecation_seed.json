@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "google-cloud",
+      "checked_at": "2026-12-24T16:59:56+00:00",
+      "coverage": "manual_partial",
+      "rows": [
+        {
+          "model": "gemini-3.7-flash",
+          "deadline": "2027-01-28",
+          "date_kind": "exact",
+          "date_label": "2027-01-28",
+          "state": "announced",
+          "notice": null,
+          "replacement": "gemini-4-hydrogen",
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "deadline": "2027-01-28",
+          "date_kind": "exact",
+          "date_label": "2027-01-28",
+          "state": "announced",
+          "notice": null,
+          "replacement": "gemini-4-hydrogen",
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "gemini-2.5-flash-image",
+          "deadline": "2027-03-15",
+          "date_kind": "exact",
+          "date_label": "2027-03-15",
+          "state": "announced",
+          "notice": null,
+          "replacement": "gemini-3.1-flash-lite-image",
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "gemini-live-2.5-flash-native-audio",
+          "deadline": "2027-03-31",
+          "date_kind": "exact",
+          "date_label": "2027-03-31",
+          "state": "announced",
+          "notice": null,
+          "replacement": "gemini-3.8-live",
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "text-embedding-005",
+          "deadline": "2027-04-01",
+          "date_kind": "exact",
+          "date_label": "2027-04-01",
+          "state": "announced",
+          "notice": null,
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "text-embedding-004",
+          "deadline": "2027-04-01",
+          "date_kind": "exact",
+          "date_label": "2027-04-01",
+          "state": "announced",
+          "notice": null,
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "text-multilingual-embedding-002",
+          "deadline": "2027-04-01",
+          "date_kind": "exact",
+          "date_label": "2027-04-01",
+          "state": "announced",
+          "notice": null,
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "multimodalembedding@001",
+          "deadline": "2027-04-01",
+          "date_kind": "exact",
+          "date_label": "2027-04-01",
+          "state": "announced",
+          "notice": null,
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "gemini-4-argon",
+          "deadline": "2027-10-13",
+          "date_kind": "not_before",
+          "date_label": "2027-10-13 or later",
+          "state": "active",
+          "notice": null,
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "deadline": "2027-05-19",
+          "date_kind": "not_before",
+          "date_label": "2027-05-19 or later",
+          "state": "active",
+          "notice": null,
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        },
+        {
+          "model": "gemini-helium",
+          "deadline": null,
+          "date_kind": "unknown",
+          "date_label": "No retirement date announced",
+          "state": "active",
+          "notice": null,
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/model-versions?hl=en"
+        }
+      ]
+    },
+    {
+      "id": "google-open",
+      "checked_at": "2026-12-24T16:59:56+00:00",
+      "coverage": "manual_partial",
+      "rows": [
+        {
+          "model": "deepseek-r1-0528-maas",
+          "deadline": "2026-10-21",
+          "date_kind": "exact",
+          "date_label": "2026-10-21",
+          "state": "announced",
+          "notice": "2026-07-21",
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/deprecations/open-models?hl=en"
+        },
+        {
+          "model": "deepseek-v3.2-maas",
+          "deadline": "2026-10-21",
+          "date_kind": "exact",
+          "date_label": "2026-10-21",
+          "state": "announced",
+          "notice": "2026-07-21",
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/deprecations/open-models?hl=en"
+        },
+        {
+          "model": "gpt-oss-20b-maas",
+          "deadline": "2026-10-21",
+          "date_kind": "exact",
+          "date_label": "2026-10-21",
+          "state": "announced",
+          "notice": "2026-07-21",
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/deprecations/open-models?hl=en"
+        },
+        {
+          "model": "qwen3-235b-a22b-instruct-2507-maas",
+          "deadline": "2026-10-21",
+          "date_kind": "exact",
+          "date_label": "2026-10-21",
+          "state": "announced",
+          "notice": "2026-07-21",
+          "replacement": null,
+          "regions": [],
+          "source_url": "https://docs.cloud.google.com/gemini/platform/models/deprecations/open-models?hl=en"
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "checked_at": "2026-12-24T16:59:56+00:00",
+      "coverage": "manual_partial",
+      "rows": [
+        {
+          "model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "deadline": "2027-04-08",
+          "date_kind": "exact",
+          "date_label": "2027-04-08",
+          "state": "announced",
+          "notice": "2026-10-08",
+          "replacement": null,
+          "regions": [
+            "af-south-1",
+            "ap-east-2",
+            "ap-northeast-1",
+            "ap-northeast-2",
+            "ap-northeast-3",
+            "ap-south-1",
+            "ap-south-2",
+            "ap-southeast-1",
+            "ap-southeast-2",
+            "ap-southeast-3",
+            "ap-southeast-4",
+            "ap-southeast-5",
+            "ap-southeast-6",
+            "ap-southeast-7",
+            "ca-central-1",
+            "ca-west-1",
+            "eu-central-1",
+            "eu-central-2",
+            "eu-north-1",
+            "eu-south-1",
+            "eu-south-2",
+            "eu-west-1",
+            "eu-west-2",
+            "eu-west-3",
+            "il-central-1",
+            "mx-central-1",
+            "sa-east-1",
+            "us-east-1",
+            "us-east-2",
+            "us-west-1",
+            "us-west-2"
+          ],
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        },
+        {
+          "model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "deadline": "2027-04-27",
+          "date_kind": "exact",
+          "date_label": "2027-04-27",
+          "state": "announced",
+          "notice": "2026-10-27",
+          "replacement": null,
+          "regions": [
+            "us-gov-east-1",
+            "us-gov-west-1"
+          ],
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        },
+        {
+          "model": "anthropic.claude-opus-4-1-20250805-v1:0",
+          "deadline": "2027-01-08",
+          "date_kind": "exact",
+          "date_label": "2027-01-08",
+          "state": "announced",
+          "notice": "2026-07-08",
+          "replacement": null,
+          "regions": [
+            "us-east-1",
+            "us-east-2",
+            "us-west-2"
+          ],
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        },
+        {
+          "model": "anthropic.claude-opus-4-5-20251101-v1:0",
+          "deadline": "2027-05-23",
+          "date_kind": "exact",
+          "date_label": "2027-05-23",
+          "state": "announced",
+          "notice": "2026-11-23",
+          "replacement": null,
+          "regions": [
+            "af-south-1",
+            "ap-east-2",
+            "ap-northeast-1",
+            "ap-northeast-2",
+            "ap-northeast-3",
+            "ap-south-1",
+            "ap-south-2",
+            "ap-southeast-1",
+            "ap-southeast-2",
+            "ap-southeast-3",
+            "ap-southeast-4",
+            "ap-southeast-5",
+            "ap-southeast-6",
+            "ap-southeast-7",
+            "ca-central-1",
+            "ca-west-1",
+            "eu-central-1",
+            "eu-central-2",
+            "eu-north-1",
+            "eu-south-1",
+            "eu-south-2",
+            "eu-west-1",
+            "eu-west-2",
+            "eu-west-3",
+            "il-central-1",
+            "mx-central-1",
+            "sa-east-1",
+            "us-east-1",
+            "us-east-2",
+            "us-west-1",
+            "us-west-2",
+            "me-central-1",
+            "me-south-1"
+          ],
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        },
+        {
+          "model": "deepseek.r1-v1:0",
+          "deadline": "2027-03-30",
+          "date_kind": "exact",
+          "date_label": "2027-03-30",
+          "state": "announced",
+          "notice": "2026-09-30",
+          "replacement": null,
+          "regions": [
+            "us-east-1",
+            "us-east-2",
+            "us-west-2"
+          ],
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        },
+        {
+          "model": "deepseek.v3-v1:0",
+          "deadline": "2027-03-30",
+          "date_kind": "exact",
+          "date_label": "2027-03-30",
+          "state": "announced",
+          "notice": "2026-09-30",
+          "replacement": null,
+          "regions": [
+            "ap-northeast-1",
+            "ap-south-1",
+            "ap-southeast-2",
+            "ap-southeast-3",
+            "eu-north-1",
+            "eu-west-2",
+            "us-east-2",
+            "us-west-2"
+          ],
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        },
+        {
+          "model": "deepseek.v3.1",
+          "deadline": "2027-03-30",
+          "date_kind": "exact",
+          "date_label": "2027-03-30",
+          "state": "announced",
+          "notice": "2026-09-30",
+          "replacement": null,
+          "regions": [
+            "ap-northeast-1",
+            "ap-south-1",
+            "ap-southeast-2",
+            "ap-southeast-3",
+            "eu-north-1",
+            "eu-west-2",
+            "us-east-2",
+            "us-west-2"
+          ],
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        }
+      ]
+    }
+  ]
+}

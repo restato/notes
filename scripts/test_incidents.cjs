@@ -1,0 +1,12 @@
+const {test}=require("node:test"), assert=require("node:assert/strict");
+const {fresh,category,duration,rowsFor,recordCounts,cardStatus,safe}=require("../incidents.js");
+const now=Date.parse("2026-12-24T17:00:00Z"), iso="2026-12-24T16:00:00Z";
+const r={id:"a",title:"API incident",start:"2026-12-24T15:00:00Z",state:"investigating",start_kind:"created",components:["API"],regions:[]};
+const source={id:"openai",name:"OpenAI",status_checked_at:iso,history_checked_at:iso,status_error:null,history_error:null,current:{indicator:"none"},active_ids:["a"],incidents:[r]};
+test("fresh independent parts and failure",()=>{assert(fresh(source,now,"status"));assert(!fresh({...source,status_error:"HTTP 403"},now,"status"));assert(!fresh(source,now+5*3600000,"status"));});
+test("no inferred close from absence or stale feed",()=>{assert.equal(category(r,source,now),"open");assert.equal(category(r,{...source,active_ids:[]},now),"unknown");assert.equal(category(r,{...source,history_error:"TimeoutError"},now),"unknown");});
+test("duration only explicit start and terminal close",()=>{assert.equal(duration({...r,state:"resolved",end:"2026-12-24T16:00:00Z"}),60);assert.equal(duration({...r,state:"resolved"}),null);assert.equal(duration({...r,state:"notice",end:iso,start_kind:"published"}),null);});
+test("card does not show healthy with stale history/status and RSS no blanket availability",()=>{assert.equal(cardStatus({...source,status_error:"HTTP 403"},now)[0],"이전 관측");assert.equal(cardStatus({...source,current:{indicator:"notice_only"}},now)[0],"RSS 공지 추적");});
+test("filters select exact records and ranged time",()=>{const data={sources:[source,{id:"old",name:"Old",incidents:[{...r,start:"2026-11-01T00:00:00Z"}]}]};assert.equal(rowsFor(data,{days:7,query:"API",status:"open"},now).length,1);assert.equal(rowsFor(data,{days:7,provider:"old"},now).length,0);});
+test("missing observation is null; source failure clearly stale",()=>{const counts=recordCounts({sources:[source,{id:"google",name:"Google",incidents:[],history_error:"HTTP 403"}]},7,now);assert.deepEqual([counts[0].count,counts[1].count,counts[1].stale],[1,null,true]);});
+test("links permit official HTTPS only",()=>{assert.equal(safe("https://example.com"),null);assert.equal(safe("https://status.openai.com/incidents/a"),"https://status.openai.com/incidents/a");});

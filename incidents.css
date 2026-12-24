@@ -1,0 +1,39 @@
+.ir-page{max-width:1080px;margin:0 auto;padding-bottom:48px}
+.ir-hero{padding-bottom:24px;border-bottom:1px solid var(--border)}
+.ir-hero h1{font-size:clamp(2rem,5vw,3rem)}
+.ir-note{font-size:.78rem;color:var(--muted);line-height:1.55;margin:0}
+.ir-section{padding:24px 0;border-bottom:1px solid var(--border)}
+.ir-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ir-heading h2{font-size:1.35rem;margin:0;letter-spacing:-.04em}
+.ir-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ir-card{min-width:0;border:1px solid var(--border);background:var(--surface);padding:14px;border-radius:12px}
+.ir-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.ir-card h3{font-size:1rem;margin:0;letter-spacing:-.03em}.ir-card h3 a{color:var(--text)}
+.ir-card .ir-note{margin:4px 0}.ir-card .ir-observation{margin:10px 0 0;font-size:.78rem;font-weight:650;color:var(--text)}
+.ir-badge{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:.69rem;font-weight:650;border:1px solid var(--border);border-radius:999px;padding:3px 7px;color:var(--muted)}
+.ir-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ir-badge-good{color:#21804e;background:color-mix(in srgb,#21804e 9%,var(--bg))}
+.ir-badge-warn{color:#b56c11;background:color-mix(in srgb,#b56c11 8%,var(--bg))}
+.ir-badge-bad{color:#c24747;background:color-mix(in srgb,#c24747 8%,var(--bg))}
+[data-theme=dark] .ir-badge-good{color:#6cd29a}[data-theme=dark] .ir-badge-warn{color:#ffcf81}[data-theme=dark] .ir-badge-bad{color:#ff8d8d}
+.ir-filters,.ir-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ir-filters label{font-size:.78rem;color:var(--muted)}.ir-page select,.ir-page input{font:inherit;font-size:.83rem;min-height:40px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 9px}
+.ir-toolbar{margin:18px 0 8px}.ir-toolbar label:first-child{flex:1;min-width:180px}.ir-toolbar input{width:100%;box-sizing:border-box}
+.ir-bars{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.ir-bar-row{display:grid;grid-template-columns:minmax(90px,150px) 1fr 35px;gap:10px;align-items:center;font-size:.8rem;color:var(--muted)}
+.ir-bar-track{height:8px;background:var(--border);border-radius:6px;overflow:hidden}.ir-bar-fill{height:100%;display:block;background:var(--accent);border-radius:6px}.ir-bar-count{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;color:var(--text)}
+.ir-records{border-top:1px solid var(--border);margin-top:6px}
+.ir-row{padding:14px 0;border-bottom:1px solid var(--border);line-height:1.5;overflow-wrap:anywhere}
+.ir-row-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ir-row-meta{font-size:.77rem;color:var(--muted)}
+.ir-row h3{font-size:1.01rem;letter-spacing:-.02em;margin:4px 0}.ir-row h3 a{color:var(--text)}
+.ir-row-detail{display:flex;flex-wrap:wrap;gap:8px;font-size:.76rem;color:var(--muted);margin:4px 0 0}
+.ir-row-detail span+span:before{content:"·";margin-right:8px}
+.ir-more{width:100%;margin:12px 0 0;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;padding:9px;cursor:pointer}
+.ir-more[hidden]{display:none}
+.ir-method{font-size:.81rem;color:var(--muted);line-height:1.7;margin-top:20px}.ir-method summary{cursor:pointer;color:var(--text)}.ir-method ul{padding-left:20px}
+.ir-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.ir-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ir-card{padding:11px}.ir-card-head{align-items:flex-start;flex-wrap:wrap;gap:4px}.ir-heading{align-items:flex-start}}
+@media(max-width:440px){.ir-cards{grid-template-columns:1fr}.ir-card-head{flex-wrap:nowrap}.ir-toolbar label:first-child{min-width:0}.ir-toolbar input{min-width:0}.ir-bar-row{grid-template-columns:95px 1fr 30px}.ir-section{padding:18px 0}}
+
+.ir-related{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 0;font-size:.83rem;color:var(--accent)}

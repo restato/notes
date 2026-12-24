@@ -88,7 +88,7 @@ SERIES = [
 # 같은 날짜 글의 정렬 순서 (feed/llms는 최신순, search-index는 오래된순)
 SERIES_ORDER = {"소개": 0, "모델 뉴스": 1, "스택 노트": 2, "기능 하나씩": 3, "팁": 4, "월간 회고": 5, "도구 탐구": 6, "비교 분석": 7, "논문 읽기": 8, "실무 노트": 9}
 STATIC_PAGES = ["series-model.html", "series-stack.html", "series-feature.html", "series-tip.html",
-                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "personas.html", "calculator.html", "recipes.html", "stt.html", "decision.html", "small-model.html", "games.html", "ai-test.html", "predict-model.html", "token-game.html", "next-token.html", "explore.html", "mcp.html", "trends.html", "guides.html", "releases.html", "subscribe.html", "benchmarks.html", "stack-map.html"]
+                "search.html", "about.html", "tools.html", "models.html", "gpus.html", "glossary.html", "links.html", "personas.html", "calculator.html", "recipes.html", "stt.html", "decision.html", "small-model.html", "games.html", "ai-test.html", "predict-model.html", "token-game.html", "next-token.html", "explore.html", "mcp.html", "trends.html", "guides.html", "releases.html", "subscribe.html", "benchmarks.html", "stack-map.html", "incidents.html", "security.html", "deprecations.html"]
 
 
 class PostParser(HTMLParser):
@@ -356,6 +356,9 @@ LiteLLM, Langfuse, vLLM, Hermes Agent, LangGraph, Claude Code 등 실제로 쓰�
 - 공식 릴리스 기록: {BASE_URL}/releases.html — 정식 출시 버전·발행일·공식 원문 링크
 - 도구별 릴리스 구독: {BASE_URL}/subscribe.html — 도구별·전체 RSS
 - 벤치마크 DB: {BASE_URL}/benchmarks.html — 출처, 측정 조건별 비교
+- 장애 레이더: {BASE_URL}/incidents.html — 공급사 공식 상태 및 장애 기록
+- 보안 레이더: {BASE_URL}/security.html — 관심 도구의 공개 보안 권고
+- 모델 지원 종료: {BASE_URL}/deprecations.html — 공식 종료 일정 및 대체 모델
 - AI 기술 스택 지도: {BASE_URL}/stack-map.html — 구성 역할과 연결 관계
 
 ## 도구·모델·GPU 페이지

@@ -26,6 +26,8 @@
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
   <link rel="stylesheet" href="home-layout.css?v=202612241944">
+  <link rel="stylesheet" href="ops-overview.css?v=1">
+  <script src="ops-overview.js?v=1" defer></script>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -83,6 +85,23 @@
         <a class="post-card explore-card" href="stack-map.html">
           <h3>AI 기술 스택 지도</h3>
           <p>모델·게이트웨이·에이전트·데이터의 관계와 역할을 탐색합니다.</p>
+        </a>
+      </div>
+    </section>
+    <section class="explore-group" id="operations" style="scroll-margin-top:85px" aria-labelledby="explore-group-ops">
+      <h2 id="explore-group-ops">AI 운영 레이더</h2>
+      <div class="series-grid explore-grid">
+        <a class="post-card explore-card" href="incidents.html">
+          <h3>서비스 장애</h3>
+          <p>공식 상태 페이지의 장애·복구 현황과 과거 기록.</p><span class="ops-preview" id="ops-status-preview">매시간 수집</span>
+        </a>
+        <a class="post-card explore-card" href="security.html">
+          <h3>보안 취약점</h3>
+          <p>관심 도구의 공개 보안 권고, 영향 버전과 패치 버전.</p><span class="ops-preview" id="ops-security-preview">매일 수집</span>
+        </a>
+        <a class="post-card explore-card" href="deprecations.html">
+          <h3>모델 지원 종료</h3>
+          <p>모델 API별 공식 종료 일정과 공지된 대체 모델.</p><span class="ops-preview" id="ops-deprecation-preview">매일 수집</span>
         </a>
       </div>
     </section>

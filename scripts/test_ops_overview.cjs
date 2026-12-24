@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {statusSummary,securitySummary,retirementSummary}=require('../ops-overview.js');
+const now=Date.parse('2026-12-25T00:00:00Z'),current='2026-12-24T23:00:00Z';
+test('missing is never zero or healthy',()=>{assert.match(statusSummary({sources:[]},now),/없음/);assert.match(securitySummary({},now),/없음/);assert.match(retirementSummary({},now),/없음/)});
+test('incident summary uses only fresh public history',()=>assert.equal(statusSummary({sources:[{history_checked_at:current,active_ids:['a']},{history_checked_at:current,history_error:'403',active_ids:['b']}]},now),'조회된 진행 공지 1건 · 피드 1/2곳'));
+test('security summary counts unique recent public advisories only on fully collected fresh repos',()=>assert.equal(securitySummary({projects:[{status:'fresh',checked_at:current,advisories:[{id:'x',published:current}]},{status:'fresh',checked_at:current,advisories:[{id:'x',published:current}]},{status:'partial',checked_at:current,advisories:[{id:'y',published:current}]}]},now),'최근 30일 공개 권고 1건 · 전체 수집 2/3곳'));
+test('deadline exact only, source scope preserved, manual coverage clear',()=>assert.equal(retirementSummary({sources:[{id:'a',checked_at:current,error:null,coverage:'official_table',rows:[{model:'m',deadline:'2027-01-12',date_kind:'exact',state:'announced'},{model:'n',deadline:'2027-01-12',date_kind:'not_before'}]},{id:'b',checked_at:current,error:'403',coverage:'manual_partial',rows:[{model:'m',deadline:'2027-01-12',date_kind:'exact'}]}]},now),'30일 내 명시 종료일 2건 · 자동 확인 1/2개 출처'));

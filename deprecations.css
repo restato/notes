@@ -1,0 +1,54 @@
+.dep-page{max-width:1100px}
+.dep-overview{margin:0 0 34px}
+.dep-fresh{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);margin:0 0 12px}
+.dep-fresh p{margin:0}
+.dep-live-dot{display:block;flex:0 0 8px;width:8px;height:8px;border-radius:100%;background:var(--accent)}
+.dep-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dep-stat{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:15px;min-width:0}
+.dep-stat strong{display:block;font-size:1.75rem;letter-spacing:-.055em;line-height:1.2;margin:4px 0}
+.dep-stat:first-child strong{color:var(--accent)}
+.dep-muted{color:var(--muted);font-size:.82rem;line-height:1.55}
+.dep-timeline{padding:16px 0 0}
+.dep-timeline h3{font-size:.95rem;margin:0 0 10px}
+.dep-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.dep-month{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dep-month-value{font-size:.85rem;font-weight:700}
+.dep-month-track{height:7px;overflow:hidden;background:var(--surface);border-radius:10px}
+.dep-month-bar{display:block;height:100%;background:var(--accent);border-radius:10px}
+.dep-month-label{font-size:.72rem;color:var(--muted)}
+.dep-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dep-heading h2,.dep-sources h2{font-size:1.3rem;letter-spacing:-.035em;margin:0 0 14px}
+.dep-heading a,.dep-link{font-size:.82rem}
+.dep-filter-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin-bottom:12px}
+.dep-filter-row label{font-size:.78rem;color:var(--muted);display:block}
+.dep-filter-row input,.dep-filter-row select{display:block;box-sizing:border-box;width:100%;padding:9px 12px;min-height:42px;background:var(--surface);border:1px solid var(--border);color:var(--text);font:inherit;border-radius:8px;margin-top:5px}
+.dep-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.dep-tabs button,#dep-more{appearance:none;font:inherit;font-size:.85rem;cursor:pointer;min-height:38px;border:1px solid var(--border);border-radius:999px;padding:7px 13px;color:var(--muted);background:var(--surface)}
+.dep-tabs button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.dep-list{border-top:1px solid var(--border);margin-top:10px}
+.dep-row{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--border)}
+.dep-date{font-size:.85rem;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+.dep-date small{display:block;font-size:.73rem;font-weight:400;color:var(--muted)}
+.dep-row-title{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap}
+.dep-provider{font-size:.68rem;color:var(--accent);font-weight:700;white-space:nowrap}
+.dep-model{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.93rem;font-weight:600;overflow-wrap:anywhere}
+.dep-row p{margin:5px 0}
+.dep-row-meta{color:var(--muted);font-size:.78rem;line-height:1.5}
+.dep-state{font-size:.72rem;font-weight:600;border:1px solid var(--border);border-radius:999px;display:inline-block;padding:2px 8px;color:var(--muted);margin-top:6px}
+.dep-state.urgent{color:var(--accent);border-color:var(--accent)}
+.dep-regions{font-size:.77rem;color:var(--muted);overflow-wrap:anywhere;margin-top:5px}
+.dep-regions summary{cursor:pointer}
+.dep-row-main{min-width:0}
+#dep-more{margin:16px 0;display:block;width:100%;border-radius:8px}
+#dep-more[hidden]{display:none}
+.dep-sources{margin-top:38px;padding-top:22px;border-top:1px solid var(--border);scroll-margin-top:100px}
+.dep-source{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.83rem}
+.dep-source p{margin:3px 0;font-size:.73rem;color:var(--muted);line-height:1.4}
+.dep-source strong{font-size:.85rem}
+.dep-source-badge{white-space:nowrap;color:var(--muted);font-size:.74rem;text-align:right}
+.dep-source-badge.ok{color:var(--accent)}
+@media(max-width:650px){
+  .dep-stat{padding:10px 8px}.dep-stat strong{font-size:1.4rem}.dep-stat .dep-muted{font-size:.68rem}
+  .dep-summary{gap:5px}.dep-row{grid-template-columns:100px 1fr;gap:8px}.dep-model{font-size:.86rem}
+  .dep-months{gap:4px}.dep-month-label{font-size:.68rem}.dep-filter-row{grid-template-columns:1fr}
+}

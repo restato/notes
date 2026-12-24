@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<title>AI 장애 레이더 — 노트</title>
+<meta name="description" content="AI API와 클라우드 공급사가 공식 공개한 장애 공지와 복구 이력을 추적합니다.">
+<link rel="canonical" href="https://notes.restatolabs.com/incidents.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="노트"><meta property="og:title" content="AI 장애 레이더 — 노트"><meta property="og:url" content="https://notes.restatolabs.com/incidents.html">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="incidents.css?v=1">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="blog.js" defer></script><script src="incidents.js?v=1" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="logo" href="./">노트</a><nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav></header>
+<main class="ir-page">
+<section class="hero compact ir-hero"><p class="eyebrow">AI 운영 · 공식 공개 데이터</p><h1>AI 장애 레이더</h1><p class="lead">공급사별 공식 상태와 장애·복구 공지를 한눈에.</p><p class="ir-note">매시간 자동 수집을 시도합니다. 실제 서비스 상태는 해당 공급사의 공식 페이지에서 확인하세요.</p></section>
+<nav class="ir-related" aria-label="관련 운영 도구"><a href="security.html">보안 레이더</a><a href="deprecations.html">모델 지원 종료</a><a href="explore.html#operations">운영 레이더 전체</a></nav>
+<section class="ir-section" aria-labelledby="ir-current-title">
+ <div class="ir-heading"><h2 id="ir-current-title">공급사 상태</h2><span id="ir-checked" class="ir-note" role="status">데이터 불러오는 중…</span></div>
+ <div id="ir-current" class="ir-cards"></div>
+</section>
+<section class="ir-section" aria-labelledby="ir-record-title">
+ <div class="ir-heading"><div><h2 id="ir-record-title">최근 공개 기록</h2><p class="ir-note">수집된 공지 수이며, 장애 발생률이나 가동률을 뜻하지 않습니다.</p></div>
+ <div class="ir-filters"><label>기간 <select id="ir-period"><option value="7">7일</option><option value="30" selected>30일</option><option value="90">90일</option></select></label><label>공급사 <select id="ir-provider"><option value="all">전체</option></select></label></div></div>
+ <div id="ir-bars" class="ir-bars" aria-label="공급사별 기간 내 기록 수"></div>
+ <div class="ir-toolbar"><label><span class="ir-sr">공지 검색</span><input id="ir-search" type="search" placeholder="모델, API, 서비스 검색"></label><label><select id="ir-status" aria-label="기록 상태"><option value="all">모든 상태</option><option value="open">현재 진행 공지</option><option value="resolved">해결 기록</option><option value="notice">RSS 공지</option></select></label></div>
+ <p id="ir-count" class="ir-note" role="status"></p>
+ <div id="ir-records" class="ir-records"></div>
+ <button class="ir-more" id="ir-more" type="button" hidden>더 보기</button>
+</section>
+<details class="ir-method"><summary>수집 기준과 한계</summary><ul><li>OpenAI·Anthropic은 공식 전체 상태 페이지와 최근 API 이력을 각각 수집합니다. 제품 하나의 상태로 해석하면 안 됩니다.</li><li>Google Cloud는 공개 중대 장애 JSON에서 AI 관련 영향 제품만 표시하며, 비공개 프로젝트 장애와 Gemini Developer API 전체를 포함하지 않습니다.</li><li>AWS·Azure는 전체 공개 RSS 중 AI 제품이 명시된 공지만 기록합니다. RSS의 공지 시각으로 장애 시작·종료·가동률을 계산하지 않습니다.</li><li>해결 기록의 시간 차이는 공급사가 보고한 시작 또는 등록 시각부터 명시적 해결 시각까지의 차이입니다. 실제 장애 시간이나 SLA/MTTR이 아닙니다. 시작·종료가 명시되지 않으면 계산하지 않습니다.</li><li>공개 API의 이력 범위가 서로 다르므로 최근 기록만 누적하여 보존합니다(최대 90일, 공급사별 400개). 최신 수집에 실패하면 이전 기록은 남기되 현재 상태를 확정하지 않습니다. 일정은 GitHub Actions 상황에 따라 지연될 수 있습니다.</li></ul><p class="ir-note"><a href="https://status.openai.com/">OpenAI</a> · <a href="https://status.claude.com/api">Anthropic API</a> · <a href="https://docs.cloud.google.com/service-health/docs/service-health-fallback">Google Cloud 데이터 안내</a> · <a href="https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html">AWS 공개 상태</a> · <a href="https://azure.status.microsoft/en-us/status/">Azure Status</a> · <a href="incidents-data.json">수집 JSON</a></p></details>
+<noscript><p>자바스크립트를 켜거나 각 공급사의 공식 상태 페이지를 확인해 주세요.</p></noscript>
+</main>
+<footer class="site-footer"><p>노트 · 도구와 모델을 쓰면서 배운 것들</p><a href="about.html">소개</a> · <a href="trends.html">최신 동향</a></footer>
+</body></html>
