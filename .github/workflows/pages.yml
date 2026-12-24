@@ -17,13 +17,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  radar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: radar-data
+          path: radar-store
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect public metrics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            python3 scripts/build_radar.py --out radar-store/radar-history.json --skip-if-complete
+          else
+            python3 scripts/build_radar.py --out radar-store/radar-history.json
+          fi
+      - name: Persist radar history (data branch only)
+        run: |
+          git -C radar-store config user.name "github-actions[bot]"
+          git -C radar-store config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C radar-store add radar-history.json
+          if ! git -C radar-store diff --cached --quiet; then
+            git -C radar-store commit -m "Record public AI metrics"
+            git -C radar-store push origin HEAD:radar-data
+          fi
   build:
+    needs: radar
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Read persisted radar history
+        run: |
+          if git fetch --no-tags origin refs/heads/radar-data && git show FETCH_HEAD:radar-history.json > radar-history.json; then
+            python3 -c 'import json; x=json.load(open("radar-history.json")); assert x["schema"] == 1'
+          else
+            echo '{"schema":1,"days":[]}' > radar-history.json
+          fi
       - name: Install image decoder
         run: python3 -m pip install Pillow
       - name: Test index discovery
@@ -49,7 +92,7 @@ jobs:
       - name: Generate tool release RSS feeds
         run: python3 scripts/build_release_feeds.py
       - name: Test portal data
-        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js
+        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs
       - name: Validate image files
         run: python3 scripts/check_images.py --require-pillow
       - name: Version shared assets
@@ -64,6 +107,7 @@ jobs:
           path: .
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

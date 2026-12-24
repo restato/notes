@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-trends.png">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
-  <link rel="stylesheet" href="trends.css?v=1">
+  <link rel="stylesheet" href="trends.css?v=2">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -33,6 +33,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"최근 AI 동향 — 노트","url":"https://notes.restatolabs.com/trends.html","inLanguage":"ko-KR","description":"최근 일주일의 AI 모델·도구·논문 소식과 실무 해설"}</script>
   <script src="blog.js?v=202612141250" defer></script>
   <script src="trends.js?v=1" defer></script>
+  <script src="radar.js?v=1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -49,6 +50,22 @@
       <p class="eyebrow">이번 주 브리핑</p>
       <h1>최근 AI 동향</h1>
       <p class="lead">무엇이 새로 나왔고, 실무에서 무엇을 주의해야 할까.</p>
+    </section>
+    <section class="radar" aria-labelledby="radar-title">
+      <div class="radar-heading"><div><p class="eyebrow">매일 수집 · 공개 데이터</p><h2 id="radar-title">AI 기술 레이더</h2></div><span id="radar-date" role="status">데이터 불러오는 중…</span></div>
+      <p class="trends-hint">관심 도구와 Hugging Face 트렌딩 모델의 실제 지표. 시간이 지날수록 변화가 쌓입니다.</p>
+      <div class="radar-grid">
+        <section class="radar-panel" aria-labelledby="radar-tools-title">
+          <div class="radar-panel-head"><h3 id="radar-tools-title">GitHub 도구</h3><label><span class="radar-sr">도구 지표</span><select id="radar-tool-metric"><option value="stars">누적 스타</option><option value="stars7">7일 스타 변화</option><option value="releases30">최근 30일 릴리스</option></select></label></div>
+          <p class="radar-caption" id="radar-tool-caption"></p><div id="radar-tools" class="radar-rows"></div>
+        </section>
+        <section class="radar-panel" aria-labelledby="radar-models-title">
+          <div class="radar-panel-head"><h3 id="radar-models-title">Hugging Face 모델</h3><label><span class="radar-sr">모델 지표</span><select id="radar-model-metric"><option value="downloads30">최근 30일 다운로드</option><option value="downloads7">7일 지표 변화</option><option value="rank">트렌딩 순위</option></select></label></div>
+          <p class="radar-caption" id="radar-model-caption"></p><div id="radar-models" class="radar-rows"></div>
+          <button type="button" id="radar-more" class="trends-more" hidden>더보기</button>
+        </section>
+      </div>
+      <details class="radar-method"><summary>지표와 수집 기준</summary><p>GitHub는 watchlist의 공개 저장소 스타와 최근 30일 정식 숫자 태그 릴리스 수를 수집합니다. 100개 API 조회가 30일 전체를 덮지 못하면 릴리스 수는 미확인으로 표시합니다. Hugging Face 트렌딩 상위 20개 저장소와 최근 추적 모델을 수집합니다. 다운로드는 Hub가 집계한 최근 30일 다운로드 요청 수이며 사용자 수가 아닙니다. 7일 변화는 정확히 7일 전 수집 지표와의 차이입니다. 중간 날짜 미수집은 채우지 않고, 데이터가 부족하면 비교하지 않습니다. 매일 한국시간 09:17경 수집하며 소스 실패 시 마지막 관측 날짜를 표시합니다. <a href="https://docs.github.com/en/rest/repos/repos#get-a-repository">GitHub API</a> · <a href="https://huggingface.co/docs/hub/models-download-stats">Hugging Face 기준</a> · <a href="https://huggingface.co/models?sort=trending">공식 트렌딩</a> · <a href="radar-history.json">원본 지표 JSON</a></p></details>
     </section>
     <div class="trends-toolbar">
       <div id="trends-filters" class="trends-filters" role="group" aria-label="주제 선택">
