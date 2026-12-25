@@ -1,0 +1,65 @@
+/* Compact, device-local reader preferences, styled with existing Notes tokens. */
+.reader-controls {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px;
+  margin:8px 0 14px; color:var(--muted); font-size:.84rem; line-height:1.45;
+}
+.pwa-toolbar .reader-controls { margin:0; }
+.reader-size-label { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.reader-size, .reader-resume, .reader-clear {
+  font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--border);
+  border-radius:9px; min-height:44px; padding:7px 10px; line-height:1.3;
+}
+.reader-size { max-width:100%; cursor:pointer; color-scheme:light dark; }
+.reader-resume { cursor:pointer; font-weight:600; color:var(--accent-strong); }
+.reader-size:focus-visible,.reader-resume:focus-visible,.reader-clear:focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+/* Normal keeps the existing typography exactly. Controls/title/meta stay stable. */
+article.post[data-reader-size="small"] { font-size:1rem; --reader-scale:.91; }
+article.post[data-reader-size="large"] { font-size:1.25rem; --reader-scale:1.14; }
+article.post[data-reader-size="small"] > .lead,
+article.post[data-reader-size="large"] > .lead { font-size:calc(1.3rem * var(--reader-scale)); }
+article.post[data-reader-size="small"] .takeaway p,
+article.post[data-reader-size="large"] .takeaway p { font-size:calc(.98rem * var(--reader-scale)); }
+article.post[data-reader-size="small"] .takeaway.summary-is-lead p,
+article.post[data-reader-size="large"] .takeaway.summary-is-lead p { font-size:calc(1.06rem * var(--reader-scale)); }
+article.post[data-reader-size="small"] > h2,
+article.post[data-reader-size="large"] > h2 { font-size:calc(1.65rem * var(--reader-scale)); }
+article.post[data-reader-size="small"] > h3,
+article.post[data-reader-size="large"] > h3 { font-size:calc(1.3rem * var(--reader-scale)); }
+article.post[data-reader-size="small"] > h4,
+article.post[data-reader-size="large"] > h4 { font-size:calc(1.1rem * var(--reader-scale)); }
+article.post[data-reader-size="small"] > pre,
+article.post[data-reader-size="large"] > pre { font-size:calc(.9rem * var(--reader-scale)); }
+article.post[data-reader-size="small"] table,
+article.post[data-reader-size="large"] table { font-size:calc(.98rem * var(--reader-scale)); }
+article.post[data-reader-size="small"] th,
+article.post[data-reader-size="large"] th { font-size:calc(.9rem * var(--reader-scale)); }
+@media (max-width:720px) {
+  article.post[data-reader-size="small"] { font-size:.96rem; }
+  article.post[data-reader-size="large"] { font-size:1.19rem; }
+  article.post[data-reader-size="small"] > .lead,
+  article.post[data-reader-size="large"] > .lead { font-size:calc(1.15rem * var(--reader-scale)); }
+  article.post[data-reader-size="small"] > pre,
+  article.post[data-reader-size="large"] > pre { font-size:calc(.84rem * var(--reader-scale)); }
+  .reader-size { font-size:16px; } /* Prevent automatic iOS focus zoom. */
+}
+.reader-history { scroll-margin-top:80px; }
+.reader-history[hidden],.reader-history [hidden] { display:none!important; }
+.reader-home { border:1px solid var(--border); padding:14px 16px; border-radius:13px; margin:22px 0 10px; }
+.reader-library { padding:22px 0; border-top:1px solid var(--border); }
+.reader-history-heading{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;}
+.reader-history-heading h2 { margin:0; font-size:1rem; }
+.reader-library .reader-history-heading h2 { font-size:1.18rem; }
+.reader-history-all, .reader-clear { font-size:.82rem; }
+.reader-clear { cursor:pointer; min-height:44px; }
+.reader-history-list { list-style:none; margin:8px 0 0; padding:0; }
+.reader-history-item { display:flex; flex-direction:column; padding:10px 0; gap:3px; }
+.reader-history-item + .reader-history-item { border-top:1px solid var(--border); }
+.reader-history-title { font-size:.92rem; font-weight:600; color:var(--text); line-height:1.4; overflow-wrap:anywhere; }
+a.reader-history-title:hover { color:var(--accent-strong); text-decoration:underline; }
+span.reader-history-title { color:var(--muted); }
+.reader-history-meta,.reader-history-message { color:var(--muted); font-size:.8rem; }
+.reader-history-message { margin:12px 0 0; }
+.reader-history-message:empty { display:none; }
+@media print {.reader-controls,.reader-history { display:none!important; }}

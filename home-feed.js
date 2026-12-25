@@ -179,35 +179,42 @@
     });
   }
 
-  function modelItems(html, personas) {
+  function parseModels(html) {
     if (!html) return [];
     var match = html.match(/var MODELS = \[([\s\S]*?)\n  \];/);
     if (!match) return [];
-    var items = [];
+    var rows = [];
     var pattern = /\{\s*id:\s*"([^"]+)",\s*note:\s*"([^"]*)",\s*post:\s*"([^"]*)",\s*featured:\s*"([^"]*)"\s*\}/g;
     var found;
     while ((found = pattern.exec(match[1])) !== null) {
-      if (!found[4]) continue;
-      items.push({
+      if (found[4]) rows.push({ id: found[1], note: found[2], post: found[3], featured: found[4] });
+    }
+    return rows;
+  }
+
+  function modelItems(models, personas) {
+    return (Array.isArray(models) ? models : []).filter(function (model) {
+      return model && model.id && model.featured;
+    }).map(function (model, index) {
+      return {
         type: "model",
         categories: ["model"],
         chip: "새 모델",
         chipClass: "kind-model",
-        title: found[1],
-        summary: found[2],
-        url: safeUrl(found[3] || "models.html", false),
+        title: model.id,
+        summary: model.note || "",
+        url: safeUrl(model.post || "models.html", false),
         external: false,
-        date: found[4],
+        date: model.featured,
         time: "",
         difficulty: "",
         persona: personaForSeries(personas, "모델 뉴스"),
         source: "모델 페이지",
         importance: 2,
-        order: items.length,
+        order: index,
         read: false
-      });
-    }
-    return items;
+      };
+    });
   }
 
 
@@ -275,7 +282,7 @@
     var thumb = item.thumb
       ? '<a class="feed-thumb" href="' + esc(item.url) + '"' + linkAttrs +
         ' tabindex="-1" aria-hidden="true"><img src="' + esc(item.thumb) +
-        '" alt="" loading="lazy"></a>'
+        '" alt="" loading="lazy" decoding="async"></a>'
       : "";
 
     var footerMeta = [];
@@ -368,18 +375,49 @@
     render();
   });
 
-  Promise.allSettled([
-    fetchJson("search-index.json"),
-    fetchJson("links.json"),
-    fetchText("models.html"),
-    fetchJson("personas.json")
-  ]).then(function (results) {
-    var posts = results[0].status === "fulfilled" ? results[0].value : [];
-    var links = results[1].status === "fulfilled" ? results[1].value : [];
-    var personas = personaBySeries(results[3] && results[3].status === "fulfilled" ? results[3].value : null);
-    var models = results[2].status === "fulfilled" ? modelItems(results[2].value, personas) : [];
+  // Pages generates a single compact projection; local source checkouts or
+  // older deploys can still use the four original sources. A malformed
+  // projection must not silently hide a category.
+  function loadLegacySources() {
+    return Promise.allSettled([
+      fetchJson("search-index.json"),
+      fetchJson("links.json"),
+      fetchText("models.html"),
+      fetchJson("personas.json")
+    ]).then(function (results) {
+      return {
+        posts: results[0].status === "fulfilled" ? results[0].value : [],
+        links: results[1].status === "fulfilled" ? results[1].value : [],
+        models: parseModels(results[2].status === "fulfilled" ? results[2].value : ""),
+        personas: results[3].status === "fulfilled" ? results[3].value : null
+      };
+    });
+  }
 
-    state.items = sortItems(postItems(posts, personas).concat(linkItems(links, personas), models));
+  function validProjection(data) {
+    return data && data.schema === 1 &&
+      Array.isArray(data.posts) && data.posts.length > 0 && data.posts.every(function (p) {
+        return p && typeof p.title === "string" && p.title && typeof p.url === "string" && p.url &&
+          typeof p.date === "string" && p.date;
+      }) &&
+      Array.isArray(data.links) && data.links.every(function (link) {
+        return link && typeof link.title === "string" && link.title && typeof link.url === "string" && link.url &&
+          typeof link.date === "string" && link.date;
+      }) &&
+      Array.isArray(data.models) && data.models.every(function (model) {
+        return model && typeof model.id === "string" && model.id && typeof model.featured === "string" && model.featured;
+      }) &&
+      data.personas && Array.isArray(data.personas.personas);
+  }
+
+  fetchJson("home-feed-data.json").then(function (data) {
+    if (!validProjection(data)) throw new Error("Invalid home feed projection");
+    return data;
+  }).catch(loadLegacySources).then(function (data) {
+    var posts = data.posts;
+    var personas = personaBySeries(data.personas);
+    var models = modelItems(data.models, personas);
+    state.items = sortItems(postItems(posts, personas).concat(linkItems(data.links, personas), models));
     render();
     renderPopular(posts);
 

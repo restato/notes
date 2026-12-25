@@ -1,0 +1,127 @@
+/* Four compact destinations for the installed mobile web app only.
+   JS adds .notes-app-shell after the dock is mounted (including iOS Safari). */
+.notes-app-dock, .notes-app-back { display: none; }
+
+html.notes-app-shell {
+  --notes-app-dock-height: 64px;
+  --notes-app-dock-space: calc(var(--notes-app-dock-height) + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(var(--notes-app-dock-space) + 12px);
+}
+html.notes-app-shell body { padding-bottom: var(--notes-app-dock-space); }
+html.notes-app-shell .site-header {
+  gap: 8px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+html.notes-app-shell .site-header .logo { margin-right: auto; }
+html.notes-app-shell .site-header nav {
+  flex: none;
+  gap: 12px;
+}
+html.notes-app-shell .site-header .notes-app-header-duplicate,
+html.notes-app-shell .pwa-footer,
+html.notes-app-shell .pwa-home-link,
+html.notes-app-shell .pwa-toolbar a[href="/offline.html"] { display: none; }
+html.notes-app-shell .notes-app-back {
+  flex: none;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--accent);
+  border-radius: 12px;
+}
+html.notes-app-shell .notes-app-back svg { width: 24px; height: 24px; }
+html.notes-app-shell .feed-filters {
+  top: var(--notes-app-header-height, 64px);
+}
+html.notes-app-shell #feed,
+html.notes-app-shell .feed-anchor,
+html.notes-app-shell article.post h2,
+html.notes-app-shell article.post h3 {
+  scroll-margin-top: calc(var(--notes-app-header-height, 64px) + 10px);
+}
+html.notes-app-shell footer { padding-bottom: 24px; }
+html.notes-app-shell .subscribe-feedback {
+  bottom: calc(var(--notes-app-dock-space) + 12px);
+}
+
+html.notes-app-shell .notes-app-dock {
+  position: fixed;
+  z-index: 30;
+  display: block;
+  inset: auto 0 0;
+  min-height: var(--notes-app-dock-space);
+  margin: 0;
+  padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px));
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  html.notes-app-shell .notes-app-dock {
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+}
+html.notes-app-shell .notes-app-items {
+  max-width: 540px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+html.notes-app-shell .notes-app-items a {
+  position: relative;
+  min-width: 0;
+  min-height: calc(var(--notes-app-dock-height) - 1px);
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.12;
+  letter-spacing: normal;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html.notes-app-shell .notes-app-icon {
+  display: grid;
+  width: 48px;
+  max-width: 90%;
+  height: 29px;
+  border-radius: 15px;
+  place-items: center;
+}
+html.notes-app-shell .notes-app-icon svg { width: 23px; height: 23px; }
+html.notes-app-shell .notes-app-label { white-space: nowrap; }
+html.notes-app-shell .notes-app-items a[aria-current] {
+  color: var(--accent);
+  font-weight: 680;
+}
+html.notes-app-shell .notes-app-items a[aria-current] .notes-app-icon {
+  background: var(--accent-soft);
+}
+html.notes-app-shell .notes-app-items a[aria-current] svg {
+  stroke-width: 2;
+}
+html.notes-app-shell .notes-app-items a:focus-visible {
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+@media (hover: hover) {
+  html.notes-app-shell .notes-app-items a:hover .notes-app-icon { background: var(--surface); }
+  html.notes-app-shell .notes-app-items a[aria-current]:hover .notes-app-icon { background: var(--accent-soft); }
+}
+html.notes-app-shell.notes-app-keyboard .notes-app-dock {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media print {
+  html.notes-app-shell .notes-app-dock,
+  html.notes-app-shell .notes-app-back { display: none !important; }
+  html.notes-app-shell body { padding-bottom: 0; }
+}

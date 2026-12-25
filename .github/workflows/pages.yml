@@ -129,20 +129,30 @@ jobs:
       - name: Generate operations RSS and calendar feeds
         run: python3 scripts/build_ops_feeds.py --root .
       - name: Test portal data
-        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs scripts/test_gpu_market.cjs scripts/test_incidents.cjs scripts/test_security.cjs scripts/test_deprecations.cjs scripts/test_ops_overview.cjs scripts/test_watch.cjs scripts/test_ops_feeds.cjs
+        run: node --test scripts/test_portal_data.cjs model-compare.test.js scripts/test_releases.cjs scripts/test_phase6.cjs benchmarks.test.js scripts/test_radar.cjs scripts/test_gpu_market.cjs scripts/test_incidents.cjs scripts/test_security.cjs scripts/test_deprecations.cjs scripts/test_ops_overview.cjs scripts/test_watch.cjs scripts/test_ops_feeds.cjs scripts/test_app_shell.cjs scripts/test_reader.cjs scripts/test_home_feed.cjs
       - name: Validate image files
         run: python3 scripts/check_images.py --require-pillow
       - name: Pre-render search-friendly article navigation
         run: python3 scripts/build_seo.py
+      - name: Optimize mobile feed and image loading
+        run: python3 scripts/build_performance.py
       - name: Version shared assets
         run: python3 scripts/cache_bust_assets.py
       - name: Generate installable offline reading app
         run: python3 scripts/build_pwa.py
+      - name: Restore successful browser validation
+        id: browser_validation
+        uses: actions/cache@v4
+        with:
+          path: /tmp/notes-browser-validated
+          key: notes-browser-validated-${{ github.sha }}
       - name: Test mobile offline reader in Chromium
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' || steps.browser_validation.outputs.cache-hit != 'true'
         run: |
           python3 -m pip install playwright
           python3 scripts/pwa_browser_check.py
+          mkdir -p /tmp/notes-browser-validated
+          echo "${{ github.sha }}" > /tmp/notes-browser-validated/passed
       - name: Check internal links
         run: python3 scripts/check_links.py
       - uses: actions/configure-pages@v5

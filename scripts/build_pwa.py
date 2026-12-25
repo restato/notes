@@ -36,14 +36,21 @@ def assets(path,root):
 def bake(root):
     posts=json.loads((root/"search-index.json").read_text())
     article_paths={p["url"]:p for p in posts}
-    version=hashlib.sha256((root/"pwa.js").read_bytes()+(root/"pwa.css").read_bytes()).hexdigest()[:12]
+    extensions=("pwa.css","pwa.js","app-shell.css","app-shell.js","reader.css","reader.js")
+    version=hashlib.sha256(b"".join((root/name).read_bytes() for name in extensions)).hexdigest()[:12]
     for path in root.glob("*.html"):
         if path.name=="404.html":continue
         source=path.read_text(encoding="utf-8")
         article=path.name in article_paths
         marker=re.escape(MARKER_START)+r".*?"+re.escape(MARKER_END)
         undecorated=re.sub(marker,"",source,flags=re.S)
-        block=f'{MARKER_START}\n  <link rel="manifest" href="/manifest.webmanifest">\n  <link rel="stylesheet" href="/pwa.css?v={version}">\n  <script defer src="/pwa.js?v={version}"></script>\n'
+        block=f'{MARKER_START}\n  <link rel="manifest" href="/manifest.webmanifest">\n'
+        for name in extensions:
+            if name.startswith("reader.") and not (article or path.name in {"index.html","offline.html"}):continue
+            if name.endswith(".css"):
+                block+=f'  <link rel="stylesheet" href="/{name}?v={version}">\n'
+            else:
+                block+=f'  <script defer src="/{name}?v={version}"></script>\n'
         if "apple-touch-icon" not in undecorated:block+='  <link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
         if "apple-mobile-web-app-capable" not in undecorated:block+='  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-title" content="노트">\n'
         if article: block+='  <meta name="notes-offline-article" content="1">\n'
