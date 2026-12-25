@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>MCP 도구 호출에도 가드레일을: Langfuse v4.104–v4.105 · 노트</title>
+  <meta name="description" content="Langfuse v4.104와 v4.105는 AI 게이트웨이의 MCP 도구 호출에 가드레일과 서버·도구 단위 정책을 붙이고, 세션 전체를 평가해 점수를 매기는 흐름을 완성했습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/langfuse-4-104-4-105-2026-12-25.html">
+  <meta property="og:title" content="MCP 도구 호출에도 가드레일을: Langfuse v4.104–v4.105">
+  <meta property="og:description" content="Langfuse v4.104와 v4.105는 AI 게이트웨이의 MCP 도구 호출에 가드레일과 서버·도구 단위 정책을 붙이고, 세션 전체를 평가해 점수를 매기는 흐름을 완성했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/langfuse-4-104-4-105-2026-12-25.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-langfuse-4-104-4-105-2026-12-25.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-langfuse-4-104-4-105-2026-12-25.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="MCP 도구 호출에도 가드레일을: Langfuse v4.104–v4.105 — 노트">
+  <meta name="twitter:title" content="MCP 도구 호출에도 가드레일을: Langfuse v4.104–v4.105">
+  <meta name="twitter:description" content="Langfuse v4.104와 v4.105는 AI 게이트웨이의 MCP 도구 호출에 가드레일과 서버·도구 단위 정책을 붙이고, 세션 전체를 평가해 점수를 매기는 흐름을 완성했습니다.">
+  <meta name="twitter:image:alt" content="MCP 도구 호출에도 가드레일을: Langfuse v4.104–v4.105 — 노트">
+  <meta property="article:published_time" content="2026-12-25T10:52:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "MCP 도구 호출에도 가드레일을: Langfuse v4.104–v4.105",
+    "description": "Langfuse v4.104와 v4.105는 AI 게이트웨이의 MCP 도구 호출에 가드레일과 서버·도구 단위 정책을 붙이고, 세션 전체를 평가해 점수를 매기는 흐름을 완성했습니다.",
+    "datePublished": "2026-12-25T10:52:00+09:00",
+    "url": "https://notes.restatolabs.com/langfuse-4-104-4-105-2026-12-25.html",
+    "image": "https://notes.restatolabs.com/images/og-langfuse-4-104-4-105-2026-12-25.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/langfuse-4-104-4-105-2026-12-25.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">스택 노트 · Langfuse <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-25T10:52:00+09:00">2026년 12월 25일 금요일</time>
+      <h1>MCP 도구 호출에도 가드레일을: Langfuse v4.104–v4.105</h1>
+      <p class="lead">Langfuse가 12월 23일 v4.104.0, 24일 v4.105.0을 연달아 냈습니다. 이틀 연속 마이너 릴리스라 한 번에 봅니다. 방향은 하나로 읽힙니다. 트레이싱 도구였던 Langfuse의 AI 게이트웨이가, 모델 호출뿐 아니라 MCP 도구 호출까지 통제하는 지점이 되고 있습니다. 여기에 세션 전체를 평가 대상으로 삼는 흐름이 붙었습니다.</p>
+
+      <figure>
+        <img src="images/langfuse-4-104-4-105.svg" alt="에이전트의 MCP 도구 호출이 Langfuse AI 게이트웨이의 가드레일과 정책을 거쳐 MCP 서버로 가는 그림. 정책은 서버와 도구 이름으로 따로 맞춘다.">
+        <figcaption>게이트웨이가 모델 앞을 넘어 도구 호출 앞에도 선다.</figcaption>
+      </figure>
+
+      <h2>도구 호출도 검사 대상이 됐다</h2>
+      <p>v4.104의 핵심은 AI 게이트웨이에서 MCP 도구 호출에 가드레일을 걸 수 있게 된 것입니다. 가드레일은 입력과 출력이 규칙을 어기는지 검사하는 장치인데, 지금까지는 주로 모델 호출에 붙었습니다. 에이전트가 실제로 일을 하는 쪽은 도구 호출입니다. 파일을 지우고, 메일을 보내고, 결제를 거는 건 모델의 문장이 아니라 도구 실행입니다. 그 지점에 검사가 들어갔다는 게 이번 변경의 무게입니다.</p>
+      <p>정책 매칭도 정밀해졌습니다. MCP 정책 항목을 서버 이름과 도구 이름으로 따로 맞춥니다. 예전처럼 한 단어로 뭉뚱그려 맞추면, 의도하지 않은 서버의 같은 이름 도구까지 걸리거나 반대로 빠져나갈 수 있습니다. 서버와 도구를 분리하면 "이 서버의 이 도구만 허용" 같은 규칙을 정확히 쓸 수 있습니다. Overview 화면에서 MCP 서버를 바로 추가하고, OpenCode용 MCP 설정과 모델 탐색도 들어갔습니다.</p>
+      <p>가드레일 설정 방식도 정리됐습니다. 모델 호출에서는 가드레일 목록 하나에 <code>runs_on</code>으로 실행 시점을 적어 보내는 형태를 받고, v4.105에서는 각 모델 가드레일을 한 번만 보냅니다. 설정이 중복 전송되던 낭비가 줄어든 겁니다. 또 가드레일에 막힌 요청을 Claude Code가 다시 보내던 동작을 멈췄습니다. 차단이 재시도 루프로 바뀌는 건 비용과 로그 양쪽에서 나쁜 패턴이라, 막힌 건 막힌 대로 끝나는 게 맞습니다.</p>
+
+      <h2>세션 전체를 평가한다</h2>
+      <p>평가 쪽에서는 세션이 단위로 올라왔습니다. v4.104에서 코드 평가기를 세션에 대고 테스트할 수 있게 됐고, v4.105에서는 세션 트랜스크립트 평가 작업이 실제로 실행돼 세션에 점수를 매깁니다. 심사자 트레이스가 평가한 세션으로 연결되는 것도 들어갔습니다.</p>
+      <p>왜 중요하냐면, 에이전트 품질은 한 번의 응답이 아니라 대화 전체의 흐름에서 갈리기 때문입니다. 중간에 도구를 잘못 골랐는데 마지막 답만 그럴듯한 경우, 응답 단위 평가는 통과시키고 세션 단위 평가는 잡아냅니다. 코드 평가기를 세션으로 테스트할 수 있다는 건, 평가 규칙 자체를 실제 대화 기록으로 검증할 수 있다는 뜻이기도 합니다.</p>
+
+      <h2>Topics와 홈, 보는 쪽도 손봤다</h2>
+      <p>주제 분석인 Topics에는 패싯 사이 흐름을 보여 주는 Sankey 뷰가 생겼고, 그룹을 고르면 그 아래 주제 목록이 맵 밑에 나옵니다. 주제의 첫 트레이스를 사이드 패널로 여는 것도 됩니다. 조직 단위로 Topics 모델과 처리 한도(샘플링 비율)를 관리하는 설정도 v4.104에 들어갔습니다. 비용이 드는 분석이라 조직 차원에서 상한을 잡는 건 운영상 필요한 장치입니다.</p>
+      <p>홈 화면에는 한눈에 보는 차트와 시간 범위, 돌아가기 진입점이 생겼고, 묻는 상자에서 대시보드·프롬프트·평가기를 찾을 수 있습니다. 대시보드 막대를 클릭하면 필터된 관찰 목록이 열리고, 값이 없는 항목으로 대시보드와 트레이스를 거르는 필터도 추가됐습니다. "값이 비어 있는 것"을 찾는 건 데이터 품질 점검의 기본인데, 그동안은 우회해야 했던 부분입니다.</p>
+
+      <h2>업그레이드 전에 확인할 것</h2>
+      <table>
+        <tr><th>항목</th><th>무슨 일이 생기나</th><th>할 일</th></tr>
+        <tr><td>게이트웨이 HMAC 서명</td><td>서명이 HTTP 메서드·경로·쿼리·본문까지 묶음</td><td>직접 서명을 만드는 클라이언트가 있으면 새 범위 기준으로 재검증</td></tr>
+        <tr><td>bowser 2.15.1</td><td>ReDoS 취약점 수정 포함</td><td>셀프호스팅이면 미루지 말고 올리기</td></tr>
+        <tr><td>ClickHouse 마이그레이션</td><td>활성 복제본 대기를 켤 수 있는 옵션 추가</td><td>복제 구성이면 마이그레이션 전에 옵션 검토</td></tr>
+        <tr><td>MCP 정책</td><td>서버·도구 이름 분리 매칭</td><td>기존 정책이 의도한 범위만 잡는지 확인</td></tr>
+      </table>
+      <p>HMAC 변경이 제일 조용히 깨질 수 있는 부분입니다. 게이트웨이 요청에 직접 서명을 붙이는 코드가 있으면, 서명 대상이 넓어진 뒤에도 검증이 통과하는지 먼저 확인하세요. 반대로 그만큼 서명을 다른 경로에 재사용하는 공격은 어려워집니다.</p>
+      <p>셀프호스팅이면 평소대로 이미지 태그를 올리면 됩니다. 클라우드를 쓰면 이미 적용돼 있을 테니, MCP 가드레일과 세션 평가부터 켜 보면 됩니다. 게이트웨이를 안 쓰고 트레이싱만 쓰는 팀이라면 이번 두 버전은 급하지 않습니다. 다만 bowser ReDoS 수정이 끼어 있어, 오래 미루는 건 권하지 않습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 25일 확인한 Langfuse 공식 릴리스 <a href="https://github.com/langfuse/langfuse/releases/tag/v4.104.0">v4.104.0</a>(2026년 12월 23일)과 <a href="https://github.com/langfuse/langfuse/releases/tag/v4.105.0">v4.105.0</a>(2026년 12월 24일). 직접 설치해 검증한 것은 아닙니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
