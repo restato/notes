@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="mn26-title mn26-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="mn26-title">같은 560B, 점수는 +11: Ling-3.3-flash MIT 공개</title>
+<desc id="mn26-desc">Ling-3.3-flash는 전작과 같은 560B 규모, 토큰당 활성 25B로 Artificial Analysis 지수 41을 주장한다. 72개 층 중 63개가 선형 어텐션, 9개가 희소 어텐션이다.</desc>
+<style>:root{--motion-total:5000ms}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.dot{animation:loop 5s linear infinite}@keyframes loop{0%{transform:translate(0,0);opacity:1}70%{transform:translate(300px,0);opacity:1}85%{transform:translate(300px,0);opacity:0}100%{transform:translate(0,0);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#7c3aed">MODEL NEWS · 2026-12-26 · LING-3.3-FLASH</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">같은 560B,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">점수는 <tspan fill="#7c3aed">+11</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">크기는 그대로, 훈련으로 끌어올렸다는 주장.</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">라이선스는 이번 주 가장 깨끗한 MIT입니다</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1d1d1f">41</text>
+<text x="72" y="532" font-size="21" fill="#6e6e73">AA Intelligence Index v5.1.1 (제작사 발표, 전작 30)</text>
+<text x="72" y="600" font-size="19" fill="#aeaeb2">컨텍스트 100만 토큰 · 텍스트·이미지·비디오 입력</text>
+<g font-size="20" font-weight="700">
+<rect x="640" y="120" width="170" height="64" rx="14" fill="#f5f5f7"/><text x="725" y="160" text-anchor="middle" fill="#1d1d1f">토큰당 활성 25B</text>
+<rect x="880" y="96" width="270" height="112" rx="18" fill="#7c3aed"/>
+<text x="1015" y="144" text-anchor="middle" font-size="25" fill="#ffffff">72개 층 하이브리드</text>
+<text x="1015" y="180" text-anchor="middle" font-size="19" fill="#e9e2ff">선형 63 + 희소 9 (7:1)</text>
+<rect x="880" y="248" width="270" height="88" rx="18" fill="#f5f5f7"/>
+<text x="1015" y="286" text-anchor="middle" font-size="23" fill="#1d1d1f">전문가 512개 중 8개</text>
+<text x="1015" y="316" text-anchor="middle" font-size="18" fill="#6e6e73">+ 공유 전문가 1개</text>
+<rect x="640" y="380" width="230" height="64" rx="14" fill="#1d1d1f"/><text x="755" y="420" text-anchor="middle" fill="#ffffff">FP8 가중치 567GB</text>
+<path d="M810 152 h62 M1015 208 v32 M755 336 v36" stroke="#c7c7cc" stroke-width="4" fill="none"/>
+<circle class="dot" data-motion-decorative="" cx="820" cy="152" r="10" fill="#ffb340"/>
+<text x="640" y="530" font-size="21" fill="#6e6e73">공식 서빙: 141GB급 GPU 여덟 장 (SGLang·vLLM)</text>
+<text x="640" y="570" font-size="21" fill="#6e6e73">호스팅 API·단가는 아직 없음</text>
+</g>
+</svg>
