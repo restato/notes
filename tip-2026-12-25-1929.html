@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>테스트가 실패하면 커밋도 없다: Claude Code 훅 · 팁 · 노트</title>
+  <meta name="description" content="CLAUDE.md에 '커밋 전 테스트'를 적어 둬도 모델이 건너뛸 수 있습니다. PreToolUse 훅이 git commit 직전에 테스트를 돌리고, 실패하면 exit 2로 커밋 자체를 막는 설정입니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-25-1929.html">
+  <meta property="og:title" content="테스트가 실패하면 커밋도 없다: Claude Code 훅">
+  <meta property="og:description" content="CLAUDE.md에 '커밋 전 테스트'를 적어 둬도 모델이 건너뛸 수 있습니다. PreToolUse 훅이 git commit 직전에 테스트를 돌리고, 실패하면 exit 2로 커밋 자체를 막는 설정입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-25-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-25-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-25-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="테스트가 실패하면 커밋도 없다: Claude Code 훅 — 노트">
+  <meta name="twitter:title" content="테스트가 실패하면 커밋도 없다: Claude Code 훅">
+  <meta name="twitter:description" content="CLAUDE.md에 '커밋 전 테스트'를 적어 둬도 모델이 건너뛸 수 있습니다. PreToolUse 훅이 git commit 직전에 테스트를 돌리고, 실패하면 exit 2로 커밋 자체를 막는 설정입니다.">
+  <meta name="twitter:image:alt" content="테스트가 실패하면 커밋도 없다: Claude Code 훅 — 노트">
+  <meta property="article:published_time" content="2026-12-25T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "테스트가 실패하면 커밋도 없다: Claude Code 훅",
+    "description": "노드 안에 if 분기를 숨기면 그래프 구조가 코드 속에 묻힙니다. 라우터 함수가 라벨 하나를 반환하고 path_map이 노드로 바꿔 주는 조건부 엣지 패턴입니다.",
+    "datePublished": "2026-12-25T19:29:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-25-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-25-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-25-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · Claude Code <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-25T19:29:00+09:00">2026년 12월 25일 금요일</time>
+      <h1>테스트가 실패하면 커밋도 없다: Claude Code 훅</h1>
+      <p class="lead"><strong>문제:</strong> CLAUDE.md에 "커밋 전에 테스트 돌려"라고 적어 둬도 그건 부탁이라, 모델이 급하면 건너뛰고 커밋해 버립니다. 규칙이 아니라 실행 지점에서 막아야 합니다.</p>
+      <figure>
+        <img src="images/tip-claude-code-hook-test.svg" alt="git commit을 시도하면 PreToolUse 훅이 먼저 테스트를 실행하고, 통과해 exit 0이면 커밋이 진행되고 실패를 exit 2로 바꾸면 커밋이 차단되며 테스트 출력이 이유로 돌아간다" width="1200" height="675">
+        <figcaption>차단 신호는 exit 1이 아니라 exit 2입니다. 이걸 틀리면 훅이 있어도 커밋이 그냥 지나갑니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: PreToolUse 훅에 테스트 붙이기</h2>
+      <p>프로젝트의 <code>.claude/settings.json</code>에 아래를 넣습니다. <code>matcher</code>로 Bash 호출만 골라내고, <code>if</code> 패턴으로 그중에서도 <code>git commit</code>일 때만 테스트를 돌립니다.</p>
+      <pre><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit *)",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" &amp;&amp; npm test &gt;&amp;2 || exit 2",
+            "timeout": 300,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+      <p>테스트 명령은 프로젝트에 맞게 바꾸면 됩니다. 파이썬이면 <code>pytest -q &gt;&amp;2 || exit 2</code> 같은 식이에요. 패턴 끝의 <code> *</code>는 인자 없는 <code>git commit</code>도 잡고, 공백 덕분에 <code>git commit-tree</code> 같은 다른 명령은 잡지 않습니다. 복합 명령(<code>npm run build &amp;&amp; git commit ...</code>)도 부분 명령 단위로 검사해서 걸립니다.</p>
+
+      <h2>왜 되는지: 종료 코드가 문지기다</h2>
+      <p><code>PreToolUse</code> 훅은 도구 호출이 실행되기 전에 돌고, 종료 코드로 운명을 정합니다. exit 0이면 원래 권한 흐름대로 진행하고, <strong>exit 2면 호출이 차단</strong>되면서 훅의 stderr가 모델에게 이유로 전달됩니다. 그래서 테스트 출력을 <code>&gt;&amp;2</code>로 stderr에 보내 두면, 모델이 실패 내용을 보고 고친 뒤 다시 커밋을 시도합니다.</p>
+      <p>여기서 제일 많이 틀리는 게 <code>|| exit 2</code>를 빼먹는 겁니다. 테스트 러너는 실패하면 보통 exit 1로 끝나는데, 훅에서 exit 1은 "차단하지 않는 오류"라 경고만 남기고 커밋이 그대로 진행돼요. 실패를 exit 2로 번역해 주는 한 조각이 이 설정의 핵심입니다. <code>onFailure: "block"</code>은 훅 자체가 실행에 실패하거나 시간 초과일 때도 커밋을 막으라는 뜻이고(Claude Code v2.1.295 이상), <code>timeout</code>은 테스트가 길면 그만큼 늘려 주세요. 기본값은 600초입니다.</p>
+
+      <h2>주의할 점</h2>
+      <p>훅은 Bash 명령 전체가 시작되기 전에 돕니다. 그래서 <code>git add . &amp;&amp; git commit</code>을 한 번에 시키면 테스트는 아직 스테이징 전인 작업 트리를 검사합니다. 스테이징된 내용만 검사하고 싶으면 add와 commit을 나눠 시키거나, git 자체의 pre-commit 훅을 병행하세요. 또 <code>git -C . commit</code>처럼 옵션이 끼면 패턴에 안 걸리니, 이 훅은 실수 방지용이지 보안 경계가 아닙니다. 사람 커밋까지 막고 싶으면 그건 git pre-commit 훅의 몫이에요.</p>
+
+      <p class="news-source">기준: 2026년 12월 25일 확인한 Claude Code 공식 문서 <a href="https://code.claude.com/docs/en/hooks">Hooks reference</a>와 <a href="https://code.claude.com/docs/en/permissions">Configure permissions</a>. <code>onFailure</code>는 v2.1.295 이상에서 쓸 수 있고, 나머지 동작은 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
