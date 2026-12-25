@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>앱 설치 · 오프라인 보관함 · 노트</title>
+  <meta name="description" content="노트를 홈 화면에 설치하고 읽을 글을 기기에 저장하세요.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://notes.restatolabs.com/offline.html">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-index.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="style.css">
+  <script src="blog.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">노트</a>
+    <nav><a href="/#feed">피드</a><a href="/explore.html">탐색</a><a href="/search.html">검색</a></nav>
+  </header>
+  <main class="offline-page">
+    <section class="offline-intro">
+      <img src="/pwa-icon-192.png" width="68" height="68" alt="" class="offline-icon">
+      <p class="eyebrow">나만의 기술 노트</p>
+      <h1>오프라인 보관함</h1>
+      <p class="lead">읽고 싶은 글을 저장해 두면 인터넷 없이도 열 수 있어요.</p>
+      <p id="offline-fallback" class="pwa-notice" hidden>페이지를 불러올 수 없어 보관함을 열었어요. 연결되면 다시 시도해 주세요.</p>
+    </section>
+    <section class="offline-section" aria-labelledby="saved-title">
+      <div class="offline-heading"><h2 id="saved-title">저장한 글 <span id="saved-count"></span></h2><a href="/archive.html">전체 글</a></div>
+      <p id="offline-status" role="status" aria-live="polite">보관함을 확인하는 중입니다.</p>
+      <ul id="offline-list" class="offline-list"></ul>
+      <p class="offline-note">글과 페이지 내 동일 출처 이미지·스타일을 최대 20개(글당 12MB)까지 이 기기에 저장합니다. 외부 링크와 실시간 가격·장애·릴리스 데이터는 연결이 필요합니다. 기기 저장 공간이 정리되면 저장한 글이 삭제될 수 있습니다.</p>
+    </section>
+    <section id="install" class="offline-install" aria-labelledby="install-title">
+      <h2 id="install-title">홈 화면에 노트 추가</h2>
+      <p id="installed-message" hidden>앱 모드로 실행 중입니다.</p>
+      <button type="button" id="pwa-install-btn" class="pwa-action primary" hidden>노트 설치하기</button>
+      <details open><summary>iPhone · iPad</summary><ol><li>Safari에서 노트를 엽니다.</li><li>공유 버튼을 누르고 <strong>홈 화면에 추가</strong>를 선택합니다.</li><li>앱으로 열기 옵션이 표시되면 켜고 추가합니다.</li></ol></details>
+      <details><summary>Android · 데스크톱 Chrome / Edge</summary><p>브라우저 메뉴의 앱 설치 또는 홈 화면에 추가를 선택합니다. 설치 버튼이 표시되는 환경에서는 위 버튼을 눌러도 됩니다.</p></details>
+      <p class="offline-note">앱 스토어 다운로드나 가입이 필요 없는 웹앱입니다. Safari와 홈 화면 앱의 저장 글·워치리스트는 별도로 저장될 수 있으므로, 설치한 앱 안에서 글을 저장해 주세요.</p>
+    </section>
+  </main>
+  <footer><span>© 2026 노트</span><span class="footer-links"><a href="/">홈</a> · <a href="/about.html">소개</a></span></footer>
+</body>
+</html>

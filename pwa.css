@@ -1,0 +1,35 @@
+/* Local-first reading, using the existing Notes design tokens. */
+.pwa-home-link { margin: 14px 0 0; font-size:.88rem; }
+.pwa-home-link a, .pwa-toolbar a { color:var(--muted); text-decoration:underline; text-underline-offset:4px; }
+.pwa-toolbar { display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; margin:16px 0 24px; font-size:.85rem; }
+.pwa-toolbar .pwa-status { width:100%; color:var(--muted); font-size:.8rem; margin:0; }
+.pwa-status:empty { display:none; }
+.pwa-action { cursor:pointer; font:inherit; font-weight:600; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 14px; min-height:44px; background:var(--surface); line-height:1.4; }
+.pwa-action.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+.pwa-action:disabled { opacity:.6; cursor:default; }
+.pwa-action[hidden], .offline-page [hidden] { display:none!important; }
+.offline-page { max-width:760px; margin:0 auto; padding:46px 22px 70px; }
+.offline-intro { margin-bottom:32px; }
+.offline-icon { border-radius:16px; display:block; box-shadow:0 5px 20px rgba(0,0,0,.09); margin-bottom:16px; }
+.offline-intro h1 { margin:6px 0 8px; font-size:clamp(1.8rem,6vw,2.65rem); letter-spacing:-.045em; line-height:1.2; }
+.offline-intro .lead { margin:10px 0; color:var(--muted); }
+.offline-section, .offline-install { padding:22px 0; border-top:1px solid var(--border); }
+.offline-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.offline-heading h2,.offline-install h2 { margin:0 0 12px; font-size:1.18rem; }
+.offline-heading h2 span { margin-left:5px; font-size:.84rem; color:var(--muted); font-weight:500; }
+.offline-heading a { font-size:.86rem; }
+.offline-list { list-style:none; margin:0; padding:0; }
+.offline-list li { display:flex; gap:12px; align-items:center; padding:15px 0; border-bottom:1px solid var(--border); }
+.offline-list li div { flex:1; min-width:0; }
+.offline-list li a { display:block; color:var(--text); font-weight:600; line-height:1.45; }
+.offline-list li small,.offline-note,#offline-status { color:var(--muted); font-size:.84rem; }
+.offline-list li button { padding:8px 12px; flex:0 0 auto; font-size:.82rem; }
+.offline-install details { padding:14px 0; border-bottom:1px solid var(--border); }
+.offline-install summary { cursor:pointer; font-weight:600; }
+.offline-install ol,.offline-install details p { margin:12px 0 0; font-size:.9rem; }
+.pwa-notice { background:var(--surface); padding:10px 14px; border-radius:12px; font-size:.86rem; }
+@media (display-mode: standalone) {
+  .site-header { padding-top: max(12px, env(safe-area-inset-top)); }
+  footer { padding-bottom:max(44px, env(safe-area-inset-bottom)); }
+}
+@media print { .pwa-toolbar,.pwa-home-link { display:none; } }

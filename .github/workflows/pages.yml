@@ -136,6 +136,13 @@ jobs:
         run: python3 scripts/build_seo.py
       - name: Version shared assets
         run: python3 scripts/cache_bust_assets.py
+      - name: Generate installable offline reading app
+        run: python3 scripts/build_pwa.py
+      - name: Test mobile offline reader in Chromium
+        if: github.event_name != 'schedule'
+        run: |
+          python3 -m pip install playwright
+          python3 scripts/pwa_browser_check.py
       - name: Check internal links
         run: python3 scripts/check_links.py
       - uses: actions/configure-pages@v5
