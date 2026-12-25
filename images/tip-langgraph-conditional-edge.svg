@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">분기 로직은 노드 밖으로: LangGraph 조건부 엣지</title>
+<desc id="d">분류 노드가 끝나면 라우터 함수가 상태를 읽고 라벨 하나를 반환하고, path_map이 그 라벨을 환불 노드, 기술지원 노드, END 중 하나로 바꿔 보낸다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · LANGGRAPH</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">분기 로직은</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">노드 밖</tspan>으로 빼기</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">다음에 어디로 갈지는 노드가 아니라</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">조건부 엣지의 라우터가 정합니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">라벨 1개</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">라우터가 반환하는 것은 이름 하나</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">path_map이 그 이름을 노드로 바꿉니다</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">구조가 그림으로 보입니다</text>
+<text x="72" y="650" font-size="18" fill="#86868b">Literal 반환 타입이면 시각화도 정확해져요</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<rect x="724" y="64" width="320" height="84" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="884" y="100" font-size="21" font-weight="700" fill="#1d1d1f" text-anchor="middle">classify 노드</text>
+<text x="884" y="130" font-size="19" fill="#3a3a3c" text-anchor="middle">상태에 category 기록</text>
+<path d="M884 152 V196" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<polygon points="884,200 1036,272 884,344 732,272" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<text x="884" y="264" font-size="21" font-weight="700" fill="#1d1d1f" text-anchor="middle">라우터 함수</text>
+<text x="884" y="294" font-size="19" fill="#3a3a3c" text-anchor="middle">상태 읽고 라벨 반환</text>
+<path d="M790 322 L700 420" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<path d="M884 348 V420" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<path d="M978 322 L1068 420" stroke="#86868b" stroke-width="4" marker-end="url(#arr)"/>
+<text x="664" y="384" font-size="19" font-weight="700" fill="#1a7f37">"refund"</text>
+<text x="902" y="384" font-size="19" font-weight="700" fill="#1a7f37">"tech"</text>
+<text x="1046" y="384" font-size="19" font-weight="700" fill="#6e6e73">"done"</text>
+<rect x="620" y="428" width="160" height="80" rx="14" fill="#1a7f37"/>
+<text x="700" y="476" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">환불 노드</text>
+<rect x="804" y="428" width="160" height="80" rx="14" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
+<text x="884" y="476" font-size="20" font-weight="700" fill="#1d1d1f" text-anchor="middle">기술지원</text>
+<rect x="988" y="428" width="160" height="80" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="1068" y="476" font-size="20" font-weight="700" fill="#6e6e73" text-anchor="middle">END</text>
+<text x="884" y="566" font-size="20" fill="#3a3a3c" text-anchor="middle">add_conditional_edges("classify", route, path_map)</text>
+<text x="884" y="600" font-size="19" fill="#86868b" text-anchor="middle">path_map 없으면 반환값이 곧 노드 이름이어야 합니다</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="152" r="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V120 L-184 256" keyPoints="0;0.45;1" keyTimes="0;0.45;0.95" calcMode="linear"/>
+<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.92;1"/>
+</circle>
+</svg>
