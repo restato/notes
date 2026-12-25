@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">절차는 채팅이 아니라 SKILL.md에: Hermes Agent 스킬</title>
+<desc id="d">Hermes Agent는 평소 이름과 설명만 담은 스킬 인덱스를 보고, 요청과 맞는 스킬만 전체를 불러와 절차대로 실행한다. 모델 인덱스에 보이는 설명은 기본 60자까지다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · HERMES AGENT</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">절차는 채팅이 아니라</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">SKILL.md</tspan>에 고정하기</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">반복 작업 순서를 파일 하나로 적어 두면</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">세션이 바뀌어도 같은 절차로 돕니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">60자</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">인덱스에 보이는 설명 길이 (기본값)</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">발견되는 문은 description 한 줄입니다</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">본문은 필요할 때만 불러옵니다</text>
+<text x="72" y="650" font-size="18" fill="#86868b">평소에는 이름·설명 목록만 컨텍스트에</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<rect x="620" y="72" width="528" height="92" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="652" y="112" font-size="21" font-weight="700" fill="#1d1d1f">1 · 인덱스 — 이름 + 설명만</text>
+<text x="652" y="142" font-size="20" fill="#3a3a3c">skills_list() · 설명은 기본 60자까지</text>
+<path d="M884 168 V200" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="206" width="528" height="92" rx="14" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<text x="652" y="246" font-size="21" font-weight="700" fill="#1d1d1f">2 · 맞는 스킬만 전체 로드</text>
+<text x="652" y="276" font-size="20" fill="#3a3a3c">skill_view(name) · 또는 /스킬이름 직접 호출</text>
+<path d="M884 302 V334" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="340" width="528" height="120" rx="14" fill="#1a7f37"/>
+<text x="652" y="382" font-size="21" font-weight="700" fill="#ffffff">3 · 적어 둔 절차대로 실행</text>
+<text x="652" y="414" font-size="20" fill="#eaf6ec">When to Use → Procedure → Pitfalls</text>
+<text x="652" y="442" font-size="20" fill="#eaf6ec">→ Verification으로 끝났는지 확인</text>
+<rect x="620" y="496" width="528" height="92" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="652" y="536" font-size="21" font-weight="700" fill="#1d1d1f">~/.hermes/skills/&lt;분류&gt;/&lt;이름&gt;/SKILL.md</text>
+<text x="652" y="566" font-size="20" fill="#3a3a3c">참고 파일은 references/에 따로, 필요할 때만</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="168" r="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V32 M0 134 V32" keyPoints="0;0.4;0.6;1" keyTimes="0;0.4;0.6;0.95" calcMode="linear"/>
+<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;1;1;0" keyTimes="0;0.08;0.5;0.92;1"/>
+</circle>
+</svg>

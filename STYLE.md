@@ -248,7 +248,7 @@ MCP(Model Context Protocol)는 상시 주제입니다(허브: mcp.html). 모델 
 - [ ] 해당 시리즈 페이지 카드 추가 (`<!-- SERIES_POSTS -->` 아래)
 - [ ] 관련 도구 페이지 카드 추가 (`<!-- TOOL_POSTS -->` 아래)
 - [ ] 발행은 git push로 한다: ~/workspace/notes에서 커밋 후
-      GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o ProxyCommand='nc -X connect -x hatch-egress-proxy:3128 %h %p'" git push
+      GIT_SSH_COMMAND="ssh -i /home/hatch/.ssh/id_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=/home/hatch/.ssh/known_hosts -o ProxyCommand='nc -X connect -x hatch-egress-proxy:3128 %h %p'" git push
       인덱스 재생성(feed/sitemap/search/llms)과 링크 검사는 CI가 한다.
       push 전 git pull --rebase로 최신 상태를 맞춘다.
 - [ ] 발행 후 글 URL이 실제로 열리는지 확인
