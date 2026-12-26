@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">같은 재시도는 돈만 태운다: 구조화 출력 실패 분류</title>
+<desc id="d">구조화 출력이 실패하면 먼저 종류를 나눈다. 거부는 재시도하지 않고, 잘림은 출력 토큰을 늘리거나 입력을 쪼개고, 값 오류는 검증 오류를 붙여 한 번만 다시 부르고, 429와 5xx 같은 일시 오류는 백오프해 재시도한다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · LLM 실무</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">같은 재시도는</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">돈만 태운다</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">구조화 출력이 깨졌을 때</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">먼저 실패 종류부터 나누세요.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">4갈래</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">거부 · 잘림 · 값 오류 · 일시 오류</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">종류가 다르면 고치는 방법도 다릅니다</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">값 오류 재시도는 딱 1회</text>
+<text x="72" y="650" font-size="18" fill="#86868b">그래도 실패하면 폴백이나 사람 검수로</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<rect x="700" y="48" width="368" height="72" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="884" y="82" font-size="21" font-weight="700" fill="#1d1d1f" text-anchor="middle">구조화 출력 응답</text>
+<text x="884" y="108" font-size="17" fill="#3a3a3c" text-anchor="middle">파싱 전에 상태부터 확인</text>
+<path d="M884 120 V152" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="700" y="160" width="368" height="84" rx="14" fill="#ffffff" stroke="#b42318" stroke-width="2"/>
+<text x="730" y="198" font-size="21" font-weight="700" fill="#b42318">거부 refusal</text>
+<text x="1038" y="198" font-size="20" font-weight="700" fill="#1d1d1f" text-anchor="end">재시도 없음</text>
+<text x="730" y="226" font-size="17" fill="#6e6e73">같은 입력으로 다시 불러도 같습니다</text>
+<rect x="700" y="260" width="368" height="84" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="730" y="298" font-size="21" font-weight="700" fill="#1d1d1f">잘림 incomplete</text>
+<text x="1038" y="298" font-size="20" font-weight="700" fill="#1a7f37" text-anchor="end">토큰↑ · 쪼개기</text>
+<text x="730" y="326" font-size="17" fill="#6e6e73">같은 한도로 다시 부르면 또 잘립니다</text>
+<rect x="700" y="360" width="368" height="84" rx="14" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<text x="730" y="398" font-size="21" font-weight="700" fill="#1d1d1f">값 오류 · 검증 실패</text>
+<text x="1038" y="398" font-size="20" font-weight="700" fill="#1a7f37" text-anchor="end">오류 붙여 1회</text>
+<text x="730" y="426" font-size="17" fill="#6e6e73">무엇이 틀렸는지 알려줘야 고칩니다</text>
+<rect x="700" y="460" width="368" height="84" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="730" y="498" font-size="21" font-weight="700" fill="#1d1d1f">일시 오류 429 · 5xx</text>
+<text x="1038" y="498" font-size="20" font-weight="700" fill="#1a7f37" text-anchor="end">백오프 재시도</text>
+<text x="730" y="526" font-size="17" fill="#6e6e73">이것만 같은 요청을 그대로 다시</text>
+<text x="884" y="592" font-size="19" fill="#6e6e73" text-anchor="middle">400 스키마 오류는 코드 수정이 먼저입니다</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="120" r="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V282" keyPoints="0;1" keyTimes="0;0.95" calcMode="linear"/>
+<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.92;1"/>
+</circle>
+</svg>

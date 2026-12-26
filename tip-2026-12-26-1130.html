@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>같은 재시도는 돈만 태운다: 구조화 출력 실패 분류 · 팁 · 노트</title>
+  <meta name="description" content="구조화 출력이 실패했을 때 같은 요청을 그대로 다시 부르면 돈만 나갑니다. 거부·잘림·값 오류·일시 오류 네 갈래로 나눠 각각 다르게 재시도하는 분류법입니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-26-1130.html">
+  <meta property="og:title" content="같은 재시도는 돈만 태운다: 구조화 출력 실패 분류">
+  <meta property="og:description" content="구조화 출력이 실패했을 때 같은 요청을 그대로 다시 부르면 돈만 나갑니다. 거부·잘림·값 오류·일시 오류 네 갈래로 나눠 각각 다르게 재시도하는 분류법입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-26-1130.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-26-1130.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-26-1130.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="같은 재시도는 돈만 태운다: 구조화 출력 실패 분류 — 노트">
+  <meta name="twitter:title" content="같은 재시도는 돈만 태운다: 구조화 출력 실패 분류">
+  <meta name="twitter:description" content="구조화 출력이 실패했을 때 같은 요청을 그대로 다시 부르면 돈만 나갑니다. 거부·잘림·값 오류·일시 오류 네 갈래로 나눠 각각 다르게 재시도하는 분류법입니다.">
+  <meta name="twitter:image:alt" content="같은 재시도는 돈만 태운다: 구조화 출력 실패 분류 — 노트">
+  <meta property="article:published_time" content="2026-12-26T11:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "같은 재시도는 돈만 태운다: 구조화 출력 실패 분류",
+    "description": "구조화 출력이 실패했을 때 같은 요청을 그대로 다시 부르면 돈만 나갑니다. 거부·잘림·값 오류·일시 오류 네 갈래로 나눠 각각 다르게 재시도하는 분류법입니다.",
+    "datePublished": "2026-12-26T11:30:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-26-1130.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-26-1130.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-26-1130.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · LLM 실무 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-26T11:30:00+09:00">2026년 12월 26일 토요일</time>
+      <h1>같은 재시도는 돈만 태운다: 구조화 출력 실패 분류</h1>
+      <p class="lead"><strong>문제:</strong> 구조화 출력(JSON 스키마를 강제하는 응답)이 실패하면 습관적으로 같은 요청을 다시 부르기 쉽습니다. 그런데 실패 원인이 다르면 같은 재시도는 같은 실패를 돈 주고 반복할 뿐입니다.</p>
+      <figure>
+        <img src="images/tip-structured-output-retry.svg" alt="구조화 출력 실패를 네 갈래로 나눈 그림. 거부는 재시도 없음, 잘림은 출력 토큰을 늘리거나 입력 쪼개기, 값 오류는 검증 오류를 붙여 한 번만, 429와 5xx 일시 오류는 백오프 재시도" width="1200" height="675">
+        <figcaption>파싱부터 하지 말고 상태부터 보세요. 같은 요청을 그대로 다시 부를 자격이 있는 건 일시 오류뿐입니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 파싱 전에 네 갈래로 나누기</h2>
+      <p>응답을 받으면 JSON을 파싱하기 전에 종료 상태부터 확인하고, 실패를 종류별로 갈라 각각 다르게 대응합니다.</p>
+      <pre><code>for attempt in range(2):              # 값 오류 재시도는 최대 1회
+    resp = call_model(messages)       # 429·5xx는 SDK 백오프에 맡김
+
+    if refusal(resp):                 # ① 거부: 스키마 밖 응답
+        return show_refusal(resp)     #    재시도하지 않음
+    if resp.status == "incomplete":   # ② 잘림: 출력 한도 도달
+        return retry_bigger_or_split()#    토큰↑ 또는 입력 쪼개기
+
+    data = parse(resp)
+    errors = validate_business(data)  # ③ 값 오류: 합계·범위 등
+    if not errors:
+        return data
+    messages.append({                 #    무엇이 틀렸는지 알려주고
+        "role": "user",
+        "content": f"검증 실패: {errors}. 고쳐서 다시 답하세요.",
+    })
+return fallback_or_human_queue()      # 두 번 실패하면 멈추기</code></pre>
+      <p>네 번째 갈래인 429(요청 한도)·5xx(서버 오류) 같은 일시 오류만 같은 요청을 그대로, 간격을 늘려 가며(백오프) 다시 부릅니다. 대부분 SDK가 이미 해 주니 직접 루프를 또 짜지 마세요. 반대로 400으로 스키마 자체가 거절됐다면 그건 코드 버그라, 재시도가 아니라 스키마 수정이 먼저입니다.</p>
+
+      <h2>왜 되는지: 스키마가 보장하는 범위가 정해져 있다</h2>
+      <p>엄격 모드 구조화 출력이 보장하는 건 "끝까지 생성된, 거부가 아닌 응답이 스키마 모양을 따른다"까지입니다. 공식 문서도 거부, 미완성(incomplete) 응답, API 오류는 앱이 따로 처리하고, 스키마로 표현 못 하는 업무 규칙(합계가 맞는지, 날짜가 과거인지)은 따로 검증하라고 합니다. 그래서 실패 지점이 갈립니다. 거부는 스키마를 따르지 않는 별도 필드로 오니 파싱하면 깨지고, 잘림은 JSON이 중간에서 끊긴 상태라 같은 출력 한도로 다시 부르면 또 끊깁니다. 값 오류는 모양은 맞는데 내용이 틀린 경우라, 검증 오류 메시지를 붙여 주면 모델이 그 지점만 고칠 수 있어 한 번의 재시도가 값을 합니다.</p>
+
+      <h2>주의할 점</h2>
+      <p>재시도에는 상한과 기록을 같이 두세요. 값 오류 재시도는 1회면 충분하고, 그래도 실패하면 더 싼 폴백 모델이나 사람 검수 큐로 넘기는 편이 낫습니다. 시도 횟수와 실패 종류를 로그에 남겨야 "재시도가 실제로 몇 번 살렸는지"를 나중에 셀 수 있습니다. 그리고 도구 실행처럼 부수효과가 이미 일어난 뒤에는 이 재시도를 그대로 적용하면 안 됩니다. 같은 작업이 두 번 실행될 수 있으니까요.</p>
+
+      <p class="news-source">기준: 2026년 12월 26일 확인한 OpenAI 공식 문서 <a href="https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat">Structured model outputs</a>. 거부·미완성 응답 처리와 업무 규칙 검증이 앱 몫이라는 점은 이 문서 기준이며, 다른 제공자는 필드 이름이 다를 수 있습니다.</p>
+    </article>
+
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
