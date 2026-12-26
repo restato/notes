@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">1분 지표는 창부터 고르기: RisingWave tumble과 hop</title>
+<desc id="d">tumble은 겹치지 않는 1분 구간이라 이벤트 하나가 창 하나에만 들어간다. hop은 5분 창이 1분씩 밀려 겹치므로 이벤트 하나가 창 다섯 개에 들어간다. 보고서용 분 단위 지표는 tumble, 최근 5분 이동 지표는 hop이다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · RISINGWAVE</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">1분 지표는</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">창부터</tspan> 고르기</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">겹치지 않는 구간인가,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">밀려 가는 최근 구간인가.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">5개 창</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">hop 5분 창 · 1분 이동이면</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">이벤트 하나가 다섯 창에 들어갑니다</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">보고서는 tumble, 이동 지표는 hop</text>
+<text x="72" y="650" font-size="18" fill="#86868b">겹치는 만큼 상태 비용도 늘어납니다</text>
+<!-- tumble -->
+<text x="640" y="92" font-size="22" font-weight="700" fill="#1d1d1f">tumble · 1분씩, 겹침 없음</text>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<rect x="640" y="112" width="140" height="64" rx="10" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<rect x="784" y="112" width="140" height="64" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<rect x="928" y="112" width="140" height="64" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="710" y="150" fill="#1a7f37">14:00</text>
+<text x="854" y="150" fill="#6e6e73">14:01</text>
+<text x="998" y="150" fill="#6e6e73">14:02</text>
+</g>
+<circle cx="710" cy="144" r="7" fill="#1a7f37"/>
+<text x="640" y="212" font-size="18" fill="#6e6e73">이벤트 하나 → 창 하나. 분 단위 보고서용</text>
+<!-- hop -->
+<text x="640" y="282" font-size="22" font-weight="700" fill="#1d1d1f">hop · 5분 창이 1분씩 이동</text>
+<g>
+<rect x="640" y="306" width="300" height="44" rx="10" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<rect x="700" y="362" width="300" height="44" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5" opacity="0.85"/>
+<rect x="760" y="418" width="300" height="44" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+</g>
+<g font-size="17" font-weight="700">
+<text x="662" y="334" fill="#1a7f37">14:00–14:05</text>
+<text x="722" y="390" fill="#3a3a3c">14:01–14:06</text>
+<text x="782" y="446" fill="#6e6e73">14:02–14:07</text>
+</g>
+<line x1="880" y1="296" x2="880" y2="472" stroke="#b42318" stroke-width="2.5" stroke-dasharray="6 5"/>
+<circle cx="880" cy="328" r="7" fill="#b42318"/>
+<text x="640" y="512" font-size="18" fill="#6e6e73">같은 이벤트가 겹친 창마다 다시 셉니다</text>
+<rect x="640" y="544" width="428" height="76" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="668" y="578" font-size="20" font-weight="700" fill="#1d1d1f">확정값만 내보내려면</text>
+<text x="668" y="606" font-size="18" fill="#6e6e73">워터마크 + EMIT ON WINDOW CLOSE</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="640" cy="144" r="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 H428" keyPoints="0;1" keyTimes="0;0.95" calcMode="linear"/>
+<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.92;1"/>
+</circle>
+</svg>
