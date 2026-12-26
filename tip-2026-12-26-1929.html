@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>업데이트 속도는 채널로 정하기: OpenClaw stable과 extended-stable · 팁 · 노트</title>
+  <meta name="description" content="OpenClaw 업데이트 채널 중 stable과 extended-stable의 차이를 정리했습니다. 평소엔 stable, 직전 완료 월의 유지보수 라인이 필요하면 extended-stable, 특정 버전은 --tag로 한 번만 고정합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-26-1929.html">
+  <meta property="og:title" content="업데이트 속도는 채널로 정하기: OpenClaw stable과 extended-stable">
+  <meta property="og:description" content="OpenClaw 업데이트 채널 중 stable과 extended-stable의 차이를 정리했습니다. 평소엔 stable, 직전 완료 월의 유지보수 라인이 필요하면 extended-stable, 특정 버전은 --tag로 한 번만 고정합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-26-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-26-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-26-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="업데이트 속도는 채널로 정하기: OpenClaw stable과 extended-stable — 노트">
+  <meta name="twitter:title" content="업데이트 속도는 채널로 정하기: OpenClaw stable과 extended-stable">
+  <meta name="twitter:description" content="OpenClaw 업데이트 채널 중 stable과 extended-stable의 차이를 정리했습니다. 평소엔 stable, 직전 완료 월의 유지보수 라인이 필요하면 extended-stable, 특정 버전은 --tag로 한 번만 고정합니다.">
+  <meta name="twitter:image:alt" content="업데이트 속도는 채널로 정하기: OpenClaw stable과 extended-stable — 노트">
+  <meta property="article:published_time" content="2026-12-26T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "업데이트 속도는 채널로 정하기: OpenClaw stable과 extended-stable",
+    "description": "OpenClaw 업데이트 채널 중 stable과 extended-stable의 차이를 정리했습니다. 평소엔 stable, 직전 완료 월의 유지보수 라인이 필요하면 extended-stable, 특정 버전은 --tag로 한 번만 고정합니다.",
+    "datePublished": "2026-12-26T19:29:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-26-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-26-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-26-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · OpenClaw <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-26T19:29:00+09:00">2026년 12월 26일 토요일</time>
+      <h1>업데이트 속도는 채널로 정하기: OpenClaw stable과 extended-stable</h1>
+      <p class="lead"><strong>문제:</strong> OpenClaw를 매일 쓰는 기계에서는 새 릴리즈를 바로 받는 게 편하지만, 한 번 깨지면 곤란한 게이트웨이에서는 업데이트 속도를 늦추고 싶습니다. 이때 버전을 손으로 붙잡는 게 아니라 채널을 고르는 게 먼저입니다.</p>
+      <figure>
+        <img src="images/tip-openclaw-release-channel.svg" alt="OpenClaw 채널 비교 그림. stable은 npm latest로 대부분에게 권장되고, extended-stable은 직전 완료 월의 유지보수 라인을 패키지로만 받으며 자동 적용되지 않는다. 특정 버전은 --tag로 한 번만 고정한다" width="1200" height="675">
+        <figcaption>평소엔 stable, 한 달 뒤 유지보수 라인에 머물려면 extended-stable. 특정 버전 고정은 채널 변경이 아니라 --tag 한 번입니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 채널은 저장되고, --tag는 한 번만</h2>
+      <p>먼저 지금 어느 채널인지와 다음 업데이트가 어디로 갈지 미리 봅니다. <code>--dry-run</code>은 설정을 쓰거나 설치·재시작 없이 대상만 보여 줍니다.</p>
+      <pre><code>openclaw update status          # 현재 채널·버전·업데이트 여부
+openclaw update --dry-run       # 실제로 바꾸기 전에 대상 확인
+
+# 평소 쓰는 기계: stable (npm latest)
+openclaw update --channel stable
+
+# 깨지면 곤란한 게이트웨이: 직전 완료 월의 유지보수 라인
+openclaw update --channel extended-stable
+
+# 특정 버전만 한 번 설치 (저장된 채널은 안 바뀜)
+openclaw update --tag 2026.12.21</code></pre>
+      <p><code>--channel</code>로 고른 값은 코어 업데이트가 성공한 뒤에야 설정의 <code>update.channel</code>에 저장됩니다. 실패하거나 거부되면 이전 채널이 남습니다. 반대로 <code>--tag</code>는 그 한 번의 업데이트에만 적용되고 저장되지 않으므로, 다음 <code>openclaw update</code>는 원래 채널을 따릅니다. 그래서 "이번 버전에서 문제가 생겨 잠깐 되돌리기"와 "앞으로 계속 느리게 받기"를 구분할 수 있습니다. 현재보다 오래된 버전으로 가면 다운그레이드 확인을 묻고, <code>--yes</code>로 건너뛸 수 있습니다.</p>
+
+      <h2>왜 되는지: 채널마다 가리키는 태그가 다르다</h2>
+      <p>stable은 npm dist-tag <code>latest</code>입니다. 보통 beta에서 먼저 검증된 빌드가 버전 번호를 바꾸지 않고 latest로 승격되므로, stable이라고 해서 검증 없는 최신 커밋을 받는 게 아닙니다. extended-stable은 이름 그대로 더 오래 머무는 쪽인데, 최신 달이 아니라 직전 완료 월의 게이트웨이 유지보수 라인을 받습니다. 버전 번호로도 구분됩니다. 일반 릴리즈 패치는 33 미만, extended-stable은 <code>2026.8.33</code>처럼 33부터 시작합니다.</p>
+      <p>extended-stable은 자동 적용이 없습니다. <code>update.checkOnStart</code>를 켜면 업데이트 힌트만 보여 주고, 설치는 사람이 직접 실행해야 합니다. 검증에 실패하면 latest나 beta로 몰래 대체하지 않고 멈춥니다. 느리게 받는 대신, 받는 것이 무엇인지가 분명한 구조입니다. beta는 beta와 latest 중 더 새로운 쪽, dev는 main의 현재 HEAD라 둘 다 운영 게이트웨이용이 아닙니다.</p>
+
+      <h2>주의할 점</h2>
+      <p>extended-stable은 패키지(npm) 설치 전용입니다. git 체크아웃에서 이 채널로 바꾸려 하면 체크아웃을 건드리지 않고 패키지 설치를 쓰라고 안내합니다. 또 네이티브 앱과 ClawHub는 이 라인에 포함되지 않으므로, 앱까지 같은 속도로 묶인다고 보면 안 됩니다. 채널을 바꾸기 전에는 <code>--dry-run</code>으로 대상 버전을 먼저 확인하세요.</p>
+
+      <p class="news-source">기준: 2026년 12월 26일 확인한 OpenClaw 공식 문서 <a href="https://docs.openclaw.ai/install/development-channels">Release channels</a>, <a href="https://docs.openclaw.ai/reference/releasing">Release policy</a>. 채널 구성과 버전 번호 규칙은 이 문서 기준이며, 릴리즈 정책이 바뀌면 달라질 수 있습니다.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
