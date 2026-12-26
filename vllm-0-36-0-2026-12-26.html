@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>KV 캐시까지 FP8·NVFP4로 줄이는: vLLM v0.36.0 · 노트</title>
+  <meta name="description" content="vLLM v0.36.0은 FP8·NVFP4 KV 캐시와 Rust 프론트엔드의 Anthropic API를 넣고, gRPC Render 제거와 EPLB+LoRA 시작 실패처럼 업그레이드 전에 확인할 변경을 함께 담았습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/vllm-0-36-0-2026-12-26.html">
+  <meta property="og:title" content="KV 캐시까지 FP8·NVFP4로 줄이는: vLLM v0.36.0">
+  <meta property="og:description" content="vLLM v0.36.0은 FP8·NVFP4 KV 캐시와 Rust 프론트엔드의 Anthropic API를 넣고, gRPC Render 제거와 EPLB+LoRA 시작 실패처럼 업그레이드 전에 확인할 변경을 함께 담았습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/vllm-0-36-0-2026-12-26.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-vllm-0-36-0-2026-12-26.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-vllm-0-36-0-2026-12-26.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="KV 캐시까지 FP8·NVFP4로 줄이는: vLLM v0.36.0 — 노트">
+  <meta name="twitter:title" content="KV 캐시까지 FP8·NVFP4로 줄이는: vLLM v0.36.0">
+  <meta name="twitter:description" content="vLLM v0.36.0은 FP8·NVFP4 KV 캐시와 Rust 프론트엔드의 Anthropic API를 넣고, gRPC Render 제거와 EPLB+LoRA 시작 실패처럼 업그레이드 전에 확인할 변경을 함께 담았습니다.">
+  <meta name="twitter:image:alt" content="KV 캐시까지 FP8·NVFP4로 줄이는: vLLM v0.36.0 — 노트">
+  <meta property="article:published_time" content="2026-12-26T10:52:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "KV 캐시까지 FP8·NVFP4로 줄이는: vLLM v0.36.0",
+    "description": "vLLM v0.36.0은 FP8·NVFP4 KV 캐시와 Rust 프론트엔드의 Anthropic API를 넣고, gRPC Render 제거와 EPLB+LoRA 시작 실패처럼 업그레이드 전에 확인할 변경을 함께 담았습니다.",
+    "datePublished": "2026-12-26T10:52:00+09:00",
+    "url": "https://notes.restatolabs.com/vllm-0-36-0-2026-12-26.html",
+    "image": "https://notes.restatolabs.com/images/og-vllm-0-36-0-2026-12-26.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/vllm-0-36-0-2026-12-26.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">스택 노트 · vLLM <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-26T10:52:00+09:00">2026년 12월 26일 토요일</time>
+      <h1>KV 캐시까지 FP8·NVFP4로 줄이는: vLLM v0.36.0</h1>
+      <p class="lead">vLLM v0.36.0이 12월 25일 나왔습니다. 커밋 1,055개, 기여자 427명 규모입니다. 새 모델 지원 목록이 길지만, 실무에서 먼저 볼 건 따로 있습니다. KV 캐시 자체를 FP8·NVFP4로 줄이는 길, Rust 프론트엔드에 들어온 Anthropic API, 그리고 업그레이드하면 바로 깨질 수 있는 몇 가지입니다.</p>
+      <figure><img src="images/vllm-0-36-0.svg" alt="KV 캐시를 FP8과 NVFP4로 줄여 같은 GPU 메모리에 더 긴 컨텍스트를 담는다는 그림."><figcaption>가중치를 줄이는 시대에서, 캐시를 줄이는 시대로.</figcaption></figure>
+      <h2>왜 KV 캐시가 병목인가</h2>
+      <p>긴 컨텍스트를 서빙하면 가중치보다 KV 캐시가 메모리를 더 먹는 구간이 옵니다. 토큰마다 쌓이는 키·값 텐서라서, 동시 요청 수와 컨텍스트 길이에 비례해 커지기 때문입니다. 이번 릴리스는 Hopper SM90에서 FlashAttention 4 기반 네이티브 FP8-KV 어텐션을 넣고, 풀 어텐션 층은 NVFP4 KV 캐시, 슬라이딩 윈도 층은 FP8로 나눠 쓰는 조합까지 지원합니다. 층마다 캐시 정밀도를 다르게 가져가는 건, 정확도에 민감한 층과 아닌 층을 구분하겠다는 뜻입니다.</p>
+      <p>다만 캐시 정밀도를 낮추면 품질이 조금씩 달라질 수 있습니다. 처리량 숫자만 보고 켜지 말고, 자기 워크로드의 긴 문서 질의나 코드 생성 같은 대표 케이스로 출력을 비교한 뒤 켜는 게 맞습니다. Hopper에서 FP8 KV 캐시를 쓰면 첫 prefix-cached prefill 때 CuTeDSL JIT 컴파일이 한 번 끼어들 수 있다는 주의도 릴리스 노트에 적혀 있습니다. 첫 요청이 느리다고 장애로 오인하지 않게 알아 두세요.</p>
+      <h2>성능 숫자는 조건과 함께</h2>
+      <p>제작사 발표 기준으로는 GLM-5.3-Flash의 Hopper 전용 디코드 경로가 종단 처리량 +11.8~12.0%, WNA16 선형 층을 Humming 커널로 바꾸는 경로가 1.1~3.4배, 정확한 Triton top-k/top-p 샘플러가 약 3배 빠르다고 합니다. 전부 특정 모델·하드웨어·양자화 조합의 숫자라, 자기 모델에 그대로 옮겨 적으면 안 됩니다. 방향은 분명합니다. 범용 커널보다 모델·하드웨어 전용 경로가 이득을 가져가는 구조가 굳어지고 있습니다.</p>
+      <h2>API 쪽 변화: Anthropic 형식이 1급 시민으로</h2>
+      <p>Rust 프론트엔드에 Anthropic <code>/v1/messages</code>와 <code>/v1/messages/render</code>가 들어왔고, 분리형 prefill/decode(P/D) 포워딩과 <code>tool_addition</code>까지 붙었습니다. <code>/v1/responses/render</code>와 클라이언트 실행 도구 검색도 추가됐습니다. 자체 서빙 모델을 Claude Code 같은 Anthropic 형식 클라이언트에 붙이려면 지금까지 변환 프록시를 끼우는 경우가 많았는데, 그 층을 줄일 수 있는 방향입니다. beam search와 압축된 요청 본문 디코딩, <code>vllm-rs frontend --dry-run</code>도 들어왔습니다.</p>
+      <h2>업그레이드 전에 확인할 것</h2>
+      <table><tr><th>변경</th><th>무슨 일이 생기나</th><th>할 일</th></tr>
+      <tr><td>gRPC <code>Render</code> 서비스</td><td>Rust 프론트엔드에서 제거</td><td>쓰고 있었다면 HTTP render 경로로 전환</td></tr>
+      <tr><td>EPLB + LoRA 조합</td><td>시작 시점에 바로 실패</td><td>둘 중 하나만 켜기</td></tr>
+      <tr><td><code>LLM(chat_template=...)</code></td><td>deprecated</td><td><code>ChatTemplateConfig</code>로 이동</td></tr>
+      <tr><td>닿지 않는 미디어 URL</td><td>재시도 후 HTTP 422, 범위 밖 <code>top_k</code>는 400</td><td>클라이언트 오류 처리 확인</td></tr>
+      <tr><td>ROCm 이미지</td><td>ROCm 10.1, PyTorch 2.14로 상승</td><td>드라이버·이미지 조합 재검증</td></tr></table>
+      <p>설치는 <code>pip install vllm</code>이 정석이고, 휠 태그는 <code>cp311-abi3</code>로 바뀌었습니다. Intel XPU 휠은 통합 인덱스로 옮겨 <code>--find-links</code>가 필요 없어졌습니다. 보안 쪽으로는 <code>orjson</code>을 <code>meteorjson</code>으로 교체하고, 멀티모달 입력 검증과 동시 준비 상한(<code>--renderer-num-workers</code>)을 넣었습니다.</p>
+      <h2>그래서 뭘 할까</h2>
+      <p>긴 컨텍스트나 동시 요청이 메모리 병목인 서빙이면 FP8·NVFP4 KV 캐시를 스테이징에서 품질 비교와 함께 시험할 가치가 있습니다. Anthropic 형식 클라이언트를 붙이는 팀은 Rust 프론트엔드 경로를 확인해 보세요. 반대로 gRPC Render나 EPLB+LoRA 조합에 기대고 있으면, 업그레이드 전에 전환부터 해야 합니다.</p>
+      <p class="news-source">기준: 2026년 12월 26일 확인한 <a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0">vLLM v0.36.0 공식 릴리스 노트</a>(2026년 12월 25일 발행). 성능 수치는 제작사 발표 기준이며 직접 측정하지 않았습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

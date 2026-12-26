@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" data-motion-mode="loop" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">실패한 자동화가 스스로 고치게: OpenClaw 2026.12.21</title><desc id="d">OpenClaw 2026.12.21에서 실패를 보고한 자동화를 원래 채팅의 에이전트가 고치고 다음 실행이 검증한다는 그림.</desc>
+<style>:root{--motion-ease:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.tok{animation:flow 5s var(--motion-ease) infinite}@keyframes flow{0%{transform:translate(0,0);opacity:0}10%{opacity:1}55%{transform:translate(80px,0);opacity:1}90%,100%{transform:translate(80px,0);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#0066cc">OPENCLAW · 2026.12.21</text>
+<text x="72" y="152" font-size="56" font-weight="700" fill="#1d1d1f" letter-spacing="-1">실패한 자동화가</text>
+<text x="72" y="228" font-size="56" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#0066cc">스스로 고친다</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">실패를 보고하면 원래 채팅의 에이전트가 수리</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">다음 실행이 고쳐졌는지 검증한다</text>
+<line x1="72" y1="384" x2="560" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="84" font-weight="700" fill="#0066cc" letter-spacing="-2">1,894개 PR</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">기여자 157명, 2026년 12월 26일</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">하루 단위 릴리스의 무게</text>
+<text x="72" y="620" font-size="26" font-weight="700" fill="#1d1d1f">SSH 머신은 기본 접근부터 확인</text>
+<text x="72" y="650" font-size="18" fill="#86868b">새 머신은 SSH 가능한 모든 에이전트에 열린다</text>
+<g>
+<rect x="640" y="250" width="200" height="170" rx="24" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="740" y="322" font-size="25" font-weight="700" fill="#1d1d1f" text-anchor="middle">실패 보고</text>
+<text x="740" y="356" font-size="18" fill="#6e6e73" text-anchor="middle">자동화 점검 실패</text>
+<rect x="920" y="250" width="200" height="170" rx="24" fill="#0066cc"/>
+<text x="1020" y="322" font-size="25" font-weight="700" fill="#ffffff" text-anchor="middle">수리·검증</text>
+<text x="1020" y="356" font-size="18" fill="#ffffff" text-anchor="middle">원래 채팅에서 이어서</text>
+<line x1="840" y1="335" x2="920" y2="335" stroke="#86868b" stroke-width="3"/>
+<circle class="tok" data-motion-decorative="1" cx="845" cy="335" r="10" fill="#0066cc"/>
+</g></svg>
