@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "Dory2.0-4B — 같은 24개 층을 1~4번 돌리는 4B",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "루프를 늘리면 AIME25 74.8에서 94.6으로, 출력은 짧아진다는 제작사 측정. 영어 전용, OpenMDW 1.1.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Dory2.0 공식 글 — 스스로 가르치는 루프 모델",
+    "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+    "source": "NVIDIA",
+    "tag": "모델",
+    "summary": "Elastic Latent Recurrence 설계와 루프별 비용 계산을 제작사가 설명한다. 수치는 제작사 측정이다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Dory2.0 NVFP4판 — 오늘 트렌딩에 새로 들어온 파일",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "BF16·GGUF에 이어 NVFP4판까지 앞줄에 올랐다. 런타임 지원은 아직 풀 리퀘스트 단계다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-27",
+    "title": "ETA-RL-27B — MCP로 로봇을 다루는 27B, Apache-2.0",
+    "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "처음 보는 시뮬레이션 과제 성공률 76.00%는 제작사 측정. 실제 로봇 성능은 보장하지 않는다고 카드가 밝힌다.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-27",
+    "title": "ActionMeshV2 — 영상 속 움직임을 3D 모델에 옮기기",
+    "url": "https://huggingface.co/facebook/ActionMeshV2",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "128개 변형 지점만 생성해 H100 8초라는 제작사 측정. 비영리 연구 전용 라이선스라 결과물도 상업 사용이 막힌다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-27",
+    "title": "MiniMax H3 모션 LoRA — 2D 애니메이션 움직임 입히기",
+    "url": "https://huggingface.co/kentskooking/MiniMax-H3-Motion-LoRAs",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "스톱모션·2D 애니메이션풍 움직임을 더하는 LoRA 모음과 ComfyUI 워크플로. 효과는 만든 쪽 시연 기준이다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Elastic Latent Recurrence 논문 — 루프 구조의 원본",
+    "url": "https://arxiv.org/abs/2610.12582",
+    "source": "arXiv",
+    "tag": "논문",
+    "summary": "공유 블록을 반복 적용해 토큰당 계산을 조절하는 방법의 논문. Dory2.0 카드가 원본으로 링크한다.",
+    "importance": 2
+  },
+  {
     "date": "2026-12-25",
     "title": "Hy4.1 Flash — 220B인데 토큰당 12B, 사전 63.5B를 품은 모델",
     "url": "https://huggingface.co/tencent/Hy4.1-flash",

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>모델 뉴스 · 2026년 12월 27일 · 노트</title>
+  <meta name="description" content="NVIDIA Dory2.0-4B는 같은 24개 층을 요청마다 1~4번 돌립니다. 루프를 늘리면 점수는 오르고 출력은 짧아진다는 제작사 측정과, 영어 전용이라는 벽을 봅니다.">
+  <meta name="difficulty" content="입문">
+  <link rel="canonical" href="https://notes.restatolabs.com/model-news-2026-12-27.html">
+  <meta property="og:title" content="같은 4B를 네 번 돌리면: Dory2.0의 루프 조절">
+  <meta property="og:description" content="NVIDIA Dory2.0-4B는 같은 24개 층을 요청마다 1~4번 돌립니다. 루프를 늘리면 점수는 오르고 출력은 짧아진다는 제작사 측정과, 영어 전용이라는 벽을 봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/model-news-2026-12-27.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-model-news-2026-12-27.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-model-news-2026-12-27.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="같은 4B를 네 번 돌리면: Dory2.0의 루프 조절">
+  <meta name="twitter:title" content="같은 4B를 네 번 돌리면: Dory2.0의 루프 조절">
+  <meta name="twitter:description" content="NVIDIA Dory2.0-4B는 같은 24개 층을 요청마다 1~4번 돌립니다. 루프를 늘리면 점수는 오르고 출력은 짧아진다는 제작사 측정과, 영어 전용이라는 벽을 봅니다.">
+  <meta name="twitter:image:alt" content="같은 4B를 네 번 돌리면: Dory2.0의 루프 조절">
+  <meta property="article:published_time" content="2026-12-27T08:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "같은 4B를 네 번 돌리면: Dory2.0의 루프 조절",
+    "description": "NVIDIA Dory2.0-4B는 같은 24개 층을 요청마다 1~4번 돌립니다. 루프를 늘리면 점수는 오르고 출력은 짧아진다는 제작사 측정과, 영어 전용이라는 벽을 봅니다.",
+    "datePublished": "2026-12-27",
+    "url": "https://notes.restatolabs.com/model-news-2026-12-27.html",
+    "image": "https://notes.restatolabs.com/images/og-model-news-2026-12-27.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/model-news-2026-12-27.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">모델 뉴스 · Hugging Face <span class="difficulty difficulty-intro">입문</span></p>
+      <time datetime="2026-12-27T08:30:00+09:00">2026년 12월 27일 일요일</time>
+      <h1>같은 4B를 네 번 돌리면: Dory2.0의 루프 조절</h1>
+      <p class="lead">일요일 아침 트렌딩에서 눈에 띄는 건 새 모델 하나가 아니라 같은 모델의 파일 두 개입니다. NVIDIA Dory2.0-4B의 GGUF판이 앞줄에 있고, NVFP4판이 오늘 새로 들어왔어요(12월 27일 아침 확인). 12월 22일에 공개된 4B 모델인데, 이 모델은 크기를 키우는 대신 같은 층을 몇 번 돌릴지를 요청마다 고르게 합니다. 어제 시뮬레이션에서 로봇을 움직이는 27B가 Apache-2.0으로 열렸고, 영상 속 움직임을 3D 모델에 옮기는 메타 모델도 트렌딩에 남아 있어 함께 정리합니다.</p>
+
+      <h2>오늘의 헤드라인</h2>
+      <h3><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16">nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B</a></h3>
+      <p class="news-meta">4B 루프 언어 모델 · 공유 24개 층을 1~4회 반복 · 컨텍스트 256K · 영어 전용 · BF16·NVFP4·GGUF · OpenMDW 1.1, 상업 사용 가능 · 12월 22일 공개</p>
+
+      <p>보통 모델은 층을 한 번씩 통과하고 다음 토큰을 내놓습니다. Dory2.0은 입력 14개 층과 출력 14개 층 사이에 공유 블록 24개 층을 두고, 이 블록을 토큰마다 한 번에서 네 번까지 다시 돌려요. 파라미터는 4B 그대로인데 계산만 늘어나는 구조입니다. NVIDIA는 이를 Elastic Latent Recurrence라고 부릅니다. 긴 추론 문장을 밖으로 토해 내는 대신, 토큰을 내놓기 전에 내부 상태 쪽에서 더 생각하게 만드는 방식이에요.</p>
+
+      <figure>
+        <img src="images/model-news-2026-12-27.svg" alt="Dory2.0-4B의 구성. 입력 14개 층, 공유 24개 층을 1~4번 반복, 출력 14개 층. AIME25는 1루프 74.8에서 4루프 94.6으로 오른다는 제작사 측정이다." width="1200" height="675">
+        <figcaption>모델을 바꾸지 않고 계산량만 조절합니다. 쉬운 요청은 한 번, 어려운 요청은 네 번 돌리는 식이에요.</figcaption>
+      </figure>
+
+      <p>제작사 측정 수치는 루프를 늘릴수록 또렷하게 오릅니다. 수학 과제 AIME25는 1루프 74.8에서 4루프 94.6으로, 코딩 과제 SWE-bench Verified는 47.1에서 65.5로 올랐어요. 그런데 출력 토큰은 오히려 줄었습니다. 4루프에서 평균 44% 짧아졌다고 해요. 그래서 NVIDIA는 토큰당 비용이 아니라 과제 하나를 푸는 데 드는 비용을 보라고 합니다. 2루프에서는 13개 벤치마크 중 10개에서 그 비용이 1루프보다 낮았다는 게 카드의 주장입니다. 전부 NVIDIA가 같은 하네스로 한 번씩 측정한 값이고, 독립 재현은 아직 없어요. 약점도 표에 그대로 있습니다. 대학원 수준 과학 문제 GPQA는 4루프 75.6으로, 비교표의 더 큰 모델들보다 뒤에 있어요. 루프가 모든 종류의 실력을 고르게 끌어올리지는 않는다는 뜻입니다.</p>
+
+      <p>써볼 가치는 조건이 갈립니다. 좋은 쪽부터 보면, OpenMDW 1.1 라이선스로 상업 사용이 되고, 4B라 장비 부담이 작고, 공식 GGUF 파일은 8.24GB입니다. 기본값은 2루프를 권해요. 이득 대부분이 두 번째 루프에서 나온다는 이유입니다. 같은 체크포인트가 1루프로 초안을 쓰고 높은 루프로 검수하는 자기 추측 디코딩도 됩니다. 막히는 쪽은 두 가지예요. 첫째, 지원 언어가 영어뿐이라 한국어 업무에는 그대로 붙이기 어렵습니다. 둘째, vLLM과 llama.cpp 지원이 아직 정식 릴리스가 아니라 검토 중인 풀 리퀘스트와 별도 브랜치 빌드에 있어요. 오늘 NVFP4판까지 트렌딩에 오른 건 그만큼 돌려 보는 사람이 많다는 신호지만, 제품에 넣으려면 런타임이 본류에 합쳐질 때까지 기다리는 편이 낫습니다. 영어 코딩·수학 보조를 작은 장비에서 돌리는 팀이라면 지금 시험해 볼 만해요.</p>
+
+      <p class="news-source">기준: 2026년 12월 27일 아침 확인한 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16">모델 카드</a>와 <a href="https://research.nvidia.com/labs/nemotron/dory2.0/">NVIDIA 공식 글</a>. 성능 수치는 제작사 측정 기준이며 독립 검증은 아직 없습니다.</p>
+
+      <h2>주목할 새 모델</h2>
+      <h3><a href="https://huggingface.co/OpenMOSS-Team/ETA-RL-27B">OpenMOSS-Team/ETA-RL-27B</a></h3>
+      <p class="news-meta">27B 로봇 에이전트 · Qwen3.8-27B 기반, 검증 가능한 보상의 강화학습 · BF16 약 55GB · 컨텍스트 262K · Apache-2.0 · 12월 26일 공개</p>
+      <p>어제 새로 열린 모델 중 가장 성격이 분명한 쪽입니다. 여러 각도의 카메라 영상과 깊이 정보, 로봇 자신의 관절 상태를 받아 긴 조작 과제를 수행하는데, 제어 통로가 Clean MCP 인터페이스예요. 평소 코딩에 쓰는 하네스 다섯 종에 그대로 붙여 로봇 환경을 도구처럼 다루게 했습니다. 성적은 전부 시뮬레이션입니다. 제작사 측정으로 438개 과제 2,190개 에피소드에서 성공률 79.27%, 처음 보는 VLABench 다섯 트랙에서는 기반 모델 23.89%가 76.00%로 올랐어요. 카드가 스스로 실제 로봇 성능을 보장하지 않는다고 적어 둔 점은 정직합니다. Apache-2.0이라 가져다 쓰기 쉽지만, 실제 로봇에 붙이기 전에는 시뮬레이션 검증과 독립적인 안전 장치가 전제입니다. MCP로 물리 환경을 다루는 형태가 어디까지 가는지를 보는 자료로 가치가 있어요.</p>
+
+      <h3><a href="https://huggingface.co/facebook/ActionMeshV2">facebook/ActionMeshV2</a></h3>
+      <p class="news-meta">영상 → 움직이는 3D 메시·가우시안 · 가중치 약 14.6GB · H100에서 8초(제작사 측정) · 비영리 연구 전용 라이선스 · 12월 21일 공개, 트렌딩 체류 중</p>
+      <p>며칠째 트렌딩에 남아 있어 늦게나마 챙깁니다. 춤추는 영상 같은 입력의 움직임을 3D 모델에 옮기는 모델로, 가진 메시를 넣으면 형태와 질감을 유지한 채 영상대로 움직이게 해요. 비결은 3D 자산을 고정된 정체성과 표면 위 128개 변형 지점으로 나눈 것입니다. 생성하는 건 지점들의 움직임뿐이라, 제작사 측정으로 H100 한 장에서 8초면 끝나고 전작보다 11배 빠르다고 해요. 합성 데이터로만 훈련했는데 실제 영상도 따라간다는 주장도 있습니다. 벽은 라이선스입니다. 비영리 연구 전용이라 결과물까지 상업적으로 쓸 수 없어요. 데모가 공개돼 있으니, 3D 자산 파이프라인을 고민하는 팀이 속도 감각을 잡는 용도로는 좋습니다.</p>
+
+      <h2>짧게 보는 소식</h2>
+      <ul>
+        <li><strong>트렌딩 앞줄</strong> — 어제 다룬 Ling-3.3-flash와 Mistral NemoChonk Nano가 앞에 서고, Dory2.0 GGUF판과 오늘 새로 들어온 NVFP4판이 뒤를 잇습니다 (12월 27일 아침 기준).</li>
+        <li><strong>MiniMax H3 모션 LoRA</strong> — 비디오 모델에 2D 애니메이션·스톱모션 같은 움직임을 입히는 LoRA 모음이 오늘 트렌딩에 새로 들어왔습니다. 효과는 만든 쪽의 시연 기준이에요.</li>
+        <li><strong>루프의 한 주</strong> — 28개 층을 두 번 돌리는 GLM-5.4에 이어, 공유 블록을 최대 네 번 돌리는 Dory2.0까지. 크기를 키우는 대신 같은 층을 다시 쓰는 설계가 이번 주 반복해서 보입니다.</li>
+      </ul>
+
+      <h2>오늘의 한줄평</h2>
+      <p>모델을 고르는 일이 이제 루프 횟수를 고르는 일까지 포함하게 됐습니다. 다만 그 조절 손잡이가 한국어에서도 도는지는 아직 아무도 보여 주지 않았어요. 내일도 같은 시간에 정리해 올릴게요.</p>
+
+      <p class="news-source">수치는 2026년 12월 27일 아침 확인 기준 스냅샷이며, 벤치마크는 본문에 표시한 대로 제작사 발표·측정 기준입니다. 상세 스펙과 라이선스는 각 모델 페이지에서 확인하세요.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

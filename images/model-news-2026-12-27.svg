@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="mn27-title mn27-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="mn27-title">같은 4B를 네 번 돌리면: Dory2.0의 루프 조절</title>
+<desc id="mn27-desc">Dory2.0-4B는 입력 14개 층, 공유 24개 층, 출력 14개 층으로 이뤄져 있고 공유 블록을 요청마다 1~4번 돌린다. AIME25는 1루프 74.8에서 4루프 94.6으로 오른다는 제작사 측정이다.</desc>
+<style>:root{--motion-total:5000ms}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.dot{animation:loop 5s linear infinite}@keyframes loop{0%{transform:translate(0,0);opacity:1}55%{transform:translate(250px,0);opacity:1}75%{transform:translate(125px,-86px);opacity:1}90%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#7c3aed">MODEL NEWS · 2026-12-27 · DORY2.0-4B</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">같은 4B를</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#7c3aed">네 번</tspan> 돌리면</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">파라미터는 그대로, 계산만 요청마다 조절.</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">대신 지원 언어는 영어뿐입니다</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1d1d1f">94.6</text>
+<text x="72" y="532" font-size="21" fill="#6e6e73">AIME25 4루프 (제작사 측정, 1루프 74.8)</text>
+<text x="72" y="600" font-size="19" fill="#aeaeb2">컨텍스트 256K · OpenMDW 1.1 · 상업 사용 가능</text>
+<g font-size="20" font-weight="700">
+<rect x="640" y="250" width="140" height="92" rx="16" fill="#f5f5f7"/>
+<text x="710" y="290" text-anchor="middle" fill="#1d1d1f">입력</text>
+<text x="710" y="320" text-anchor="middle" font-size="18" fill="#6e6e73">14개 층</text>
+<rect x="820" y="222" width="190" height="148" rx="18" fill="#7c3aed"/>
+<text x="915" y="282" text-anchor="middle" font-size="25" fill="#ffffff">공유 블록</text>
+<text x="915" y="316" text-anchor="middle" font-size="19" fill="#e9e2ff">24개 층 × 1~4회</text>
+<rect x="1050" y="250" width="110" height="92" rx="16" fill="#1d1d1f"/>
+<text x="1105" y="290" text-anchor="middle" fill="#ffffff">출력</text>
+<text x="1105" y="320" text-anchor="middle" font-size="18" fill="#c7c7cc">14개 층</text>
+<path d="M780 296 L812 296" stroke="#1d1d1f" stroke-width="4" marker-end="url(#arr)"/>
+<path d="M1010 296 L1042 296" stroke="#1d1d1f" stroke-width="4" marker-end="url(#arr)"/>
+<path d="M970 222 C 970 150, 860 150, 860 214" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#arrp)"/>
+<text x="915" y="140" text-anchor="middle" font-size="19" fill="#7c3aed">다시 돌리기</text>
+<circle class="dot" data-motion-decorative="1" cx="795" cy="296" r="10" fill="#7c3aed"/>
+<rect x="640" y="440" width="520" height="78" rx="16" fill="#f5f5f7"/>
+<text x="900" y="472" text-anchor="middle" font-size="21" fill="#1d1d1f">루프를 늘리면 출력 토큰은 오히려 줄어듭니다</text>
+<text x="900" y="500" text-anchor="middle" font-size="18" fill="#6e6e73">4루프에서 평균 44% 감소 (제작사 측정)</text>
+</g>
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#1d1d1f"/></marker>
+<marker id="arrp" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#7c3aed"/></marker>
+</defs>
+</svg>

@@ -488,5 +488,40 @@
       "facebook/ActionMeshV2",
       "DataifyResearch/Minimax-h3_Singularity_V3"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "models": [
+      "meta-models/Muse-Glimmer-1.5-30B",
+      "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "zai-org/GLM-5.4",
+      "Qwen/Qwen4-35B-A3B",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "FermionResearch/Neutrino-2",
+      "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "tencent/Hy4.1-flash",
+      "Lightricks/LTX-2.5",
+      "inclusionAI/Ling-3.3-flash",
+      "apple/FLiTo",
+      "LoyalAI/loyal-6gb",
+      "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "unsloth/Qwen4-35B-A3B-GGUF",
+      "neuphonic/neutts-mini-1",
+      "DataifyResearch/Minimax-h3_Singularity_V3",
+      "black-forest-labs/flux-3-image-klein-comfy",
+      "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "facebook/ActionMeshV2",
+      "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "TelegramMessenger/TinyASR",
+      "Zyphra/ZONOS3-Small",
+      "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+    ]
   }
 ]
