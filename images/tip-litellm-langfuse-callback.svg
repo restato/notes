@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">성공한 호출만 보이면 절반만 보인다: LiteLLM 콜백 두 줄</title>
+<desc id="d">LiteLLM의 success_callback과 failure_callback에 langfuse를 넣으면 성공과 실패 호출이 모두 Langfuse 트레이스로 간다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · LITELLM</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">성공만 보이면</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">절반</tspan>만 보인다</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">실패한 호출이야말로 트레이스에서</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">가장 먼저 봐야 할 기록입니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">2줄</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">success_callback + failure_callback</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">둘 다에 "langfuse"를 넣어야 완성</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">프록시면 YAML 두 줄, SDK면 코드 두 줄</text>
+<text x="72" y="650" font-size="18" fill="#86868b">키는 LANGFUSE_PUBLIC_KEY · SECRET_KEY 환경변수</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<rect x="620" y="72" width="528" height="96" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="112" font-size="22" font-weight="700" fill="#1d1d1f">앱 → LiteLLM</text>
+<text x="648" y="144" font-size="20" fill="#3a3a3c">어느 프로바이더로 가든 호출은 한곳을 지난다</text>
+<path d="M884 172 V204" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="210" width="256" height="120" rx="14" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<circle cx="664" cy="252" r="20" fill="#1a7f37"/><path d="M654 252 l7 7 l14 -15" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="696" y="260" font-size="21" font-weight="700" fill="#1d1d1f">성공</text>
+<text x="648" y="302" font-size="19" fill="#3a3a3c">success_callback</text>
+<rect x="892" y="210" width="256" height="120" rx="14" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/>
+<circle cx="936" cy="252" r="20" fill="#1d1d1f"/><path d="M928 244 l16 16 M944 244 l-16 16" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<text x="968" y="260" font-size="21" font-weight="700" fill="#1d1d1f">실패</text>
+<text x="920" y="302" font-size="19" fill="#3a3a3c">failure_callback</text>
+<path d="M748 334 V380 H884" fill="none" stroke="#1a7f37" stroke-width="4"/>
+<path d="M1020 334 V380 H884" fill="none" stroke="#1a7f37" stroke-width="4"/>
+<path d="M884 380 V412" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="420" width="528" height="110" rx="14" fill="#1a7f37"/>
+<text x="652" y="466" font-size="24" font-weight="700" fill="#ffffff">Langfuse 트레이스</text>
+<text x="652" y="500" font-size="20" fill="#ffffff">입력·출력·토큰·비용·오류가 한곳에</text>
+<rect x="620" y="552" width="528" height="72" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="596" font-size="20" fill="#3a3a3c">metadata로 trace_user_id · session_id · tags 붙이기</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="172" r="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V32 M0 162 V80" keyPoints="0;0.3;0.55;1" keyTimes="0;0.3;0.55;0.95" calcMode="linear"/>
+<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.9;1"/>
+</circle>
+</svg>
