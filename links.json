@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "Uni-Merge 10in1 — 전문가 열 개를 재훈련 없이 하나로",
+    "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "Qwen4-35B-A3B 전문가 10개를 합쳐 SecEval +17.4라는 제작사 측정. 오른 14개만 표에 있고 내린 곳은 미공개, Apache-2.0.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Uni-merge 도구 — 병합 방법 17종을 한 CLI로",
+    "url": "https://github.com/inclusionAI/Uni-merge",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "CalibFlow·CADS-Flow 등 병합 알고리즘과 자동 병합 에이전트까지 공개한 inclusionAI 저장소. Apache-2.0.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-28",
+    "title": "CalibFlow 논문 — 베이스를 닻으로 삼는 병합",
+    "url": "https://arxiv.org/abs/2612.38977",
+    "source": "arXiv",
+    "tag": "논문",
+    "summary": "일반 능력을 붙잡으면서 전문가 변화를 끌어오는 훈련 없는 병합 방법의 원본 논문.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-28",
+    "title": "MoGe-4D — 영상에서 움직이는 3D를 복원하는 1.27B",
+    "url": "https://huggingface.co/microsoft/MoGe-4D",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "가중치는 열렸지만 코드는 준법 검토 중이고 CC BY-NC 4.0이라 상업 사용은 불가하다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-28",
+    "title": "MoGe-4D 논문 — 기하와 움직임을 한 질의로",
+    "url": "https://arxiv.org/html/2611.32198",
+    "source": "arXiv",
+    "tag": "논문",
+    "summary": "allocentric·egocentric 점 지도 질의를 짝지어 4D 복원과 추적을 통일한 설계와 약점까지 적혀 있다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Superintelligence 1 — 72.9M 훈련 과정을 통째로 공개",
+    "url": "https://huggingface.co/plasmova/Superintelligence-1",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "GSM8K 18.95%는 제작사 측정이고 비교 상대는 옛 모델들. 가치는 점수보다 공개된 훈련 레시피에 있다.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-28",
+    "title": "vLLM 0.36.0 — Rust 프론트엔드가 Messages API를 받는다",
+    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+    "source": "GitHub",
+    "tag": "인프라",
+    "summary": "12월 25일 릴리스. /v1/messages와 Claude Code 빌링 헤더 제거가 들어갔지만 Rust 프론트엔드는 아직 기본값이 아니다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-28",
+    "title": "GitHub 비밀 스캔 — Anthropic OAuth 토큰을 푸시에서 차단",
+    "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+    "source": "GitHub",
+    "tag": "인프라",
+    "summary": "12월 26일부터 OAuth 토큰 세 종류를 감지하고 푸시 보호가 켜진 저장소에서는 기본 차단한다.",
+    "importance": 2
+  },
+  {
     "date": "2026-12-27",
     "title": "Dory2.0-4B — 같은 24개 층을 1~4번 돌리는 4B",
     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",

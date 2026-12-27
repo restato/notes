@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="mn28-title mn28-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="mn28-title">열 개를 합쳤더니 보안만 +17: Uni-Merge 10in1</title>
+<desc id="mn28-desc">Qwen4-35B-A3B 전문가 열 개(전체 가중치 3개와 어댑터 7개)를 재훈련 없이 하나로 합친 모델이다. 보안 SecEval은 60.6에서 78.0으로 올랐다는 제작사 측정이다.</desc>
+<style>:root{--motion-total:5000ms}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.dot{animation:flow 5s linear infinite}@keyframes flow{0%{transform:translate(0,0);opacity:0}12%{opacity:1}70%{transform:translate(238px,64px);opacity:1}88%{transform:translate(238px,64px);opacity:0}100%{transform:translate(238px,64px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#7c3aed">MODEL NEWS · 2026-12-28 · UNI-MERGE</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">열 개를 합쳤더니</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">보안만 <tspan fill="#7c3aed">+17</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">재훈련 없이 전문가 열 개를 하나로.</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">오른 곳과 안 오른 곳이 갈립니다</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1d1d1f">+17.4</text>
+<text x="72" y="532" font-size="21" fill="#6e6e73">SecEval 60.6 → 78.0 (제작사 측정)</text>
+<text x="72" y="600" font-size="19" fill="#aeaeb2">Qwen4-35B-A3B 기반 · Apache-2.0 · 12월 27일 공개</text>
+<g stroke="#d8ccf5" stroke-width="3">
+<path d="M700 190 L900 320"/><path d="M700 240 L900 330"/><path d="M700 290 L900 338"/><path d="M700 340 L900 345"/><path d="M700 390 L900 352"/><path d="M700 440 L900 360"/><path d="M700 490 L900 368"/>
+</g>
+<g font-size="19" font-weight="700" fill="#1d1d1f">
+<circle cx="668" cy="190" r="26" fill="#f5f5f7"/><text x="668" y="197" text-anchor="middle">수학</text>
+<circle cx="668" cy="240" r="26" fill="#f5f5f7"/><text x="668" y="247" text-anchor="middle">코딩</text>
+<circle cx="668" cy="290" r="26" fill="#f5f5f7"/><text x="668" y="297" text-anchor="middle">보안</text>
+<circle cx="668" cy="340" r="26" fill="#f5f5f7"/><text x="668" y="347" text-anchor="middle">도구</text>
+<circle cx="668" cy="390" r="26" fill="#f5f5f7"/><text x="668" y="397" text-anchor="middle">글쓰기</text>
+<circle cx="668" cy="440" r="26" fill="#f5f5f7"/><text x="668" y="447" text-anchor="middle">영상</text>
+<circle cx="668" cy="490" r="26" fill="#f5f5f7"/><text x="668" y="497" text-anchor="middle">추론</text>
+</g>
+<circle class="dot" data-motion-decorative="true" cx="700" cy="290" r="10" fill="#7c3aed"/>
+<rect x="900" y="262" width="228" height="164" rx="20" fill="#7c3aed"/>
+<text x="1014" y="330" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">하나의 모델</text>
+<text x="1014" y="368" text-anchor="middle" font-size="19" fill="#e9e2ff">전체 3 + 어댑터 7</text>
+<text x="1014" y="396" text-anchor="middle" font-size="19" fill="#e9e2ff">추론 비용 추가 없음</text>
+<text x="898" y="540" font-size="19" fill="#6e6e73">19개 평균은 75.13 → 77.64 (+2.51)</text>
+</svg>
