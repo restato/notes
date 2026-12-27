@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">함수 하나에 데코레이터 한 줄: FastMCP로 MCP 서버 띄우기</title>
+<desc id="d">파이썬 함수에 @mcp.tool을 붙이면 이름·설명·타입 힌트가 도구 스키마가 되고, mcp.run()으로 stdio 서버가 떠서 클라이언트가 호출할 수 있다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · FASTMCP</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">함수 하나,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">데코레이터</tspan> 한 줄</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">JSON 스키마를 손으로 쓰지 않아도</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">MCP 도구가 됩니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">1줄</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">@mcp.tool</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">이름·docstring·타입 힌트가 스키마로</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">mcp.run()이면 stdio 서버 완성</text>
+<text x="72" y="650" font-size="18" fill="#86868b">원격이면 transport="http", 포트 8000</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<rect x="620" y="72" width="528" height="110" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="116" font-size="22" font-weight="700" fill="#1d1d1f">내 파이썬 함수</text>
+<text x="648" y="150" font-size="20" fill="#3a3a3c">def get_stock(sku: str) -&gt; int</text>
+<path d="M884 186 V224" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="228" width="528" height="110" rx="14" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<text x="648" y="272" font-size="22" font-weight="700" fill="#1d1d1f">@mcp.tool 등록</text>
+<text x="648" y="306" font-size="20" fill="#3a3a3c">docstring은 설명, 타입 힌트는 입력 스키마</text>
+<path d="M884 342 V380" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="384" width="528" height="110" rx="14" fill="#1a7f37"/>
+<text x="648" y="428" font-size="24" font-weight="700" fill="#ffffff">MCP 클라이언트가 호출</text>
+<text x="648" y="462" font-size="20" fill="#ffffff">인자는 스키마로 검증된 뒤 함수로 들어간다</text>
+<rect x="620" y="522" width="528" height="84" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="558" font-size="20" font-weight="700" fill="#1d1d1f">주의: stdout은 프로토콜 통로</text>
+<text x="648" y="588" font-size="19" fill="#3a3a3c">print 디버깅 금지, 로그는 stderr로</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="186" r="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V38 M0 156 V38" keyPoints="0;0.35;0.6;1" keyTimes="0;0.35;0.6;0.95" calcMode="linear"/>
+<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.9;1"/>
+</circle>
+</svg>
