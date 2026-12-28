@@ -172,7 +172,7 @@
       <div class="mc-grid" id="mc-grid" hidden></div>
       <details class="mc-note"><summary>비교 기준과 한계</summary>
         <p>성능 점수는 각 노트에서 확인한 제작사 발표 및 비교표이며, 독립 재현을 보장하지 않습니다. 점수의 시험·버전·하네스가 같을 때에도 조건을 확인하세요. 라이선스는 모델 카드 메타 또는 해당 글의 확인 시점 약관이며, 미확인은 허용을 뜻하지 않습니다.</p>
-        <p>특정 모델의 검증 범위를 적은 경우에는 가상의 정밀도로 덮어쓰지 않습니다. 나머지는 전체 파라미터에 가정한 정밀도와 20%를 적용한 체급 산술(GB), 실측 VRAM이 아닙니다. 컨텍스트, 배치, KV 캐시, 텐서 병렬 등은 별도 검증해야 합니다. 인프라 비용은 2026-12-21 노트의 미국 리전 GPU·시간당 온디맨드 단가 기준 산술이며 실제 청구/VM·노드 구성은 다를 수 있습니다. API 단가는 별도 기준이며 해당 글에 기록된 스냅샷으로 최신 가격표를 확인하세요.</p>
+        <p>특정 모델의 검증 범위를 적은 경우에는 가상의 정밀도로 덮어쓰지 않습니다. 나머지는 전체 파라미터에 가정한 정밀도와 20%를 적용한 체급 산술(GB), 실측 VRAM이 아닙니다. 컨텍스트, 배치, KV 캐시, 텐서 병렬 등은 별도 검증해야 합니다. 인프라 비용은 2026-12-28 재확인한 미국 리전 GPU·시간당 온디맨드 단가 기준 산술이며 실제 청구/VM·노드 구성은 다를 수 있습니다. API 단가는 별도 기준이며 해당 글에 기록된 스냅샷으로 최신 가격표를 확인하세요.</p>
       </details>
     </section>
     <p class="updated-at" id="updated-at">허깅페이스 수치 불러오는 중…</p>
@@ -212,7 +212,7 @@
     <p class="updated-at" id="gpu-filter-note" hidden>이 필터는 가상 정밀도와 VRAM 산술만 비교합니다. 별도 공개 조건이 있는 체크포인트 및 파라미터 미확인 모델은 제외되며 실제 구동 여부는 엔진별로 확인해야 합니다.</p>
     <div class="model-grid" id="grid"></div>
 
-  <p class="cost-note">비용은 2026년 12월 21일 재확인한 미국 리전 온디맨드 단가 기준 추정치예요. L4 24GB AWS $0.80·GCP $0.71 (Azure는 L4 VM이 없어요), L40S 48GB AWS $1.86, A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 80GB AWS $6.88·GCP $11.06·Azure $12.29 (GPU·시간당). Azure의 $6.98은 94GB H100 NVL 단일 카드 기준이라 80GB SXM과 다른 카드예요. VRAM은 가중치 + 20% 여유로 계산했고, 실제 필요량은 컨텍스트 길이·배치·프레임워크에 따라 달라져요. 스팟/약정 할인은 보통 50~80% 저렴합니다. 카드의 vLLM·LiteLLM 배지는 공식 문서로 확인된 지원만 표시했어요. LiteLLM 경유는 텍스트·임베딩·음성 모델은 vLLM 서버를 hosted_vllm으로 연결하는 기준이고, Stable Diffusion 3.5 Large는 Xinference 경유 기준이에요. FLUX.1-dev는 코어 vLLM이 아닌 vLLM-Omni 지원입니다.</p>
+  <p class="cost-note">비용은 2026년 12월 28일 재확인한 미국 리전 온디맨드 단가 기준 추정치예요. L4 24GB AWS $0.80·GCP $0.71 (Azure는 L4 VM이 없어요), L40S 48GB AWS $1.86, A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 80GB AWS $6.88·GCP $11.06·Azure $12.29 (GPU·시간당). Azure의 $6.98은 94GB H100 NVL 단일 카드 기준이라 80GB SXM과 다른 카드예요. VRAM은 가중치 + 20% 여유로 계산했고, 실제 필요량은 컨텍스트 길이·배치·프레임워크에 따라 달라져요. 스팟/약정 할인은 보통 50~80% 저렴합니다. 카드의 vLLM·LiteLLM 배지는 공식 문서로 확인된 지원만 표시했어요. LiteLLM 경유는 텍스트·임베딩·음성 모델은 vLLM 서버를 hosted_vllm으로 연결하는 기준이고, Stable Diffusion 3.5 Large는 Xinference 경유 기준이에요. FLUX.1-dev는 코어 vLLM이 아닌 vLLM-Omni 지원입니다.</p>
   </main>
   <footer>
     <span>© 2026 노트</span>
@@ -290,12 +290,14 @@
     ["openai/gpt-oss-120b","OpenAI 오픈 웨이트 120B."],
     ["openai/gpt-oss-20b","OpenAI 오픈 웨이트 20B."],
     ["zai-org/GLM-5.3-Flash","GLM 5.3 Flash 멀티모달."],
+    ["zai-org/GLM-5.4","GLM-5.4, 전체 754B 루프 트랜스포머 MoE. 28개 층을 두 번 돌리고 1M 맥락, 텍스트·이미지·영상 입력."],
+    ["tencent/Hy4.1-flash","Tencent Hy4.1-flash, 전체 220B·활성 약 12B 멀티모달 MoE."],
     ["moonshotai/Kimi-K3","Moonshot Kimi K3."],
     ["Amazon-FMR/Ergo","Amazon Ergo 1.1T MoE (활성 55B), 코딩·에이전트 특화 오픈 웨이트."],
     ["mistralai/NemoChonk-Flash-422B-A24B-Preview","Mistral 5 Flash 프리뷰, 전체 422.1B·활성 24.1B MoE."],
     ["mistralai/NemoChonk-Nano-95B-A7B-Preview","Mistral 5 Nano 프리뷰, 전체 95.2B·활성 6.7B MoE."],
     ["PrimeIntellect/INTELLECT-4","INTELLECT-4, 전체 284B·활성 13B. 파이썬 커널에서 도구를 쓰는 재귀 언어 모델, MIT."],
-    ["inclusionAI/Ling-3.2-flash","Ling-3.2-flash, 전체 560B·활성 25B 멀티모달 MoE, MIT."],
+    ["inclusionAI/Ling-3.3-flash","Ling-3.3-flash, 전체 560B·활성 25B 멀티모달 MoE, 1M 맥락, MIT."],
     ["Qwen/Qwen4-35B-A3B","Qwen4 35B-A3B MoE."],
     ["Qwen/Qwen3-235B-A22B","Qwen3 대형 MoE 235B."],
     ["mistralai/Mistral-7B-Instruct-v0.3","Mistral 7B 지시 모델."],
@@ -322,7 +324,7 @@
     "google/gemma-4-31B-it":31, "google/gemma-4-E4B-it":4, "google/gemma-3-27b-it":27,
     "deepseek-ai/DeepSeek-V3.2":671, "deepseek-ai/DeepSeek-V4.1-Flash":284, "deepseek-ai/DeepSeek-R1":671,
     "openai/gpt-oss-120b":117, "openai/gpt-oss-20b":21, "zai-org/GLM-5.3-Flash":106,
-    "moonshotai/Kimi-K3":1040, "Amazon-FMR/Ergo":1100, "mistralai/NemoChonk-Flash-422B-A24B-Preview":422.1, "mistralai/NemoChonk-Nano-95B-A7B-Preview":95.2, "PrimeIntellect/INTELLECT-4":284, "inclusionAI/Ling-3.2-flash":560, "Qwen/Qwen4-35B-A3B":35, "Qwen/Qwen3-235B-A22B":235,
+    "moonshotai/Kimi-K3":1040, "Amazon-FMR/Ergo":1100, "mistralai/NemoChonk-Flash-422B-A24B-Preview":422.1, "mistralai/NemoChonk-Nano-95B-A7B-Preview":95.2, "PrimeIntellect/INTELLECT-4":284, "inclusionAI/Ling-3.2-flash":560, "inclusionAI/Ling-3.3-flash":560, "zai-org/GLM-5.4":754, "tencent/Hy4.1-flash":220, "Qwen/Qwen4-35B-A3B":35, "Qwen/Qwen3-235B-A22B":235,
     "mistralai/Mistral-7B-Instruct-v0.3":7, "meta-llama/Llama-3.1-405B-FP8":405,
     "microsoft/Phi-3-mini-4k-instruct":3.8, "openai/whisper-large-v3":1.5,
     "black-forest-labs/FLUX.1-dev":12, "stabilityai/stable-diffusion-3.5-large":8,
@@ -371,7 +373,7 @@
     if (s.litellm) badges += '<span class="support-badge litellm" title="LiteLLM 경유 호출 가능">LiteLLM 경유</span>';
     return badges ? '<div class="support-badges">' + badges + '</div>' : "";
   }
-  // 시간당 온디맨드 단가 (USD/GPU, 2026-12-21 재확인, 미국 리전 기준 대략)
+  // 시간당 온디맨드 단가 (USD/GPU, 2026-12-28 재확인, 미국 리전 기준 대략)
   var GPU_PRICE = {
     "L4 24GB":   { aws:0.80, gcp:0.71, azure:null },
     "L40S 48GB": { aws:1.86, gcp:null, azure:null },

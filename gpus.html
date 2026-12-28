@@ -126,7 +126,7 @@
       <section class="chart-card"><h3>메모리 대역폭 (GB/s)</h3><div id="chart-bw"></div></section>
     </div>
     <div class="gpu-grid" id="grid"></div>
-    <p class="cost-note">스펙은 제조사 공개 수치 기준 대략값이고, 클라우드 단가는 2026년 12월 21일 재확인한 미국 리전 온디맨드 기준 추정치예요 (L4 AWS $0.80·GCP $0.71, L40S AWS $1.86, RTX PRO 6000 AWS $3.36(1장짜리 g7e.2xlarge), A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 80GB AWS $6.88·GCP $11.06·Azure $12.29 /GPU·시간). 소비자용 구매가는 같은 날 확인한 미국 실거래가 대략값으로, 중고·신품을 카드에 적었어요. 모델 탑재 여부는 가중치 + 20% 여유로 계산했어요. 실제 토큰 속도는 대역폭과 양자화, 배치 크기에 크게 좌우됩니다.</p>
+    <p class="cost-note">스펙은 제조사 공개 수치 기준 대략값이고, 클라우드 단가는 2026년 12월 28일 재확인한 미국 리전 온디맨드 기준 추정치예요 (L4 AWS $0.80·GCP $0.71, L40S AWS $1.86, RTX PRO 6000 AWS $3.36(1장짜리 g7e.2xlarge), A100 80GB AWS $3.43·GCP $5.07·Azure $3.67, H100 80GB AWS $6.88·GCP $11.06·Azure $12.29 /GPU·시간). 소비자용 구매가는 같은 날 확인한 미국 실거래가 대략값으로, 중고·신품을 카드에 적었어요(Arc Pro B65 Super는 유럽 권장가). 모델 탑재 여부는 가중치 + 20% 여유로 계산했어요. 실제 토큰 속도는 대역폭과 양자화, 배치 크기에 크게 좌우됩니다.</p>
   </main>
   <footer>
     <span>© 2026 노트</span>
@@ -138,6 +138,7 @@
     { name:"RTX 4060 Ti 16GB", cat:"consumer", vram:16, bw:288, note:"VRAM은 넉넉한데 대역폭이 좁아 토큰 속도가 아쉽다.", buy:"중고 약 $670", cloud:null },
     { name:"RTX 4070", cat:"consumer", vram:12, bw:504, note:"게임용으론 좋지만 12GB가 발목.", buy:"중고 약 $680", cloud:null },
     { name:"RTX 4090", cat:"consumer", vram:24, bw:1008, note:"로컬 LLM의 사실상 표준. 32B INT4, 14B FP8.", buy:"중고 약 $3,400 · 신품 약 $4,800", cloud:{aws:null,gcp:null,azure:null,rent:"렌탈 약 $0.4~0.7/시간"} },
+    { name:"Arc Pro B65 Super", cat:"consumer", vram:32, bw:608, note:"Intel 워크스테이션 카드. 32GB GDDR6 ECC지만 대역폭은 608GB/s로 5090의 3분의 1 수준이라 큰 모델을 느리게 올리는 용도.", buy:"유럽 €1,799", cloud:null },
     { name:"RTX 5090", cat:"consumer", vram:32, bw:1792, note:"32GB + GDDR7 대역폭. 소비자용 끝판왕.", buy:"신품 약 $7,000", cloud:{rent:"렌탈 약 $0.7~1.2/시간"} },
     { name:"L4", cat:"datacenter", vram:24, bw:300, note:"클라우드 추론 가성비. 전력 효율이 좋다. Azure에는 L4 VM이 없다.", cloud:{aws:0.80,gcp:0.71,azure:null} },
     { name:"L40S", cat:"datacenter", vram:48, bw:864, note:"48GB로 32B FP8이 한 장에. 서빙 sweet spot.", cloud:{aws:1.86,gcp:null,azure:null} },
