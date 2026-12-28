@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>환경은 태그로 적지 마세요: Langfuse environment·tags·metadata 나눠 쓰기 · 팁 · 노트</title>
+  <meta name="description" content="dev 테스트 트레이스가 prod 비용·지연 지표를 오염시킨다면 환경은 태그가 아니라 Langfuse environment 전용 필드로 가르세요. 태그와 메타데이터는 그 안에서 좁혀 보는 용도입니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-28-1130.html">
+  <meta property="og:title" content="환경은 태그로 적지 마세요: Langfuse environment·tags·metadata 나눠 쓰기">
+  <meta property="og:description" content="dev 테스트 트레이스가 prod 비용·지연 지표를 오염시킨다면 환경은 태그가 아니라 Langfuse environment 전용 필드로 가르세요. 태그와 메타데이터는 그 안에서 좁혀 보는 용도입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-28-1130.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-28-1130.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-28-1130.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="환경은 태그로 적지 마세요: Langfuse environment·tags·metadata 나눠 쓰기 — 노트">
+  <meta name="twitter:title" content="환경은 태그로 적지 마세요: Langfuse environment·tags·metadata 나눠 쓰기">
+  <meta name="twitter:description" content="dev 테스트 트레이스가 prod 비용·지연 지표를 오염시킨다면 환경은 태그가 아니라 Langfuse environment 전용 필드로 가르세요. 태그와 메타데이터는 그 안에서 좁혀 보는 용도입니다.">
+  <meta name="twitter:image:alt" content="환경은 태그로 적지 마세요: Langfuse environment·tags·metadata 나눠 쓰기 — 노트">
+  <meta property="article:published_time" content="2026-12-28T11:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "환경은 태그로 적지 마세요: Langfuse environment·tags·metadata 나눠 쓰기",
+    "description": "dev 테스트 트레이스가 prod 비용·지연 지표를 오염시킨다면 환경은 태그가 아니라 Langfuse environment 전용 필드로 가르세요. 태그와 메타데이터는 그 안에서 좁혀 보는 용도입니다.",
+    "datePublished": "2026-12-28T11:30:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-28-1130.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-28-1130.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-28-1130.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · Langfuse <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-28T11:30:00+09:00">2026년 12월 28일 월요일</time>
+      <h1>환경은 태그로 적지 마세요: Langfuse environment·tags·metadata 나눠 쓰기</h1>
+      <p class="lead"><strong>문제:</strong> 로컬에서 돌린 테스트 트레이스가 운영 대시보드의 비용·지연 지표에 섞이면, 숫자가 왜 튀었는지부터 헷갈립니다. 환경 구분을 <code>tags=["dev"]</code> 같은 태그로 때우고 있다면 전용 칸이 따로 있습니다.</p>
+      <figure>
+        <img src="images/tip-langfuse-environment.svg" alt="모든 트레이스가 environment 값에 따라 production, staging, development 칸으로 갈라지고 태그와 메타데이터는 그 안에서 좁혀 보는 구조" width="1200" height="675">
+        <figcaption>환경은 전용 필드로 가르고, 태그와 메타데이터는 그 칸 안에서 좁혀 보는 데 씁니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 배포 환경 변수 한 줄, 나머지는 propagate_attributes</h2>
+      <p>환경은 코드가 아니라 배포 설정에서 정하는 게 공식 권장입니다. 운영 서버에는 <code>production</code>, 로컬에는 <code>development</code>를 넣으세요.</p>
+      <pre><code># 운영 배포 설정
+export LANGFUSE_TRACING_ENVIRONMENT=production
+
+# 로컬 개발 셸
+export LANGFUSE_TRACING_ENVIRONMENT=development</code></pre>
+      <p>클라이언트 초기화 인자 <code>environment=</code>로도 줄 수 있는데, 둘 다 있으면 초기화 인자가 이깁니다. 아무것도 안 주면 전부 <code>default</code> 칸에 쌓이니, 지금 대시보드가 지저분하다면 십중팔구 이 상태입니다. 한 프로세스가 여러 환경의 요청을 받는 공용 프록시라면 요청 단위로 <code>propagate_attributes(environment="staging")</code>처럼 덮어쓸 수 있습니다.</p>
+      <p>태그와 메타데이터는 그다음입니다. 칸 안에서 "어떤 흐름인지, 어떤 조건인지"를 좁히는 용도예요.</p>
+      <pre><code>from langfuse import observe, propagate_attributes
+
+@observe()
+def handle_checkout(order):
+    with propagate_attributes(
+        tags=["checkout", "beta"],          # 적고 안정적인 라벨만
+        metadata={"plan": "pro", "channel": "web"},  # 구조 있는 값
+    ):
+        return run_checkout(order)</code></pre>
+
+      <h2>왜 되는지: 셋의 역할이 다르기 때문입니다</h2>
+      <p><code>environment</code>는 트레이스·관측·점수·세션 전부에 붙는 전용 필드라, UI 상단 환경 필터 하나로 테스트 데이터를 통째로 걷어낼 수 있습니다. 태그로 흉내 내면 필터 조건을 매번 손으로 걸어야 하고, 점수나 세션 쪽에서는 빠뜨리기 쉽죠.</p>
+      <p>태그는 "checkout", "beta"처럼 수가 적고 잘 안 바뀌는 독립 라벨에 맞습니다. 반면 <code>plan</code>처럼 키와 값이 있는 구조화된 속성은 메타데이터가 맞고, 공식 문서도 새 계측에서는 메타데이터를 먼저 권합니다. 고객 ID처럼 값의 종류가 수백만 개인 식별자는 태그로 만들지 마세요. 태그 종류가 폭발하고, 집계 해석도 꼬입니다.</p>
+
+      <h2>주의할 점</h2>
+      <p>환경 이름은 데이터가 처음 들어올 때 생성되고, UI에서 삭제나 이름 변경이 안 됩니다. 오타 하나가 영구적인 칸 하나를 만드니 <code>production</code>·<code>staging</code>·<code>development</code>처럼 팀이 합의한 이름만 쓰세요. 이름 규칙은 소문자·숫자·하이픈·밑줄, 최대 40자, <code>langfuse</code>로 시작 금지입니다. 또 환경별로 접근 권한까지 갈라야 한다면 칸이 아니라 프로젝트를 나누는 쪽이 맞습니다. 태그도 생성 후 UI에서 고칠 수 없고, 전파 메타데이터 값은 200자를 넘으면 경고와 함께 버려지니 긴 문자열을 넣지 마세요.</p>
+
+      <p class="news-source">기준: 2026년 12월 28일 확인한 Langfuse 공식 문서 <a href="https://langfuse.com/docs/observability/features/environments">Environments</a>, <a href="https://langfuse.com/docs/observability/features/tags">Tags</a>, <a href="https://langfuse.com/docs/observability/sdk/instrumentation">Instrumentation</a>. 예시의 <code>propagate_attributes</code>는 Python SDK v4 이후 기준이며, 기본값과 제한은 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
