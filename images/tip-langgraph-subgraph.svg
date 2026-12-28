@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">노드가 스무 개를 넘으면 서브그래프로 접기: LangGraph 상태 키가 경계를 정한다</title>
+<desc id="d">부모 그래프에서 서브그래프는 노드 하나로 보이고, 안에서는 검색·요약·검증이 순서대로 돈다. 상태 키를 공유하면 컴파일한 그래프를 그대로 붙이고, 키가 다르면 래퍼 노드에서 변환한다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · LANGGRAPH</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">복잡한 덩어리는</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">노드 하나</tspan>로 접기</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">부모 그래프는 흐름만 보고,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">세부 단계는 서브그래프 안에 둡니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">2가지</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">연결 방식은 상태 키가 정합니다</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">공유하면 그대로, 다르면 래퍼에서 변환</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">경계는 입력·출력 키로 고정</text>
+<text x="72" y="650" font-size="18" fill="#86868b">안쪽 노드는 부모가 몰라도 됩니다</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<rect x="620" y="72" width="528" height="330" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="112" font-size="20" font-weight="700" fill="#6e6e73">부모 그래프</text>
+<rect x="648" y="132" width="472" height="56" rx="12" fill="#f5f5f7"/>
+<text x="676" y="168" font-size="23" font-weight="700" fill="#1d1d1f">질문 받기</text>
+<path d="M884 192 V216" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="648" y="222" width="472" height="96" rx="12" fill="#1a7f37"/>
+<text x="676" y="262" font-size="25" font-weight="700" fill="#ffffff">research 서브그래프</text>
+<text x="676" y="296" font-size="20" fill="#ffffff">검색 → 요약 → 검증 (안쪽 노드 3개)</text>
+<path d="M884 322 V346" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="648" y="352" width="472" height="36" rx="12" fill="#eaf6ec"/>
+<text x="676" y="377" font-size="20" font-weight="700" fill="#1d1d1f">답변 쓰기</text>
+<rect x="620" y="428" width="528" height="92" rx="14" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
+<text x="648" y="468" font-size="23" font-weight="700" fill="#1d1d1f">키 공유 → add_node에 그대로</text>
+<text x="648" y="500" font-size="19" fill="#3a3a3c">같은 채널을 읽고 씁니다. 래퍼 불필요</text>
+<rect x="620" y="536" width="528" height="92" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="576" font-size="23" font-weight="700" fill="#1d1d1f">키 다름 → 래퍼 노드에서 변환</text>
+<text x="648" y="608" font-size="19" fill="#3a3a3c">부모 상태 → 서브 입력, 결과 → 부모 상태</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="192" r="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V154" keyPoints="0;1" keyTimes="0;0.8" calcMode="linear"/>
+<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.9;1"/>
+</circle>
+</svg>

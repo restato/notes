@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>노드가 스무 개를 넘으면 서브그래프로 접기: LangGraph 상태 키가 경계를 정한다 · 팁 · 노트</title>
+  <meta name="description" content="LangGraph 노드가 늘면 한 덩어리를 컴파일해 서브그래프 노드 하나로 접으세요. 상태 키를 공유하면 그대로 붙이고, 다르면 래퍼에서 변환하며, 체크포인터 모드까지 함께 정해야 합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-28-1929.html">
+  <meta property="og:title" content="노드가 스무 개를 넘으면 서브그래프로 접기: LangGraph 상태 키가 경계를 정한다">
+  <meta property="og:description" content="LangGraph 노드가 늘면 한 덩어리를 컴파일해 서브그래프 노드 하나로 접으세요. 상태 키를 공유하면 그대로 붙이고, 다르면 래퍼에서 변환하며, 체크포인터 모드까지 함께 정해야 합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-28-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-28-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-28-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="노드가 스무 개를 넘으면 서브그래프로 접기: LangGraph 상태 키가 경계를 정한다 — 노트">
+  <meta name="twitter:title" content="노드가 스무 개를 넘으면 서브그래프로 접기: LangGraph 상태 키가 경계를 정한다">
+  <meta name="twitter:description" content="LangGraph 노드가 늘면 한 덩어리를 컴파일해 서브그래프 노드 하나로 접으세요. 상태 키를 공유하면 그대로 붙이고, 다르면 래퍼에서 변환하며, 체크포인터 모드까지 함께 정해야 합니다.">
+  <meta name="twitter:image:alt" content="노드가 스무 개를 넘으면 서브그래프로 접기: LangGraph 상태 키가 경계를 정한다 — 노트">
+  <meta property="article:published_time" content="2026-12-28T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "노드가 스무 개를 넘으면 서브그래프로 접기: LangGraph 상태 키가 경계를 정한다",
+    "description": "LangGraph 노드가 늘면 한 덩어리를 컴파일해 서브그래프 노드 하나로 접으세요. 상태 키를 공유하면 그대로 붙이고, 다르면 래퍼에서 변환하며, 체크포인터 모드까지 함께 정해야 합니다.",
+    "datePublished": "2026-12-28T19:29:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-28-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-28-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-28-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · LangGraph <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-28T19:29:00+09:00">2026년 12월 28일 월요일</time>
+      <h1>노드가 스무 개를 넘으면 서브그래프로 접기: LangGraph 상태 키가 경계를 정한다</h1>
+      <p class="lead"><strong>문제:</strong> 에이전트에 검색·요약·검증·재시도를 붙이다 보니 노드가 스무 개를 넘어, 그래프 그림을 봐도 전체 흐름이 안 읽히고 한곳을 고치면 다른 곳이 깨집니다.</p>
+      <figure>
+        <img src="images/tip-langgraph-subgraph.svg" alt="부모 그래프에서 research 서브그래프가 노드 하나로 보이고 안에서는 검색·요약·검증이 도는 구조. 상태 키 공유 여부에 따라 그대로 붙이거나 래퍼에서 변환한다" width="1200" height="675">
+        <figcaption>서브그래프는 부모에게 노드 하나입니다. 연결 방식은 상태 키를 공유하는지가 정합니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 덩어리를 컴파일해 노드 하나로 붙이기</h2>
+      <p>서브그래프는 다른 그래프 안에서 노드로 쓰이는 그래프입니다. 검색부터 검증까지 한 덩어리를 따로 만들어 <code>compile()</code>하면, 부모 그래프에서는 그 덩어리가 노드 하나로 보입니다. 붙이는 방법은 상태 키를 공유하는지로 갈립니다.</p>
+      <pre><code># 1) 상태 키를 공유하면: 컴파일한 그래프를 그대로
+research = research_builder.compile()
+parent.add_node("research", research)
+# 서브그래프가 부모의 같은 채널을 읽고 씁니다
+
+# 2) 상태 키가 다르면: 래퍼 노드에서 변환
+def call_research(state: ParentState):
+    out = research.invoke({"query": state["question"]})
+    return {"answer": out["summary"]}
+
+parent.add_node("research", call_research)</code></pre>
+      <p>공유하는 키가 있으면 변환 코드가 필요 없습니다. 반대로 서브그래프가 자기만의 대화 기록처럼 부모와 섞이면 안 되는 상태를 들고 있다면, 키를 분리하고 래퍼에서 들어갈 때와 나올 때만 번역하세요. 경계가 입력·출력 키로 고정되니, 안쪽 노드를 바꿔도 부모는 건드릴 필요가 없습니다.</p>
+
+      <h2>왜 되는지: 경계가 있으면 따로 만들고 따로 테스트합니다</h2>
+      <p>공식 문서가 꼽는 용도는 멀티 에이전트, 같은 노드 묶음의 재사용, 팀별 분담입니다. 셋 다 핵심은 같습니다. 서브그래프의 입력·출력 스키마만 지키면 부모는 내부 구현을 몰라도 되고, 서브그래프는 혼자 <code>invoke</code>해 테스트할 수 있습니다. 노드를 한 그래프에 계속 쌓는 대신, 의미 있는 덩어리마다 경계를 그으면 그림이 다시 읽히기 시작합니다.</p>
+
+      <h2>주의할 점: 체크포인터 모드를 같이 정하기</h2>
+      <p>서브그래프를 컴파일할 때 <code>checkpointer</code> 값이 내부 상태를 얼마나 기억할지를 정합니다. 기본값(미지정)은 호출마다 새로 시작하되 부모 체크포인터를 물려받아 한 번의 호출 안에서는 <code>interrupt()</code>로 멈췄다 재개할 수 있습니다. <code>True</code>면 같은 스레드의 다음 호출이 지난 상태를 이어받지만, 같은 서브그래프를 병렬로 여러 번 부르면 체크포인트가 충돌합니다. <code>False</code>면 일반 함수 호출처럼 아무것도 남지 않아 중단·재개가 안 됩니다. 대부분의 경우 기본값이 맞고, 멀티턴 기억이 정말 필요할 때만 <code>True</code>로 올리세요. 부모 그래프에 체크포인터가 있어야 이 기능들이 동작한다는 점도 함께 챙기세요.</p>
+
+      <p class="news-source">기준: 2026년 12월 28일 확인한 LangGraph 공식 문서 <a href="https://docs.langchain.com/oss/javascript/langgraph/use-subgraphs">Subgraphs</a> (2026년 12월 11일 갱신). Python·JavaScript 공통 개념이며, API 이름은 언어·버전에 따라 달라질 수 있습니다.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
