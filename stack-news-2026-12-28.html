@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>스택 노트 · 2026년 12월 28일 · 노트</title>
+  <meta name="description" content="Hermes Agent 목표 250턴과 플러그인 자동 업데이트, OpenClaw 자기수리 자동화, LiteLLM과 Langfuse의 통제 장치까지 이번 주 변경을 골랐습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/stack-news-2026-12-28.html">
+  <meta property="og:title" content="스택 노트: 스스로 도는 범위가 넓어진 주">
+  <meta property="og:description" content="Hermes Agent 목표 250턴과 플러그인 자동 업데이트, OpenClaw 자기수리 자동화, LiteLLM과 Langfuse의 통제 장치까지 이번 주 변경을 골랐습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/stack-news-2026-12-28.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-stack-news-2026-12-28.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-stack-news-2026-12-28.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="스택 노트: 스스로 도는 범위가 넓어진 주 — 노트">
+  <meta name="twitter:title" content="스택 노트: 스스로 도는 범위가 넓어진 주">
+  <meta name="twitter:description" content="Hermes Agent 목표 250턴과 플러그인 자동 업데이트, OpenClaw 자기수리 자동화, LiteLLM과 Langfuse의 통제 장치까지 이번 주 변경을 골랐습니다.">
+  <meta name="twitter:image:alt" content="스택 노트: 스스로 도는 범위가 넓어진 주 — 노트">
+  <meta property="article:published_time" content="2026-12-28T09:58:42+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "스택 노트: 스스로 도는 범위가 넓어진 주",
+    "description": "Hermes Agent 목표 250턴과 플러그인 자동 업데이트, OpenClaw 자기수리 자동화, LiteLLM과 Langfuse의 통제 장치까지 이번 주 변경을 골랐습니다.",
+    "datePublished": "2026-12-28",
+    "url": "https://notes.restatolabs.com/stack-news-2026-12-28.html",
+    "image": "https://notes.restatolabs.com/images/og-stack-news-2026-12-28.png",
+    "author": {"@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/"},
+    "publisher": {"@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/"},
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://notes.restatolabs.com/stack-news-2026-12-28.html"},
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">스택 노트 · LLM 도구 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-28T09:58:42+09:00">2026년 12월 28일 월요일</time>
+      <h1>스택 노트: 스스로 도는 범위가 넓어진 주</h1>
+      <p class="lead">이번 주는 에이전트들이 혼자 도는 범위가 한꺼번에 넓어졌습니다. 목표 실행은 250턴까지, 실패한 자동화는 스스로 고치고, 플러그인은 알아서 업데이트됩니다. 대신 그 옆에 가드레일과 IP 제한 같은 통제 장치도 같이 붙었어요. 자율성과 통제가 한 세트로 움직이는 주였습니다.</p>
+
+      <h2>이번 주 결론</h2>
+      <ul>
+        <li><strong>Hermes Agent v1.1.0</strong>은 기본값이 여러 개 바뀌었습니다. 목표 실행 상한 250턴, 플러그인 자동 업데이트, 다음 프롬프트 제안(요청 1회 추가)이 기본으로 켜집니다. 비용이 걸린 값부터 확인하세요.</li>
+        <li><strong>LiteLLM v1.115.1</strong>까지 올리는 게 안전합니다. v1.115.0은 pip 설치 시 Admin UI가 404였고, 내장 PgBouncer가 빈 비밀번호 로그인을 거부하게 바뀌어 해당 구성은 DB 비밀번호 확인이 필요합니다.</li>
+        <li><strong>Claude Code v2.1.354</strong>에서 Opus·Sonnet 5.6이 기본 모델이 됐습니다. 저장해 둔 effort 설정이 5.5에서 넘어오지 않으니 다시 정해야 합니다.</li>
+      </ul>
+
+      <figure>
+        <img src="images/stack-autonomy-2026-12-28.svg" alt="Hermes Agent 목표 실행 상한 250턴, OpenClaw 자기수리 자동화, Langfuse MCP 가드레일과 LiteLLM 키 IP 제한을 나란히 보여 주는 그림">
+        <figcaption>자율성이 늘어난 만큼, 멈추는 장치도 같이 챙겨야 하는 주였습니다.</figcaption>
+      </figure>
+
+      <table>
+        <thead><tr><th>도구</th><th>바뀐 것</th><th>해야 할 일</th></tr></thead>
+        <tbody>
+          <tr><td>Hermes Agent v1.1.0~v1.1.1</td><td>목표 250턴, 플러그인 자동 업데이트, LSP 기본 꺼짐</td><td><code>goals.max_turns</code>와 제안·자동 업데이트 설정 확인</td></tr>
+          <tr><td>OpenClaw 2026.12.21</td><td>실패 자동화 자기수리, SSH 머신, 권한 규칙 강화</td><td>옛 권한 플래그 제거, 무인 작업 승인 점검</td></tr>
+          <tr><td>LiteLLM v1.115.0~v1.115.1</td><td>키 IP 제한, PgBouncer 빈 비밀번호 거부, UI 404 수정</td><td>v1.115.0 건너뛰고 v1.115.1로, DB 비밀번호 확인</td></tr>
+          <tr><td>Langfuse v4.102~v4.106</td><td>MCP 도구 가드레일, 세션 단위 평가</td><td>게이트웨이·평가 쓰는 팀만 설정 검토</td></tr>
+          <tr><td>Claude Code v2.1.354~v2.1.358</td><td>Opus·Sonnet 5.6 기본 모델, effort 초기화</td><td><code>/effort</code> 재설정, 조직 정책 확인</td></tr>
+          <tr><td>vLLM v0.36.0</td><td>FP8·NVFP4 KV 캐시, Anthropic 형식 API</td><td>품질 비교 후 캐시 정밀도 시험</td></tr>
+        </tbody>
+      </table>
+
+      <h2>도구별로 보기</h2>
+
+      <h3>Hermes Agent v1.1.0~v1.1.1 — 패치 시대를 지나, 기본값이 문제다</h3>
+      <p>지난주까지 "패치라는 이름의 대규모 릴리스"였던 Hermes가 드디어 v1.1.0 정식 노트를 냈습니다. 영상 생성, 플러그인 SDK 베타, 여러 단계를 한 번에 계획하는 컴퓨터 사용이 헤드라인이지만, 운영자 입장에서 먼저 볼 건 업그레이드 노트의 기본값 목록이에요.</p>
+      <p>목표(goal) 실행이 최대 250턴까지 돕니다. 길게 맡길 수 있다는 뜻이지만, 뒤집으면 한 번의 지시가 쓸 수 있는 비용 상한이 그만큼 커졌다는 뜻이기도 합니다. <code>goals.max_turns</code>로 자기 상한을 정해 두세요. 플러그인은 이미 선택한 적 없으면 자동 업데이트가 켜지고, 다음 프롬프트 제안도 기본으로 켜져 제안마다 모델 요청이 한 번씩 더 나갑니다(<code>display.prompt_suggestions: false</code>로 끕니다). 예약 작업을 제안하는 기능도 기본 켜짐이라, 원치 않으면 <code>cron.proactive: false</code>가 필요합니다.</p>
+      <p>반대 방향 변경도 있습니다. 언어 서버(LSP)는 기본으로 꺼지고, 저장해 둔 <code>lsp.enabled: true</code>도 한 번 초기화됩니다. 코딩 보조가 갑자기 약해졌다면 이걸 의심하세요. 음성 메모는 키가 있다는 이유만으로 유료 API를 쓰지 않게 됐는데, 이건 비용 사고를 막는 좋은 변경입니다.</p>
+      <p>v1.1.1은 하루 만에 나온 패치로, v1.1.0 게이트웨이에 모바일 앱 로그인이 깨지던 문제를 고칩니다. 게이트웨이만 올리면 앱 업데이트 없이 복구되니, v1.1.0을 올렸다면 v1.1.1까지 같이 가세요. 긴 대화 압축이 백그라운드에서 미리 준비돼 대기 시간이 10~40초에서 0.1초 수준으로 줄었다는 것도 체감이 클 변경입니다.</p>
+
+      <h3>OpenClaw 2026.12.21 — 스스로 고치는 자동화, 권한은 좁게</h3>
+      <p>OpenClaw는 실패한 자동화를 에이전트가 스스로 고치는 자기수리 흐름을 내놨습니다. 상시로 도는 개인 에이전트에서 제일 아픈 건 자동화가 조용히 반쪽만 동작하는 상태가 며칠 가는 건데, 그 지점을 정면으로 건드립니다. 다만 성공한 결과가 틀린 경우는 이 구조가 알아채지 못하니, 실패 보고를 분리할 때 "무엇을 고쳐도 되는지"까지 적어 두는 게 좋습니다.</p>
+      <p>편의 쪽에서는 SSH 머신이 붙었습니다. 관리자 컴퓨터에 설치하지 않고 SSH 연결만 저장하면 에이전트가 명령을 실행합니다. 그런데 기본 접근이 넓어요. SSH 명령 접근이 있는 모든 에이전트가 새 머신을 쓸 수 있고 원격 계정을 공유합니다. 특히 승인 없이 실행하는 모드에서는 에이전트별 접근을 먼저 좁힌 뒤 저장하세요.</p>
+      <p>권한 규칙은 엄격해졌습니다. <code>--dangerously-allow-sessions-as-user</code>는 제거됐고, 역할이 하향되면 그 사람 권한으로 도는 자동화가 즉시 중단됩니다. 업그레이드 후에는 무인 작업이 승인 단계에서 멈춰 있지 않은지 한 번 확인하는 게 순서입니다.</p>
+
+      <h3>LiteLLM v1.115.0~v1.115.1 — 건너뛸 버전과 확인할 비밀번호</h3>
+      <p>v1.115.0은 PR 534개가 들어간 큰 릴리스인데, pip으로 설치하면 Admin UI가 404를 내는 알려진 문제가 있습니다. Docker는 괜찮고 API도 동작하지만, 굳이 이 버전에 머물 이유가 없어요. v1.115.1에서 고쳐졌으니 바로 거기까지 올리세요.</p>
+      <p>v1.115.1에서 조치 필요로 적힌 건 내장 PgBouncer 변경입니다. 번들 PgBouncer가 1.26.2로 올라가면서 빈 비밀번호 로그인을 거부합니다. spend-log collector 사이드카와 내장 PgBouncer를 쓰는 배포만 해당하고 기본 배포는 영향이 없지만, 해당한다면 <code>DATABASE_URL</code>이 가리키는 DB에 비밀번호가 있는지 먼저 확인하세요. 보안상으로는 맞는 방향인데, 비밀번호 없는 내부 DB로 굴리던 구성은 업그레이드 순간 연결이 끊깁니다.</p>
+      <p>기능 쪽에서는 가상 키에 허용 IP를 걸 수 있게 됐고(Allowed IPs), 프록시와 대시보드를 아우르는 identity-aware JWT 로그인이 들어왔습니다. 키가 새어 나가도 쓸 수 있는 네트워크를 제한하는 건, 키 회전만큼이나 실효성 있는 방어예요. MCP 쪽 조치 항목도 이어집니다. 내부 OAuth·OpenAPI 도구 호스트는 <code>general_settings.user_url_allowed_hosts</code>에 넣고, 리다이렉트되는 URL은 최종 URL로 바꿔야 합니다. 지난주에 막힌 내부 주소 문제가 이번 버전에서도 그대로 유효합니다.</p>
+      <p>또 하나, Claude가 생각(thinking) 뒤 텍스트를 내고 다시 도구를 부를 때 나던 400 <code>Invalid signature in thinking block</code> 오류가 Anthropic·Bedrock·Responses API 경로에서 고쳐졌습니다. 멀티스텝 도구 호출에서 간헐적으로 400을 보던 팀이라면 이 패치만으로도 올릴 이유가 됩니다.</p>
+
+      <h3>Langfuse v4.102~v4.106 — 도구 호출도 검사하고, 세션째로 평가한다</h3>
+      <p>Langfuse는 한 주에 마이너를 다섯 번 올렸습니다. 흐름은 두 갈래예요. 하나는 AI 게이트웨이의 MCP 통제입니다. MCP 도구 호출에도 가드레일을 걸 수 있게 됐고(v4.104), 정책 항목을 서버 이름과 도구 이름으로 나눠 매칭합니다. 모델 호출만 검사하던 가드레일이 도구 호출까지 내려온 건데, 에이전트 사고의 상당수가 도구 실행에서 난다는 걸 생각하면 순서가 맞는 확장입니다.</p>
+      <p>다른 하나는 평가 단위가 세션으로 넓어지는 겁니다. 세션 전체를 대상으로 한 평가 범위와 코드 평가자, 세션 전사(transcript) 기반 평가 작업이 차례로 들어왔고, v4.106에서는 수집 시점에 세션 규칙을 매칭하고 활동을 버퍼링합니다. 턴 하나하나가 아니라 대화 전체가 잘됐는지를 재는 쪽으로 평가가 이동하고 있어요. 트레이싱만 쓰는 팀은 챙길 게 적지만, 평가를 돌리는 팀은 세션 단위 채점을 시험해 볼 시점입니다.</p>
+
+      <h3>Claude Code v2.1.354~v2.1.358 — 기본 모델이 바뀌면 설정도 다시</h3>
+      <p>v2.1.354에서 Opus 5.6과 Sonnet 5.6이 대부분의 플랜·프로바이더에서 기본 모델이 됐습니다. 둘 다 1M 컨텍스트이고, 가격은 Opus가 입력 $4/출력 $20, Sonnet이 $2/$10(100만 토큰당, 릴리스 노트 기준)입니다. 계정에 저장해 둔 5.5 선택은 5.6으로 옮겨 가지만, 설정 파일에 적은 모델 ID는 그대로 남습니다.</p>
+      <p>놓치기 쉬운 건 effort입니다. 5.6에서는 effort가 medium에서 시작하고, 5.5에 저장해 둔 레벨이나 자동 압축 윈도가 넘어오지 않습니다. 평소 high로 쓰던 사람은 업그레이드 후 답이 얕아졌다고 느낄 수 있는데, 모델 문제가 아니라 설정 초기화에요. <code>/effort</code>와 <code>/autocompact</code>로 다시 정하세요. 조직 정책 쪽에서는 기본 Opus가 데이터 보관(data retention)을 요구하는 모델로 바뀌어, zero data retention이 확인되지 않은 조직은 <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code>로 5.5에 머무는 선택지가 안내돼 있습니다. Bedrock·Vertex·Foundry는 지역과 쿼터에 따라 기본값이 달라서, 요청이 실패하거나 멈추면 기본 모델 환경변수를 명시하라는 안내가 붙었습니다.</p>
+      <p>그 밖에 샌드박스 명령이 열기 전에 승인을 받는 <code>sandbox.filesystem.ask</code> 경로 설정이 생겼습니다. 전부 막거나 전부 여는 대신, 민감한 경로만 물어보게 하는 중간 지점이 생긴 셈입니다.</p>
+
+      <h3>vLLM v0.36.0 — KV 캐시 정밀도를 층마다 다르게</h3>
+      <p>vLLM v0.36.0의 핵심은 KV 캐시입니다. Hopper(SM90)에서 FlashAttention 4 기반 FP8 KV 캐시가 네이티브로 붙었고, 전체 어텐션 층은 NVFP4, 슬라이딩 윈도 층은 FP8로 밀도를 다르게 가져가는 조합도 나왔습니다. 정확도에 민감한 층과 아닌 층을 구분하겠다는 설계인데, 캐시 정밀도를 낮추면 품질이 조금씩 달라질 수 있으니 처리량 숫자만 보고 켜지 말고 자기 워크로드 대표 케이스로 출력을 비교한 뒤 켜는 게 맞습니다.</p>
+      <p>성능 숫자는 제작사 발표 기준으로, GLM-5.3-Flash의 Hopper 전용 디코드 경로가 종단 처리량 +11.8~12.0%, WNA16 선형 층을 Humming 커널로 바꾸는 경로가 1.1~3.4배라고 합니다. 특정 모델·하드웨어·양자화 조합의 숫자라 자기 모델에 그대로 옮기면 안 됩니다. API 쪽에서는 Rust 프론트엔드에 Anthropic <code>/v1/messages</code> 형식이 들어와, 자체 서빙 모델을 Anthropic 형식 클라이언트에 붙일 때 변환 프록시 층을 줄일 수 있게 됐습니다. 반대로 gRPC Render 서비스는 제거됐고 EPLB+LoRA 조합은 시작 시점에 실패하니, 기대고 있었다면 전환이 먼저입니다.</p>
+
+      <h3>조용했던 도구들</h3>
+      <p>LangGraph는 1.3.6에서 TranscriptChannel이 항목마다 검색용 텍스트를 줄 수 있게 됐고, 채널이 바뀌어도 스레드 메시지가 유지되게 고쳐졌습니다. 지난주 체크포인트에 transcript 저장이 들어간 흐름의 후속이라, 커스텀 체크포인터를 쓰는 팀만 확인하면 됩니다. RisingWave는 이번 주 새 안정 릴리스가 없었습니다.</p>
+
+      <h2>이번 주 허깅페이스 모델</h2>
+      <p>트렌딩 상위는 여전히 파생 GGUF가 많습니다. 이번 주 새로 올라온 원본 위주로 세 개를 골랐고, 수치는 2026년 12월 28일 오전 확인 기준입니다.</p>
+      <ul>
+        <li><strong>inclusionAI/Ling-3.3-flash</strong> — 12월 24일 공개된 이미지+텍스트 MoE 모델로 MIT 라이선스입니다. 좋아요 약 450개. 라이선스가 깨끗해서 상업적 실험 후보로 먼저 올려 볼 만합니다.</li>
+        <li><strong>tencent/Hy4.1-flash</strong> — 12월 22일 공개된 멀티모달 MoE입니다. 좋아요 약 470개. 다만 라이선스가 "other"로 표시돼 있어 사용 조건 확인이 먼저예요.</li>
+        <li><strong>FermionResearch/Neutrino-2</strong> — 12월 23일 공개된 텍스트 모델로, 루프 구조와 Apple Silicon·엣지 지향을 내세웁니다. 좋아요 약 630개. 로컬 에이전트용 작은 모델을 찾는 사람에게 실험 재료가 됩니다. 라이선스는 "other"입니다.</li>
+      </ul>
+
+      <h2>지식 한 스푼: 자율성에는 상한이 같이 와야 한다</h2>
+      <p>이번 주 변경들을 한 줄로 묶으면 이렇습니다. 에이전트가 혼자 도는 범위는 넓어졌는데, 그 범위를 정하는 숫자는 대부분 기본값으로 주어졌습니다. 목표 250턴, 플러그인 자동 업데이트, 제안마다 추가 요청, 기본 모델 교체까지요. 편리하지만, 상한을 정하지 않은 자율성은 비용과 권한 양쪽에서 사고의 크기를 키웁니다.</p>
+      <p>그래서 업그레이드 후 점검 목록도 바뀌어야 합니다. 새 기능이 뭔지보다, "이제 혼자 어디까지 도는가"와 "멈추는 장치는 어디 있는가"를 먼저 확인하는 겁니다. <code>goals.max_turns</code> 같은 상한, 키 IP 제한 같은 경계, MCP 가드레일 같은 검사 지점이 그 장치들이에요. 자율성을 켜는 스위치와 상한을 정하는 스위치를 같은 날 만지는 습관이, 에이전트를 오래 굴리는 쪽의 기본기가 되고 있습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 28일 확인한 각 프로젝트의 GitHub 릴리스 노트 — <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0">Hermes Agent v1.1.0</a>, <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1">v1.1.1</a>, <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.21">OpenClaw v2026.12.21</a>, <a href="https://github.com/BerriAI/litellm/releases/tag/v1.115.0">LiteLLM v1.115.0</a>, <a href="https://github.com/BerriAI/litellm/releases/tag/v1.115.1">v1.115.1</a>, <a href="https://github.com/langfuse/langfuse/releases/tag/v4.106.0">Langfuse v4.106.0</a>, <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Claude Code v2.1.354</a>, <a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0">vLLM v0.36.0</a>, <a href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.6">LangGraph 1.3.6</a>, 그리고 허깅페이스 트렌딩 목록. 기본값과 동작은 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
