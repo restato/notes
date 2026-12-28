@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>모델 뉴스 · 2026년 12월 29일 · 노트</title>
+  <meta name="description" content="Sand AI가 영상과 소리를 한 번에 만드는 482B 모델 MAGI-2 가중치를 열었습니다. 965GB와 GPU 8장, 비상업 조건까지 함께 봅니다.">
+  <meta name="difficulty" content="입문">
+  <link rel="canonical" href="https://notes.restatolabs.com/model-news-2026-12-29.html">
+  <meta property="og:title" content="482B인데 상업 사용은 별도 계약: MAGI-2 가중치 공개">
+  <meta property="og:description" content="Sand AI가 영상과 소리를 한 번에 만드는 482B 모델 MAGI-2 가중치를 열었습니다. 965GB와 GPU 8장, 비상업 조건까지 함께 봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/model-news-2026-12-29.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-model-news-2026-12-29.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-model-news-2026-12-29.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="482B인데 상업 사용은 별도 계약: MAGI-2 가중치 공개">
+  <meta name="twitter:title" content="482B인데 상업 사용은 별도 계약: MAGI-2 가중치 공개">
+  <meta name="twitter:description" content="Sand AI가 영상과 소리를 한 번에 만드는 482B 모델 MAGI-2 가중치를 열었습니다. 965GB와 GPU 8장, 비상업 조건까지 함께 봅니다.">
+  <meta name="twitter:image:alt" content="482B인데 상업 사용은 별도 계약: MAGI-2 가중치 공개">
+  <meta property="article:published_time" content="2026-12-29T08:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "482B인데 상업 사용은 별도 계약: MAGI-2 가중치 공개",
+    "description": "inclusionAI가 Qwen4-35B-A3B 전문가 열 개를 재훈련 없이 하나로 합쳤습니다. 보안 점수는 크게 올랐지만 오른 곳만 골라 보여 주는 표까지 함께 봅니다.",
+    "datePublished": "2026-12-29",
+    "url": "https://notes.restatolabs.com/model-news-2026-12-29.html",
+    "image": "https://notes.restatolabs.com/images/og-model-news-2026-12-29.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/model-news-2026-12-29.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">모델 뉴스 · Hugging Face <span class="difficulty difficulty-intro">입문</span></p>
+      <time datetime="2026-12-29T08:30:00+09:00">2026년 12월 29일 화요일</time>
+      <h1>482B인데 상업 사용은 별도 계약: MAGI-2 가중치 공개</h1>
+      <p class="lead">어제 하루는 큰 모델과 작은 모델이 극단적으로 갈렸습니다. 한쪽에서는 영상과 소리를 한 번에 만드는 482B 모델의 가중치가 열렸고, 다른 쪽에서는 0.8B 문서 OCR과 5B 로봇 모델이 Apache-2.0으로 나왔어요. 오늘은 큰 쪽을 먼저 뜯어보고, 실제로 바로 써볼 수 있는 작은 쪽을 뒤에 붙입니다.</p>
+
+      <h2>오늘의 헤드라인</h2>
+      <h3><a href="https://huggingface.co/sand-ai/MAGI-2">sand-ai/MAGI-2</a></h3>
+      <p class="news-meta">482B 오디오·영상 생성 모델 · 토큰당 활성 약 27B · bf16 가중치 약 965GB · 240GB급 GPU 8장 필요 · 비상업 사용만 무료, 상업 사용은 별도 계약 · 12월 28일 공개</p>
+
+      <p>보통 영상 생성 모델은 화면을 먼저 만들고 소리를 나중에 입힙니다. 그러면 입 모양과 대사가 어긋나거나, 효과음이 장면보다 반 박자 늦게 붙어요. MAGI-2는 이 순서를 없앴습니다. 글, 영상, 소리 토큰을 하나의 시간축 위에 같은 순서로 놓고, 한 번의 생성 과정에서 화면과 스테레오 소리를 같이 내놓습니다. 입력은 글만 줘도 되고, 첫 장면 이미지를 붙여도 되고, 참조 이미지·영상·소리를 함께 줘도 됩니다. 출력은 540p나 720p, 초당 25장 또는 12.5장, 소리는 44.1kHz 스테레오예요. 구조는 40개 층 중 가운데 36개 층이 전문가 혼합(MoE) 층이고, 토큰마다 전문가 8개가 켜져 전체 482B 중 약 27B만 실제로 일합니다.</p>
+
+      <figure>
+        <img src="images/model-news-2026-12-29.svg" alt="MAGI-2의 구성. 글·첫 장면·참조 소리를 한 시간축에 놓고 한 번에 영상과 소리를 만든다. bf16 가중치는 약 965GB이고 240GB GPU 8장이 필요하다." width="1200" height="675">
+        <figcaption>소리를 나중에 입히지 않는 게 핵심입니다. 대신 돌리는 데 필요한 장비가 그만큼 커요.</figcaption>
+      </figure>
+
+      <p>문제는 크기입니다. 트랜스포머 가중치만 bf16으로 약 965GB, 파일 41개로 쪼개져 있어요. 여기에 글 인코더 56GB와 영상·소리 변환 부품이 따로 붙습니다. 공식 안내 기준 추론에는 메모리가 약 240GB인 GPU 8장이 필요하고, GPU 한 장당 최대 약 195GB까지 씁니다. 80GB나 141GB짜리 GPU로는 가중치를 올릴 수 없다고 카드가 직접 적어 뒀어요. 그러니 이건 내려받아 노트북에서 돌려 보는 모델이 아닙니다. 대규모 영상 생성 연구를 하는 팀이 구조를 뜯어보거나, 자기 클러스터에서 품질을 재 보는 용도에 가깝습니다.</p>
+
+      <p>라이선스도 같은 방향으로 읽어야 합니다. 개인 학습·창작, 비영리 교육, 학술 연구, 비영리 오픈소스 프로젝트는 무료로 내려받아 쓰고 고치고 나눌 수 있어요. 하지만 영리 조직이 쓰는 건 규모와 상관없이, 내부 평가만 해 보는 것까지 포함해 별도 서면 계약이 필요합니다. MAGI-2나 그 출력물로 다른 모델을 훈련·증류하는 것도 허락 없이는 안 됩니다. 자기 모델을 미세조정하거나 양자화하는 파생 작업은 비상업 범위에서 허용돼요. "가중치가 열렸다"와 "제품에 넣을 수 있다"는 전혀 다른 말이라는 걸, 이 모델이 또 한 번 보여 줍니다. 품질 수치도 아직 제작사 발표 밖에서 검증된 게 없으니, 계약 논의 전에 자기 장면으로 직접 재는 순서가 맞습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 29일 아침 확인한 <a href="https://huggingface.co/sand-ai/MAGI-2">모델 카드</a>와 <a href="https://github.com/SandAI-org/MAGI-2">추론 코드 저장소</a>. 크기와 하드웨어 요구는 공식 안내 기준입니다.</p>
+
+      <h2>주목할 새 모델</h2>
+      <h3><a href="https://huggingface.co/inclusionAI/DT-OCR-1.0">inclusionAI/DT-OCR-1.0</a></h3>
+      <p class="news-meta">0.8B 문서 OCR 모델 · 글·표·수식 인식 · Apache-2.0 · 12월 28일 가중치 공개</p>
+      <p>헤드라인과 정반대 체급입니다. Ant Digital Technologies가 Qwen3.5를 다듬어 만든 0.8B 모델로, 인쇄된 글을 읽고, 수식은 LaTeX로 옮기고, 복잡한 표 구조를 복원합니다. 제작사 측정으로 문서 파싱 벤치마크 OmniDocBench v1.6(1,651쪽)에서 종합 97.83으로 비교 대상 중 1위, 다른 벤치마크 Real5에서는 94.07로 18개 중 2위였다고 해요. 처리 속도는 A800 한 장에서 동시성 160 조건으로 초당 4.09쪽이라는 제작사 수치입니다. 전부 제작사가 잰 값이고 기술 보고서는 아직 "곧 공개" 상태예요. 그래도 Apache-2.0이라 상업 사용에 걸림돌이 없고, 잘라 낸 영역 하나만 넣는 방식과 레이아웃 모델을 붙여 PDF 전체를 마크다운으로 바꾸는 방식이 둘 다 준비돼 있습니다. 문서 파싱 파이프라인을 가진 팀이라면 자기 문서로 바로 비교해 볼 만한 크기예요. 한국어 문서 성능은 카드에 근거가 없으니 그 부분은 직접 재야 합니다.</p>
+
+      <h3><a href="https://huggingface.co/inclusionAI/Duo-1.2-distill">inclusionAI/Duo 1.2</a></h3>
+      <p class="news-meta">실시간 오디오·영상 대화 모델 · 기본·4단계 증류·양자화 세 가지 가중치 · 코드 Apache-2.0, 가중치는 별도 조건 · 12월 28일 공개</p>
+      <p>inclusionAI의 Duo는 질문이 끝나길 기다렸다 답하는 모델이 아닙니다. 카메라와 마이크 입력을 계속 받아 보면서 동시에 말하고, 상대가 끼어들면 그에 맞춰 반응하는 전이중(full-duplex) 구조예요. 이번 1.2 가중치는 기본판, 네 단계로 줄인 증류판, 양자화판 세 가지로 나왔습니다. 다만 실행에는 GPU 8장짜리 서버 구성이 필요하고, 가중치는 MiniMax H3에서 초기화됐다는 표기와 함께 별도 라이선스·고지 파일을 따르라고 적혀 있어요. 코드는 Apache-2.0이지만 가중치 조건은 따로 읽어야 합니다. 실시간 대화형 캐릭터나 화상 에이전트를 연구하는 팀에게는 구조 자체가 볼거리지만, 제품에 넣기 전에는 라이선스 확인이 먼저예요.</p>
+
+      <h3><a href="https://huggingface.co/Dexmal/DM1-Flash">Dexmal/DM1-Flash</a></h3>
+      <p class="news-meta">5.4B 로봇 정책 모델 · Qwen3.5-4B 기반 · RTX 4090 한 장에서 실행 안내 · Apache-2.0 · 12월 28일 발표</p>
+      <p>로봇 팔이 무엇을 할지 판단하는 부분과 실제로 움직이는 부분을 한 모델에 담은 5B급 정책 모델입니다. 생각하고 움직이는 모드와, 생각 과정을 건너뛰고 바로 움직이는 저지연 모드를 같은 체크포인트에서 바꿔 쓸 수 있어요. 제작사 자체 평가에서는 실제 조작 과제 178개, 조건을 바꾼 534회 시도에서 62.92% 성공했다고 합니다. 제작사가 만든 과제에서 제작사가 잰 값이라 독립 검증으로 읽으면 안 돼요. 그래도 Apache-2.0이고 24GB 그래픽카드 한 장에서 돌리는 안내가 있어, 로봇 연구실이 자기 플랫폼에 맞춰 다시 훈련해 보기에는 문턱이 낮습니다. 훈련 코드는 아직 공개 전이라, 지금은 추론과 평가부터 가능한 상태예요.</p>
+
+      <h2>짧게 보는 소식</h2>
+      <ul>
+        <li><strong>sci-llm-jp-4-8b-thinking</strong> — 일본 국립정보학연구소 LLM-jp의 학술 연구 특화 8B 모델이 Apache-2.0으로 나왔습니다. 일본어·영어, 컨텍스트 65,536. 검색 도구 없이 답하면 존재하지 않는 문헌을 인용할 수 있다는 경고가 공식 안내에 그대로 적혀 있어요.</li>
+        <li><strong>MiniCPM-o-5 저장소</strong> — OpenBMB 이름으로 허깅페이스 저장소가 생겼지만 12월 28일 확인 시점에는 가중치도 카드도 없는 빈 저장소였습니다. 발표된 건 API로만 열린 MiniCPM-o 5.5뿐이니, "가중치 공개"로 읽으면 안 됩니다.</li>
+        <li><strong>Pelican-Unify 2.0</strong> — X-Humanoid가 2B·8B 영상 생성 모델과 로봇 팔 정책 가중치를 Apache-2.0으로 올렸습니다. 예고됐던 65B급 Ultra는 아직 없고, 정책 쪽은 시뮬레이션 검증까지만 공개됐어요.</li>
+      </ul>
+
+      <h2>오늘의 한줄평</h2>
+      <p>가중치가 열렸다는 소식만으로는 아무것도 정해지지 않습니다. 965GB와 별도 계약이 붙은 공개와, 0.8B에 Apache-2.0이 붙은 공개는 같은 "공개"가 아니에요. 내일도 같은 시간에 정리해 올릴게요.</p>
+
+      <p class="news-source">수치는 2026년 12월 29일 아침 확인 기준 스냅샷이며, 벤치마크는 본문에 표시한 대로 제작사 발표·측정 기준입니다. 상세 스펙과 라이선스는 각 모델 페이지에서 확인하세요.</p>
+    </article>
+
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
