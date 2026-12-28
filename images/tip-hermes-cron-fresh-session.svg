@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">매일 아침 시키려면 기억이 아니라 프롬프트에 다 적기: Hermes 크론은 새 세션에서 돈다</title>
+<desc id="d">게이트웨이가 60초마다 jobs.json을 확인해 새 세션에 스킬과 자기완결적 프롬프트를 넣고 실행한 뒤 결과를 전달한다. 대화 맥락은 따라오지 않는다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · HERMES AGENT</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">크론은 매번</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">새 세션</tspan>이다</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">어제 대화 맥락은 없습니다.</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">프롬프트가 인수인계 문서입니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">60초</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">게이트웨이 틱 간격</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">jobs.json을 읽어 때가 된 작업 실행</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">경로·명령·완료 기준까지 적기</text>
+<text x="72" y="650" font-size="18" fill="#86868b">반복 절차는 --skill로 붙입니다</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<rect x="620" y="72" width="528" height="92" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="112" font-size="24" font-weight="700" fill="#1d1d1f">~/.hermes/cron/jobs.json</text>
+<text x="648" y="144" font-size="19" fill="#3a3a3c">일정 · 프롬프트 · 스킬 · 전달 대상</text>
+<path d="M884 168 V198" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="204" width="528" height="92" rx="14" fill="#1a7f37"/>
+<text x="648" y="244" font-size="26" font-weight="700" fill="#ffffff">새 세션 + 스킬 주입</text>
+<text x="648" y="276" font-size="19" fill="#ffffff">대화 맥락 없이 프롬프트만으로 시작</text>
+<path d="M884 300 V330" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="336" width="528" height="92" rx="14" fill="#eaf6ec" stroke="#1a7f37" stroke-width="2"/>
+<text x="648" y="376" font-size="26" font-weight="700" fill="#1d1d1f">끝까지 실행</text>
+<text x="648" y="408" font-size="19" fill="#3a3a3c">판단 불필요하면 no-agent 스크립트로</text>
+<path d="M884 432 V462" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="620" y="468" width="528" height="92" rx="14" fill="#f5f5f7" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="508" font-size="26" font-weight="700" fill="#1d1d1f">결과 전달</text>
+<text x="648" y="540" font-size="19" fill="#3a3a3c">원래 채팅 · 파일 · 플랫폼 대상</text>
+<rect x="620" y="580" width="528" height="52" rx="14" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="648" y="614" font-size="19" font-weight="700" fill="#1d1d1f">게이트웨이가 꺼지면 예약도 멈춥니다</text>
+<circle class="token" data-motion-decorative="true" aria-hidden="true" opacity="0" cx="884" cy="168" r="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M0 0 V294" keyPoints="0;1" keyTimes="0;0.85" calcMode="linear"/>
+<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.08;0.9;1"/>
+</circle>
+</svg>
