@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>반복 지시는 /한 단어로: Claude Code 슬래시 커맨드는 이제 스킬이다 · 팁 · 노트</title>
+  <meta name="description" content="같은 체크리스트를 매번 붙여 넣고 있다면 .claude/skills 아래 SKILL.md 한 장으로 만드세요. 폴더 이름이 /명령이 되고 인자는 $ARGUMENTS 자리에 들어가며, 본문은 쓸 때만 불러옵니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-29-1130.html">
+  <meta property="og:title" content="반복 지시는 /한 단어로: Claude Code 슬래시 커맨드는 이제 스킬이다">
+  <meta property="og:description" content="같은 체크리스트를 매번 붙여 넣고 있다면 .claude/skills 아래 SKILL.md 한 장으로 만드세요. 폴더 이름이 /명령이 되고 인자는 $ARGUMENTS 자리에 들어가며, 본문은 쓸 때만 불러옵니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-29-1130.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-29-1130.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-29-1130.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="반복 지시는 /한 단어로: Claude Code 슬래시 커맨드는 이제 스킬이다 — 노트">
+  <meta name="twitter:title" content="반복 지시는 /한 단어로: Claude Code 슬래시 커맨드는 이제 스킬이다">
+  <meta name="twitter:description" content="같은 체크리스트를 매번 붙여 넣고 있다면 .claude/skills 아래 SKILL.md 한 장으로 만드세요. 폴더 이름이 /명령이 되고 인자는 $ARGUMENTS 자리에 들어가며, 본문은 쓸 때만 불러옵니다.">
+  <meta name="twitter:image:alt" content="반복 지시는 /한 단어로: Claude Code 슬래시 커맨드는 이제 스킬이다 — 노트">
+  <meta property="article:published_time" content="2026-12-29T11:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "반복 지시는 /한 단어로: Claude Code 슬래시 커맨드는 이제 스킬이다",
+    "description": "같은 체크리스트를 매번 붙여 넣고 있다면 .claude/skills 아래 SKILL.md 한 장으로 만드세요. 폴더 이름이 /명령이 되고 인자는 $ARGUMENTS 자리에 들어가며, 본문은 쓸 때만 불러옵니다.",
+    "datePublished": "2026-12-29T11:30:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-29-1130.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-29-1130.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-29-1130.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · Claude Code <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-29T11:30:00+09:00">2026년 12월 29일 화요일</time>
+      <h1>반복 지시는 /한 단어로: Claude Code 슬래시 커맨드는 이제 스킬이다</h1>
+      <p class="lead"><strong>문제:</strong> PR 리뷰 기준, 릴리스 순서, 이슈 처리 절차처럼 같은 지시를 매 세션 붙여 넣고 있는데, 한 줄이라도 빠뜨리면 결과가 달라집니다.</p>
+      <figure>
+        <img src="images/tip-claude-code-slash-command.svg" alt=".claude/skills/review-pr/SKILL.md 파일 하나가 /review-pr 명령이 되고, 뒤에 붙인 인자가 $ARGUMENTS 자리에 들어가 지시가 완성되는 구조" width="1200" height="675">
+        <figcaption>폴더 이름이 명령 이름이고, 인자는 $ARGUMENTS 자리에 들어갑니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: SKILL.md 한 장을 폴더에 넣기</h2>
+      <p>요즘 Claude Code에서 커스텀 슬래시 커맨드는 스킬로 합쳐졌습니다. 새로 만들 때는 옛날 방식인 <code>.claude/commands/review-pr.md</code> 대신, 폴더 하나에 <code>SKILL.md</code>를 넣는 쪽이 공식 권장입니다. 폴더 이름이 그대로 명령이 됩니다.</p>
+      <pre><code>&lt;!-- .claude/skills/review-pr/SKILL.md --&gt;
+---
+description: PR을 팀 체크리스트대로 리뷰한다. 리뷰 요청이 오면 사용.
+argument-hint: [pr-number]
+---
+
+$ARGUMENTS번 PR을 리뷰하세요.
+1. 보안: 입력 검증과 권한 검사가 빠진 곳이 없는지
+2. 테스트: 바뀐 동작을 덮는 테스트가 있는지
+3. 지적은 파일·줄과 함께, 고칠 순서대로 정리</code></pre>
+      <p>이제 세션에서 <code>/review-pr 123</code>이라고 치면 <code>$ARGUMENTS</code> 자리에 <code>123</code>이 들어가 지시가 완성됩니다. 인자를 여러 개 나눠 받으려면 <code>$0</code>, <code>$1</code>처럼 위치로 꺼낼 수도 있고, 자리 표시자가 아예 없으면 뒤에 붙인 내용이 <code>ARGUMENTS: …</code>로 끝에 자동으로 붙습니다. 프로젝트 폴더(<code>.claude/skills/</code>)에 두고 커밋하면 팀 전체가 같은 명령을 쓰고, 내 모든 프로젝트에서 쓰려면 홈 아래 <code>~/.claude/skills/</code>에 두세요. 기존 <code>.claude/commands/</code> 파일은 그대로 동작하니 급히 옮길 필요는 없고, 스크립트나 템플릿 같은 딸린 파일이 필요해질 때 폴더로 옮기면 됩니다.</p>
+
+      <h2>왜 되는지: 본문은 쓸 때만 불러옵니다</h2>
+      <p><code>CLAUDE.md</code>에 절차를 길게 적으면 매 세션 처음부터 그만큼을 읽습니다. 스킬은 다릅니다. 평소에는 이름과 <code>description</code> 한 줄만 보이고, 본문은 명령을 치거나 작업이 설명과 맞을 때만 불러옵니다. 그래서 긴 체크리스트를 넣어 둬도 안 쓸 때는 비용이 거의 없습니다. 뒤집으면 <code>description</code>이 곧 자동 실행의 방아쇠라, "언제 쓰는지"를 구체적으로 적어야 엉뚱한 작업에 끼어들지 않습니다.</p>
+
+      <h2>주의할 점: 부수효과가 있는 명령은 사람이 칠 때만</h2>
+      <p>스킬로 합쳐지면서, 내가 치지 않아도 Claude가 설명을 보고 스스로 실행할 수 있게 됐습니다. 리뷰처럼 읽기 위주면 편하지만 배포·릴리스·전송처럼 되돌리기 어려운 명령은 프론트매터에 <code>disable-model-invocation: true</code>를 넣어 사람이 직접 칠 때만 돌게 막으세요. 이 한 줄이 없으면 "배포 준비해 줘" 같은 말에 실제 배포 절차가 시작될 수 있습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 29일 확인한 Claude Code 공식 문서 <a href="https://code.claude.com/docs/en/skills">Extend Claude with skills</a>와 <a href="https://code.claude.com/docs/en/claude-directory">Explore the .claude directory</a>. 프론트매터 필드와 자동 실행 규칙은 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
