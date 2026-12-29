@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="po-title po-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="po-title">PaddleOCR-VL-1.8 구조</title><desc id="po-desc">문서 페이지가 PP-DocLayoutV4 레이아웃 분석과 0.9B 인식 모델을 거쳐 Markdown과 JSON이 되는 2단계 구조</desc>
+<style>.flow-token{animation:move 5s linear infinite}@keyframes move{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(430px);opacity:0}}@media (prefers-reduced-motion:reduce){.flow-token{animation:none;opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#0b7285">도구 탐구 · PADDLEOCR</text>
+<text x="72" y="152" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-1">레이아웃 먼저,</text>
+<text x="72" y="224" font-size="54" font-weight="700" fill="#0b7285" letter-spacing="-1">인식은 작게</text>
+<text x="72" y="282" font-size="23" fill="#6e6e73">기울어진 페이지도 영역부터 나눠</text>
+<text x="72" y="318" font-size="23" fill="#6e6e73">표·수식·본문을 순서대로 읽는다</text>
+<line x1="72" y1="372" x2="560" y2="372" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="492" font-size="96" font-weight="700" fill="#0b7285" letter-spacing="-2">0.9B</text>
+<text x="72" y="540" font-size="22" font-weight="700" fill="#1d1d1f">인식 모델 크기</text>
+<text x="72" y="574" font-size="20" fill="#6e6e73">OmniDocBench 97.44 · 제작사 발표</text>
+<rect x="640" y="64" width="488" height="84" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="672" y="102" font-size="24" font-weight="700" fill="#1d1d1f">PDF · 스캔 · 촬영 문서</text>
+<text x="672" y="130" font-size="17" fill="#6e6e73">기울기·왜곡·복잡한 표가 섞인 페이지</text>
+<line x1="884" y1="148" x2="884" y2="174" stroke="#86868b" stroke-width="3"/><path d="M876 166 L884 176 L892 166" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="640" y="178" width="488" height="96" rx="14" fill="#0b7285"/>
+<text x="672" y="220" font-size="26" font-weight="700" fill="#ffffff">PP-DocLayoutV4</text>
+<text x="672" y="250" font-size="17" fill="#d3f4fa">영역·읽기 순서·페이지 변형을 한 번에</text>
+<line x1="884" y1="274" x2="884" y2="300" stroke="#86868b" stroke-width="3"/><path d="M876 292 L884 302 L892 292" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="640" y="304" width="488" height="96" rx="14" fill="#ffffff" stroke="#0b7285" stroke-width="2.5"/>
+<text x="672" y="346" font-size="26" font-weight="700" fill="#1d1d1f">PaddleOCR-VL-1.8-0.9B</text>
+<text x="672" y="376" font-size="17" fill="#6e6e73">잘라 낸 블록마다 본문·표·수식·차트 인식</text>
+<line x1="884" y1="400" x2="884" y2="426" stroke="#86868b" stroke-width="3"/><path d="M876 418 L884 428 L892 418" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="640" y="430" width="488" height="84" rx="14" fill="#1d1d1f"/>
+<text x="672" y="468" font-size="23" font-weight="700" fill="#ffffff">Markdown · JSON</text>
+<text x="672" y="496" font-size="17" fill="#d2d2d7">제목 계층과 표 구조를 살려 다음 단계로</text>
+<circle class="flow-token" cx="660" cy="92" r="10" fill="#fab005"/>
+</svg>

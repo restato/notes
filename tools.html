@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>도구 모아보기 · 노트</title>
-  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
+  <meta name="description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave, PaddleOCR — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <link rel="canonical" href="https://notes.restatolabs.com/tools.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
   <meta property="og:title" content="도구 모아보기 · 노트">
-  <meta property="og:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
+  <meta property="og:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave, PaddleOCR — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <meta property="og:url" content="https://notes.restatolabs.com/tools.html">
   <meta property="og:locale" content="ko_KR">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
@@ -29,7 +29,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="도구 모아보기 · 노트 — 노트">
   <meta name="twitter:title" content="도구 모아보기 · 노트">
-  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
+  <meta name="twitter:description" content="LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave, PaddleOCR — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다.">
   <meta name="twitter:image:alt" content="도구 모아보기 · 노트 — 노트">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -45,7 +45,7 @@
       "name": "노트",
       "url": "https://notes.restatolabs.com/"
     },
-    "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다."
+    "description": "LiteLLM, Langfuse, vLLM, Hermes Agent, OpenClaw, LangGraph, Claude Code, RisingWave, PaddleOCR — 역할, 자체 호스팅, 라이선스·비용을 비교하고 최신 릴리스를 확인합니다."
   }
   </script>
   <style>
@@ -111,8 +111,8 @@
         </article>
         <article class="tool-stack">
           <h3>코딩·데이터 운영</h3>
-          <p><a href="#compare-claude">Claude Code</a> · <a href="#compare-risingwave">RisingWave</a></p>
-          <span>코드 변경 자동화와 실시간 데이터 처리는 서로 다른 역할</span>
+          <p><a href="#compare-claude">Claude Code</a> · <a href="#compare-risingwave">RisingWave</a> · <a href="#compare-paddleocr">PaddleOCR</a></p>
+          <span>코드 변경 자동화, 실시간 데이터 처리, 문서 파싱은 서로 다른 역할</span>
         </article>
       </div>
 
@@ -169,6 +169,12 @@
               <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>자체 호스팅 / Cloud · Apache-2.0 코어<br><span class="tool-detail-muted">컴퓨팅·스토리지·네트워크, 관리형·Premium 옵션 별도</span><br><a class="tool-evidence" href="https://risingwave.com/self-managed/">자체 호스팅</a> · <a href="https://risingwave.com/pricing/">요금</a></td>
               <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>상태 크기, 백필 시간, 지연과 복구 시간<br><a class="tool-evidence" href="risingwave-deep-1-2026-12-14.html">내부 동작 노트</a></td>
             </tr>
+            <tr id="compare-paddleocr" role="row">
+              <th scope="row" role="rowheader"><a href="tool-paddleocr.html">PaddleOCR</a><span class="tool-role">문서 파싱</span></th>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">언제 쓰나</span>PDF·스캔 문서를 표·제목 구조째 Markdown·JSON으로 바꿀 때</td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">배포 / 비용</span>로컬 / 자체 서버 · Apache-2.0<br><span class="tool-detail-muted">GPU·CPU 자원과 운영비, 공식 API 사용 시 별도 조건</span><br><a class="tool-evidence" href="https://www.paddleocr.ai/main/en/index.html">공식 문서</a></td>
+              <td role="cell"><span class="tool-mobile-label" aria-hidden="true">도입 전 확인</span>한국어 문서 표본 정확도, 왜곡 보정 기본값, 처리량 조건<br><a class="tool-evidence" href="paddleocr-vl-1-8-2026-12-29.html">PaddleOCR 노트</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -218,6 +224,11 @@
           <p class="tool-version" data-repo="risingwavelabs/risingwave">최신 버전 확인 중…</p>
           <p>SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스</p>
         </article>
+        <article class="series-card">
+          <h3><a href="tool-paddleocr.html">PaddleOCR</a></h3>
+          <p class="tool-version" data-repo="PaddlePaddle/PaddleOCR">최신 버전 확인 중…</p>
+          <p>레이아웃 분석과 0.9B 인식 모델로 문서를 Markdown·JSON으로 바꾸는 OCR·문서 파서</p>
+        </article>
       </div>
     </section>
     <section class="series-section" id="version-timeline">
@@ -243,7 +254,7 @@
   </script>
 <script>
   (function(){
-    var tools=[{name:"LiteLLM",repo:"BerriAI/litellm"},{name:"Langfuse",repo:"langfuse/langfuse"},{name:"vLLM",repo:"vllm-project/vllm"},{name:"Hermes Agent",repo:"NousResearch/hermes-agent"},{name:"OpenClaw",repo:"openclaw/openclaw"},{name:"LangGraph",repo:"langchain-ai/langgraph"},{name:"Claude Code",repo:"anthropics/claude-code"},{name:"RisingWave",repo:"risingwavelabs/risingwave"}];
+    var tools=[{name:"LiteLLM",repo:"BerriAI/litellm"},{name:"Langfuse",repo:"langfuse/langfuse"},{name:"vLLM",repo:"vllm-project/vllm"},{name:"Hermes Agent",repo:"NousResearch/hermes-agent"},{name:"OpenClaw",repo:"openclaw/openclaw"},{name:"LangGraph",repo:"langchain-ai/langgraph"},{name:"Claude Code",repo:"anthropics/claude-code"},{name:"RisingWave",repo:"risingwavelabs/risingwave"},{name:"PaddleOCR",repo:"PaddlePaddle/PaddleOCR"}];
     var grid=document.getElementById("timeline-grid"),section=document.getElementById("version-timeline"),shown=0,done=0;
     tools.forEach(function(tool){
       var card=document.createElement("article");card.className="timeline-card";

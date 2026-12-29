@@ -40,6 +40,11 @@
       "desc": "SQL로 실시간 스트림을 처리하는 스트리밍 데이터베이스",
       "name": "RisingWave",
       "repo": "risingwavelabs/risingwave"
+    },
+    {
+      "desc": "레이아웃 분석과 0.9B 인식 모델로 문서를 Markdown·JSON으로 바꾸는 OCR·문서 파서",
+      "name": "PaddleOCR",
+      "repo": "PaddlePaddle/PaddleOCR"
     }
   ]
 }
