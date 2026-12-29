@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="mn30-title mn30-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="mn30-title">듣고 보면서 말하는데 이번엔 Apache-2.0: MiniCPM-o 5.5</title>
+<desc id="mn30-desc">MiniCPM-o 5.5는 실시간 영상과 소리를 받아들이면서 말하고, 생각하고, 도구를 호출하는 35B-A3B 모델이다. 가중치와 코드 모두 Apache-2.0으로 열렸고, Q4 GGUF는 약 21.2GB다.</desc>
+<style>:root{--motion-total:5000ms}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.dot{animation:flow 5s linear infinite}@keyframes flow{0%{transform:translate(0,0);opacity:0}12%{opacity:1}70%{transform:translate(330px,0);opacity:1}88%{transform:translate(330px,0);opacity:0}100%{transform:translate(330px,0);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#7c3aed">MODEL NEWS · 2026-12-30 · MINICPM-O 5.5</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">듣고 보면서 말하는데</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">이번엔 <tspan fill="#7c3aed">Apache-2.0</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">실시간 영상·소리를 받으며 말하고</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">도구까지 호출하는 35B-A3B 모델</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1d1d1f">21.2GB</text>
+<text x="72" y="532" font-size="21" fill="#6e6e73">Q4 GGUF 가중치 · 32GB급 기기에서 시작</text>
+<text x="72" y="600" font-size="19" fill="#aeaeb2">bf16은 71.9GB · 토큰당 활성 약 3B</text>
+<g font-size="20" font-weight="700" fill="#1d1d1f">
+<rect x="650" y="140" width="150" height="64" rx="16" fill="#f5f5f7"/><text x="725" y="180" text-anchor="middle">듣기</text>
+<rect x="650" y="230" width="150" height="64" rx="16" fill="#f5f5f7"/><text x="725" y="270" text-anchor="middle">보기</text>
+<rect x="650" y="320" width="150" height="64" rx="16" fill="#f5f5f7"/><text x="725" y="360" text-anchor="middle">끼어들기</text>
+</g>
+<path d="M800 172 L920 290 M800 262 L920 310 M800 352 L920 330" stroke="#d8ccf5" stroke-width="3" fill="none"/>
+<circle cx="620" cy="310" r="10" fill="#7c3aed" data-motion-decorative="true" class="dot"/>
+<rect x="920" y="250" width="200" height="120" rx="20" fill="#7c3aed"/>
+<text x="1020" y="302" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">말하면서</text>
+<text x="1020" y="338" text-anchor="middle" font-size="20" fill="#ffffff">생각·도구 호출</text>
+<text x="885" y="470" text-anchor="middle" font-size="19" fill="#6e6e73">한 시간축에서 동시에</text>
+</svg>
