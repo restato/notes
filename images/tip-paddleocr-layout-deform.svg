@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">기울어 찍힌 문서는 펴서 읽히기: PaddleOCR 왜곡 보정은 기본으로 꺼져 있다</title>
+<desc id="d">PaddleOCR-VL-1.8의 레이아웃 모델이 회전·전단·원근 왜곡을 추정하지만, use_layout_deform을 켜야 인식 전에 잘라낸 영역을 바로 편다. 기본값은 False다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · PADDLEOCR</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">기울어 찍힌 문서는</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">펴서</tspan> 읽히기</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">왜곡을 추정하는 모델이 있어도</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">보정 스위치는 따로 켜야 합니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">2°</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">완전 보정이 시작되는 기본 임계값</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">회전·전단·키스톤 각각 2.0도</text>
+<text x="72" y="620" font-size="25" font-weight="700" fill="#1d1d1f">use_layout_deform=True</text>
+<text x="72" y="650" font-size="18" fill="#86868b">기본값 False — 켜지 않으면 추정만 하고 지나갑니다</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<g transform="rotate(-7 760 190)">
+<rect x="640" y="84" width="240" height="212" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="2"/>
+<rect x="668" y="116" width="150" height="16" rx="8" fill="#d2d2d7"/>
+<rect x="668" y="150" width="184" height="12" rx="6" fill="#e5e5ea"/>
+<rect x="668" y="178" width="184" height="12" rx="6" fill="#e5e5ea"/>
+<rect x="668" y="206" width="120" height="12" rx="6" fill="#e5e5ea"/>
+<rect x="668" y="240" width="184" height="34" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-width="3"/>
+</g>
+<text x="640" y="336" font-size="20" font-weight="700" fill="#1d1d1f">사진으로 찍은 페이지</text>
+<text x="640" y="366" font-size="18" fill="#6e6e73">회전 · 전단 · 원근 왜곡</text>
+<path d="M906 190 H958" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="978" y="84" width="150" height="212" rx="10" fill="#1a7f37"/>
+<text x="1053" y="168" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">바로 편</text>
+<text x="1053" y="204" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">조각</text>
+<text x="1053" y="244" font-size="18" fill="#ffffff" text-anchor="middle">인식 모델로</text>
+<rect x="620" y="482" width="528" height="96" rx="16" fill="#1d1d1f"/>
+<text x="652" y="526" font-size="24" font-weight="700" fill="#ffffff" font-family="ui-monospace,Menlo,Consolas,monospace">predict(..., use_layout_deform=True)</text>
+<text x="652" y="558" font-size="19" fill="#d2d2d7">호출 단위로 켜고 끌 수 있습니다</text>
+<circle class="token" cx="906" cy="190" r="10" fill="#1a7f37" stroke="#ffffff" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M906 190 H978"/>
+</circle>
+<text x="620" y="626" font-size="20" font-weight="700" fill="#1d1d1f">깨끗한 PDF라면 켜도 달라지는 게 거의 없습니다</text>
+<text x="620" y="654" font-size="18" fill="#6e6e73">사진 입력이 섞일 때만 켜는 쪽이 안전합니다</text>
+</svg>
