@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>최신으로 못 올라가도 보안은 챙기게: OpenClaw 2026.11.35 · 노트</title>
+  <meta name="description" content="OpenClaw 2026.11.35는 11월 말 코드에 중요 보안 수정과 새 모델 지원을 얹은 extended-stable 릴리스입니다. 최신 채널과 무엇이 다른지 정리합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/openclaw-2026-11-35-2026-12-29.html">
+  <meta property="og:title" content="최신으로 못 올라가도 보안은 챙기게: OpenClaw 2026.11.35">
+  <meta property="og:description" content="OpenClaw 2026.11.35는 11월 말 코드에 중요 보안 수정과 새 모델 지원을 얹은 extended-stable 릴리스입니다. 최신 채널과 무엇이 다른지 정리합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/openclaw-2026-11-35-2026-12-29.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-openclaw-2026-11-35-2026-12-29.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-openclaw-2026-11-35-2026-12-29.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="최신으로 못 올라가도 보안은 챙기게: OpenClaw 2026.11.35 — 노트">
+  <meta name="twitter:title" content="최신으로 못 올라가도 보안은 챙기게: OpenClaw 2026.11.35">
+  <meta name="twitter:description" content="OpenClaw 2026.11.35는 11월 말 코드에 중요 보안 수정과 새 모델 지원을 얹은 extended-stable 릴리스입니다. 최신 채널과 무엇이 다른지 정리합니다.">
+  <meta name="twitter:image:alt" content="최신으로 못 올라가도 보안은 챙기게: OpenClaw 2026.11.35 — 노트">
+  <meta property="article:published_time" content="2026-12-29T10:55:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "최신으로 못 올라가도 보안은 챙기게: OpenClaw 2026.11.35",
+    "description": "OpenClaw 2026.11.35는 11월 말 코드에 중요 보안 수정과 새 모델 지원을 얹은 extended-stable 릴리스입니다. 최신 채널과 무엇이 다른지 정리합니다.",
+    "datePublished": "2026-12-29T10:55:00+09:00",
+    "url": "https://notes.restatolabs.com/openclaw-2026-11-35-2026-12-29.html",
+    "image": "https://notes.restatolabs.com/images/og-openclaw-2026-11-35-2026-12-29.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/openclaw-2026-11-35-2026-12-29.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">스택 노트 · OpenClaw <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-29T10:55:00+09:00">2026년 12월 29일 화요일</time>
+      <h1>최신으로 못 올라가도 보안은 챙기게: OpenClaw 2026.11.35</h1>
+      <p class="lead">OpenClaw 2026.11.35가 12월 29일 새벽에 나왔습니다. 최신 버전이 아닙니다. 11월 말 코드베이스에 중요 보안 수정과 안정성·성능 수정, 새 모델 지원만 골라 얹은 extended-stable, 즉 LTS에 해당하는 채널의 Gateway 전용 릴리스입니다. 최신 채널은 2026.12.22가 따로 있습니다.</p>
+      <figure><img src="images/openclaw-2026-11-35.svg" alt="11월 말 코드베이스에 보안 수정과 새 모델 지원을 얹어 extended-stable로 배포하는 그림."><figcaption>새 기능 경쟁이 아니라, 멈춰 있는 쪽의 보안.</figcaption></figure>
+
+      <h2>왜 옛 버전을 다시 내는가</h2>
+      <p>상시로 돌리는 에이전트는 최신으로 자주 올리기 어렵습니다. 플러그인, 채널 연동, 자동화가 얽혀 있어 메이저 점프 한 번이 점검 작업이 됩니다. 그렇다고 보안 수정을 미룰 수는 없으니, 검증된 코드베이스를 유지한 채 꼭 필요한 수정만 백포트하는 채널이 따로 있는 겁니다. 이번 릴리스 설명도 그 점을 분명히 합니다. 11월 말의 OpenClaw에 중요 보안 업데이트와 신뢰성·성능 수정, 새 모델 지원을 더했다는 것입니다.</p>
+      <p>그래서 이 버전을 볼 사람은 두 부류입니다. extended-stable에 머물고 있는 운영자는 보안 수정 때문에 올려야 하고, 최신 채널 사용자는 이미 12월 릴리스에 같은 수정이 들어갔는지 확인하면 됩니다. 버전 숫자가 낮다고 옛날 소식으로 넘기면 안 되는 이유입니다.</p>
+
+      <h2>얹힌 것 중 챙길 것</h2>
+      <p>모델 쪽에서는 Anthropic의 Claude Opus·Sonnet 5.6이 열렸습니다. 새 설정과 롤링 별칭은 5.6을 쓰지만, 명시적으로 고정한 모델 핀은 그대로 남습니다. 고정해 둔 운영 환경에서 업데이트만으로 모델이 바뀌지 않는다는 뜻이라, 비용과 동작을 통제하는 쪽에는 중요한 보장입니다. Kimi Code의 K3.2 Flash도 이 채널에 들어왔고, Gemini API 키 세션은 긴 도구 호출 중 인자를 스트리밍해 유휴 타임아웃을 피합니다.</p>
+      <p>안정성 쪽에서는 Docker Desktop for Mac의 일부 바인드 마운트에서 안전하지 않은 WAL 대신 기존 SQLite 롤백 저널을 쓰고, Doctor도 임시 전사 데이터베이스에서 WAL을 피합니다. 플러그인 도구는 리로드 중에도 진행 중인 턴에서 계속 쓸 수 있고, 중단된 Doctor 유지보수는 Gateway를 복원합니다. 업데이트 롤백 시 관리형 플러그인이 원래 설치 경로에서 계속 동작하는 수정도 있습니다.</p>
+
+      <h2>그래서 뭘 할까</h2>
+      <table><tr><th>지금 채널</th><th>할 일</th></tr>
+      <tr><td>extended-stable (2026.11.x)</td><td>보안 수정이 포함됐으니 2026.11.35로 업데이트. 모델 핀은 유지되는지 확인</td></tr>
+      <tr><td>최신 (2026.12.22)</td><td>이 릴리스로 내려갈 이유 없음. 다음 최신 릴리스에서 보안 수정 반영 여부 확인</td></tr>
+      <tr><td>베타 (2026.12.24-beta)</td><td>정식 릴리스 전까지 시험 채널임을 감안</td></tr></table>
+      <p>채널을 고르는 기준은 새 기능 속도가 아니라, 깨졌을 때 감당할 수 있는 범위입니다. 자동화와 채널 연동이 많을수록 extended-stable에서 보안만 챙기는 선택이 합리적일 수 있습니다. 반대로 최신 기능을 바로 써야 한다면 12월 채널이 맞고, 이 릴리스는 건너뛰면 됩니다.</p>
+      <p class="news-source">기준: 2026년 12월 29일 확인한 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.35">OpenClaw 2026.11.35 공식 릴리스 노트</a>(2026년 12월 29일 릴리스). 직접 설치해 검증한 것은 아닙니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
