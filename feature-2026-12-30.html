@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>Hermes Agent 메모리 · 기능 하나씩 · 노트</title>
+  <meta name="description" content="Hermes Agent 메모리는 MEMORY.md 2,200자와 USER.md 1,375자로 제한됩니다. 얼어붙은 스냅샷, 가득 찼을 때의 오류, 승인 게이트와 세션 검색 분리까지 정리했어요.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/feature-2026-12-30.html">
+  <meta property="og:title" content="기억은 무한하면 안 된다: Hermes Agent 메모리 3,575자">
+  <meta property="og:description" content="Hermes Agent 메모리는 MEMORY.md 2,200자와 USER.md 1,375자로 제한됩니다. 얼어붙은 스냅샷, 가득 찼을 때의 오류, 승인 게이트와 세션 검색 분리까지 정리했어요.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/feature-2026-12-30.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-feature-2026-12-30.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-feature-2026-12-30.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="기억은 무한하면 안 된다: Hermes Agent 메모리 3,575자 — 노트">
+  <meta name="twitter:title" content="기억은 무한하면 안 된다: Hermes Agent 메모리 3,575자">
+  <meta name="twitter:description" content="Hermes Agent 메모리는 MEMORY.md 2,200자와 USER.md 1,375자로 제한됩니다. 얼어붙은 스냅샷, 가득 찼을 때의 오류, 승인 게이트와 세션 검색 분리까지 정리했어요.">
+  <meta name="twitter:image:alt" content="기억은 무한하면 안 된다: Hermes Agent 메모리 3,575자 — 노트">
+  <meta property="article:published_time" content="2026-12-30T09:58:42+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "기억은 무한하면 안 된다: Hermes Agent 메모리 3,575자",
+    "description": "Hermes Agent 메모리는 MEMORY.md 2,200자와 USER.md 1,375자로 제한됩니다. 얼어붙은 스냅샷, 가득 찼을 때의 오류, 승인 게이트와 세션 검색 분리까지 정리했어요.",
+    "datePublished": "2026-12-30T09:58:42+09:00",
+    "url": "https://notes.restatolabs.com/feature-2026-12-30.html",
+    "image": "https://notes.restatolabs.com/images/og-feature-2026-12-30.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/feature-2026-12-30.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">기능 하나씩 · Hermes Agent <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-30T09:58:42+09:00">2026년 12월 30일 수요일</time>
+      <h1>기억은 무한하면 안 된다: Hermes Agent 메모리 3,575자</h1>
+      <p class="lead">에이전트 메모리를 만들 때 제일 쉬운 선택은 다 저장하는 겁니다. 대화도, 사실도, 선호도 전부요. Hermes Agent는 반대쪽을 골랐어요. 항상 들고 다니는 기억은 파일 두 개, 합쳐서 3,575자까지만 허용합니다. 적어 보이지만, 이 상한이 이 기능의 핵심입니다.</p>
+
+      <h2>무엇인지: 파일 두 개, 상한이 있는 기억</h2>
+      <p>메모리는 <code>~/.hermes/memories/</code> 아래 파일 두 개입니다. 에이전트 스스로 <code>memory</code> 도구로 추가·수정·삭제하고, 세션이 시작될 때 시스템 프롬프트에 통째로 들어갑니다.</p>
+      <figure>
+        <img src="images/feature-hermes-memory.svg" alt="MEMORY.md 2,200자와 USER.md 1,375자, 합계 3,575자의 메모리가 세션 시작 시 얼어붙은 스냅샷으로 주입되고, 과거 대화 전체는 session_search가 따로 맡는 그림" width="1200" height="675">
+        <figcaption>항상 들고 다니는 기억은 3,575자. 과거 전체는 검색이 맡습니다.</figcaption>
+      </figure>
+      <table>
+        <tr><th>파일</th><th>담는 것</th><th>상한</th></tr>
+        <tr><td><code>MEMORY.md</code></td><td>환경 사실, 프로젝트 관례, 도구 함정, 배운 것</td><td>2,200자 (약 800토큰)</td></tr>
+        <tr><td><code>USER.md</code></td><td>이름·역할·시간대, 선호, 말투, 피해야 할 것</td><td>1,375자 (약 500토큰)</td></tr>
+      </table>
+      <p>중요한 건 상한에 걸렸을 때의 동작입니다. 자동으로 압축하거나 오래된 항목을 조용히 버리지 않아요. 쓰기가 오류로 돌아오고, 에이전트가 그 자리에서 낡은 항목을 지우거나 줄인 뒤 한 번의 묶음(batch)으로 다시 써야 합니다. 상한 검사는 묶음의 최종 결과에만 걸리므로, 지우기와 추가를 같은 호출에 넣으면 됩니다.</p>
+      <p>과거 대화 전체는 메모리가 아닙니다. 모든 세션이 SQLite(<code>~/.hermes/state.db</code>)에 저장되고 FTS5 전문 검색으로 찾습니다. <code>session_search</code>는 요약이 아니라 실제 메시지를 돌려줘요. "지난주에 그 결정 왜 그렇게 했지"는 검색 몫이고, 메모리는 매번 들고 다닐 가치가 있는 것만 담는 자리입니다.</p>
+
+      <h2>왜 유용한지</h2>
+      <p>메모리는 매 세션, 매 프롬프트에 실립니다. 무한히 쌓이면 비용이 선형으로 늘고, 낡은 사실이 새 사실과 섞여 에이전트가 엉뚱하게 행동하기 시작해요. 3,575자 상한은 이걸 구조로 막습니다. 새 사실을 넣으려면 낡은 걸 내보내야 하니, 정리가 선택이 아니라 강제예요. 공식 문서가 권하는 기준도 비슷합니다. 사용량이 80%를 넘으면 추가 전에 합치라는 것.</p>
+      <p>또 하나는 얼어붙은 스냅샷(frozen snapshot)입니다. 메모리는 세션 시작 시점에 한 번 읽혀 시스템 프롬프트에 고정되고, 세션 중에 바뀌어도 프롬프트는 그대로예요. 프롬프트 앞부분이 매 턴 바뀌면 프리픽스 캐시가 깨져 비용이 오르는데, 이걸 피하려는 설계입니다. 대신 다른 채팅에서 바뀐 내용은 다음 메시지에 짧은 변경 알림으로 따라붙어요.</p>
+
+      <h2>어떻게 쓰는지</h2>
+      <p>기본값은 그냥 두는 게 맞습니다. 상한은 설정으로 바꿀 수 있지만, 올리는 순간 위의 강제 정리가 약해져요.</p>
+      <pre><code># ~/.hermes/config.yaml
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200   # 약 800토큰
+  user_char_limit: 1375     # 약 500토큰
+  write_approval: false     # true면 저장 전에 승인 필요</code></pre>
+      <p>실제로 챙길 설정은 <code>write_approval</code> 하나입니다. 기본값 <code>false</code>에서는 턴이 끝난 뒤 도는 배경 리뷰가 스스로 메모리를 저장해요. 편리하지만, 잘못된 가정이 프로필에 박히는 게 싫다면 <code>true</code>로 바꾸세요. 그러면 저장이 대기 상태로 쌓이고 직접 승인해야 파일에 들어갑니다.</p>
+      <pre><code>/memory pending          # 대기 중인 저장 목록
+/memory approve &lt;id&gt;     # 하나 승인 ('all'도 가능)
+/memory reject &lt;id&gt;      # 하나 버리기</code></pre>
+      <p>항목은 짧고 밀도 높게 쓰는 게 좋습니다. "프로젝트가 있다" 같은 항목은 자리만 차지해요. "API 프로젝트는 Go 1.22 + sqlc, 테스트는 make test, CI는 GitHub Actions"처럼 한 항목에 관련 사실을 묶는 쪽이 같은 글자 수로 훨씬 많이 기억합니다. 긴 체크리스트처럼 한 항목이 상한을 넘는 내용은 메모리에 넣지 말고 스킬로 저장한 뒤, 메모리에는 "릴리스 체크리스트: release-checklist 스킬 참조" 같은 포인터 한 줄만 남기는 게 공식 문서의 안내입니다.</p>
+
+      <h2>주의할 점</h2>
+      <ul>
+        <li><strong>"기억했어요"는 저장이 아닙니다.</strong> 메모리는 모델이 <code>memory</code> 도구를 실제로 호출했을 때만 남습니다. 확인 문장만 있고 도구 호출이 없으면 아무것도 저장되지 않아요. 특히 작은 로컬 모델(대략 30B 미만)에서 잦다고 공식 문서가 짚습니다. 중요한 사실은 <code>cat ~/.hermes/memories/MEMORY.md</code>로 파일에 들어갔는지 눈으로 확인하세요.</li>
+        <li><strong>승인 대기에 걸려 있을 수 있습니다.</strong> <code>write_approval: true</code>면 대화형 CLI 밖에서 일어난 저장은 승인 전까지 파일에 없습니다. 기억이 안 된다고 느끼면 <code>/memory pending</code>부터 보세요.</li>
+        <li><strong>메모리는 에이전트(프로필)마다 따로입니다.</strong> <code>hermes -p work</code>로 띄운 세션은 <code>~/.hermes/profiles/work/memories/</code>를 읽어요. CLI에서 저장했는데 텔레그램 봇이 모른다면, 대개 서로 다른 프로필을 보고 있는 겁니다. 두 프로세스가 같은 홈 디렉터리를 공유하게 두는 것도 피하세요. 서로의 항목이 섞여 누구도 쓰지 않은 상태가 됩니다.</li>
+        <li><strong>긴 세션에서는 메모리가 일을 못 합니다.</strong> 메신저 채팅은 재시작해도 이어지는 하나의 세션이라, 며칠씩 안 끊으면 기억→회상 루프가 거의 돌지 않고 압축 비용만 쌓입니다. 작업이 끝나거나 주제가 바뀌면 <code>/new</code>로 끊어 주는 게 공식 문서의 권고예요. 그 경계에서 새 스냅샷을 읽고, 짧은 컨텍스트로 다시 시작합니다.</li>
+        <li><strong>비밀은 메모리에 넣지 마세요.</strong> 메모리는 시스템 프롬프트에 그대로 실리는 평문 파일입니다. 인젝션·자격증명 유출 패턴은 저장 전에 검사해 막지만, 그 검사가 비밀 보관의 근거가 되지는 않아요. 키와 토큰은 <code>.env</code> 몫입니다.</li>
+      </ul>
+
+      <h2>한줄 정리</h2>
+      <p>Hermes Agent 메모리는 3,575자 상한과 오류로 강제되는 정리, 얼어붙은 스냅샷, 그리고 세션 검색과의 분리로 굴러갑니다. 기억을 늘리는 게 아니라, 들고 다닐 것만 남기는 설계예요.</p>
+
+      <p class="news-source">기준: 2026년 12월 30일 확인한 Hermes Agent 공식 문서 — <a href="https://hermesagent.com/docs/user-guide/features/memory">Persistent Memory</a>. 문자 상한, 스냅샷 동작, 승인 게이트는 문서 기준이며 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

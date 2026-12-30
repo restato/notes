@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" data-motion-mode="loop" data-frame="static" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">Hermes Agent 메모리는 3,575자로 제한된다</title>
+<desc id="d">MEMORY.md 2,200자와 USER.md 1,375자가 세션 시작 시 얼어붙은 스냅샷으로 시스템 프롬프트에 들어가고, 과거 대화 전체는 세션 검색이 따로 맡는다.</desc>
+<style>:root{--motion-ease:cubic-bezier(.45,0,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-item]{opacity:1 !important;transform:none !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}[data-motion-item]{opacity:1 !important;transform:none !important}}.token{animation:flow 5s var(--motion-ease) infinite}@keyframes flow{0%{transform:translateX(0);opacity:0}12%{opacity:1}62%{transform:translateX(360px);opacity:1}80%{transform:translateX(360px);opacity:1}92%,100%{transform:translateX(360px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#c2185b">FEATURE · HERMES AGENT</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">기억은 무한하면</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#c2185b">안 된다</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">항상 들고 다니는 기억은 짧게,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">과거 전체는 필요할 때 검색으로</text>
+<line x1="72" y1="384" x2="520" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#c2185b" letter-spacing="-2">3,575자</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">메모리 두 파일의 합계 상한</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">약 1,300토큰 · 매 세션 고정 비용</text>
+<text x="72" y="620" font-size="27" font-weight="700" fill="#1d1d1f">가득 차면 조용히 지우지 않는다</text>
+<text x="72" y="650" font-size="18" fill="#86868b">오류를 내고, 정리한 뒤 다시 쓰게 한다</text>
+
+<text x="620" y="92" font-size="20" font-weight="700" fill="#6e6e73">항상 들고 다니는 기억 — 두 파일뿐</text>
+<text x="620" y="140" font-size="21" font-weight="700" fill="#1d1d1f">MEMORY.md</text>
+<text x="1102" y="140" font-size="20" fill="#6e6e73" text-anchor="end">2,200자</text>
+<rect x="620" y="156" width="482" height="44" rx="8" fill="#fdf2f6"/>
+<rect x="620" y="156" width="482" height="44" rx="8" fill="#c2185b"/>
+<text x="642" y="185" font-size="19" font-weight="700" fill="#ffffff">환경 사실 · 관례 · 배운 것</text>
+<text x="620" y="248" font-size="21" font-weight="700" fill="#1d1d1f">USER.md</text>
+<text x="1102" y="248" font-size="20" fill="#6e6e73" text-anchor="end">1,375자</text>
+<rect x="620" y="264" width="482" height="44" rx="8" fill="#f5f5f7"/>
+<rect x="620" y="264" width="301" height="44" rx="8" fill="#1d1d1f"/>
+<text x="642" y="293" font-size="19" font-weight="700" fill="#ffffff">선호 · 말투 · 기대</text>
+
+<line x1="620" y1="372" x2="1102" y2="372" stroke="#d2d2d7" stroke-width="3" stroke-linecap="round"/>
+<g class="token" data-motion-decorative="true"><circle cx="650" cy="372" r="13" fill="#c2185b"/></g>
+<text x="620" y="412" font-size="19" fill="#6e6e73">세션 시작</text>
+<text x="1102" y="412" font-size="19" fill="#6e6e73" text-anchor="end">다음 세션</text>
+
+<rect x="620" y="440" width="482" height="92" rx="12" fill="#1d1d1f"/>
+<text x="652" y="480" font-size="21" font-weight="700" fill="#ffffff">얼어붙은 스냅샷으로 주입</text>
+<text x="652" y="510" font-size="19" fill="#d2d2d7">세션 중 바뀌어도 프롬프트는 그대로 — 캐시 보호</text>
+
+<rect x="620" y="556" width="482" height="76" rx="12" fill="#ffffff" stroke="#d2d2d7" stroke-width="2"/>
+<text x="652" y="590" font-size="20" font-weight="700" fill="#1d1d1f">session_search</text>
+<text x="652" y="618" font-size="18" fill="#6e6e73">과거 대화 전체는 SQLite FTS5에서 필요할 때만</text>
+</svg>
