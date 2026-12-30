@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="reveal" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">임베딩 용량은 차원 곱하기 개수 곱하기 바이트: 100만 청크면 6GB부터</title>
+<desc id="d">청크 100만 개 기준 원본 벡터 용량 비교. 3072차원 float32는 12.3GB, 1536차원 float32는 6.1GB, 1536차원 halfvec는 3.1GB, 이진 양자화 bit는 0.2GB다. 인덱스 오버헤드는 제외했다.</desc>
+<style>:root{--motion-step:480ms;--motion-ease:cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}}@media print{.bar{animation:none}}.bar{transform-origin:660px 0;animation:reveal 1s var(--motion-ease) both}.b2{animation-delay:.25s}.b3{animation-delay:.5s}.b4{animation-delay:.75s}@keyframes reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · LLM 실무</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">임베딩 용량은</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#1a7f37">차원 × 개수</tspan> × 바이트</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">모델을 고르기 전에, 청크 수부터</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">세어 용량을 계산하세요.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">6.1GB</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">1536차원 · 청크 100만 개 · float32</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">원본 벡터만, 인덱스는 별도</text>
+<text x="72" y="620" font-size="21" font-weight="700" fill="#1d1d1f">용량 ≈ 청크 수 × 차원 × 차원당 바이트</text>
+<text x="660" y="110" font-size="20" font-weight="700" fill="#1d1d1f">원본 벡터 용량 (청크 100만 개)</text>
+<text x="660" y="168" font-size="20" fill="#1d1d1f">3072차원 float32</text>
+<rect class="bar" x="660" y="182" width="380" height="34" rx="6" fill="#86868b"/>
+<text x="1052" y="207" font-size="22" font-weight="700" fill="#1d1d1f">12.3GB</text>
+<text x="660" y="262" font-size="20" fill="#1d1d1f">1536차원 float32</text>
+<rect class="bar b2" x="660" y="276" width="188" height="34" rx="6" fill="#1a7f37"/>
+<text x="860" y="301" font-size="22" font-weight="700" fill="#1a7f37">6.1GB</text>
+<text x="660" y="356" font-size="20" fill="#1d1d1f">1536차원 halfvec (16비트)</text>
+<rect class="bar b3" x="660" y="370" width="96" height="34" rx="6" fill="#86868b"/>
+<text x="768" y="395" font-size="22" font-weight="700" fill="#1d1d1f">3.1GB</text>
+<text x="660" y="450" font-size="20" fill="#1d1d1f">1536차원 bit (이진 양자화)</text>
+<rect class="bar b4" x="660" y="464" width="12" height="34" rx="6" fill="#86868b"/>
+<text x="684" y="489" font-size="22" font-weight="700" fill="#1d1d1f">0.2GB</text>
+<text x="660" y="556" font-size="19" fill="#6e6e73">차원을 절반으로 줄이거나 정밀도를</text>
+<text x="660" y="586" font-size="19" fill="#6e6e73">낮추면 용량도 그만큼 줄어듭니다.</text>
+</svg>

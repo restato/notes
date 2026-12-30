@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>임베딩 용량은 차원 × 개수 × 바이트: 100만 청크면 6GB부터 · 팁 · 노트</title>
+  <meta name="description" content="벡터 DB 용량은 모델 이름이 아니라 청크 수, 차원, 차원당 바이트의 곱으로 정해집니다. 1536차원 청크 100만 개면 원본만 6.1GB이고, halfvec와 이진 양자화로 줄이는 법까지 계산해 봅니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-30-1130.html">
+  <meta property="og:title" content="임베딩 용량은 차원 × 개수 × 바이트: 100만 청크면 6GB부터">
+  <meta property="og:description" content="벡터 DB 용량은 모델 이름이 아니라 청크 수, 차원, 차원당 바이트의 곱으로 정해집니다. 1536차원 청크 100만 개면 원본만 6.1GB이고, halfvec와 이진 양자화로 줄이는 법까지 계산해 봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-30-1130.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-30-1130.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-30-1130.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="임베딩 용량은 차원 × 개수 × 바이트: 100만 청크면 6GB부터 — 노트">
+  <meta name="twitter:title" content="임베딩 용량은 차원 × 개수 × 바이트: 100만 청크면 6GB부터">
+  <meta name="twitter:description" content="벡터 DB 용량은 모델 이름이 아니라 청크 수, 차원, 차원당 바이트의 곱으로 정해집니다. 1536차원 청크 100만 개면 원본만 6.1GB이고, halfvec와 이진 양자화로 줄이는 법까지 계산해 봅니다.">
+  <meta name="twitter:image:alt" content="임베딩 용량은 차원 × 개수 × 바이트: 100만 청크면 6GB부터 — 노트">
+  <meta property="article:published_time" content="2026-12-30T11:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "임베딩 용량은 차원 × 개수 × 바이트: 100만 청크면 6GB부터",
+    "description": "벡터 DB 용량은 모델 이름이 아니라 청크 수, 차원, 차원당 바이트의 곱으로 정해집니다. 1536차원 청크 100만 개면 원본만 6.1GB이고, halfvec와 이진 양자화로 줄이는 법까지 계산해 봅니다.",
+    "datePublished": "2026-12-30T11:30:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-30-1130.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-30-1130.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-30-1130.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · LLM 실무 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-30T11:30:00+09:00">2026년 12월 30일 수요일</time>
+      <h1>임베딩 용량은 차원 × 개수 × 바이트: 100만 청크면 6GB부터</h1>
+      <p class="lead"><strong>문제:</strong> 문서 10만 개를 넣었을 뿐인데 벡터 DB가 수십 GB를 먹습니다. 문서 수가 아니라 청크 수로 세야 하고, 차원이 두 배면 용량도 두 배라는 계산을 모델 고르기 전에 해 둬야 합니다.</p>
+      <figure>
+        <img src="images/tip-embedding-storage.svg" alt="청크 100만 개 기준 원본 벡터 용량 비교. 3072차원 float32는 12.3GB, 1536차원 float32는 6.1GB, 1536차원 halfvec는 3.1GB, 이진 양자화 bit는 0.2GB이며 인덱스 오버헤드는 제외했다" width="1200" height="675">
+        <figcaption>차원을 줄이거나 정밀도를 낮추면, 용량도 그만큼 줄어듭니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 세 숫자를 곱해 먼저 재기</h2>
+      <p>원본 벡터 용량은 청크 수 × 차원 × 차원당 바이트입니다. float32면 차원당 4바이트, halfvec(16비트)면 2바이트, 이진 양자화 bit면 차원당 1비트입니다. pgvector 기준으로도 <code>vector</code>는 4×차원+8바이트, <code>halfvec</code>는 2×차원+8바이트, <code>bit</code>는 차원/8+8바이트를 씁니다.</p>
+      <pre><code>chunks = 1_000_000          # 문서 10만 개 × 청크 10개
+for dims, bytes_per_dim in [(3072, 4), (1536, 4), (1536, 2), (1536, 1/8)]:
+    gb = chunks * dims * bytes_per_dim / 1e9
+    print(dims, bytes_per_dim, f"{gb:.1f}GB")
+# 3072 4 12.3GB / 1536 4 6.1GB / 1536 2 3.1GB / 1536 0.125 0.2GB</code></pre>
+      <p>줄이는 손잡이는 세 개입니다. 차원을 줄이기(모델이 <code>dimensions</code> 같은 축소 옵션을 지원하면 그걸 쓰기), 정밀도를 낮추기(halfvec), 이진 양자화로 후보를 좁힌 뒤 원본으로 다시 순위 매기기입니다. 어느 쪽이든 검색 품질이 얼마나 떨어지는지는 자기 평가셋으로 재야 합니다.</p>
+
+      <h2>왜 되는지: 벡터는 결국 숫자 배열입니다</h2>
+      <p>임베딩 한 개는 차원 수만큼의 숫자 배열이라, 압축이 없으면 크기가 정확히 곱으로 정해집니다. 그래서 청킹을 잘게 쪼개 청크가 두 배가 되면, 모델을 그대로 둬도 용량은 두 배가 됩니다. 반대로 차원을 절반으로 줄이는 결정은 저장 공간뿐 아니라 인덱스 크기와 거리 계산량까지 같이 줄입니다.</p>
+
+      <h2>주의할 점: 이 숫자는 바닥이지 전체가 아닙니다</h2>
+      <p>위 계산은 원본 벡터만 셉니다. 실제로는 HNSW 같은 인덱스, 메타데이터, 복제본이 위에 얹히니 여유를 두고 잡으세요. 또 차원이나 정밀도를 바꾸면 기존 벡터와 섞어 쓸 수 없어 전체 재임베딩이 필요하므로, 처음 고를 때 이 곱셈부터 해 두는 편이 쌉니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 30일 확인한 pgvector 공식 문서(<a href="https://github.com/pgvector/pgvector">github.com/pgvector/pgvector</a>)의 vector·halfvec·bit 저장 크기. 본문 수치는 그 공식에 청크 100만 개를 대입한 계산입니다.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
