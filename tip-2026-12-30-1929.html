@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>5432로 붙으면 안 됩니다: RisingWave는 psql 그대로, 포트만 4566 · 팁 · 노트</title>
+  <meta name="description" content="RisingWave는 PostgreSQL 와이어 프로토콜을 말해 psql과 드라이버를 그대로 쓸 수 있습니다. 기본 포트 4566, 사용자 root, 데이터베이스 dev로 붙는 법과 호환의 경계를 정리합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-30-1929.html">
+  <meta property="og:title" content="5432로 붙으면 안 됩니다: RisingWave는 psql 그대로, 포트만 4566">
+  <meta property="og:description" content="RisingWave는 PostgreSQL 와이어 프로토콜을 말해 psql과 드라이버를 그대로 쓸 수 있습니다. 기본 포트 4566, 사용자 root, 데이터베이스 dev로 붙는 법과 호환의 경계를 정리합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-30-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-30-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-30-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="5432로 붙으면 안 됩니다: RisingWave는 psql 그대로, 포트만 4566 — 노트">
+  <meta name="twitter:title" content="5432로 붙으면 안 됩니다: RisingWave는 psql 그대로, 포트만 4566">
+  <meta name="twitter:description" content="RisingWave는 PostgreSQL 와이어 프로토콜을 말해 psql과 드라이버를 그대로 쓸 수 있습니다. 기본 포트 4566, 사용자 root, 데이터베이스 dev로 붙는 법과 호환의 경계를 정리합니다.">
+  <meta name="twitter:image:alt" content="5432로 붙으면 안 됩니다: RisingWave는 psql 그대로, 포트만 4566 — 노트">
+  <meta property="article:published_time" content="2026-12-30T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "5432로 붙으면 안 됩니다: RisingWave는 psql 그대로, 포트만 4566",
+    "description": "RisingWave는 PostgreSQL 와이어 프로토콜을 말해 psql과 드라이버를 그대로 쓸 수 있습니다. 기본 포트 4566, 사용자 root, 데이터베이스 dev로 붙는 법과 호환의 경계를 정리합니다.",
+    "datePublished": "2026-12-30T19:29:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-30-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-30-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-30-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · RisingWave <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-30T19:29:00+09:00">2026년 12월 30일 수요일</time>
+      <h1>5432로 붙으면 안 됩니다: RisingWave는 psql 그대로, 포트만 4566</h1>
+      <p class="lead"><strong>문제:</strong> RisingWave를 띄워 놓고 전용 클라이언트부터 찾거나, 습관대로 PostgreSQL 기본 포트 5432로 붙으려 하면 접속이 안 됩니다. 필요한 건 새 도구가 아니라 포트 하나 바꾸는 일입니다.</p>
+      <figure>
+        <img src="images/tip-risingwave-psql-port.svg" alt="psql에서 포트 4566, 사용자 root, 데이터베이스 dev로 RisingWave에 접속하는 흐름. 같은 연결로 앱 드라이버와 BI 도구도 붙을 수 있습니다" width="1200" height="675">
+        <figcaption>바꿀 것은 포트 하나입니다. 도구는 쓰던 PostgreSQL 도구 그대로입니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 기본값 세 개만 외우기</h2>
+      <p>로컬에서 띄운 RisingWave라면 아래 한 줄이면 됩니다. 기본 포트는 <code>4566</code>, 기본 사용자는 <code>root</code>, 기본 데이터베이스는 <code>dev</code>이고, 로컬 플레이그라운드에서는 비밀번호가 없습니다.</p>
+      <pre><code>psql -h localhost -p 4566 -U root -d dev
+
+# 앱 코드도 같은 값이면 됩니다 (예: Python psycopg)
+# host=localhost port=4566 user=root dbname=dev</code></pre>
+      <p>접속에 성공하면 <code>dev=&gt;</code> 프롬프트가 뜹니다. 그다음부터는 익숙한 SQL로 테이블과 머티리얼라이즈드 뷰를 만들고 조회하면 됩니다. Docker로 띄울 때도 포트 매핑이 <code>-p 4566:4566</code>인지 먼저 확인하세요. 매핑이 없으면 psql 명령이 맞아도 닿지 않습니다.</p>
+
+      <h2>왜 되는지: 와이어 프로토콜이 PostgreSQL과 같습니다</h2>
+      <p>RisingWave 프론트엔드는 PostgreSQL 와이어 프로토콜, 즉 클라이언트와 서버가 주고받는 통신 규격을 그대로 구현합니다. 그래서 psql뿐 아니라 psycopg, JDBC, Go의 pgx 같은 PostgreSQL 드라이버와 Grafana·Metabase 같은 BI 도구도 연결 정보만 바꿔 붙일 수 있습니다. 실시간 집계를 뷰로 유지해 두고, 읽는 쪽은 평소 쓰던 도구로 읽는 구조가 여기서 나옵니다.</p>
+
+      <h2>주의할 점: 호환은 접속 방식까지입니다</h2>
+      <p>프로토콜이 같다고 SQL 기능 전체가 PostgreSQL과 같은 것은 아닙니다. 트리거, 저장 프로시저, <code>LISTEN/NOTIFY</code>, 임시 테이블 같은 기능은 지원하지 않고, 머티리얼라이즈드 뷰는 <code>REFRESH</code> 없이 자동으로 최신 상태를 유지합니다. 기존 PostgreSQL 스키마를 그대로 옮기기 전에, 쓰는 기능이 RisingWave에 있는지부터 확인하세요.</p>
+
+      <p class="news-source">기준: 2026년 12월 30일 확인한 RisingWave 공식 문서(<a href="https://docs.risingwave.com/serve/overview">Query &amp; serve data</a>, <a href="https://docs.risingwave.com/get-started/architecture">아키텍처</a>). 기본 사용자·데이터베이스와 비밀번호 유무는 배포 방식과 설정에 따라 달라질 수 있습니다.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
