@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>대시보드 링크에 필터까지 담기게: Langfuse 4.107.0 · 노트</title>
+  <meta name="description" content="Langfuse 4.107.0은 대시보드 필터를 URL로 공유하고 단일 트레이스를 JSON으로 복사하게 했습니다. 공개 트레이스 권한 변경도 함께 봐야 합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/langfuse-4-107-0-2026-12-30.html">
+  <meta property="og:title" content="대시보드 링크에 필터까지 담기게: Langfuse 4.107.0">
+  <meta property="og:description" content="Langfuse 4.107.0은 대시보드 필터를 URL로 공유하고 단일 트레이스를 JSON으로 복사하게 했습니다. 공개 트레이스 권한 변경도 함께 봐야 합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/langfuse-4-107-0-2026-12-30.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-langfuse-4-107-0-2026-12-30.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-langfuse-4-107-0-2026-12-30.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="대시보드 링크에 필터까지 담기게: Langfuse 4.107.0 — 노트">
+  <meta name="twitter:title" content="대시보드 링크에 필터까지 담기게: Langfuse 4.107.0">
+  <meta name="twitter:description" content="Langfuse 4.107.0은 대시보드 필터를 URL로 공유하고 단일 트레이스를 JSON으로 복사하게 했습니다. 공개 트레이스 권한 변경도 함께 봐야 합니다.">
+  <meta name="twitter:image:alt" content="대시보드 링크에 필터까지 담기게: Langfuse 4.107.0 — 노트">
+  <meta property="article:published_time" content="2026-12-30T10:54:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "대시보드 링크에 필터까지 담기게: Langfuse 4.107.0",
+    "description": "Langfuse 4.107.0은 대시보드 필터를 URL로 공유하고 단일 트레이스를 JSON으로 복사하게 했습니다. 공개 트레이스 권한 변경도 함께 봐야 합니다.",
+    "datePublished": "2026-12-30T10:54:00+09:00",
+    "url": "https://notes.restatolabs.com/langfuse-4-107-0-2026-12-30.html",
+    "image": "https://notes.restatolabs.com/images/og-langfuse-4-107-0-2026-12-30.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/langfuse-4-107-0-2026-12-30.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">스택 노트 · Langfuse <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-30T10:54:00+09:00">2026년 12월 30일 수요일</time>
+      <h1>대시보드 링크에 필터까지 담기게: Langfuse 4.107.0</h1>
+      <p class="lead">Langfuse 4.107.0이 12월 29일 나왔습니다. 이번 마이너의 중심은 화려한 분석 기능이 아니라 공유입니다. 대시보드 필터가 URL에 담기고, 단일 트레이스를 JSON으로 복사할 수 있게 됐습니다. 장애를 같이 볼 때 화면을 설명하는 대신 링크를 보내는 쪽으로 한 걸음 더 간 겁니다.</p>
+      <figure><img src="images/langfuse-4-107-0.svg" alt="대시보드 필터가 URL에 담겨 공유되는 Langfuse 4.107.0 그림."><figcaption>링크를 보내면 같은 화면이 열리는 게 협업의 기본이다.</figcaption></figure>
+
+      <h2>공유가 쉬워진 부분</h2>
+      <p>대시보드는 위젯 시간 구간을 고정할 수 있고, 기본 조회 범위를 저장할 수 있으며, 필터가 URL에 실립니다. 같은 대시보드를 열어도 사람마다 다른 기간과 조건을 보고 있던 문제가 줄어듭니다. 트레이스 쪽에서는 단일 트레이스를 JSON으로 복사할 수 있어, 이슈나 채팅에 원본 구조 그대로 붙이기 쉬워졌습니다. 트레이스 목록의 키보드 이동(J/K)도 들어갔습니다.</p>
+      <p>세션 쪽에서는 세션 전사본이 저장되고, 세션 평가가 이벤트 디스패치 시점에 큐에 들어갑니다. 앞선 릴리스에서 세션 단위 평가가 자리 잡는 흐름이 이어지는 변경으로, 대화 전체를 평가 단위로 보는 운영이라면 워커 부하와 평가 지연을 같이 지켜볼 만합니다.</p>
+      <h2>권한 쪽 변경을 놓치지 말 것</h2>
+      <p>인제스션을 통해 트레이스를 공개로 만들려면 이제 공개 권한(publish permission)이 필요합니다. SDK나 파이프라인에서 자동으로 트레이스를 공개해 오던 흐름이 있다면, 업그레이드 뒤 조용히 막힐 수 있는 지점입니다. API 키 관리도 인가된 서비스로 통합됐고, 게이트웨이 기본 인제스션 프로젝트는 이전할 수 없게 됐습니다.</p>
+      <p>이런 권한 강화는 방향이 맞지만, 자동화는 권한이 좁아지는 순간부터 실패하기 시작합니다. 업그레이드 전에 공개 트레이스를 만드는 경로와 API 키를 다루는 스크립트를 한 번씩 확인하는 게 좋습니다.</p>
+      <h2>그래서 뭘 할까</h2>
+      <table><tr><th>쓰는 방식</th><th>할 일</th></tr>
+      <tr><td>대시보드를 팀과 공유</td><td>필터 URL 공유와 기본 범위 저장을 팀 규칙으로 정하기</td></tr>
+      <tr><td>트레이스를 자동 공개</td><td>공개 권한이 있는 계정·키로 인제스션하는지 확인</td></tr>
+      <tr><td>세션 평가 사용</td><td>업그레이드 뒤 평가 큐 지연과 워커 지표 확인</td></tr>
+      <tr><td>셀프호스팅</td><td>버전을 고정해 올리고, 대시보드와 인제스션을 스모크 테스트</td></tr></table>
+      <p>관측 도구의 가치는 혼자 보는 화면보다 같이 보는 링크에서 나옵니다. 이번 릴리스는 그 링크에 맥락을 담는 쪽으로 움직였고, 동시에 공개 범위를 넓히는 길에는 권한을 세웠습니다. 공유는 쉽게, 공개는 엄격하게. 방향이 분명한 마이너입니다.</p>
+      <p class="news-source">기준: 2026년 12월 30일 확인한 <a href="https://github.com/langfuse/langfuse/releases/tag/v4.107.0">Langfuse 4.107.0 공식 릴리스 노트</a>(2026년 12월 29일 릴리스). 직접 설치해 검증한 것은 아닙니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>비용 계산의 기본값이 바뀌었다: LiteLLM 1.116.0 · 노트</title>
+  <meta name="description" content="LiteLLM 1.116.0은 프로바이더가 돌려준 비용과 커스텀 가격 중 무엇을 청구할지 기본값을 바꿨습니다. 업그레이드 전에 확인할 설정을 정리합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/litellm-1-116-0-2026-12-30.html">
+  <meta property="og:title" content="비용 계산의 기본값이 바뀌었다: LiteLLM 1.116.0">
+  <meta property="og:description" content="LiteLLM 1.116.0은 프로바이더가 돌려준 비용과 커스텀 가격 중 무엇을 청구할지 기본값을 바꿨습니다. 업그레이드 전에 확인할 설정을 정리합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/litellm-1-116-0-2026-12-30.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95rem; }
+    article.post th, article.post td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-litellm-1-116-0-2026-12-30.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-litellm-1-116-0-2026-12-30.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="비용 계산의 기본값이 바뀌었다: LiteLLM 1.116.0 — 노트">
+  <meta name="twitter:title" content="비용 계산의 기본값이 바뀌었다: LiteLLM 1.116.0">
+  <meta name="twitter:description" content="LiteLLM 1.116.0은 프로바이더가 돌려준 비용과 커스텀 가격 중 무엇을 청구할지 기본값을 바꿨습니다. 업그레이드 전에 확인할 설정을 정리합니다.">
+  <meta name="twitter:image:alt" content="비용 계산의 기본값이 바뀌었다: LiteLLM 1.116.0 — 노트">
+  <meta property="article:published_time" content="2026-12-30T10:52:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "비용 계산의 기본값이 바뀌었다: LiteLLM 1.116.0",
+    "description": "LiteLLM 1.116.0은 프로바이더가 돌려준 비용과 커스텀 가격 중 무엇을 청구할지 기본값을 바꿨습니다. 업그레이드 전에 확인할 설정을 정리합니다.",
+    "datePublished": "2026-12-30T10:52:00+09:00",
+    "url": "https://notes.restatolabs.com/litellm-1-116-0-2026-12-30.html",
+    "image": "https://notes.restatolabs.com/images/og-litellm-1-116-0-2026-12-30.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/litellm-1-116-0-2026-12-30.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">스택 노트 · LiteLLM <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-30T10:52:00+09:00">2026년 12월 30일 수요일</time>
+      <h1>비용 계산의 기본값이 바뀌었다: LiteLLM 1.116.0</h1>
+      <p class="lead">LiteLLM 1.116.0이 12월 29일 정식 릴리스됐습니다. 눈에 띄는 새 기능보다 먼저 봐야 할 건 비용 계산의 기본값입니다. 프로바이더가 응답에 총비용을 실어 보내면, 이제 그 값이 배포에 설정한 커스텀 가격보다 우선합니다. 커스텀 가격으로 내부 청구 단가를 맞춰 둔 곳은 업그레이드만으로 청구액이 달라질 수 있습니다.</p>
+      <figure><img src="images/litellm-1-116-0.svg" alt="프로바이더 반환 비용이 커스텀 가격보다 우선하게 된 LiteLLM 1.116.0 비용 계산 그림."><figcaption>청구액이 달라지는 건 기능이 아니라 기본값 때문이다.</figcaption></figure>
+
+      <h2>무엇이 바뀌었나</h2>
+      <p>지금까지는 배포마다 정한 커스텀 가격이 기준이었습니다. 1.116.0부터는 프로바이더가 반환한 총비용이 있으면 그쪽을 청구합니다. 기존 방식을 유지하려면 <code>litellm_settings.custom_pricing_overrides_provider_returned_cost: true</code>를 명시해야 합니다. 부분 커스텀 가격도 달라졌습니다. 설정하지 않은 토큰 단가는 이제 $0이 아니라 비용 맵 단가로 청구되므로, 무료로 둘 단가는 <code>0</code>을 직접 적어야 합니다.</p>
+      <p>회계 경로도 정리됐습니다. 일반 요청은 <code>use_spend_logs_ledger: true</code>를 켜지 않는 한 spend queue를 씁니다. 원장 방식에 기대어 지출을 읽던 운영이라면, 업그레이드 뒤 지출 기록이 어디에 쌓이는지 먼저 확인해야 합니다. 깨지는 변경으로 표시된 항목이라 조용히 넘어갈 부분이 아닙니다.</p>
+      <h2>운영 쪽에서 챙길 것</h2>
+      <p>자격증명을 암호화하는 <code>LITELLM_SALT_KEY</code>를 부팅 시점에 교체할 수 있게 됐습니다. <code>LITELLM_MIGRATE_FROM_SALT_KEY</code>에 옛 키를 넣으면 저장된 자격증명을 유지한 채 새 키로 옮겨 갑니다. 키 교체를 미뤄 온 이유가 저장된 비밀을 잃을까 봐였다면, 이제 절차가 생긴 셈입니다.</p>
+      <p>Terraform 쪽도 손이 갑니다. <code>litellm_team</code>에서 한도를 지울 때 설정에서 줄을 빼는 것만으로는 프록시의 한도가 남고, <code>clear_fields</code>로 명시해야 합니다. 반대로 명시한 0 한도는 실제로 적용되니, 의도 없이 남은 0이 팀을 막지 않는지 봐야 합니다. <code>POST /model/update</code>에서 <code>null</code>로 파라미터를 지우는 방식도 막혔고, <code>litellm_params_to_remove</code>에 키를 적어야 합니다.</p>
+      <h2>그래서 뭘 할까</h2>
+      <table><tr><th>상황</th><th>할 일</th></tr>
+      <tr><td>커스텀 가격으로 청구 중</td><td>업그레이드 전에 override 설정을 넣을지 결정하고, 청구액 샘플로 비교</td></tr>
+      <tr><td>부분 커스텀 가격 사용</td><td>무료로 둘 단가에 0을 명시</td></tr>
+      <tr><td>Terraform으로 팀 관리</td><td>한도 제거는 clear_fields로, 남은 0 한도 점검</td></tr>
+      <tr><td>그 외</td><td>스테이징에서 지출 기록 경로와 키·팀 한도 동작 확인 후 업그레이드</td></tr></table>
+      <p>업그레이드는 <code>pip install 'litellm==1.116.0'</code> 또는 이미지 <code>ghcr.io/berriai/litellm:v1.116.0</code>입니다. 이번 릴리스의 교훈은 단순합니다. 게이트웨이에서 비용 기본값은 곧 돈이라, 마이너 업그레이드라도 청구 경로 변경은 릴리스 노트에서 가장 먼저 읽어야 합니다.</p>
+      <p class="news-source">기준: 2026년 12월 30일 확인한 <a href="https://github.com/BerriAI/litellm/releases">LiteLLM 공식 릴리스</a>와 <a href="https://docs.litellm.ai/release_notes/v1.116.0rc1/v1-116-0-rc-1">1.116.0 릴리스 노트</a>(2026년 12월 29일 릴리스). 직접 설치해 검증한 것은 아닙니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
