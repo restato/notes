@@ -593,5 +593,40 @@
       "facebook/ActionMeshV2",
       "Zyphra/ZONOS3-Small"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "models": [
+      "TelegramMessenger/TinyASR",
+      "FermionResearch/Neutrino-2",
+      "openbmb/MiniCPM-o-5_5",
+      "zai-org/GLM-5.4",
+      "Qwen/Qwen4-35B-A3B",
+      "meta-models/Muse-Glimmer-1.5-30B",
+      "sand-ai/MAGI-2",
+      "neuphonic/neutts-mini-1",
+      "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "tencent/Hy4.1-flash",
+      "inclusionAI/Ling-3.3-flash",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "unsloth/Qwen4-35B-A3B-GGUF",
+      "Lightricks/LTX-2.5",
+      "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "black-forest-labs/flux-3-image-klein-comfy",
+      "Sauers/daughter-eim1",
+      "LoyalAI/loyal-6gb",
+      "facebook/stem-fission",
+      "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "inclusionAI/Agent-Venus-35BA3B",
+      "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "meta-llama/Meta-Llama-3-8B-Instruct",
+      "facebook/sam3",
+      "facebook/sam-3d-body-dinov3"
+    ]
   }
 ]

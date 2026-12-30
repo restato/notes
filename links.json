@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "LLaDA3.0-Air-Preview — 초안 모델 없이 스스로 검수",
+    "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "124B-A5.5B 비전-언어 모델이 블록 확산 초안과 자기회귀 검증을 같은 가중치로 한다. 일반 과제 3.27배는 제작사 측정, MIT.",
+    "importance": 3
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Xing4.1-Flash — 발표 없이 올라온 285B",
+    "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "285B-A17B, 1M 컨텍스트, BF16 약 572GB. Apache-2.0 태그지만 카드와 해시 확인이 먼저다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-31",
+    "title": "MoonEP — MoE 전문가 부하 균형 라이브러리",
+    "url": "https://github.com/MoonshotAI/MoonEP",
+    "source": "GitHub",
+    "tag": "인프라",
+    "summary": "Moonshot AI의 전문가 병렬 라이브러리. PPU 칩 버전이 열려 NVIDIA 아닌 칩에서 MoE를 돌리는 길이 넓어졌다.",
+    "importance": 2
+  },
+  {
+    "date": "2026-12-31",
+    "title": "neutts-mini-1 — 트렌딩 상위의 음성 합성 모델",
+    "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "12월 15일 공개된 TTS 모델이 트렌딩 8위까지 올랐다. 12월 31일 아침 기준 좋아요 909개.",
+    "importance": 1
+  },
+  {
+    "date": "2026-12-31",
+    "title": "sam3 — 마스크 생성 모델의 꾸준한 인기",
+    "url": "https://huggingface.co/facebook/sam3",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "Meta의 분할 모델이 트렌딩 30위 안에 다시 들었다. 다운로드 86만 건 이상(12월 31일 아침 기준).",
+    "importance": 1
+  },
+  {
     "date": "2026-12-30",
     "title": "MiniCPM-o 5.5 — 듣고 보면서 말하고 도구까지",
     "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
