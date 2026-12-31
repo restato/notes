@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="rv-title rv-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="rv-title">research-visuals 라우팅 구조</title><desc id="rv-desc">검증된 근거를 차트와 타임라인은 HTML과 SVG 코드로, 단면도와 지도는 Nano Banana 3로, 표는 표 그대로 나누어 맡기는 구조</desc>
+<style>.flow-token{animation:move 5s linear infinite}@keyframes move{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(430px);opacity:0}}@media (prefers-reduced-motion:reduce){.flow-token{animation:none;opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a73e8">도구 탐구 · RESEARCH-VISUALS</text>
+<text x="72" y="152" font-size="54" font-weight="700" fill="#1d1d1f" letter-spacing="-1">숫자는 코드로,</text>
+<text x="72" y="224" font-size="54" font-weight="700" fill="#1a73e8" letter-spacing="-1">그림은 모델로</text>
+<text x="72" y="282" font-size="23" fill="#6e6e73">정확해야 하는 것과 그려야 하는 것을</text>
+<text x="72" y="318" font-size="23" fill="#6e6e73">처음부터 나눠 맡긴다</text>
+<line x1="72" y1="372" x2="540" y2="372" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="492" font-size="96" font-weight="700" fill="#1a73e8" letter-spacing="-2">78/80</text>
+<text x="72" y="540" font-size="22" font-weight="700" fill="#1d1d1f">Mermaid 대비 블라인드 비교</text>
+<text x="72" y="574" font-size="20" fill="#6e6e73">구글 자체 평가 · 심사도 AI</text>
+<rect x="620" y="56" width="508" height="80" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="652" y="92" font-size="24" font-weight="700" fill="#1d1d1f">검증된 근거</text>
+<text x="652" y="120" font-size="17" fill="#6e6e73">deep-research가 찾고 확인한 뒤에 시작</text>
+<line x1="874" y1="136" x2="874" y2="162" stroke="#86868b" stroke-width="3"/><path d="M866 154 L874 164 L882 154" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="620" y="166" width="508" height="92" rx="14" fill="#1a73e8"/>
+<text x="652" y="206" font-size="25" font-weight="700" fill="#ffffff">차트 · 타임라인 · 흐름도</text>
+<text x="652" y="236" font-size="17" fill="#d3e3fd">HTML/SVG 코드로 직접 그린다</text>
+<line x1="874" y1="258" x2="874" y2="284" stroke="#86868b" stroke-width="3"/><path d="M866 276 L874 286 L882 276" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="620" y="288" width="508" height="92" rx="14" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5"/>
+<text x="652" y="328" font-size="25" font-weight="700" fill="#1d1d1f">단면도 · 지도 · 일러스트</text>
+<text x="652" y="358" font-size="17" fill="#6e6e73">Nano Banana 3가 그리고 라벨은 HTML로</text>
+<line x1="874" y1="380" x2="874" y2="406" stroke="#86868b" stroke-width="3"/><path d="M866 398 L874 408 L882 398" fill="none" stroke="#86868b" stroke-width="3"/>
+<rect x="620" y="410" width="508" height="92" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/>
+<text x="652" y="450" font-size="25" font-weight="700" fill="#1d1d1f">표는 표 그대로</text>
+<text x="652" y="480" font-size="17" fill="#6e6e73">Markdown/HTML 표를 이미지로 만들지 않는다</text>
+<text x="620" y="556" font-size="19" fill="#6e6e73">텍스트만 달라고 하면 그림 0개에서 멈춘다</text>
+<circle class="flow-token" cx="874" cy="140" r="9" fill="#1a73e8"/>
+</svg>

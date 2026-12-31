@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬 · 노트</title>
+  <meta name="description" content="구글 Gemini 팀이 공개한 research-visuals는 리서치 보고서의 그림을 종류별로 나눠 맡기는 에이전트 스킬이다. 라우팅 규칙, 자체 평가 78/80의 조건, 설치와 주의할 점을 정리한다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/research-visuals-2027-01-01.html">
+  <meta property="og:title" content="숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬">
+  <meta property="og:description" content="구글 Gemini 팀이 공개한 research-visuals는 리서치 보고서의 그림을 종류별로 나눠 맡기는 에이전트 스킬이다. 라우팅 규칙, 자체 평가 78/80의 조건, 설치와 주의할 점을 정리한다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/research-visuals-2027-01-01.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>article.post table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.92rem}article.post th,article.post td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}</style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-research-visuals-2027-01-01.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-research-visuals-2027-01-01.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬 — 노트">
+  <meta name="twitter:title" content="숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬">
+  <meta name="twitter:description" content="구글 Gemini 팀이 공개한 research-visuals는 리서치 보고서의 그림을 종류별로 나눠 맡기는 에이전트 스킬이다. 라우팅 규칙, 자체 평가 78/80의 조건, 설치와 주의할 점을 정리한다.">
+  <meta name="twitter:image:alt" content="숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬 — 노트">
+  <meta property="article:published_time" content="2027-01-01T00:57:00+09:00">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬","description":"구글 Gemini 팀이 공개한 research-visuals는 리서치 보고서의 그림을 종류별로 나눠 맡기는 에이전트 스킬이다. 라우팅 규칙, 자체 평가 78/80의 조건, 설치와 주의할 점을 정리한다.","datePublished":"2027-01-01T00:57:00+09:00","url":"https://notes.restatolabs.com/research-visuals-2027-01-01.html","image":"https://notes.restatolabs.com/images/og-research-visuals-2027-01-01.png","author":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"publisher":{"@type":"Organization","name":"노트","url":"https://notes.restatolabs.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://notes.restatolabs.com/research-visuals-2027-01-01.html"},"inLanguage":"ko-KR"}
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav><a href="index.html#feed">피드</a><a href="explore.html">탐색</a><a href="links.html">링크</a><a href="search.html">검색</a></nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">도구 탐구 · research-visuals <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2027-01-01T00:57:00+09:00">2027년 1월 1일 금요일</time>
+      <h1>숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬</h1>
+<p class="lead">AI에게 보고서를 시키면 글은 그럴듯한데 그림에서 무너지는 경우가 많다. 차트 숫자가 틀리거나, 표를 이미지로 만들어 검색도 복사도 안 되거나, 필요 없는 장식 그림이 잔뜩 붙는다. 구글이 2026년 12월에 공개한 research-visuals는 새 모델이 아니라 이 문제를 다루는 에이전트 스킬이다. 코딩 에이전트가 읽고 따르는 작업 지침 묶음으로, 그림 종류마다 만드는 방법을 다르게 정해 둔 게 핵심이다.</p>
+
+<figure>
+<img src="images/research-visuals.svg" alt="검증된 근거를 차트는 HTML과 SVG 코드로, 단면도와 지도는 Nano Banana 3로, 표는 표 그대로 나누어 맡기는 research-visuals 라우팅 구조도">
+<figcaption>정확해야 하는 그림과 그려야 하는 그림을 처음부터 나눠 맡기는 게 이 스킬의 전부다.</figcaption>
+</figure>
+
+<h2>뭐가 새로운가</h2>
+<p>research-visuals는 Gemini 팀의 DemoLab 저장소에 들어 있는 스킬 중 하나다. 같은 저장소의 deep-research 스킬과 짝을 이룬다. deep-research가 여러 에이전트를 병렬로 띄워 자료를 찾고 원본을 검증해 보고서를 쓰면, research-visuals는 검증이 끝난 근거를 그림으로 바꾼다. 순서가 중요하다. 그림부터 그리는 게 아니라 확인된 내용만 그림으로 옮긴다는 전제가 스킬 설명 첫 줄에 박혀 있다.</p>
+<p>라우팅 규칙은 이렇다.</p>
+<table>
+  <thead><tr><th>그림 종류</th><th>만드는 법</th><th>이유</th></tr></thead>
+  <tbody>
+    <tr><td>차트·정확한 데이터·타임라인·소프트웨어 흐름</td><td>HTML에 인라인 CSS와 SVG로 직접 쓰고 헤드리스 Chrome으로 2배 해상도 캡처</td><td>숫자와 좌표가 코드에 있어 틀릴 여지가 적고, 나중에 고칠 수 있다</td></tr>
+    <tr><td>평면 도식·UI 프레임·분류 체계</td><td>이미지 모델로 스케치만 받아 참고하고, 최종본은 HTML/SVG로 다시 그림</td><td>배치 감각은 빌리되 라벨과 기하는 검증된 값으로 고정</td></tr>
+    <tr><td>단면도·하드웨어·해부도</td><td>Nano Banana 3로 투명 배경 컷아웃을 만들고, 라벨은 HTML로 얹음</td><td>그림은 모델이, 글자는 코드가 맡아 오타와 어긋난 지시선을 줄인다</td></tr>
+    <tr><td>지도·생물·자연과학 일러스트</td><td>Nano Banana 3로 직접 생성, 이미지 안 라벨은 짧게만</td><td>코드로는 그리기 어려운 종류</td></tr>
+    <tr><td>표·스펙 매트릭스</td><td>Markdown/HTML 표 그대로. PNG로 만들지 않음</td><td>검색·복사·접근성을 살린다</td></tr>
+  </tbody>
+</table>
+<p>개수 규칙도 있다. 텍스트만 달라고 하면 그림 0개에서 멈추고, 글이 중심인 주제는 0~2개, 그 외에는 서로 다른 종류로 2~4개다. 같은 차트를 네 장 만드는 게 아니라 종류를 섞으라는 뜻이다. 디자인 방향은 "빼는 쪽"이다. 상자 없는 대상 하나를 크게 놓고, 이해가 깨질 때만 틀을 더한다. 카드 박스, 그라데이션, 그림자, 장식용 알약 배지를 쓰지 말라고 명시돼 있다.</p>
+<p>마지막 단계는 감사다. 완성한 PNG를 전부 열어 철자, 지시선이 가리키는 위치, 화살표 방향, 단위, 잘림을 원본 노트와 대조하고, 한 번 고쳐 보고 안 되면 HTML/SVG로 물러나거나 그림을 버린다. 이미지 모델 그림을 그대로 믿지 않는 절차가 스킬 안에 들어 있는 셈이다.</p>
+
+<h2>78/80이라는 숫자</h2>
+<p>저장소 README에는 성능 수치가 있다. 주제 40개를 두고 deep-research에 research-visuals를 붙인 쪽과, deep-research만 쓰고 Mermaid로 도표를 그린 쪽을 비교했더니 80번의 방향 비교 중 78번(97.5%) 이겼다는 것이다. 텍스트만 달라는 요청에서는 그림을 0개 냈고, DeepSearchQA 부분집합 정확도는 5/5를 유지했다고 한다.</p>
+<p>조건을 같이 읽어야 한다. 이건 구글 자체 평가이고, 심사도 사람이 아니라 Gemini 4 모델이 한 블라인드 멀티모달 심사다. 그러니 97.5%는 "사람이 읽고 좋아한 비율"이 아니고, "차트 숫자가 맞은 비율"은 더더욱 아니다. 비교 상대가 Mermaid 도표라는 점도 감안해야 한다. Mermaid는 구조도는 빠르게 그리지만 보고서용 차트와 일러스트까지 맡기기엔 원래 약한 도구다. 그래도 방향 자체는 납득이 간다. 종류별로 만드는 법을 나누면 Mermaid 하나로 전부 해결하려는 방식보다 나은 그림이 나올 가능성이 높다.</p>
+
+<h2>설치와 사용법</h2>
+<p>스킬 하나만 설치하면 된다. Claude Code, Cursor, Codex, Antigravity 등 스킬 형식을 읽는 에이전트에서 쓸 수 있다.</p>
+<pre><code>npx skills add google-gemini/demolab --skill research-visuals
+
+# 짝인 deep-research까지 같이 쓰려면
+npx skills add google-gemini/demolab --skill deep-research</code></pre>
+<p>설치한 뒤에는 평소대로 리서치 보고서를 시키면 된다. 에이전트가 작업 성격에 맞춰 스킬을 불러 그림 종류와 개수를 정한다. 차트 경로는 이미지 도구나 Gemini API 키가 없어도 동작하는 폴백으로 설계돼 있어, 키가 없으면 HTML/SVG 쪽만으로 진행한다. 단면도·지도 같은 이미지 모델 경로를 쓰려면 Nano Banana 3를 호출할 수 있는 환경이 필요하다.</p>
+<p>결과물은 visuals 폴더에 HTML 원본과 최종 PNG가 함께 남고, 보고서 Markdown에 상대 경로로 그림이 박히며 출처 줄이 붙는다. HTML 원본이 남는다는 게 실무에서는 크다. 숫자 하나가 바뀌면 그림을 처음부터 다시 생성하는 게 아니라 코드를 고쳐 다시 캡처하면 된다.</p>
+
+<h2>주의할 점</h2>
+<ul>
+  <li><strong>공식 지원 제품이 아니다.</strong> README에 명시돼 있다. DemoLab은 Gemini 팀이 만들고 시험한 스킬 모음이지만, 지원 보장이나 취약점 보상 대상이 아니다. 라이선스는 Apache 2.0이라 가져다 고쳐 쓰는 건 자유롭다.</li>
+  <li><strong>이미지 모델 그림은 여전히 틀릴 수 있다.</strong> 단면도의 부품 배치나 지도의 위치는 그럴듯하게 틀리는 종류의 오류가 난다. 스킬의 감사 단계가 이를 줄여 주지만, 발행 전 사람이 여는 확인을 대신하지는 못한다. 특히 라벨을 HTML로 얹는 구조라 글자는 정확해도 그림 자체의 사실성은 별개다.</li>
+  <li><strong>느리다.</strong> 고해상도 이미지 생성은 장당 수십 초가 걸릴 수 있다. 대화형으로 빠르게 주고받는 작업보다, 비동기로 돌리는 심층 리서치 보고서에 맞는 속도다.</li>
+  <li><strong>평가 숫자는 자체 측정이다.</strong> 78/80은 구글 평가, AI 심사, Mermaid 상대라는 조건이 붙는다. 내 보고서에서 같은 비율을 기대하면 안 된다.</li>
+</ul>
+
+<h2>써볼 만한 사람</h2>
+<p>에이전트로 리서치 보고서나 기술 문서를 자주 만드는 사람, 그때마다 차트 숫자와 그림 품질을 손으로 고치고 있는 사람에게 맞는다. 특히 "숫자는 코드로, 그림은 모델로, 표는 표로"라는 라우팅 원칙 자체는 스킬을 설치하지 않아도 자기 작업 지침에 옮겨 적을 만하다. 반대로 짧은 답변 위주로 에이전트를 쓰는 사람에게는 그림 규칙이 오히려 군더더기가 될 수 있는데, 그 경우를 위해 텍스트 요청에서는 그림 0개로 멈추는 규칙이 들어 있다.</p>
+<p>구글이 자기 모델용으로 만든 스킬을 경쟁 에이전트에서도 돌아가는 형식으로 공개했다는 점도 볼 만하다. 스킬이 특정 제품 기능이 아니라 이식 가능한 작업 지침으로 자리 잡고 있다는 신호다.</p>
+
+<p class="news-source">기준: 2027년 1월 1일 확인한 원본 — <a href="https://github.com/google-gemini/demolab">google-gemini/demolab 저장소</a>와 <a href="https://github.com/google-gemini/demolab/blob/main/skills/research-visuals/SKILL.md">research-visuals SKILL.md</a>. 성능 수치는 저장소 README에 실린 구글 자체 평가(주제 40개, Gemini 4 모델 심사) 기준이며 독립 재현 결과가 아니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js" data-repo="restato/notes" data-repo-id="R_kgDOWQg_wg" data-category="Announcements" data-category-id="DIC_kwDOWQg_w84C2M7d" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="ko" data-loading="lazy" crossorigin="anonymous" async></script>
+  </section>
+  </main>
+  <footer><span>© 2027 노트</span><span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span></footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
