@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>서버가 어디 사느냐로 고르세요: MCP stdio와 Streamable HTTP의 경계 · 팁 · 노트</title>
+  <meta name="description" content="MCP 전송은 성능이 아니라 서버 위치로 고릅니다. 내 컴퓨터에서 클라이언트가 띄우는 서버는 stdio, 따로 떠서 여럿이 붙는 서버는 Streamable HTTP입니다. 경계와 주의점을 정리합니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-31-1130.html">
+  <meta property="og:title" content="서버가 어디 사느냐로 고르세요: MCP stdio와 Streamable HTTP의 경계">
+  <meta property="og:description" content="MCP 전송은 성능이 아니라 서버 위치로 고릅니다. 내 컴퓨터에서 클라이언트가 띄우는 서버는 stdio, 따로 떠서 여럿이 붙는 서버는 Streamable HTTP입니다. 경계와 주의점을 정리합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-31-1130.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-31-1130.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-31-1130.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="서버가 어디 사느냐로 고르세요: MCP stdio와 Streamable HTTP의 경계 — 노트">
+  <meta name="twitter:title" content="서버가 어디 사느냐로 고르세요: MCP stdio와 Streamable HTTP의 경계">
+  <meta name="twitter:description" content="MCP 전송은 성능이 아니라 서버 위치로 고릅니다. 내 컴퓨터에서 클라이언트가 띄우는 서버는 stdio, 따로 떠서 여럿이 붙는 서버는 Streamable HTTP입니다. 경계와 주의점을 정리합니다.">
+  <meta name="twitter:image:alt" content="서버가 어디 사느냐로 고르세요: MCP stdio와 Streamable HTTP의 경계 — 노트">
+  <meta property="article:published_time" content="2026-12-31T11:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "서버가 어디 사느냐로 고르세요: MCP stdio와 Streamable HTTP의 경계",
+    "description": "MCP 전송은 성능이 아니라 서버 위치로 고릅니다. 내 컴퓨터에서 클라이언트가 띄우는 서버는 stdio, 따로 떠서 여럿이 붙는 서버는 Streamable HTTP입니다. 경계와 주의점을 정리합니다.",
+    "datePublished": "2026-12-31T11:30:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-31-1130.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-31-1130.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-31-1130.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · MCP <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-31T11:30:00+09:00">2026년 12월 31일 목요일</time>
+      <h1>서버가 어디 사느냐로 고르세요: MCP stdio와 Streamable HTTP의 경계</h1>
+      <p class="lead"><strong>문제:</strong> MCP 서버를 만들 때 stdio와 Streamable HTTP 중 뭘 고를지, 속도나 기능 차이로 고민하기 쉽습니다. 실제로는 질문이 하나입니다. 서버가 내 컴퓨터에서 클라이언트와 함께 뜨는가, 아니면 따로 떠서 주소로 닿는가.</p>
+      <figure>
+        <img src="images/tip-mcp-transport-choice.svg" alt="왼쪽 stdio는 클라이언트가 같은 컴퓨터에서 서버를 자식 프로세스로 띄워 표준 입출력으로 주고받고, 오른쪽 Streamable HTTP는 독립 서버의 단일 엔드포인트에 여러 클라이언트가 POST로 붙는 구조" width="1200" height="675">
+        <figcaption>고르는 기준은 성능이 아니라 서버가 사는 곳입니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 실행 주체로 나누기</h2>
+      <p><strong>stdio</strong>는 로컬 전용입니다. 클라이언트가 서버를 자식 프로세스로 띄우고, 줄 단위 JSON-RPC 메시지를 표준 입력과 표준 출력으로 주고받습니다. 내 파일, 로컬 데이터베이스, 눈앞의 브라우저처럼 같은 컴퓨터에 있는 것을 만지는 서버가 여기 맞습니다. 설정도 실행 명령이 전부라 포트도, 인증 서버도 없습니다.</p>
+      <pre><code>{ "command": "python", "args": ["server.py"],
+   "env": { "API_KEY": "..." } }   // stdio: 명령으로 띄운다</code></pre>
+      <p><strong>Streamable HTTP</strong>는 원격·공유용입니다. 서버가 독립 프로세스로 떠서 단일 엔드포인트(예: <code>https://example.com/mcp</code>)를 열고, 클라이언트는 메시지마다 HTTP POST를 보냅니다. 응답은 JSON 한 덩어리거나, 그 요청 전용 SSE 스트림으로 옵니다. 여러 사람·여러 앱이 한 서버를 나눠 쓰거나, 서버가 다른 머신에 있어야 하면 이쪽입니다.</p>
+      <pre><code>{ "url": "https://example.com/mcp" }  // HTTP: 주소로 붙는다</code></pre>
+
+      <h2>왜 되는지: 메시지는 같고 배달만 다릅니다</h2>
+      <p>공식 스펙에서 전송(transport)은 바인딩, 즉 메시지를 어떻게 포장해 배달하는지의 문제입니다. 도구 호출 같은 프로토콜 의미는 전송과 무관하게 같습니다. 그래서 같은 도구 로직을 두고 로컬 배포는 stdio로, 팀 공유 배포는 HTTP로 여는 식으로 갈아탈 수 있습니다. 반대로 말하면, 로컬 서버를 굳이 HTTP로 열면 얻는 건 없고 지켜야 할 것만 늘어납니다.</p>
+
+      <h2>주의할 점: HTTP로 여는 순간 보안이 생깁니다</h2>
+      <p>stdio 서버는 stdout에 MCP 메시지 외의 것을 쓰면 안 됩니다. 로그는 stderr로 보내세요. <code>print</code> 한 줄이 프로토콜을 깨뜨립니다. HTTP 서버는 Origin 헤더 검증이 필수이고, 로컬에서 돌려도 127.0.0.1에만 바인딩하고 인증을 붙여야 합니다. 안 그러면 방문한 웹페이지가 내 로컬 MCP 서버를 두드리는 DNS 리바인딩 공격에 열립니다. 옛 HTTP+SSE 전송은 폐기됐으니 새 구현에서는 고르지 마세요.</p>
+
+      <p class="news-source">기준: 2026년 12월 31일 확인한 MCP 공식 스펙(<a href="https://modelcontextprotocol.io/specification/draft/basic/transports">전송 개요</a>, <a href="https://modelcontextprotocol.io/specification/draft/basic/transports/streamable-http">Streamable HTTP</a>). 2026-07-28 개정에서 GET 스트림과 프로토콜 세션이 제거됐으므로, 이전 개정 서버와 붙을 때는 호환 방식을 확인하세요.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
