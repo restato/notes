@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>임베딩도 채팅처럼: LiteLLM embedding() 하나로 프로바이더 갈아타기 · 팁 · 노트</title>
+  <meta name="description" content="채팅은 LiteLLM으로 통일했는데 임베딩만 프로바이더 SDK를 따로 쓰고 있다면, embedding() 하나로 맞추세요. 모델 문자열만 바꾸면 되고, 응답 모양도 같습니다. 단, 벡터 공간까지 같아지지는 않습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2026-12-31-1452.html">
+  <meta property="og:title" content="임베딩도 채팅처럼: LiteLLM embedding() 하나로 프로바이더 갈아타기">
+  <meta property="og:description" content="채팅은 LiteLLM으로 통일했는데 임베딩만 프로바이더 SDK를 따로 쓰고 있다면, embedding() 하나로 맞추세요. 모델 문자열만 바꾸면 되고, 응답 모양도 같습니다. 단, 벡터 공간까지 같아지지는 않습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2026-12-31-1452.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-31-1452.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2026-12-31-1452.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="임베딩도 채팅처럼: LiteLLM embedding() 하나로 프로바이더 갈아타기 — 노트">
+  <meta name="twitter:title" content="임베딩도 채팅처럼: LiteLLM embedding() 하나로 프로바이더 갈아타기">
+  <meta name="twitter:description" content="채팅은 LiteLLM으로 통일했는데 임베딩만 프로바이더 SDK를 따로 쓰고 있다면, embedding() 하나로 맞추세요. 모델 문자열만 바꾸면 되고, 응답 모양도 같습니다. 단, 벡터 공간까지 같아지지는 않습니다.">
+  <meta name="twitter:image:alt" content="임베딩도 채팅처럼: LiteLLM embedding() 하나로 프로바이더 갈아타기 — 노트">
+  <meta property="article:published_time" content="2026-12-31T14:52:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "임베딩도 채팅처럼: LiteLLM embedding() 하나로 프로바이더 갈아타기",
+    "description": "채팅은 LiteLLM으로 통일했는데 임베딩만 프로바이더 SDK를 따로 쓰고 있다면, embedding() 하나로 맞추세요. 모델 문자열만 바꾸면 되고, 응답 모양도 같습니다. 단, 벡터 공간까지 같아지지는 않습니다.",
+    "datePublished": "2026-12-31T14:52:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2026-12-31-1452.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2026-12-31-1452.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2026-12-31-1452.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · LiteLLM <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2026-12-31T14:52:00+09:00">2026년 12월 31일 목요일</time>
+      <h1>임베딩도 채팅처럼: LiteLLM embedding() 하나로 프로바이더 갈아타기</h1>
+      <p class="lead"><strong>문제:</strong> 채팅 호출은 LiteLLM으로 통일해 두고, 임베딩만 OpenAI·Cohere·Voyage SDK를 각각 붙여 둔 코드가 흔합니다. 임베딩 모델을 바꿔 비교하려 할 때마다 호출 코드와 응답 파싱을 다시 손대야 합니다.</p>
+      <figure>
+        <img src="images/tip-litellm-embedding-unified.svg" alt="텍스트 목록이 embedding() 한 곳으로 들어가고, 모델 문자열만 바꾸면 OpenAI·Cohere·Voyage 등 프로바이더가 갈리며, 응답은 data 배열의 embedding과 usage로 같은 모양으로 돌아오는 구조" width="1200" height="675">
+        <figcaption>바뀌는 건 모델 문자열 하나, 호출과 응답 모양은 그대로입니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: embedding() 하나로 부르기</h2>
+      <p><code>litellm.embedding()</code>은 채팅의 <code>completion()</code>과 같은 자리입니다. 필수 인자는 <code>model</code>과 <code>input</code> 둘뿐이고, <code>input</code>에 문자열 목록을 넘기면 한 번의 요청으로 여러 개를 임베딩합니다. 비동기가 필요하면 같은 모양의 <code>aembedding()</code>을 쓰면 됩니다.</p>
+      <pre><code>from litellm import embedding
+
+resp = embedding(
+    model="text-embedding-3-small",   # 여기를 "voyage/voyage-3.5" 등으로 교체
+    input=["문서 조각 1", "문서 조각 2"],
+)
+vectors = [d["embedding"] for d in resp.data]  # 입력 순서대로 index가 붙음
+print(resp.usage)  # prompt_tokens / total_tokens</code></pre>
+      <p>프로바이더 구분은 모델 문자열의 접두사가 맡습니다. <code>voyage/...</code>, <code>cohere/...</code>처럼 붙이면 해당 프로바이더로 라우팅되고, OpenAI 호환 서버(자체 서빙 등)는 <code>openai/&lt;모델명&gt;</code>에 <code>api_base</code>를 함께 주면 됩니다. 프록시를 쓴다면 같은 모델을 설정에 등록해 두고 <code>/embeddings</code> 엔드포인트로 부르는 것도 같은 인터페이스입니다.</p>
+
+      <h2>왜 되는지: 공통 모양으로 번역하고, 나머지는 그대로 넘깁니다</h2>
+      <p>LiteLLM이 프로바이더마다 다른 요청·응답 형식을 OpenAI 임베딩 API 모양(<code>data[].embedding</code>, <code>index</code>, <code>usage</code>)으로 맞춰 돌려주기 때문입니다. 공통 인자가 아닌 값은 프로바이더 전용 파라미터로 보고 요청 본문에 그대로 실어 보냅니다. 그래서 Cohere의 <code>input_type="search_document"</code> 같은 구분(문서용·질의용 임베딩을 나누는 모델에서 중요합니다)도 같은 호출에 얹을 수 있습니다. 차원 수를 줄이는 <code>dimensions</code>도 공통 인자로 있지만, 실제로 먹는 모델은 정해져 있습니다(아래 주의).</p>
+
+      <h2>주의할 점: 호출이 같다고 벡터가 호환되지는 않습니다</h2>
+      <p>모델을 바꾸면 벡터 공간 자체가 달라집니다. 차원이 우연히 같아도 기존 인덱스의 벡터와 섞어 검색하면 결과가 무의미해지니, 교체할 때는 전체 재임베딩이 전제입니다. <code>dimensions</code>는 OpenAI/Azure의 text-embedding-3 이후 모델에서만 지원된다고 문서가 못 박고 있어, 다른 프로바이더에서는 각자 문서의 지원 범위를 확인해야 합니다. 빈 문자열 입력은 허용되지 않고, 입력 토큰 상한도 모델마다 다릅니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 31일 확인한 LiteLLM 공식 문서(<a href="https://docs.litellm.ai/docs/embedding/supported_embedding">/embeddings</a>, <a href="https://docs.litellm.ai/docs/providers/voyage">Voyage AI</a>). 지원 모델과 전용 파라미터는 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2026 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
