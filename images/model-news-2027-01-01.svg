@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="mn-title mn-desc" data-motion-mode="loop" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="mn-title">42B인데 켜지는 건 4.4B: Agnes 3.1 Flash</title>
+<desc id="mn-desc">Agnes 3.1 Flash는 언어 모델 약 42B 중 토큰당 약 4.4B가 활성화되고, 20B n-gram 임베딩 표는 호스트 메모리에 머문다. GPU 메모리 약 84GB, 컨텍스트 1M, Apache-2.0.</desc>
+<style>:root{--motion-total:5000ms}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}[data-motion-decorative]{display:none !important}}@media print{[data-motion-decorative]{display:none !important}}.dot{animation:flow 5s linear infinite}@keyframes flow{0%{transform:translate(0,0);opacity:0}15%{opacity:1}70%{transform:translate(0,-190px);opacity:1}88%{transform:translate(0,-190px);opacity:0}100%{transform:translate(0,-190px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#7c3aed">MODEL NEWS · 2027-01-01 · AGNES 3.1 FLASH</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">42B인데 켜지는 건</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1"><tspan fill="#7c3aed">4.4B</tspan>뿐이다</text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">전문가 256개 중 8개만 골라 쓰고</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">큰 임베딩 표는 호스트 메모리에 둔다</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1d1d1f">1M</text>
+<text x="72" y="532" font-size="21" fill="#6e6e73">토큰 컨텍스트 설정 한계 · 카드 기준</text>
+<text x="72" y="600" font-size="19" fill="#aeaeb2">GPU 약 84GB · 호스트 RAM 약 41GB · Apache-2.0</text>
+<rect x="650" y="130" width="450" height="150" rx="22" fill="#7c3aed"/>
+<text x="875" y="188" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">GPU · 약 84GB</text>
+<text x="875" y="230" text-anchor="middle" font-size="21" fill="#e9e2fb">언어 모델 42B · 토큰당 4.4B 활성</text>
+<circle cx="875" cy="470" r="11" fill="#7c3aed" data-motion-decorative="true" class="dot"/>
+<path d="M875 450 L875 300" stroke="#d8ccf5" stroke-width="3" stroke-dasharray="7 7"/>
+<rect x="650" y="470" width="450" height="130" rx="22" fill="#f5f5f7"/>
+<text x="875" y="522" text-anchor="middle" font-size="26" font-weight="700" fill="#1d1d1f">호스트 메모리 · 약 41GB</text>
+<text x="875" y="562" text-anchor="middle" font-size="21" fill="#6e6e73">20B n-gram 임베딩 표가 머무는 곳</text>
+</svg>

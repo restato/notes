@@ -1,5 +1,50 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Agnes 3.1 Flash — 42B 중 4.4B만 켜지는 비전-언어 모델",
+    "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "전문가 256개 중 8개를 쓰고 20B 임베딩 표는 호스트 메모리에 둔다. 1M 컨텍스트, Apache-2.0.",
+    "importance": 3
+  },
+  {
+    "date": "2027-01-01",
+    "title": "River-1 Base — 가중치 5.32TB의 2.66T 베이스 모델",
+    "url": "https://huggingface.co/riverai-org/River-1-Base",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "활성 52.8B, 1M 컨텍스트 사전학습 체크포인트. 채팅용이 아니라 파인튜닝 재료다.",
+    "importance": 2
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Agnes 3.1 Pro — Flash의 큰 형제, 라이선스는 자체 약관",
+    "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "147B 중 8.3B 활성, GPU 약 345GB 구성. Flash와 달리 Apache-2.0이 아니다.",
+    "importance": 2
+  },
+  {
+    "date": "2027-01-01",
+    "title": "DreamLite2 — 0.39B로 생성과 편집을 한 번에",
+    "url": "https://huggingface.co/ByteDance/DreamLite2",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "온디바이스 이미지 생성·편집 모델, 모바일판은 4단계. CC BY-NC 4.0이라 상용은 불가.",
+    "importance": 2
+  },
+  {
+    "date": "2027-01-01",
+    "title": "DreamLite2 논문 — 하이브리드 확산 트랜스포머",
+    "url": "https://arxiv.org/abs/2612.12225",
+    "source": "arXiv",
+    "tag": "논문",
+    "summary": "모바일에서 생성과 편집을 함께 하는 작은 확산 모델의 설계와 평가.",
+    "importance": 1
+  },
+  {
     "date": "2026-12-31",
     "title": "LLaDA3.0-Air-Preview — 초안 모델 없이 스스로 검수",
     "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",

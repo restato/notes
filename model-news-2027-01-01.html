@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>모델 뉴스 · 2027년 1월 1일 · 노트</title>
+  <meta name="description" content="Agnes AI가 언어 모델 42B 중 토큰당 4.4B만 켜지는 비전-언어 모델 Agnes 3.1 Flash를 Apache-2.0으로 열었습니다. GPU와 호스트 메모리를 나눠 쓰는 구조를 봅니다.">
+  <meta name="difficulty" content="입문">
+  <link rel="canonical" href="https://notes.restatolabs.com/model-news-2027-01-01.html">
+  <meta property="og:title" content="42B인데 켜지는 건 4.4B: Agnes 3.1 Flash">
+  <meta property="og:description" content="Agnes AI가 언어 모델 42B 중 토큰당 4.4B만 켜지는 비전-언어 모델 Agnes 3.1 Flash를 Apache-2.0으로 열었습니다. GPU와 호스트 메모리를 나눠 쓰는 구조를 봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/model-news-2027-01-01.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-model-news-2027-01-01.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-model-news-2027-01-01.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="42B인데 켜지는 건 4.4B: Agnes 3.1 Flash">
+  <meta name="twitter:title" content="42B인데 켜지는 건 4.4B: Agnes 3.1 Flash">
+  <meta name="twitter:description" content="Agnes AI가 언어 모델 42B 중 토큰당 4.4B만 켜지는 비전-언어 모델 Agnes 3.1 Flash를 Apache-2.0으로 열었습니다. GPU와 호스트 메모리를 나눠 쓰는 구조를 봅니다.">
+  <meta name="twitter:image:alt" content="42B인데 켜지는 건 4.4B: Agnes 3.1 Flash">
+  <meta property="article:published_time" content="2027-01-01T08:30:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "42B인데 켜지는 건 4.4B: Agnes 3.1 Flash",
+    "description": "Agnes AI가 언어 모델 42B 중 토큰당 4.4B만 켜지는 비전-언어 모델 Agnes 3.1 Flash를 Apache-2.0으로 열었습니다. GPU와 호스트 메모리를 나눠 쓰는 구조를 봅니다.",
+    "datePublished": "2027-01-01",
+    "url": "https://notes.restatolabs.com/model-news-2027-01-01.html",
+    "image": "https://notes.restatolabs.com/images/og-model-news-2027-01-01.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/model-news-2027-01-01.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">모델 뉴스 · Hugging Face <span class="difficulty difficulty-intro">입문</span></p>
+      <time datetime="2027-01-01T08:30:00+09:00">2027년 1월 1일 금요일</time>
+      <h1>42B인데 켜지는 건 4.4B: Agnes 3.1 Flash</h1>
+      <p class="lead">새해 첫날 트렌딩에서 새로 올라온 모델 중 가장 손에 잡히는 건 Agnes AI의 3.1 Flash입니다. 언어 모델은 약 42B인데 토큰 하나를 만들 때 실제로 켜지는 건 약 4.4B뿐이에요. 대신 20B짜리 임베딩 표를 GPU가 아닌 호스트 메모리에 따로 둡니다. 오늘은 이 나눠 담는 구조가 실제로 무엇을 아끼고 무엇을 요구하는지 보고, 같은 날 올라온 2.66T 베이스 모델과 0.39B 이미지 모델을 뒤에 붙입니다.</p>
+
+      <h2>오늘의 헤드라인</h2>
+      <h3><a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Flash">Agnes-AI/Agnes-3.1-Flash</a></h3>
+      <p class="news-meta">언어 모델 약 42B, 토큰당 활성 약 4.4B · 비전-언어 MoE, 1M 컨텍스트 · GPU 약 84GB + 호스트 RAM 약 41GB · Apache-2.0 · 12월 31일 공개</p>
+
+      <p>MoE(Mixture of Experts)는 모델 안에 전문가 네트워크를 여럿 두고 토큰마다 몇 개만 골라 쓰는 구조입니다. Agnes 3.1 Flash는 층마다 전문가가 256개 있고 그중 8개와 항상 켜지는 공유 전문가 하나를 씁니다. 그래서 전체 크기는 42B여도 한 토큰의 계산량은 4.4B급이에요. 여기에 층 구조도 섞었습니다. 네 층 중 세 층은 고정 크기 상태만 유지하는 선형 어텐션(Gated DeltaNet), 한 층은 2,048토큰 예산 안에서 골라 보는 희소 어텐션이라, 컨텍스트가 길어져도 KV 캐시가 같은 속도로 불어나지 않습니다. 설정 한계는 1,048,576토큰이지만 카드 스스로 모든 길이와 모달리티 조합을 검증한 건 아니라고 적어 뒀어요.</p>
+
+      <figure>
+        <img src="images/model-news-2027-01-01.svg" alt="Agnes 3.1 Flash의 메모리 배치. 언어 모델 42B 중 토큰당 4.4B가 활성화되며 GPU 약 84GB를 쓰고, 20B n-gram 임베딩 표 약 41GB는 호스트 메모리에 머문다. 컨텍스트 설정 한계 1M, Apache-2.0." width="1200" height="675">
+        <figcaption>GPU에 다 올리지 않습니다. 큰 임베딩 표는 호스트 메모리에 두고 필요할 때 꺼내 써요.</figcaption>
+      </figure>
+
+      <p>눈에 띄는 부품은 n-gram 임베딩 표입니다. 두세 토큰 묶음을 색인으로 삼는 1,000만 개 항목, 20B 파라미터짜리 표가 두 번째 층에 신호를 보태는데, 이 표는 서빙 스택이 CPU 메모리에 둡니다. 덕분에 BF16 가중치 전체는 약 127GB지만 GPU 메모리는 약 84GB면 되고, 180GB 카드 한 장이나 80GB 카드 두 장 구성이 문서화된 경로예요. 대신 서버 RAM에 약 41GB를 따로 잡아야 합니다. GPU 메모리가 비싸고 RAM이 상대적으로 싼 환경에서는 합리적인 교환이지만, 호스트 메모리가 빠듯한 노드에서는 그대로 병목이 됩니다.</p>
+
+      <p>성능 숫자는 제작사 발표입니다. 자체 하네스로 잰 DeepSWE 1.1 73.5, HLE-Diamond 23.8, GPQA-Diamond 85.9를 내놓았고, 비교 모델 수치는 Artificial Analysis 등 공개 리더보드에서 가져왔어요. 카드도 하네스와 프롬프트, 예산이 달라 비교는 참고용이라고 밝힙니다. 그러니 "코딩에서 앞선다"보다 "활성 4.4B급에서 이 정도 표를 냈다"로 읽는 게 맞고, 독립 재현은 아직 없습니다. 강조 언어는 영어와 중국어라 한국어 품질은 카드만으로 알 수 없어요.</p>
+
+      <p>써볼 가치는 조건부로 있습니다. Apache-2.0이라 상용 검토의 첫 관문은 통과하고, 이미지·비디오 입력과 도구 호출, 추론 강도 조절이 한 모델에 들어 있어 에이전트 실험용으로는 구성이 좋습니다. 다만 커스텀 코드(trust_remote_code)를 켜야 하고 vLLM은 0.36 나이틀리 이상에 동봉 플러그인이 필요합니다. 코드를 먼저 읽고, 8K 컨텍스트 같은 작은 설정으로 시작하라는 카드의 안내 그대로 가는 게 안전해요.</p>
+
+      <p class="news-source">기준: 2027년 1월 1일 아침 확인한 <a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Flash">모델 카드</a>. 벤치마크는 제작사 발표 기준이며 측정 조건은 본문에 적었습니다.</p>
+
+      <h2>주목할 새 모델</h2>
+      <h3><a href="https://huggingface.co/riverai-org/River-1-Base">riverai-org/River-1-Base</a></h3>
+      <p class="news-meta">전체 2.66T, 활성 52.8B MoE 베이스 모델 · 1M 컨텍스트 · 가중치 5.32TB · 자체 라이선스 · 12월 31일 공개</p>
+      <p>같은 날 정반대 끝도 올라왔습니다. River-1 Base는 15.42T 토큰으로 학습한 2.66T 파라미터 사전학습 체크포인트예요. 지시 튜닝이 안 된 베이스 모델이라 채팅용이 아니라 파인튜닝과 평가의 재료입니다. 가중치만 5.32TB, 임베딩 표 두 개 약 469GB를 호스트 DRAM에 두고 나머지를 전문가 병렬 16장으로 나누는 구성이 문서화돼 있어요. 오늘 헤드라인과 마찬가지로 큰 표를 CPU 쪽에 두는 설계가 반복되는데, 이쪽은 규모가 달라 사실상 전용 클러스터가 전제입니다. 라이선스도 자체 약관이라 상용 사용은 원문을 읽어야 합니다.</p>
+
+      <h3><a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Pro">Agnes-AI/Agnes-3.1-Pro</a></h3>
+      <p class="news-meta">언어 모델 약 147B, 활성 약 8.3B · 1M 컨텍스트 · GPU 약 345GB, 호스트 RAM 약 100GB · 자체 라이선스 · 12월 31일 공개</p>
+      <p>Flash의 큰 형제입니다. 전문가 512개 중 10개를 쓰고, 중간 층 묶음을 반복 적용해 파라미터를 늘리지 않고 깊이를 더하는 구조예요. 제작사 표에서는 DeepSWE 1.1 79.6, GPQA-Diamond 94.4를 주장하지만 역시 자체 평가와 공개 수치의 혼합입니다. 80GB 카드 여덟 장이 기준 구성이고 라이선스는 Apache-2.0이 아닌 자체 약관이라, Flash와 달리 도입 검토에서 라이선스부터 갈립니다. 두 모델을 같이 낸 덕에 같은 계열에서 크기와 라이선스를 맞바꾸는 선택지가 생긴 셈이에요.</p>
+
+      <h3><a href="https://huggingface.co/ByteDance/DreamLite2">ByteDance/DreamLite2</a></h3>
+      <p class="news-meta">0.39B 확산 트랜스포머 · 생성과 편집 통합, 모바일판 4단계 · CC BY-NC 4.0 · 12월 30일 공개</p>
+      <p>작은 쪽에서는 바이트댄스의 DreamLite2가 볼 만합니다. 0.39B 확산 모델 하나로 텍스트-이미지 생성과 지시 기반 편집, 여러 참조 이미지 합성을 묶었고, 증류한 모바일판은 가이던스 없이 4단계만으로 그립니다. 온디바이스를 노린 설계라 서버 GPU 없이 도는 이미지 편집이 어디까지 되는지가 관전 포인트예요. 다만 라이선스가 CC BY-NC 4.0이라 상용 사용은 안 됩니다. 연구와 개인 실험용으로 읽어야 해요.</p>
+
+      <h2>짧게 보는 소식</h2>
+      <ul>
+        <li><strong>TinyASR·MiniCPM-o 5.5</strong> — 연말에 다룬 두 모델이 1월 1일 아침 트렌딩 1위와 2위를 지키고 있습니다. 라이선스 전환과 Apache-2.0 공개의 여파가 이어지는 중이에요.</li>
+        <li><strong>Qwen4-35B-A3B</strong> — 트렌딩 3위, 좋아요 12,667개(1월 1일 아침 기준). 파생 GGUF까지 합치면 생태계 중심이라는 표현이 과장이 아닙니다.</li>
+        <li><strong>Neutrino-2</strong> — FermionResearch의 루프형 모델이 트렌딩 4위까지 올라왔습니다. 애플 실리콘과 엣지 실행을 내세우는 쪽이라 로컬 에이전트 흐름과 맞물려 봐야 해요.</li>
+      </ul>
+
+      <h2>오늘의 한줄평</h2>
+      <p>새해 첫 모델 뉴스는 크기 자랑이 아니라 배치의 문제였습니다. 무엇을 GPU에 올리고 무엇을 호스트에 둘지, 토큰마다 몇 개만 켤지. 2.66T와 0.39B가 같은 날 올라와도 질문은 같습니다. 내 하드웨어에 어떻게 나눠 담을 것인가요.</p>
+
+      <p class="news-source">수치는 2027년 1월 1일 아침 확인 기준 스냅샷이며, 벤치마크는 본문에 표시한 대로 제작사 발표 기준입니다. 상세 스펙과 라이선스는 각 모델 페이지에서 확인하세요.</p>
+    </article>
+
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2027 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

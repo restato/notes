@@ -628,5 +628,40 @@
       "facebook/sam3",
       "facebook/sam-3d-body-dinov3"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "models": [
+      "TelegramMessenger/TinyASR",
+      "openbmb/MiniCPM-o-5_5",
+      "Qwen/Qwen4-35B-A3B",
+      "FermionResearch/Neutrino-2",
+      "sand-ai/MAGI-2",
+      "meta-models/Muse-Glimmer-1.5-30B",
+      "neuphonic/neutts-mini-1",
+      "inclusionAI/Ling-3.3-flash",
+      "unsloth/Qwen4-35B-A3B-GGUF",
+      "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "zai-org/GLM-5.4",
+      "Lightricks/LTX-2.5",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "facebook/stem-fission",
+      "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "tencent/Hy4.1-flash",
+      "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "black-forest-labs/flux-3-image-klein-comfy",
+      "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "inclusionAI/Agent-Venus-35BA3B",
+      "vllm-sr/mobius-1-flash",
+      "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "LoyalAI/loyal-6gb",
+      "facebook/sam-3d-body-dinov3",
+      "Agnes-AI/Agnes-3.1-Flash",
+      "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "meta-llama/Meta-Llama-3-8B-Instruct"
+    ]
   }
 ]
