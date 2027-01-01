@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>월간 회고 · 2026년 12월 · 노트</title>
+  <meta name="description" content="12월 한 달, 에이전트 자율성은 넓어지고 통제 장치가 같이 붙었으며 모델은 활성 파라미터를 줄이는 쪽으로 움직였습니다. 세 갈래 흐름과 1월에 지켜볼 것을 정리했습니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/retro-2026-12.html">
+  <meta property="og:title" content="12월 회고: 에이전트는 더 멀리 가고, 모델은 더 작아졌다">
+  <meta property="og:description" content="12월 한 달, 에이전트 자율성은 넓어지고 통제 장치가 같이 붙었으며 모델은 활성 파라미터를 줄이는 쪽으로 움직였습니다. 세 갈래 흐름과 1월에 지켜볼 것을 정리했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/retro-2026-12.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-retro-2026-12.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-retro-2026-12.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="12월 회고: 에이전트는 더 멀리 가고, 모델은 더 작아졌다 — 노트">
+  <meta name="twitter:title" content="12월 회고: 에이전트는 더 멀리 가고, 모델은 더 작아졌다">
+  <meta name="twitter:description" content="12월 한 달, 에이전트 자율성은 넓어지고 통제 장치가 같이 붙었으며 모델은 활성 파라미터를 줄이는 쪽으로 움직였습니다. 세 갈래 흐름과 1월에 지켜볼 것을 정리했습니다.">
+  <meta name="twitter:image:alt" content="12월 회고: 에이전트는 더 멀리 가고, 모델은 더 작아졌다 — 노트">
+  <meta property="article:published_time" content="2027-01-01T09:58:42+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "12월 회고: 에이전트는 더 멀리 가고, 모델은 더 작아졌다",
+    "description": "12월 한 달, 에이전트 자율성은 넓어지고 통제 장치가 같이 붙었으며 모델은 활성 파라미터를 줄이는 쪽으로 움직였습니다. 세 갈래 흐름과 1월에 지켜볼 것을 정리했습니다.",
+    "datePublished": "2027-01-01",
+    "url": "https://notes.restatolabs.com/retro-2026-12.html",
+    "image": "https://notes.restatolabs.com/images/og-retro-2026-12.png",
+    "author": {"@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/"},
+    "publisher": {"@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/"},
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://notes.restatolabs.com/retro-2026-12.html"},
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">월간 회고 · 2026년 12월 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2027-01-01T09:58:42+09:00">2027년 1월 1일 금요일</time>
+      <h1>12월 회고: 에이전트는 더 멀리 가고, 모델은 더 작아졌다</h1>
+      <p class="lead">이 블로그는 12월 12일에 시작했으니, 첫 회고는 딱 20일치입니다. 그 20일 동안 모델 뉴스 20편, 팁 56편, 스택 노트 14편을 포함해 148편이 올라갔습니다. 양보다 방향이 궁금해서 한 달치를 다시 훑어보니, 흐름은 세 갈래로 모입니다. 에이전트는 더 멀리 가게 됐고, 모델은 더 작게 켜지는 쪽으로 움직였고, 평가는 답 하나에서 궤적 전체로 옮겨 갔습니다.</p>
+
+      <figure>
+        <img src="images/retro-2026-12.svg" alt="12월의 세 갈래 흐름. 에이전트 자율성이 넓어지며 통제 장치가 같이 붙었고, 모델은 활성 파라미터를 줄이고 루프와 캐시로 속도를 냈으며, 평가는 답 하나에서 세션과 궤적 전체로 옮겨 갔다">
+        <figcaption>자율성, 작은 모델, 궤적 평가 — 12월을 관통한 세 갈래입니다.</figcaption>
+      </figure>
+
+      <h2>1. 자율성은 넓어졌고, 상한이 같이 왔다</h2>
+      <p>12월 스택 노트 제목만 이어 붙여도 이야기가 됩니다. "패치 릴리스가 패치가 아닐 때"(12월 14일), "기본값이 조용히 바뀌는 주"(12월 21일), "스스로 도는 범위가 넓어진 주"(12월 28일). 한 달 내내 같은 긴장이 반복됐어요. 에이전트가 혼자 도는 범위는 넓어지는데, 그 범위를 정하는 숫자는 대부분 기본값으로 주어졌습니다.</p>
+      <p>Hermes Agent는 v1.1.0에서 목표 실행 상한이 250턴까지 늘고 플러그인 자동 업데이트와 다음 프롬프트 제안이 기본으로 켜졌고, 며칠 뒤 v1.1.2는 PR 343개가 들어간 "패치라기엔 너무 큰" 릴리스로 반복 작업 제안과 메모리 변경 검토를 얹었습니다. OpenClaw는 하루 단위 릴리스를 이어 가며 실패한 자동화를 스스로 고치는 자기수리(2026.12.21)를 내놨고, 동시에 플러그인이 대화에 닿는 길은 명시적 권한으로 좁혔습니다(2026.12.23). Claude Code는 Opus·Sonnet 5.6을 기본 모델로 바꾸면서 저장해 둔 effort 설정을 넘겨주지 않았습니다.</p>
+      <p>반대편에서는 통제 장치가 같은 속도로 붙었습니다. Langfuse는 MCP 도구 호출에도 가드레일을 걸 수 있게 됐고(v4.104), LiteLLM은 가상 키에 허용 IP를 걸고 비용 계산의 기본값까지 바꿨습니다(1.116.0). 자율성과 통제가 따로 노는 게 아니라 한 세트로 배송되는 것, 그게 12월 도구 릴리스의 모양입니다. 그래서 업그레이드 점검 질문도 바뀌어야 합니다. "새 기능이 뭔가"보다 "이제 혼자 어디까지 도는가, 멈추는 장치는 어디 있는가"를 먼저 묻는 쪽으로요.</p>
+
+      <h2>2. 모델은 커지는 대신, 켜지는 부분만 작아졌다</h2>
+      <p>모델 뉴스의 헤드라인 숫자는 여전히 컸습니다. GLM-5.4는 754B 가중치를 열었지만 용량이 780GB였고, MAGI-2는 482B인데 상업 사용은 별도 계약이었습니다. "열었다"와 "쓸 수 있다" 사이의 간극이 라이선스와 하드웨어 양쪽에서 벌어진 달이었어요. 반대로 Ling-3.3-flash처럼 같은 560B에서 점수를 올리고 MIT로 연 경우도 있어서, 이제 모델을 고를 때 라이선스 한 줄이 벤치마크 몇 점보다 먼저인 상황이 됐습니다.</p>
+      <p>실제로 손이 간 쪽은 반대 방향이었습니다. Mistral 5 Nano는 95B 중 토큰당 6.7B만 켜지고, Hy4.1 Flash는 220B 중 12B만 켜집니다. 전체 크기가 아니라 활성 파라미터가 비용과 속도를 정한다는 MoE의 상식이 헤드라인이 된 거죠. 여기에 구조 실험이 겹쳤습니다. ZAYA1.5는 초안 일곱 개를 쓰고 같은 패스에서 검수해 스스로를 두 배 빠르게 만들었고, Dory2.0은 같은 4B를 네 번 돌리는 루프 조절을, LLaDA3.0-Air는 초안 모델 없이 3.27배를 내세웠습니다. 파라미터를 늘리는 대신 같은 계산을 더 영리하게 쓰는 경쟁입니다.</p>
+      <p>서빙 쪽도 같은 방향입니다. vLLM v0.36.0은 KV 캐시까지 FP8·NVFP4로 줄이는 길을 열었고, 팁에서는 프리픽스 캐싱 순서 하나로 재계산을 줄이는 법을 다뤘습니다. 코딩 에이전트 토큰이 코드 작성이 아니라 파일 읽기와 재처리에서 샌다는 분석까지 합치면, 12월의 비용 이야기는 하나로 모입니다. 모델을 키우는 것보다, 이미 낸 계산을 버리지 않는 게 싸다.</p>
+      <p>조용히 자리 잡은 또 한 갈래는 "답을 쓰지 않는 모델"입니다. Cloudflare clef-2와 Jev, Gemini Decision 2까지, 생성 대신 확률만 내놓는 결정 전용 모델이 평가와 라우팅에서 존재감을 키웠습니다. 한국어 판단 근거가 아직 얇다는 게 남은 숙제예요.</p>
+
+      <h2>3. 평가는 답 하나에서 궤적 전체로</h2>
+      <p>12월 중반에 몰린 글들이 이 흐름을 만들었습니다. Uber의 에이전트 지표 3부작은 스킬 5,000개 규모에서 프롬프트가 아니라 운영이 문제라는 것, 답만 채점하면 속으니 trajectory(실행 궤적)와 블라인드 A/B로 재야 한다는 것, 비용은 결과 기준으로 나눠 봐야 한다는 것을 차례로 짚었습니다. 가드레일·레드팀·벤치마크가 서로 다른 일이라는 지도 글과 promptfoo·garak·Inspect AI 비교도 같은 주에 나왔고요.</p>
+      <p>도구도 따라 움직였습니다. Langfuse의 평가 단위가 턴에서 세션 전체로 넓어진 게 대표적입니다. 에이전트가 수백 턴을 혼자 도는 시대에는 마지막 답 하나만 채점해서는 중간에 어디서 틀어졌는지 알 수 없으니, 평가가 궤적을 따라가는 건 순서가 맞는 이동입니다. SkillNet이 스킬을 쌓지 말고 그래프로 연결해 평가하자는 제안, Anthropic 그림자 기업과 METR 감사에서 본 "지시의 3%만 사람이 한다"는 숫자도 같은 질문으로 돌아옵니다. 사람이 개입하는 비율이 줄수록, 개입 없이 검증하는 장치가 먼저 갖춰져야 합니다.</p>
+
+      <h2>스택 바깥으로 넓힌 달</h2>
+      <p>12월 24일에는 평소 스택이 닿지 않는 칸들을 한 번에 열어 봤습니다. 에이전트 메모리(Mem0), 샌드박스(E2B), 브라우저 조작(Browser Use), 음성 에이전트(LiveKit Agents), 내구성 실행(Temporal), MCP 서버 제작(FastMCP)까지 여섯 개 소개 글과 메모리·AI 데이터베이스 비교 두 편이 나왔습니다. 결론은 아직 내리지 않았습니다. 소개 글을 먼저 써서 판단 재료로 두고, 실제로 쓸 것만 워치리스트에 올리는 순서예요. 같은 달에 OpenClaw와 PaddleOCR-VL-1.8은 워치리스트에 새로 들어갔고, MCP는 허브 페이지를 따로 만들 만큼 상시 주제로 자리 잡았습니다.</p>
+      <p>한국어 기준을 세우는 작업도 시작했습니다. STT 비교에서는 영어 순위를 버리고 한국어 CER로 다시 골랐더니 상황마다 1위가 달랐고, 결정 모델 글에서는 한국어 근거가 비어 있다는 것 자체를 기록했습니다. 글로벌 벤치마크 순위를 그대로 가져오지 않는 게 이 블로그의 기준으로 굳어지는 중입니다.</p>
+
+      <h2>1월에 지켜볼 것</h2>
+      <ul>
+        <li><strong>자율성의 상한이 기본값으로 굳는가.</strong> 목표 턴 수, 자동 업데이트, 제안 기능처럼 비용이 걸린 기본값이 다음 릴리스에서도 같은 방향인지, 아니면 되돌리는 변경이 나오는지 봅니다.</li>
+        <li><strong>결정 모델의 한국어 근거.</strong> 확률만 내놓는 모델이 평가·라우팅에 실제로 붙으려면 한국어 측정값이 필요합니다. 근거가 생기는지, 여전히 비어 있는지가 판단 기준입니다.</li>
+        <li><strong>작은 모델의 로컬 실행.</strong> 1.1B 음성 모델, 6GB에 들어가는 27B처럼 로컬에서 도는 쪽의 품질이 어디까지 올라오는지, 그리고 KV 캐시 압축이 품질 손실 없이 기본값이 되는지 확인합니다.</li>
+        <li><strong>세션 단위 평가의 실사용.</strong> 궤적 채점이 도구 기능에서 실제 운영 습관으로 넘어가는지, 비용을 결과 기준으로 나누는 계산이 자리 잡는지 봅니다.</li>
+        <li><strong>확장 후보의 채택 여부.</strong> 메모리·샌드박스·음성 중 실제로 스택에 들어오는 칸이 생기는지, 생긴다면 어떤 조건에서인지 기록합니다.</li>
+      </ul>
+
+      <p>첫 20일의 결론을 한 줄로 줄이면 이렇습니다. 에이전트에게 더 멀리 가라고 시키는 일은 쉬워졌고, 그래서 멈추는 법과 재는 법이 본업이 됐습니다. 1월에도 모델 뉴스와 스택 노트는 같은 리듬으로 이어 가되, 새 기능보다 기본값과 상한을 먼저 보는 습관은 그대로 가져가겠습니다.</p>
+
+      <p class="news-source">기준: 2026년 12월 12일부터 31일까지 이 블로그에 올라온 글 148편(모델 뉴스·스택 노트·기능 하나씩·팁·도구 탐구 등)과 각 글에서 확인한 공식 릴리스 노트·모델 카드. 글 수는 2027년 1월 1일 확인 기준이며, 릴리스 기본값과 동작은 버전에 따라 달라질 수 있습니다.</p>
+    </article>
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2027 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

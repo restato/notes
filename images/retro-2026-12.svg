@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">12월 회고: 에이전트는 더 멀리 가고, 모델은 더 작아졌다</title>
+<desc id="d">2026년 12월 한 달의 세 갈래 흐름. 에이전트 자율성이 넓어지며 통제 장치가 같이 붙었고, 모델은 활성 파라미터를 줄이고 루프와 캐시로 속도를 냈으며, 평가는 답 하나에서 세션과 궤적 전체로 옮겨 갔다</desc>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="15" font-weight="700" letter-spacing="3" fill="#0066cc">MONTHLY RETRO · 2026-12</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">에이전트는 더 멀리,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">모델은 <tspan fill="#0066cc">더 작게</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">자율성이 넓어진 만큼</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">상한과 검사도 같이 왔습니다</text>
+<line x1="72" y1="384" x2="520" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="492" font-size="88" font-weight="700" fill="#0066cc" letter-spacing="-2">148편</text>
+<text x="72" y="536" font-size="22" font-weight="700" fill="#1d1d1f">12월 12일 시작해 20일 동안 쓴 글</text>
+<text x="72" y="568" font-size="20" fill="#6e6e73">모델 뉴스 20 · 팁 56 · 스택 노트 14</text>
+<text x="640" y="116" font-size="20" fill="#6e6e73" font-weight="700">12월의 세 갈래</text>
+<g font-size="21" font-weight="700">
+<rect x="640" y="140" width="488" height="128" rx="14" fill="#f5f5f7"/>
+<text x="676" y="190" fill="#1d1d1f">자율성 ↑, 통제 동반</text>
+<text x="676" y="234" fill="#86868b">목표 250턴 · 자기수리 · MCP 가드레일</text>
+<rect x="640" y="292" width="488" height="128" rx="14" fill="#f5f5f7"/>
+<text x="676" y="342" fill="#1d1d1f">모델은 작게, 빠르게</text>
+<text x="676" y="386" fill="#86868b">활성 파라미터 ↓ · 루프 · KV 캐시 압축</text>
+<rect x="640" y="444" width="488" height="128" rx="14" fill="#0066cc"/>
+<text x="676" y="494" fill="#ffffff">평가는 궤적으로</text>
+<text x="676" y="538" fill="#cce4ff">답 하나가 아니라 세션 전체를 잰다</text>
+</g>
+</svg>
