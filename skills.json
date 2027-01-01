@@ -1,1 +1,423 @@
-{"categories":["전체","리서치","문서","데이터","코드","디자인"],"combos":[{"steps":["deep-research","research-visuals","pptx"],"title":"조사해서 그림까지","why":"근거를 먼저 검증하고, 그림은 그다음에 그리고, 마지막에 발표 파일로 묶는 순서입니다."},{"steps":["xlsx","diagram-design","docx"],"title":"표를 보고서로","why":"숫자를 정리한 뒤 구조를 한 장으로 보여 주고, 문서로 마무리합니다."},{"steps":["mcp-builder","webapp-testing","skill-creator"],"title":"만들고, 확인하고, 남기기","why":"도구를 만들고 실제로 눌러 본 뒤, 그 절차를 다음에도 쓰는 스킬로 남깁니다."}],"note":"원본 저장소 README와 SKILL.md를 2027년 1월 1일에 확인해 골랐습니다. 설치 명령은 원본에 적힌 그대로입니다.","posts":[{"href":"research-visuals-2027-01-01.html","meta":"도구 탐구","title":"숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬"},{"href":"skillnet-2026-12-24.html","meta":"논문 읽기","title":"스킬을 쌓지 말고 연결하라: SkillNet의 그래프와 평가"},{"href":"boris-cherny-claude-code-2026-12-24.html","meta":"실무 노트","title":"터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지"},{"href":"tip-2026-12-25-1130.html","meta":"팁 · Hermes Agent","title":"절차는 채팅이 아니라 SKILL.md에: Hermes Agent 스킬"},{"href":"tip-2026-12-22-1130.html","meta":"팁 · AI 거버넌스","title":"인기 있다고 기본값은 아니다: 스킬 승격 기준 세 가지"},{"href":"tip-2026-12-24-1452.html","meta":"팁 · AI 거버넌스","title":"스킬이 도움 되는지 모르겠으면 빼고 돌려 보기: 블라인드 A/B로 승률 재기"}],"skills":[{"category":"리서치","desc":"병렬 서브에이전트가 원본 출처를 검증하고 인용 있는 보고서를 씁니다.","hosts":"Claude Code · Cursor · Codex · Antigravity","install":"npx skills add google-gemini/demolab --skill deep-research","name":"deep-research","source":"google-gemini/demolab","url":"https://github.com/google-gemini/demolab"},{"category":"리서치","desc":"검증된 조사 결과를 차트·도해·지도로 바꿉니다. 숫자는 코드로, 그림은 모델로.","hosts":"Claude Code · Cursor · Codex · Antigravity","install":"npx skills add google-gemini/demolab --skill research-visuals","name":"research-visuals","source":"google-gemini/demolab","url":"https://github.com/google-gemini/demolab"},{"category":"문서","desc":"PDF에서 글과 표를 뽑고, 합치고 나누고, 양식을 채우고 OCR까지 합니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","name":"pdf","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/pdf"},{"category":"문서","desc":"Word 문서를 만들고 고칩니다. 목차·머리글·변경 내용 추적까지 다룹니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","name":"docx","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/docx"},{"category":"문서","desc":"발표 자료를 만들고 고칩니다. 레이아웃과 발표자 노트까지 챙깁니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","name":"pptx","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/pptx"},{"category":"문서","desc":"제안서·기술 문서·의사결정 문서를 단계별로 같이 쓰는 진행 방식입니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","name":"doc-coauthoring","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"},{"category":"데이터","desc":"스프레드시트를 열고 고치고 만듭니다. 수식·차트·지저분한 데이터 정리까지.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills","name":"xlsx","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/xlsx"},{"category":"코드","desc":"스킬을 새로 만들고, 평가를 돌려 설명 문구가 잘 걸리는지까지 다듬습니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","name":"skill-creator","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/skill-creator"},{"category":"코드","desc":"외부 API를 여는 MCP 서버를 Python(FastMCP)이나 TypeScript로 만드는 안내입니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","name":"mcp-builder","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/mcp-builder"},{"category":"코드","desc":"Playwright로 로컬 웹앱을 눌러 보고, 스크린샷과 브라우저 로그로 확인합니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","name":"webapp-testing","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/webapp-testing"},{"category":"디자인","desc":"구조도와 흐름도를 HTML+SVG 한 파일로 그립니다. 브랜드 색에 맞추는 것도 됩니다.","hosts":"Claude Code · Cursor · Codex 등","install":"npx skills add cathrynlavery/diagram-design","name":"diagram-design","source":"cathrynlavery/diagram-design","url":"https://github.com/cathrynlavery/diagram-design"},{"category":"디자인","desc":"새 화면을 만들거나 고칠 때, 템플릿 같은 기본값에서 벗어나는 디자인 방향을 잡습니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","name":"frontend-design","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/frontend-design"},{"category":"디자인","desc":"브리프에 맞춘 웹사이트·웹앱을 설계하고 만듭니다. 레이아웃부터 모션까지.","hosts":"Claude Code · Cursor · Codex · Antigravity","install":"npx skills add google-gemini/demolab --skill gemini-frontend-design","name":"gemini-frontend-design","source":"google-gemini/demolab","url":"https://github.com/google-gemini/demolab"},{"category":"디자인","desc":"포스터 같은 정적 시각물을 PNG·PDF로 만듭니다.","hosts":"Claude Code · Claude.ai","install":"/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills","name":"canvas-design","source":"anthropics/skills","url":"https://github.com/anthropics/skills/tree/main/skills/canvas-design"},{"category":"디자인","desc":"스크롤에 따라 층이 움직이는 패럴랙스 스토리텔링 페이지를 만듭니다.","hosts":"Claude Code · Cursor · Codex · Antigravity","install":"npx skills add google-gemini/demolab --skill nano-banana-parallax","name":"nano-banana-parallax","source":"google-gemini/demolab","url":"https://github.com/google-gemini/demolab"}],"updated":"2027-01-01"}
+{
+ "categories": [
+  "전체",
+  "리서치",
+  "문서",
+  "데이터",
+  "코드",
+  "디자인"
+ ],
+ "combos": [
+  {
+   "steps": [
+    "deep-research",
+    "research-visuals",
+    "pptx"
+   ],
+   "title": "조사해서 그림까지",
+   "why": "근거를 먼저 검증하고, 그림은 그다음에 그리고, 마지막에 발표 파일로 묶는 순서입니다."
+  },
+  {
+   "steps": [
+    "xlsx",
+    "diagram-design",
+    "docx"
+   ],
+   "title": "표를 보고서로",
+   "why": "숫자를 정리한 뒤 구조를 한 장으로 보여 주고, 문서로 마무리합니다."
+  },
+  {
+   "steps": [
+    "mcp-builder",
+    "webapp-testing",
+    "skill-creator"
+   ],
+   "title": "만들고, 확인하고, 남기기",
+   "why": "도구를 만들고 실제로 눌러 본 뒤, 그 절차를 다음에도 쓰는 스킬로 남깁니다."
+  }
+ ],
+ "note": "원본 저장소 README와 SKILL.md를 2027년 1월 1일에 확인해 골랐습니다. 설치 명령은 원본에 적힌 그대로입니다.",
+ "posts": [
+  {
+   "href": "research-visuals-2027-01-01.html",
+   "meta": "도구 탐구",
+   "title": "숫자는 코드로, 그림은 모델로: 구글 research-visuals 스킬"
+  },
+  {
+   "href": "skillnet-2026-12-24.html",
+   "meta": "논문 읽기",
+   "title": "스킬을 쌓지 말고 연결하라: SkillNet의 그래프와 평가"
+  },
+  {
+   "href": "boris-cherny-claude-code-2026-12-24.html",
+   "meta": "실무 노트",
+   "title": "터미널 탭을 닫는 법: Boris Cherny의 Claude Code 12가지"
+  },
+  {
+   "href": "tip-2026-12-25-1130.html",
+   "meta": "팁 · Hermes Agent",
+   "title": "절차는 채팅이 아니라 SKILL.md에: Hermes Agent 스킬"
+  },
+  {
+   "href": "tip-2026-12-22-1130.html",
+   "meta": "팁 · AI 거버넌스",
+   "title": "인기 있다고 기본값은 아니다: 스킬 승격 기준 세 가지"
+  },
+  {
+   "href": "tip-2026-12-24-1452.html",
+   "meta": "팁 · AI 거버넌스",
+   "title": "스킬이 도움 되는지 모르겠으면 빼고 돌려 보기: 블라인드 A/B로 승률 재기"
+  }
+ ],
+ "skills": [
+  {
+   "category": "리서치",
+   "desc": "병렬 서브에이전트가 원본 출처를 검증하고 인용 있는 보고서를 씁니다.",
+   "hosts": "Claude Code · Cursor · Codex · Antigravity",
+   "install": "npx skills add google-gemini/demolab --skill deep-research",
+   "name": "deep-research",
+   "source": "google-gemini/demolab",
+   "url": "https://github.com/google-gemini/demolab"
+  },
+  {
+   "category": "리서치",
+   "desc": "검증된 조사 결과를 차트·도해·지도로 바꿉니다. 숫자는 코드로, 그림은 모델로.",
+   "hosts": "Claude Code · Cursor · Codex · Antigravity",
+   "install": "npx skills add google-gemini/demolab --skill research-visuals",
+   "name": "research-visuals",
+   "source": "google-gemini/demolab",
+   "url": "https://github.com/google-gemini/demolab"
+  },
+  {
+   "category": "문서",
+   "desc": "PDF에서 글과 표를 뽑고, 합치고 나누고, 양식을 채우고 OCR까지 합니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
+   "name": "pdf",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/pdf"
+  },
+  {
+   "category": "문서",
+   "desc": "Word 문서를 만들고 고칩니다. 목차·머리글·변경 내용 추적까지 다룹니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
+   "name": "docx",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/docx"
+  },
+  {
+   "category": "문서",
+   "desc": "발표 자료를 만들고 고칩니다. 레이아웃과 발표자 노트까지 챙깁니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
+   "name": "pptx",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
+  },
+  {
+   "category": "문서",
+   "desc": "제안서·기술 문서·의사결정 문서를 단계별로 같이 쓰는 진행 방식입니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+   "name": "doc-coauthoring",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"
+  },
+  {
+   "category": "데이터",
+   "desc": "스프레드시트를 열고 고치고 만듭니다. 수식·차트·지저분한 데이터 정리까지.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
+   "name": "xlsx",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx"
+  },
+  {
+   "category": "코드",
+   "desc": "스킬을 새로 만들고, 평가를 돌려 설명 문구가 잘 걸리는지까지 다듬습니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+   "name": "skill-creator",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+  },
+  {
+   "category": "코드",
+   "desc": "외부 API를 여는 MCP 서버를 Python(FastMCP)이나 TypeScript로 만드는 안내입니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+   "name": "mcp-builder",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
+  },
+  {
+   "category": "코드",
+   "desc": "Playwright로 로컬 웹앱을 눌러 보고, 스크린샷과 브라우저 로그로 확인합니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+   "name": "webapp-testing",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
+  },
+  {
+   "category": "디자인",
+   "desc": "구조도와 흐름도를 HTML+SVG 한 파일로 그립니다. 브랜드 색에 맞추는 것도 됩니다.",
+   "hosts": "Claude Code · Cursor · Codex 등",
+   "install": "npx skills add cathrynlavery/diagram-design",
+   "name": "diagram-design",
+   "source": "cathrynlavery/diagram-design",
+   "url": "https://github.com/cathrynlavery/diagram-design"
+  },
+  {
+   "category": "디자인",
+   "desc": "새 화면을 만들거나 고칠 때, 템플릿 같은 기본값에서 벗어나는 디자인 방향을 잡습니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+   "name": "frontend-design",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+   "trend": {
+    "rank": 7,
+    "signal": "설치 약 130만",
+    "asof": "2027-01-01"
+   }
+  },
+  {
+   "category": "디자인",
+   "desc": "브리프에 맞춘 웹사이트·웹앱을 설계하고 만듭니다. 레이아웃부터 모션까지.",
+   "hosts": "Claude Code · Cursor · Codex · Antigravity",
+   "install": "npx skills add google-gemini/demolab --skill gemini-frontend-design",
+   "name": "gemini-frontend-design",
+   "source": "google-gemini/demolab",
+   "url": "https://github.com/google-gemini/demolab"
+  },
+  {
+   "category": "디자인",
+   "desc": "포스터 같은 정적 시각물을 PNG·PDF로 만듭니다.",
+   "hosts": "Claude Code · Claude.ai",
+   "install": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+   "name": "canvas-design",
+   "source": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design"
+  },
+  {
+   "category": "디자인",
+   "desc": "스크롤에 따라 층이 움직이는 패럴랙스 스토리텔링 페이지를 만듭니다.",
+   "hosts": "Claude Code · Cursor · Codex · Antigravity",
+   "install": "npx skills add google-gemini/demolab --skill nano-banana-parallax",
+   "name": "nano-banana-parallax",
+   "source": "google-gemini/demolab",
+   "url": "https://github.com/google-gemini/demolab"
+  },
+  {
+   "category": "코드",
+   "desc": "작업에 맞는 스킬이 있는지 생태계에서 찾아 설치까지 제안합니다.",
+   "hosts": "Claude Code · Cursor · Codex 등",
+   "install": "npx skills add vercel-labs/skills --skill find-skills",
+   "name": "find-skills",
+   "source": "vercel-labs/skills",
+   "url": "https://github.com/vercel-labs/skills",
+   "trend": {
+    "rank": 1,
+    "signal": "설치 496만",
+    "asof": "2027-01-01"
+   }
+  },
+  {
+   "category": "코드",
+   "desc": "브라우저를 열어 클릭·입력·스크린샷까지 에이전트가 직접 합니다.",
+   "hosts": "Claude Code · Cursor · Codex 등",
+   "install": "npx skills add vercel-labs/agent-browser --skill agent-browser",
+   "name": "agent-browser",
+   "source": "vercel-labs/agent-browser",
+   "url": "https://github.com/vercel-labs/agent-browser",
+   "trend": {
+    "rank": 2,
+    "signal": "설치 229만",
+    "asof": "2027-01-01"
+   }
+  },
+  {
+   "category": "디자인",
+   "desc": "HTML로 쓴 화면을 MP4 영상으로 렌더링합니다. 자막·모션 그래픽까지.",
+   "hosts": "Claude Code · Codex · Cursor 등",
+   "install": "npx skills add heygen-com/hyperframes --skill hyperframes-cli",
+   "name": "hyperframes-cli",
+   "source": "heygen-com/hyperframes",
+   "url": "https://github.com/heygen-com/hyperframes",
+   "trend": {
+    "rank": 3,
+    "signal": "설치 211만",
+    "asof": "2027-01-01"
+   }
+  },
+  {
+   "category": "코드",
+   "desc": "계획을 세울 때 에이전트가 집요하게 질문해 빈틈을 먼저 드러냅니다.",
+   "hosts": "Claude Code · Codex · Cursor 등",
+   "install": "npx skills add mattpocock/skills --skill grill-me",
+   "name": "grill-me",
+   "source": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "trend": {
+    "rank": 4,
+    "signal": "설치 179만",
+    "asof": "2027-01-01"
+   }
+  },
+  {
+   "category": "코드",
+   "desc": "grill-me 질문에 더해 용어집과 결정 기록(ADR)을 같이 남깁니다.",
+   "hosts": "Claude Code · Codex · Cursor 등",
+   "install": "npx skills add mattpocock/skills --skill grill-with-docs",
+   "name": "grill-with-docs",
+   "source": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "trend": {
+    "rank": 5,
+    "signal": "설치 151만",
+    "asof": "2027-01-01"
+   }
+  },
+  {
+   "category": "코드",
+   "desc": "실패하는 테스트를 먼저 쓰고, 통과시키는 코드만 다음에 씁니다.",
+   "hosts": "Claude Code · Codex · Cursor 등",
+   "install": "npx skills add mattpocock/skills --skill tdd",
+   "name": "tdd",
+   "source": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "trend": {
+    "rank": 6,
+    "signal": "설치 약 140만",
+    "asof": "2027-01-01"
+   }
+  },
+  {
+   "category": "디자인",
+   "desc": "만든 화면 코드를 Vercel의 웹 디자인 기준으로 점검합니다.",
+   "hosts": "Claude Code · Cursor · Codex 등",
+   "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
+   "name": "web-design-guidelines",
+   "source": "vercel-labs/agent-skills",
+   "url": "https://github.com/vercel-labs/agent-skills",
+   "trend": {
+    "rank": 8,
+    "signal": "설치 약 100만",
+    "asof": "2027-01-01"
+   }
+  }
+ ],
+ "updated": "2027-01-01",
+ "trend": {
+  "basis": "skills.sh 설치 수 순위 · 2027년 1월 1일 확인",
+  "note": "설치 수는 skills.sh 집계입니다. 묶음으로 설치하면 묶음 안 스킬마다 1씩 세어지므로, 많이 깔렸다는 신호이지 품질 보장은 아닙니다.",
+  "items": [
+   {
+    "rank": 1,
+    "name": "find-skills",
+    "installs": "설치 496만",
+    "signal": 4962772,
+    "desc": "작업에 맞는 스킬이 있는지 생태계에서 찾아 설치까지 제안합니다.",
+    "why": "스킬이 너무 많아져서, 찾는 스킬 자체가 1위입니다. 처음 깔면 나머지를 골라줍니다.",
+    "category": "코드",
+    "hosts": "Claude Code · Cursor · Codex 등",
+    "install": "npx skills add vercel-labs/skills --skill find-skills",
+    "source": "vercel-labs/skills",
+    "url": "https://github.com/vercel-labs/skills"
+   },
+   {
+    "rank": 2,
+    "name": "agent-browser",
+    "installs": "설치 229만",
+    "signal": 2288357,
+    "desc": "브라우저를 열어 클릭·입력·스크린샷까지 에이전트가 직접 합니다.",
+    "why": "웹 확인을 사람에게 넘기지 않게 해주는 손입니다. 최근 한 주 증가폭도 가장 컸습니다.",
+    "category": "코드",
+    "hosts": "Claude Code · Cursor · Codex 등",
+    "install": "npx skills add vercel-labs/agent-browser --skill agent-browser",
+    "source": "vercel-labs/agent-browser",
+    "url": "https://github.com/vercel-labs/agent-browser"
+   },
+   {
+    "rank": 3,
+    "name": "hyperframes-cli",
+    "installs": "설치 211만",
+    "signal": 2108693,
+    "desc": "HTML로 쓴 화면을 MP4 영상으로 렌더링합니다. 자막·모션 그래픽까지.",
+    "why": "영상 편집을 코드로 바꾸는 흐름의 대표주자입니다. HeyGen이 오픈소스로 풀었습니다.",
+    "category": "디자인",
+    "hosts": "Claude Code · Codex · Cursor 등",
+    "install": "npx skills add heygen-com/hyperframes --skill hyperframes-cli",
+    "source": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes"
+   },
+   {
+    "rank": 4,
+    "name": "grill-me",
+    "installs": "설치 179만",
+    "signal": 1791721,
+    "desc": "계획을 세울 때 에이전트가 집요하게 질문해 빈틈을 먼저 드러냅니다.",
+    "why": "시키기 전에 맞춰 보는 습관 하나가 재작업을 줄입니다. Matt Pocock 스킬 중 대표입니다.",
+    "category": "코드",
+    "hosts": "Claude Code · Codex · Cursor 등",
+    "install": "npx skills add mattpocock/skills --skill grill-me",
+    "source": "mattpocock/skills",
+    "url": "https://github.com/mattpocock/skills"
+   },
+   {
+    "rank": 5,
+    "name": "grill-with-docs",
+    "installs": "설치 151만",
+    "signal": 1512344,
+    "desc": "grill-me 질문에 더해 용어집과 결정 기록(ADR)을 같이 남깁니다.",
+    "why": "대화가 끝나도 팀 용어와 결정 이유가 문서로 남습니다.",
+    "category": "코드",
+    "hosts": "Claude Code · Codex · Cursor 등",
+    "install": "npx skills add mattpocock/skills --skill grill-with-docs",
+    "source": "mattpocock/skills",
+    "url": "https://github.com/mattpocock/skills"
+   },
+   {
+    "rank": 6,
+    "name": "tdd",
+    "installs": "설치 약 140만",
+    "signal": 1400000,
+    "desc": "실패하는 테스트를 먼저 쓰고, 통과시키는 코드만 다음에 씁니다.",
+    "why": "에이전트 코드의 검증 루프를 강제하는 가장 단순한 방법입니다.",
+    "category": "코드",
+    "hosts": "Claude Code · Codex · Cursor 등",
+    "install": "npx skills add mattpocock/skills --skill tdd",
+    "source": "mattpocock/skills",
+    "url": "https://github.com/mattpocock/skills"
+   },
+   {
+    "rank": 7,
+    "name": "frontend-design",
+    "installs": "설치 약 130만",
+    "signal": 1300000,
+    "desc": "새 화면을 만들 때 템플릿 같은 기본값에서 벗어나는 디자인 방향을 잡습니다.",
+    "why": "AI가 만든 티 나는 화면을 피하려는 수요가 그대로 순위에 보입니다.",
+    "category": "디자인",
+    "hosts": "Claude Code · Claude.ai",
+    "install": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+    "source": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+   },
+   {
+    "rank": 8,
+    "name": "web-design-guidelines",
+    "installs": "설치 약 100만",
+    "signal": 1000000,
+    "desc": "만든 화면 코드를 Vercel의 웹 디자인 기준으로 점검합니다.",
+    "why": "만드는 스킬과 검사하는 스킬이 짝으로 쓰이는 흐름입니다.",
+    "category": "디자인",
+    "hosts": "Claude Code · Cursor · Codex 등",
+    "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
+    "source": "vercel-labs/agent-skills",
+    "url": "https://github.com/vercel-labs/agent-skills"
+   }
+  ]
+ }
+}

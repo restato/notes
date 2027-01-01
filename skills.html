@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <title>스킬 허브 — 노트</title>
-  <meta name="description" content="에이전트 스킬을 한곳에서 찾고 설치 명령을 복사해 바로 붙이는 허브입니다. 원본 저장소로 확인한 스킬과 작업 조합, 관련 글을 모았습니다.">
+  <meta name="description" content="지금 사람들이 많이 깔아 쓰는 에이전트 스킬 순위와 설치 명령을 모았습니다. 왜 뜨는지 보고, 좋은 건 복사해서 바로 가져다 쓰세요.">
   <link rel="canonical" href="https://notes.restatolabs.com/skills.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="노트">
   <meta property="og:title" content="스킬 허브 — 노트">
-  <meta property="og:description" content="에이전트 스킬을 한곳에서 찾고 설치 명령을 복사해 바로 붙이는 허브입니다. 원본 저장소로 확인한 스킬과 작업 조합, 관련 글을 모았습니다.">
+  <meta property="og:description" content="지금 사람들이 많이 깔아 쓰는 에이전트 스킬 순위와 설치 명령을 모았습니다. 왜 뜨는지 보고, 좋은 건 복사해서 바로 가져다 쓰세요.">
   <meta property="og:url" content="https://notes.restatolabs.com/skills.html">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://notes.restatolabs.com/images/og-skills.png">
@@ -21,7 +21,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="검색해서 고르고 설치 명령을 복사해 에이전트에 붙이는 스킬 허브 구조도">
   <meta name="twitter:title" content="스킬 허브 — 노트">
-  <meta name="twitter:description" content="에이전트 스킬을 한곳에서 찾고 설치 명령을 복사해 바로 붙이는 허브입니다. 원본 저장소로 확인한 스킬과 작업 조합, 관련 글을 모았습니다.">
+  <meta name="twitter:description" content="지금 사람들이 많이 깔아 쓰는 에이전트 스킬 순위와 설치 명령을 모았습니다. 왜 뜨는지 보고, 좋은 건 복사해서 바로 가져다 쓰세요.">
   <meta name="twitter:image:alt" content="검색해서 고르고 설치 명령을 복사해 에이전트에 붙이는 스킬 허브 구조도">
   <link rel="alternate" type="application/rss+xml" title="노트 RSS" href="feed.xml">
   <link rel="stylesheet" href="style.css?v=202612141250">
@@ -61,7 +61,20 @@
     .skill-card .src { font-size: .9rem; }
     .skill-empty { color: var(--muted); padding: 8px 0 24px; }
     .combo-steps { font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
-    @media (max-width: 760px) { .skill-grid { grid-template-columns: 1fr; } }
+    .trend-basis { font-size: 1.02rem; color: var(--muted); margin: 0 0 18px; }
+    .trend-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .trend-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .trend-top { display: flex; align-items: baseline; gap: 14px; }
+    .trend-rank { font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--accent); letter-spacing: -.03em; }
+    .trend-card h3 { margin: 0; font-size: 1.55rem; letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .trend-signal { margin-left: auto; font-size: 1rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .trend-desc { margin: 0; font-size: 1.12rem; line-height: 1.55; color: var(--text); }
+    .trend-why { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--muted); }
+    .trend-card .row { display: flex; gap: 10px; align-items: center; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
+    .trend-card .copy-btn { font-size: 1.02rem; padding: 12px 20px; }
+    .trend-card .src { font-size: 1rem; }
+    .trend-badge { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; padding: 2px 10px; }
+    @media (max-width: 760px) { .skill-grid, .trend-grid { grid-template-columns: 1fr; } .trend-card h3 { font-size: 1.4rem; } }
   </style>
 </head>
 <body>
@@ -90,14 +103,15 @@
     </nav>
     <section class="hero compact">
       <p class="eyebrow">주제 허브 · 스킬</p>
-      <h1>스킬, 찾고 복사해서 붙이기</h1>
-      <p class="lead">스킬은 에이전트에게 작업 방식을 가르치는 지침 폴더입니다. 아래에서 골라 설치 명령만 복사하면 됩니다.</p>
+      <h1>지금 뜨는 스킬</h1>
+      <p class="lead">스킬은 에이전트에게 작업 방식을 가르치는 지침 폴더입니다. 사람들이 실제로 많이 깔아 쓰는 순서로 보여 드립니다. 좋은 건 설치 명령만 복사해서 가져다 쓰세요.</p>
     </section>
 
-    <figure>
-      <img src="images/skills-hub.svg" alt="검색해서 고르고 설치 명령을 복사해 에이전트에 붙이는 스킬 허브 구조도" width="1200" height="675">
-      <figcaption>하는 일은 세 단계뿐입니다. 검색, 복사, 붙이기.</figcaption>
-    </figure>
+    <section class="series-section">
+      <p class="trend-basis" id="trend-basis"></p>
+      <div class="trend-grid" id="trend-grid"></div>
+      <p class="trend-basis" id="trend-note" style="margin-top:16px"></p>
+    </section>
 
     <section class="series-section">
       <h2>스킬 찾기</h2>
@@ -142,10 +156,14 @@
           return (s.name + " " + s.desc + " " + s.category + " " + s.hosts).toLowerCase().indexOf(q) >= 0;
         });
         grid.innerHTML = list.map(function (s, i) {
-          return '<article class="skill-card"><p class="post-meta">' + esc(s.category) + '</p><h3>' + esc(s.name) + '</h3><p>' + esc(s.desc) + '</p><p class="hosts">' + esc(s.hosts) + '</p><div class="row"><button class="copy-btn" type="button" data-copy="' + esc(s.install) + '">설치 명령 복사</button><a class="src" href="' + esc(s.url) + '">원본 · ' + esc(s.source) + '</a></div></article>';
+          var badge = s.trend ? ' <span class="trend-badge">뜨는 스킬 ' + s.trend.rank + '위</span>' : '';
+          return '<article class="skill-card"><p class="post-meta">' + esc(s.category) + badge + '</p><h3>' + esc(s.name) + '</h3><p>' + esc(s.desc) + '</p><p class="hosts">' + esc(s.hosts) + '</p><div class="row"><button class="copy-btn" type="button" data-copy="' + esc(s.install) + '">설치 명령 복사</button><a class="src" href="' + esc(s.url) + '">원본 · ' + esc(s.source) + '</a></div></article>';
         }).join("");
         empty.hidden = list.length > 0;
-        Array.prototype.forEach.call(grid.querySelectorAll("[data-copy]"), function (btn) {
+        bindCopy(grid);
+      }
+      function bindCopy(root) {
+        Array.prototype.forEach.call(root.querySelectorAll("[data-copy]"), function (btn) {
           btn.addEventListener("click", function () {
             var text = btn.getAttribute("data-copy");
             function done() { btn.textContent = "복사됐어요"; setTimeout(function () { btn.textContent = "설치 명령 복사"; }, 1600); }
@@ -173,6 +191,15 @@
           return '<a class="post-card explore-card" href="' + esc(p.href) + '"><p class="post-meta">' + esc(p.meta) + "</p><h3>" + esc(p.title) + "</h3></a>";
         }).join("");
         document.getElementById("skill-note").textContent = d.note;
+        if (d.trend) {
+          document.getElementById("trend-basis").textContent = d.trend.basis;
+          document.getElementById("trend-note").textContent = d.trend.note;
+          var tg = document.getElementById("trend-grid");
+          tg.innerHTML = d.trend.items.map(function (t) {
+            return '<article class="trend-card"><div class="trend-top"><span class="trend-rank">' + t.rank + '</span><h3>' + esc(t.name) + '</h3><span class="trend-signal">' + esc(t.installs) + '</span></div><p class="trend-desc">' + esc(t.desc) + '</p><p class="trend-why">' + esc(t.why) + '</p><div class="row"><button class="copy-btn" type="button" data-copy="' + esc(t.install) + '">설치 명령 복사</button><a class="src" href="' + esc(t.url) + '">원본 · ' + esc(t.source) + '</a></div></article>';
+          }).join("");
+          bindCopy(tg);
+        }
         render();
       }).catch(function () {
         empty.hidden = false;
