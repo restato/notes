@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">위험한 명령은 묻고, 절대 안 되는 건 막기: Hermes Agent approvals 설정</title>
+<desc id="d">명령이 하드라인 차단 목록, 사용자 deny 규칙, approvals.mode 승인 단계를 차례로 지나 실행되거나 막히는 구조입니다.</desc>
+<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}}@media print{.token{animation:none}}.token{animation:move 5s cubic-bezier(.2,.8,.2,1) infinite}@keyframes move{0%{transform:translate(0,0);opacity:0}12%{opacity:1}82%{opacity:1}100%{transform:translate(0,360px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · HERMES AGENT</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">위험한 명령은 묻고,</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">절대 안 되는 건 <tspan fill="#1a7f37">막기</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">approvals.mode가 묻는 방식을 정하고,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">deny 규칙은 yolo보다 먼저 막습니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">3</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">smart · manual · off 세 가지 모드</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">기본값은 smart, 사람이 다 보려면 manual</text>
+<text x="72" y="620" font-size="21" font-weight="700" fill="#1d1d1f">답이 없으면 실행이 아니라 거부입니다</text>
+<text x="640" y="96" font-size="20" font-weight="700" fill="#1d1d1f">명령이 지나가는 세 개의 문</text>
+<line x1="700" y1="130" x2="700" y2="490" stroke="#d2d2d7" stroke-width="3"/>
+<circle class="token" cx="700" cy="130" r="11" fill="#1a7f37"/>
+<g font-size="20">
+<rect x="760" y="130" width="362" height="76" rx="10" fill="#ffffff" stroke="#86868b" stroke-width="2"/>
+<text x="784" y="164" font-weight="700" fill="#1d1d1f">하드라인 차단 목록</text>
+<text x="784" y="190" font-size="18" fill="#6e6e73">rm -rf / 같은 건 승인으로도 못 엶</text>
+<rect x="760" y="252" width="362" height="76" rx="10" fill="#eaf6ee" stroke="#1a7f37" stroke-width="3"/>
+<text x="784" y="286" font-weight="700" fill="#1a7f37">approvals.deny (내 규칙)</text>
+<text x="784" y="312" font-size="18" fill="#6e6e73">git push --force* — yolo보다 먼저</text>
+<rect x="760" y="374" width="362" height="76" rx="10" fill="#ffffff" stroke="#86868b" stroke-width="2"/>
+<text x="784" y="408" font-weight="700" fill="#1d1d1f">approvals.mode</text>
+<text x="784" y="434" font-size="18" fill="#6e6e73">smart 판단 · manual 질문 · off 통과</text>
+<rect x="760" y="496" width="362" height="64" rx="10" fill="#1d1d1f"/>
+<text x="941" y="537" text-anchor="middle" font-weight="700" fill="#ffffff">실행 또는 거부</text>
+</g>
+</svg>
