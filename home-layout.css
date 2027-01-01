@@ -29,6 +29,12 @@
   align-items: center;
   min-height: 34px;
 }
+.home-shortcuts .skill-link {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 0 13px;
+}
 .home-shortcuts .all-tools { color: var(--accent); margin-left: auto; }
 .home-page .feed-section { margin-top: 18px; }
 .feed-heading {
