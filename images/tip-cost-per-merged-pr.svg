@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">토큰 단가가 아니라 머지된 PR당 비용으로 보기</title>
+<desc id="d">월 AI 비용을 머지된 PR 수로 나눈 결과 단위 비용 옆에 변경 실패율과 재작업 비율을 쌍으로 붙이는 구조입니다.</desc>
+<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important}}@media print{.token{animation:none}}.token{animation:move 5s cubic-bezier(.2,.8,.2,1) infinite}@keyframes move{0%{transform:translate(0,0);opacity:0}12%{opacity:1}82%{opacity:1}100%{transform:translate(0,360px);opacity:0}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · AI GOVERNANCE</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">토큰 단가가 아니라</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">머지된 PR당 <tspan fill="#1a7f37">비용</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">비용의 분모를 토큰에서 결과로 바꾸고,</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">품질 신호를 옆에 쌍으로 붙입니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">2.5만 원</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">예시: 월 300만 원 ÷ 머지 120건</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">숫자 자체보다 추세와 품질이 중요합니다</text>
+<text x="72" y="620" font-size="21" font-weight="700" fill="#1d1d1f">싸졌는데 실패율이 오르면 싸진 게 아닙니다</text>
+<text x="640" y="96" font-size="20" font-weight="700" fill="#1d1d1f">비용 한 줄, 품질 두 줄을 한 쌍으로</text>
+<line x1="700" y1="130" x2="700" y2="490" stroke="#d2d2d7" stroke-width="3"/>
+<circle class="token" cx="700" cy="130" r="11" fill="#1a7f37"/>
+<g font-size="20">
+<rect x="760" y="130" width="362" height="76" rx="10" fill="#ffffff" stroke="#86868b" stroke-width="2"/>
+<text x="784" y="164" font-weight="700" fill="#1d1d1f">AI 비용 (월)</text>
+<text x="784" y="190" font-size="18" fill="#6e6e73">모델·좌석·에이전트 실행비 합계</text>
+<rect x="760" y="252" width="362" height="76" rx="10" fill="#eaf6ee" stroke="#1a7f37" stroke-width="3"/>
+<text x="784" y="286" font-weight="700" fill="#1a7f37">÷ 머지된 PR 수</text>
+<text x="784" y="312" font-size="18" fill="#6e6e73">봇·자동 생성 PR은 분모에서 제외</text>
+<rect x="760" y="374" width="362" height="76" rx="10" fill="#ffffff" stroke="#86868b" stroke-width="2"/>
+<text x="784" y="408" font-weight="700" fill="#1d1d1f">품질 신호 쌍</text>
+<text x="784" y="434" font-size="18" fill="#6e6e73">변경 실패율 · 재작업 비율</text>
+<rect x="760" y="496" width="362" height="64" rx="10" fill="#1d1d1f"/>
+<text x="941" y="537" text-anchor="middle" font-weight="700" fill="#ffffff">비용 ↓ + 품질 유지 = 개선</text>
+</g>
+</svg>

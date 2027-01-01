@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>토큰 단가가 아니라 머지된 PR당 비용으로 보기 · 팁 · 노트</title>
+  <meta name="description" content="AI 비용을 토큰 단가로만 보면 싼 모델이 항상 이깁니다. 월 비용을 머지된 PR 수로 나눈 결과 단위 비용에 변경 실패율과 재작업 비율을 쌍으로 붙여 보세요.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2027-01-01-1929.html">
+  <meta property="og:title" content="토큰 단가가 아니라 머지된 PR당 비용으로 보기">
+  <meta property="og:description" content="AI 비용을 토큰 단가로만 보면 싼 모델이 항상 이깁니다. 월 비용을 머지된 PR 수로 나눈 결과 단위 비용에 변경 실패율과 재작업 비율을 쌍으로 붙여 보세요.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2027-01-01-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2027-01-01-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2027-01-01-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="토큰 단가가 아니라 머지된 PR당 비용으로 보기 — 노트">
+  <meta name="twitter:title" content="토큰 단가가 아니라 머지된 PR당 비용으로 보기">
+  <meta name="twitter:description" content="AI 비용을 토큰 단가로만 보면 싼 모델이 항상 이깁니다. 월 비용을 머지된 PR 수로 나눈 결과 단위 비용에 변경 실패율과 재작업 비율을 쌍으로 붙여 보세요.">
+  <meta name="twitter:image:alt" content="토큰 단가가 아니라 머지된 PR당 비용으로 보기 — 노트">
+  <meta property="article:published_time" content="2027-01-01T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "토큰 단가가 아니라 머지된 PR당 비용으로 보기",
+    "description": "AI 비용을 토큰 단가로만 보면 싼 모델이 항상 이깁니다. 월 비용을 머지된 PR 수로 나눈 결과 단위 비용에 변경 실패율과 재작업 비율을 쌍으로 붙여 보세요.",
+    "datePublished": "2027-01-01T19:29:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2027-01-01-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2027-01-01-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2027-01-01-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · AI 거버넌스 <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2027-01-01T19:29:00+09:00">2027년 1월 1일 금요일</time>
+      <h1>토큰 단가가 아니라 머지된 PR당 비용으로 보기</h1>
+      <p class="lead"><strong>문제:</strong> 모델을 싼 걸로 바꿨더니 토큰 단가는 내렸는데, 리뷰에서 되돌아오는 횟수와 핫픽스가 늘었습니다. 청구서만 보면 절약이고, 팀 전체로 보면 손해인 상황입니다.</p>
+      <figure>
+        <img src="images/tip-cost-per-merged-pr.svg" alt="월 AI 비용을 머지된 PR 수로 나눈 결과 단위 비용 옆에 변경 실패율과 재작업 비율을 쌍으로 붙이는 구조" width="1200" height="675">
+        <figcaption>비용의 분모를 토큰에서 결과로 바꾸고, 품질 신호를 쌍으로 붙입니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 분모를 결과로, 옆에 품질 두 줄</h2>
+      <p>한 달에 한 번, 아래 세 줄만 같은 표에 적어 보세요. 첫 줄이 결과 기준 비용이고, 나머지 두 줄이 그 비용이 진짜 절약인지 판정합니다.</p>
+      <pre><code>머지된 PR당 AI 비용 = 월 AI 비용 ÷ 머지된 PR 수
+  예시) 300만 원 ÷ 120건 = 2.5만 원/건
+
+함께 볼 품질 신호 (같은 기간)
+  변경 실패율  = 롤백·핫픽스가 필요했던 배포 ÷ 전체 배포
+  재작업 비율  = 장애 때문에 한 계획에 없던 배포 ÷ 전체 배포</code></pre>
+      <p>분모의 PR 수에서는 봇이 만든 의존성 업데이트나 환경 승격 PR을 빼세요. 사람이 리뷰해 머지한 변경만 세는 게 핵심입니다. 리뷰당 비용이 더 맞는 팀이라면 분모를 완료된 리뷰 수로 바꿔도 됩니다. 중요한 건 토큰이 아니라 사람이 받아들인 결과 단위라는 점입니다.</p>
+
+      <h2>왜 되는지: 싼 모델의 숨은 비용이 드러납니다</h2>
+      <p>토큰 단가는 입력 가격만 봅니다. 싼 모델이 한 번에 못 끝내면 재시도와 긴 컨텍스트로 토큰을 더 쓰고, 그보다 비싼 건 사람 시간입니다. 리뷰 라운드가 늘고, 머지 후 핫픽스가 붙으면 절약분은 금방 사라집니다. 분모를 머지된 PR로 바꾸면 재시도 비용은 분자에, 실패한 시도는 분모에 안 잡히는 형태로 자동 반영됩니다.</p>
+      <p>품질 신호를 쌍으로 붙이는 이유는 분모 조작을 막기 위해서입니다. PR을 잘게 쪼개면 PR당 비용은 공짜로 내려갑니다. 하지만 변경 실패율과 재작업 비율이 같이 오르면 그건 개선이 아닙니다. 반대로 비용이 조금 올랐어도 실패율이 크게 내렸다면 비싼 모델이 제값을 한 겁니다. FinOps Foundation도 생성형 AI의 단위 경제가 토큰당 비용에서 시작해 결과 지향 지표로 확장돼야 한다고 정리하고, DORA의 다섯 지표 중 변경 실패율과 배포 재작업 비율이 바로 이 품질 쪽 신호입니다.</p>
+
+      <h2>주의할 점: 개인 평가 지표로 쓰지 마세요</h2>
+      <p>이 숫자는 팀·모델·워크플로를 비교하는 용도입니다. 사람별 PR당 비용으로 줄 세우기 시작하면 PR 쪼개기와 쉬운 작업 골라잡기가 바로 따라옵니다. 작업 종류(기능·버그 수정·마이그레이션)별로 나눠 보고, 절대값보다 같은 팀의 추세를 보세요.</p>
+
+      <p class="news-source">기준: 2027년 1월 1일 확인한 FinOps Foundation <a href="https://www.finops.org/framework/capabilities/unit-economics/">Unit Economics</a>와 DORA <a href="https://dora.dev/guides/dora-metrics/">소프트웨어 전달 성과 지표</a>. 본문의 금액·건수는 계산 방식을 보여 주는 예시입니다.</p>
+    </article>
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2027 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
