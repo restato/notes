@@ -1,5 +1,68 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "Neo-Flash-Base — 중간 24층을 세 바퀴 도는 426B",
+    "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "저장된 48층으로 유효 깊이 96층을 만드는 루프형 MoE 베이스 모델. 512K, OpenMDW-1.1, BF16 852GB.",
+    "importance": 3
+  },
+  {
+    "date": "2027-01-02",
+    "title": "Neo-Lite-Base — 65T 토큰으로 학습한 206B",
+    "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "루프 없이 합성 데이터로 늘린 65T 토큰을 먹인 작은 형제. 활성 4.07B, OpenMDW-1.1.",
+    "importance": 2
+  },
+  {
+    "date": "2027-01-02",
+    "title": "ASTER — 궤적으로 조종하는 월드 시뮬레이터",
+    "url": "https://huggingface.co/nvidia/ASTER",
+    "source": "Hugging Face",
+    "tag": "모델",
+    "summary": "시작 이미지와 물체·카메라 궤적을 주면 이후 프레임을 예측하는 8B 모델. 호스팅 없이 직접 돌려야 한다.",
+    "importance": 2
+  },
+  {
+    "date": "2027-01-02",
+    "title": "ASTER 프로젝트 페이지 — Cosmos Lab",
+    "url": "https://research.nvidia.com/labs/cosmos-lab/aster",
+    "source": "NVIDIA",
+    "tag": "모델",
+    "summary": "탐험이 아니라 바꿔 보는 월드 모델이라는 설계와 궤적 입력 방식을 보여 주는 공식 페이지.",
+    "importance": 1
+  },
+  {
+    "date": "2027-01-02",
+    "title": "TRELLIS.3 — 영역을 골라 다시 빚는 3D 생성",
+    "url": "https://microsoft.github.io/TRELLIS.3/",
+    "source": "Microsoft",
+    "tag": "모델",
+    "summary": "3.88B 모델 하나로 전체 생성과 부분 수정을 묶은 에이전트용 3D 워크플로. 가중치는 아직 미공개.",
+    "importance": 2
+  },
+  {
+    "date": "2027-01-02",
+    "title": "microsoft/TRELLIS.3 — 코드만 공개, 가중치는 승인 대기",
+    "url": "https://github.com/microsoft/TRELLIS.3",
+    "source": "GitHub",
+    "tag": "도구",
+    "summary": "형상 생성 추론 코드는 MIT지만 사전학습 가중치가 없어 지금은 실행할 수 없다. 보조 모델 약관도 따로 봐야 한다.",
+    "importance": 1
+  },
+  {
+    "date": "2027-01-02",
+    "title": "OpenMDW-1.1 라이선스 원문",
+    "url": "https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1",
+    "source": "GitHub",
+    "tag": "기타",
+    "summary": "Neo 두 모델과 ASTER가 공통으로 쓰는 라이선스. Apache-2.0이 아니므로 상용 검토 전에 원문을 읽어야 한다.",
+    "importance": 1
+  },
+  {
     "date": "2027-01-01",
     "title": "Agnes 3.1 Flash — 42B 중 4.4B만 켜지는 비전-언어 모델",
     "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",

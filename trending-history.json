@@ -663,5 +663,40 @@
       "unsloth/Muse-Glimmer-1.5-30B-GGUF",
       "meta-llama/Meta-Llama-3-8B-Instruct"
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "models": [
+      "TelegramMessenger/TinyASR",
+      "openbmb/MiniCPM-o-5_5",
+      "Qwen/Qwen4-35B-A3B",
+      "sand-ai/MAGI-2",
+      "neuphonic/neutts-mini-1",
+      "FermionResearch/Neutrino-2",
+      "meta-models/Muse-Glimmer-1.5-30B",
+      "Lightricks/LTX-2.5",
+      "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "zai-org/GLM-5.4",
+      "riverai-org/River-1-Base",
+      "facebook/stem-fission",
+      "inclusionAI/Ling-3.3-flash",
+      "Agnes-AI/Agnes-3.1-Flash",
+      "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "pewdsiepie/Ajax-9B",
+      "black-forest-labs/flux-3-image-klein-comfy",
+      "vllm-sr/mobius-1-flash",
+      "Agnes-AI/Agnes-3.1-Pro",
+      "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "facebook/sam-3d-body-dinov3",
+      "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "meta-llama/Meta-Llama-3-8B-Instruct",
+      "inclusionAI/Agent-Venus-35BA3B",
+      "tencent/Hy4.1-flash",
+      "Alissonerdx/MAGI-2-ComfyUI"
+    ]
   }
 ]
