@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" data-motion-mode="loop" aria-labelledby="t d" font-family="'Noto Sans CJK KR', -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif">
+<title id="t">차트와 도장은 기본으로 빠진다: PP-StructureV3 스위치 두 개 켜기</title>
+<desc id="d">PP-StructureV3는 표와 수식 인식이 기본으로 켜져 있지만 차트 파싱과 인장 인식은 기본값 False라, use_chart_recognition과 use_seal_recognition을 켜야 결과에 들어간다.</desc>
+<style>@media (prefers-reduced-motion: reduce){.token{display:none}}@media print{.token{display:none}}</style>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="72" y="76" font-size="16" font-weight="700" letter-spacing="3.2" fill="#1a7f37">TIP · PADDLEOCR</text>
+<text x="72" y="152" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">차트와 도장은</text>
+<text x="72" y="228" font-size="58" font-weight="700" fill="#1d1d1f" letter-spacing="-1">기본으로 <tspan fill="#1a7f37">빠진다</tspan></text>
+<text x="72" y="284" font-size="23" fill="#6e6e73">표와 수식은 켜져 있는데</text>
+<text x="72" y="320" font-size="23" fill="#6e6e73">이 둘만 스위치가 따로 있습니다.</text>
+<line x1="72" y1="384" x2="540" y2="384" stroke="#e5e5ea" stroke-width="2"/>
+<text x="72" y="488" font-size="88" font-weight="700" fill="#1a7f37" letter-spacing="-2">2개</text>
+<text x="72" y="532" font-size="22" font-weight="700" fill="#1d1d1f">기본값 False인 인식 스위치</text>
+<text x="72" y="564" font-size="20" fill="#6e6e73">차트 파싱 · 인장 인식</text>
+<text x="72" y="620" font-size="23" font-weight="700" fill="#1d1d1f">결과에서 model_settings로 확인</text>
+<text x="72" y="650" font-size="18" fill="#86868b">켜졌는지는 추측하지 말고 결과값으로 봅니다</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/></marker></defs>
+<rect x="620" y="84" width="240" height="248" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="2"/>
+<rect x="648" y="112" width="150" height="14" rx="7" fill="#d2d2d7"/>
+<rect x="648" y="140" width="184" height="11" rx="5" fill="#e5e5ea"/>
+<rect x="648" y="164" width="184" height="11" rx="5" fill="#e5e5ea"/>
+<rect x="656" y="232" width="34" height="56" fill="#d2d2d7"/>
+<rect x="700" y="208" width="34" height="80" fill="#d2d2d7"/>
+<rect x="744" y="188" width="34" height="100" fill="#d2d2d7"/>
+<circle cx="812" cy="252" r="34" fill="none" stroke="#d2d2d7" stroke-width="6"/>
+<text x="620" y="372" font-size="20" font-weight="700" fill="#1d1d1f">기본 설정의 문서</text>
+<text x="620" y="400" font-size="18" fill="#6e6e73">차트 막대와 도장은 그림으로 남음</text>
+<path d="M884 208 H936" stroke="#1a7f37" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="956" y="84" width="172" height="248" rx="10" fill="#1a7f37"/>
+<text x="1042" y="150" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">차트 → 표</text>
+<text x="1042" y="196" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">도장 → 글자</text>
+<text x="1042" y="248" font-size="18" fill="#ffffff" text-anchor="middle">Markdown에</text>
+<text x="1042" y="276" font-size="18" fill="#ffffff" text-anchor="middle">함께 들어감</text>
+<rect x="620" y="452" width="508" height="104" rx="16" fill="#1d1d1f"/>
+<text x="648" y="496" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace,Menlo,Consolas,monospace">use_chart_recognition=True</text>
+<text x="648" y="532" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace,Menlo,Consolas,monospace">use_seal_recognition=True</text>
+<circle class="token" cx="884" cy="208" r="10" fill="#1a7f37" stroke="#ffffff" stroke-width="3">
+<animateMotion dur="5s" repeatCount="indefinite" path="M884 208 H956"/>
+</circle>
+<text x="620" y="606" font-size="20" font-weight="700" fill="#1d1d1f">없는 문서까지 켜 두면 모델만 더 읽습니다</text>
+<text x="620" y="634" font-size="18" fill="#6e6e73">차트·도장이 있는 입력에만 켜세요</text>
+</svg>
