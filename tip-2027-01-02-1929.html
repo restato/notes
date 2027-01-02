@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <title>팝업은 줄이되, push는 묻기: Claude Code 권한 모드와 허용 규칙 · 팁 · 노트</title>
+  <meta name="description" content="Claude Code 승인 팝업은 권한 모드 하나로 없애지 마세요. acceptEdits나 auto로 기준선을 정하고, 자주 쓰는 명령만 allow, git push는 ask로 남기는 두 층 설정입니다.">
+  <meta name="difficulty" content="실무">
+  <link rel="canonical" href="https://notes.restatolabs.com/tip-2027-01-02-1929.html">
+  <meta property="og:title" content="팝업은 줄이되, push는 묻기: Claude Code 권한 모드와 허용 규칙">
+  <meta property="og:description" content="Claude Code 승인 팝업은 권한 모드 하나로 없애지 마세요. acceptEdits나 auto로 기준선을 정하고, 자주 쓰는 명령만 allow, git push는 ask로 남기는 두 층 설정입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://notes.restatolabs.com/tip-2027-01-02-1929.html">
+  <meta property="og:site_name" content="노트">
+  <link rel="stylesheet" href="style.css?v=202612141250">
+  <style>
+    article.post pre { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; line-height:1.55; font-size:.88rem; }
+    article.post code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://notes.restatolabs.com/images/og-tip-2027-01-02-1929.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://notes.restatolabs.com/images/og-tip-2027-01-02-1929.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="팝업은 줄이되, push는 묻기: Claude Code 권한 모드와 허용 규칙 — 노트">
+  <meta name="twitter:title" content="팝업은 줄이되, push는 묻기: Claude Code 권한 모드와 허용 규칙">
+  <meta name="twitter:description" content="Claude Code 승인 팝업은 권한 모드 하나로 없애지 마세요. acceptEdits나 auto로 기준선을 정하고, 자주 쓰는 명령만 allow, git push는 ask로 남기는 두 층 설정입니다.">
+  <meta name="twitter:image:alt" content="팝업은 줄이되, push는 묻기: Claude Code 권한 모드와 허용 규칙 — 노트">
+  <meta property="article:published_time" content="2027-01-02T19:29:00+09:00">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "팝업은 줄이되, push는 묻기: Claude Code 권한 모드와 허용 규칙",
+    "description": "Claude Code 승인 팝업은 권한 모드 하나로 없애지 마세요. acceptEdits나 auto로 기준선을 정하고, 자주 쓰는 명령만 allow, git push는 ask로 남기는 두 층 설정입니다.",
+    "datePublished": "2027-01-02T19:29:00+09:00",
+    "url": "https://notes.restatolabs.com/tip-2027-01-02-1929.html",
+    "image": "https://notes.restatolabs.com/images/og-tip-2027-01-02-1929.png",
+    "author": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "노트", "url": "https://notes.restatolabs.com/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://notes.restatolabs.com/tip-2027-01-02-1929.html" },
+    "inLanguage": "ko-KR"
+  }
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">노트</a>
+    <nav>
+      <a href="index.html#feed">피드</a>
+      <a href="explore.html">탐색</a>
+      <a href="links.html">링크</a>
+      <a href="search.html">검색</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <p class="eyebrow">팁 · Claude Code <span class="difficulty difficulty-practical">실무</span></p>
+      <time datetime="2027-01-02T19:29:00+09:00">2027년 1월 2일 토요일</time>
+      <h1>팝업은 줄이되, push는 묻기: Claude Code 권한 모드와 허용 규칙</h1>
+      <p class="lead"><strong>문제:</strong> 파일 하나 고치고 테스트 한 번 돌릴 때마다 승인 팝업이 뜹니다. 그렇다고 권한 검사를 통째로 끄는 모드로 가면, 정작 묻고 싶은 명령까지 그냥 지나갑니다.</p>
+      <figure>
+        <img src="images/tip-claude-code-permission-modes.svg" alt="Claude Code 권한 설정 두 층: default는 편집·테스트·push마다 묻고, acceptEdits는 편집을 통과시키며 테스트는 allow 규칙으로, auto는 분류 모델이 검토한다. git push는 ask 규칙으로 어느 모드에서도 먼저 묻는다" width="1200" height="675">
+        <figcaption>모드는 기준선, 규칙은 예외입니다. 둘을 나눠야 팝업만 줄고 통제는 남습니다.</figcaption>
+      </figure>
+
+      <h2>해결 방법: 모드로 기준선을, 규칙으로 예외를</h2>
+      <p>권한 모드는 "묻지 않고 어디까지 가도 되는가"의 기준선입니다. <code>default</code>(화면 표시는 Manual)는 작업 폴더 안 읽기는 통과시키고 편집·명령·네트워크에서 묻습니다. <code>acceptEdits</code>는 작업 폴더 안 파일 편집과 <code>mkdir</code>·<code>mv</code>·<code>cp</code> 같은 흔한 파일 명령까지 통과시키니, diff를 나중에 검토하는 흐름이면 여기서 팝업 대부분이 사라집니다. <code>auto</code>는 분류 모델이 행동을 대신 검토해 위험하다고 판단한 것만 막습니다. 세션 중에는 <code>Shift+Tab</code>으로 모드를 돌릴 수 있고, 시작 모드는 플래그나 설정으로 고정합니다.</p>
+      <p>그 위에 규칙을 얹습니다. 자주 돌리는 안전한 명령만 <code>allow</code>로 미리 승인하고, 되돌리기 어려운 명령은 <code>ask</code>로 남겨 두는 식입니다. 프로젝트의 <code>.claude/settings.json</code>에 이렇게 적습니다.</p>
+      <pre><code>{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(npm test *)",
+      "Bash(git status *)",
+      "Bash(git diff *)"
+    ],
+    "ask": ["Bash(git push *)"]
+  }
+}</code></pre>
+      <p>한 번만 바꿔 보고 싶으면 <code>claude --permission-mode acceptEdits</code>로 시작하면 됩니다. 지금 어떤 규칙이 어디서 왔는지 헷갈리면 세션 안에서 <code>/permissions</code>로 목록과 출처 파일을 확인할 수 있습니다.</p>
+
+      <h2>왜 되는지: 규칙이 모드보다 위에 있습니다</h2>
+      <p>모드는 기준선일 뿐이고, <code>allow</code>·<code>ask</code>·<code>deny</code> 규칙이 그 위에 얹힙니다. 그래서 <code>acceptEdits</code>에서도 테스트 명령은 <code>allow</code> 규칙이 있어야 통과하고, <code>ask</code>에 걸린 <code>git push</code>는 어느 모드에서도 자동 승인되지 않습니다. <code>deny</code> 규칙은 권한 검사를 끄는 <code>bypassPermissions</code>에서도 막습니다. 즉 "전부 묻기"와 "전부 통과" 사이를 모드 하나로 고르는 게 아니라, 기준선을 올리고 위험한 것만 규칙으로 다시 끌어내리는 구조입니다.</p>
+      <p>참고로 Claude Code v2.1.283부터 대화형 터미널·VS Code 세션은 <code>auto</code>가 기본 시작 모드입니다. 그런데도 팝업이 계속 뜬다면 모드 문제가 아니라 <code>ask</code> 규칙이나 분류 모델의 차단일 가능성이 크니, 모드를 더 여는 대신 <code>/permissions</code>부터 보는 편이 빠릅니다.</p>
+
+      <h2>주의할 점: bypass는 격리 환경 전용입니다</h2>
+      <p><code>bypassPermissions</code>(<code>--dangerously-skip-permissions</code>)는 공식 문서가 컨테이너·VM 같은 격리 환경에서만 쓰라고 못 박은 모드입니다. 일상 작업에서 팝업이 귀찮다는 이유로 켜는 자리가 아닙니다. <code>allow</code> 규칙도 <code>Bash(npm *)</code>처럼 넓게 열면 임의 스크립트 실행까지 승인하게 되니, 명령 이름까지 좁혀 적으세요. 프로젝트 설정 파일에 적힌 <code>auto</code>와 <code>bypassPermissions</code> 기본값은 적용되지 않는다는 점도 알아 두면 좋습니다. 남의 저장소를 받아도 그 설정이 내 세션을 열지 못하게 막아 둔 장치입니다.</p>
+
+      <p class="news-source">기준: 2027년 1월 2일 확인한 Claude Code 공식 문서 <a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a>와 <a href="https://code.claude.com/docs/en/permissions">Configure permissions</a>. auto 기본 시작 모드는 v2.1.283 이상 기준입니다.</p>
+    </article>
+
+
+  <section class="comments">
+    <script src="https://giscus.app/client.js"
+            data-repo="restato/notes"
+            data-repo-id="R_kgDOWQg_wg"
+            data-category="Announcements"
+            data-category-id="DIC_kwDOWQg_w84C2M7d"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="ko"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+  </main>
+  <footer>
+    <span>© 2027 노트</span>
+    <span class="footer-links"><a href="glossary.html">용어집</a> · <a href="personas.html">글쓴이</a> · <a href="about.html">소개</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/restato">GitHub</a></span>
+  </footer>
+  <script src="blog.js?v=202612141250" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "606adb6264e942049f5db0a202cee7be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
